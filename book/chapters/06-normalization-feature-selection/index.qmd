@@ -19,6 +19,13 @@ source_files:
   - "../../../materials/markdown/workbuddy_sc00_2026/documents/sc-best-practices_ebook/02_Preprocessing_and_visualization/03_Feature_selection.md"
   - "../../../materials/raw/workbuddy_sc00_2026/sc-best-practices_ebook/02_Preprocessing_and_visualization/02_Normalization.md"
   - "../../../materials/raw/workbuddy_sc00_2026/sc-best-practices_ebook/02_Preprocessing_and_visualization/03_Feature_selection.md"
+  - "../../../materials/markdown/workbuddy_sc00_2026/documents/OSCA_Book/markdown/OSCA.basic/02-normalization.md"
+  - "../../../materials/markdown/workbuddy_sc00_2026/documents/OSCA_Book/markdown/OSCA.basic/03-feature-selection.md"
+  - "../../../materials/markdown/workbuddy_sc00_2026/documents/OSCA_Book/markdown/OSCA.advanced/02-more-norm.md"
+  - "../../../materials/markdown/workbuddy_sc00_2026/documents/OSCA_Book/markdown/OSCA.advanced/03-more-hvgs.md"
+  - "../../../materials/markdown/workbuddy_sc00_2026/documents/课程素材/SC00单细胞-重构版/05-大结局-coding agent复用旧代码/全文转写/2071112152724594689.md"
+  - "../../../materials/markdown/workbuddy_sc00_2026/documents/课程素材/SC00单细胞-重构版/05-大结局-coding agent复用旧代码/口播精修稿.md"
+  - "../../../materials/markdown/workbuddy_sc00_2026/documents/课程素材/SC00单细胞-重构版/05-大结局-coding agent复用旧代码/智能纪要/2071112152724594689.md"
 claims:
   - claim: "正文为方法草稿；代码状态按片段和案例分别记录。"
     evidence_status: "source-backed"
@@ -66,179 +73,966 @@ skill_provenance:
     used_for: "prose"
     date: "2026-10-03"
     output_status: "draft"
-    evidence_boundary: "先记录缺陷再作 technical tutorial refactor；不验证代码或生物学结论。"
+    evidence_boundary: "先记录缺陷并保护旧稿事实，再按初学者要求重组；新增解释采用write路线；不验证代码或生物学结论。"
 execute:
   eval: false
+teaching_review_status: "pending-user-sample-review"
+teaching_coverage: "../../../references/teaching_coverage/ch06.jsonl"
 ---
 
 # 归一化、变换与高变基因选择 {.unnumbered .scst-body-title}
 
-归一化处理测序深度等技术差异，变换改变表达值的统计尺度，高变基因选择决定后续表示空间关注哪些变化。三项处理需要保留 raw counts，并为每个下游任务明确输入矩阵。
+同一种免疫细胞，为什么有的细胞检测到1000个UMI，有的检测到5000个？一个基因在两个细胞里分别有10和20个计数，能否直接说后者表达高一倍？如果把所有细胞的总量调到相同水平，是否又会抹掉细胞大小或活化状态造成的真实差异？
+
+这些问题涉及实验怎样采到RNA、计数矩阵怎样记录采样结果，以及研究者希望比较什么。归一化为不同细胞建立可比较的尺度；变换调整数值对距离和统计量的影响；特征选择决定降维时重点使用哪些基因。三个步骤相互联系，但各自有不同的输入和输出。原始计数需要一直保留，后续样本层级差异分析还要使用它。
+
+本章用同一份PBMC3k数据走完R和Python两条路线。手算矩阵负责解释计算过程，真实数据负责检验对象、参数和图表。先读共同原理，再选择一条语言路线操作；需要比较实现时，再运行另一条路线。
 
 ## 本章分节大纲
 
-1. 归一化解决的问题与不能补足的信息。
-2. 高变基因选择及批次变量。
-3. 双语言基础步骤与对照。
-4. 选择后续分析的矩阵。
+1. 从RNA捕获、逆转录和测序理解计数差异。
+2. 用小矩阵演算library size、size factor和target sum。
+3. 理解伪计数、`log1p`及取对数的顺序。
+4. 认识均值—方差关系，说明为什么不能直接按原始方差选基因。
+5. 理解scran的pooling与deconvolution，阅读size factor诊断。
+6. 区分相对表达与总RNA问题，理解spike-in的作用。
+7. 从模型预期推导Pearson residual，区分它与SCTransform的实现。
+8. 比较HVG、deviance及其他特征选择策略。
+9. 处理多样本、细胞子集和协变量问题。
+10. 分别完成Seurat与Scanpy路线，核对真实数据结果。
+11. 为下游分析选择矩阵，完成排错与练习。
 
 ## 课程来源
 
-SC00 与 SP00 课程提供任务情境和代码操作经验；WorkBuddy 2026 新课程提供补充问题、对象与方法材料。全文转录及译文只保留在本地来源层。本章结合下列英文方法材料编写中文叙述，包名、输入语义与验证边界分别核查。
+SC00课程提供了从对象操作进入研究分析的情境。本章具体采用“大结局—coding agent复用旧代码”原始转录中约37:41—41:05的讨论：先按样本拆分、归一化，再开展CellChat分析；以及提取上皮细胞后重新处理的操作经验。课程讲者同时指出，比较结果取决于数据质量是否相近。本章把这段经验展开为[多样本和子集分析的判断过程](#sec-ch06-multisample)，并解释哪些计算逐细胞独立、哪些模型依赖一起参与估计的细胞。
 
-- `sc-best-practices_ebook/02_Preprocessing_and_visualization/02_Normalization.md`（来源档案路径；不在本书镜像全文）。
-- `sc-best-practices_ebook/02_Preprocessing_and_visualization/03_Feature_selection.md`（来源档案路径；不在本书镜像全文）。
+原始转录、精修转录和智能纪要承担不同角色。转录帮助恢复讨论过程；精修稿用于定位；智能纪要中的“避免批次效应影响互作强度”不能单独证明归一化能够消除批次效应。专业陈述按下列原始方法资料核对。完整课程文件和书籍镜像保留在本地来源层，逐知识点的采用位置记录在本章素材使用台账中。
 
 ## 参考来源
 
-- [02_Normalization](https://www.sc-best-practices.org/preprocessing-visualization/normalization)。英文来源用于方法与输入约束，不代表本地运行。
-- [03_Feature_selection](https://www.sc-best-practices.org/preprocessing-visualization/feature-selection)。英文来源用于方法与输入约束，不代表本地运行。
+- [OSCA.basic：Normalization](https://bioconductor.org/books/3.23/OSCA.basic/normalization.html)：library size、scran、spike-in与log-normalized counts。
+- [OSCA.basic：Feature selection](https://bioconductor.org/books/3.23/OSCA.basic/feature-selection.html)：均值—方差趋势、技术与生物学变异、批次及特征数量。
+- [OSCA.advanced：More normalization](https://bioconductor.org/books/3.23/OSCA.advanced/more-norm.html)：伪计数、均值与取对数的顺序、残留深度影响及替代变换。
+- [OSCA.advanced：More HVG selection](https://bioconductor.org/books/3.23/OSCA.advanced/more-hvgs.html)：趋势拟合、协变量、CV²和选择策略。
+- [Single-cell Best Practices：Normalization](https://www.sc-best-practices.org/preprocessing-visualization/normalization/)及[Feature selection](https://www.sc-best-practices.org/preprocessing-visualization/feature-selection/)：Python流程、Pearson residual和deviance方法。
+- [Seurat：NormalizeData](https://satijalab.org/seurat/reference/normalizedata)、[FindVariableFeatures](https://satijalab.org/seurat/reference/findvariablefeatures)、[SCTransform](https://satijalab.org/seurat/reference/sctransform)及[Scanpy：highly_variable_genes](https://scanpy.readthedocs.io/en/stable/generated/scanpy.pp.highly_variable_genes.html)：函数输入、参数和返回对象。
+- [Lause、Berens与Kobak，2021](https://doi.org/10.1186/s13059-021-02451-7)：解析Pearson residual的模型、变换及特征选择。
+
+这里的OSCA版本对应本地登记的Bioconductor 3.23镜像；函数运行版本另见[实测记录](#sec-ch06-results)。书籍中的Zeisel、Richard、416B、Segerstolpe和CellBench案例用于解释适用条件，本章没有把它们标为本地实测。
 
 ## 学习目标
 
-- 区分 counts、log-normalized data 和 residuals。
-- 按方法输入语义选择 HVG。
-- 记录多样本特征选择与下游矩阵用途。
+学完后，应能拿一列原始计数算出归一化和取对数结果，解释分母及伪计数的作用；能说明scran、spike-in和Pearson residual各自依赖什么假设；能根据输入尺度选择HVG函数，并从图中识别测序深度、平均表达和变异之间的关系。
 
-## 归一化解决的问题与不能补足的信息
+操作上，应能保存原始counts，核对细胞和基因ID，辨认Seurat不同layer和AnnData不同layer中的矩阵，记录参数与软件版本。判断结果时，应能解释为什么R/Python的表达数值可以一致而HVG名单不同，以及归一化后还不能回答哪些生物学问题。
 
-library-size normalization 通过每个细胞的总量调整计数尺度，随后 log1p 压缩高表达值范围。它计算快速、适合基础流程，但细胞类型间总 RNA 差异和大量基因同向变化可能影响分母。scran 从细胞池估计 size factor，再反卷积到单细胞；SCTransform/Pearson residual 路线通过模型刻画均值与技术变异。方法选择应结合 UMI/full-length、细胞数量和目标任务。
+## 计数差异从哪里来 {#sec-ch06-sampling}
 
-不同路线的输出含义不同：log-normalized expression 是表达摘要，Pearson residual 是相对于模型预期的偏离，可以为负值。counts-based DE 与 scVI 等模型仍需原始 counts。不能把 residual、scaled data 或 corrected expression 当原始计数输入负二项模型。
+### 从细胞内RNA到矩阵中的一个数
 
-## 高变基因选择及批次变量
+一个细胞里的RNA需要经过多次取样和处理，才能成为矩阵中的计数。
 
-HVG 的目标是保留用于降维的有信息变化，同时限制技术噪声。Seurat/Scanpy 的不同 flavor 使用不同均值方差模型，可能要求 counts 或 log-expression。先确认所选 flavor 的输入语义，再设置 n_top_genes、batch_key 和过滤条件。不要只为让两语言重合而改变方法默认含义。
+首先，实验捕获细胞或细胞核，释放RNA。不同细胞的RNA总量可能不同，细胞完整性、裂解和捕获效率也可能不同。随后，逆转录把捕获到的RNA转成cDNA，并为分子加入条形码和UMI。UMI是用于识别原始分子的标签；同一个分子扩增后产生多个reads，分析时尽量把这些重复reads合并。最终，reads要能比对到参考序列并被分配给基因，才进入基因计数。
 
-多样本数据可按 batch 计算变异再合并，避免高深度样本主导 HVG。线粒体、核糖体、细胞周期或应激基因是否排除，应按研究目标记录理由；这些基因可能携带技术或真实生物信号。HVG 子集用于表示空间时，完整基因矩阵应另存，防止下游通路和 marker 分析只剩 HVG。
+因此，UMI计数反映的是被捕获、成功处理并被分配到该基因的分子数。它与细胞里原有的RNA有关，也受捕获、逆转录、测序深度和分配规则影响。UMI减少了把PCR重复当作独立分子的影响，但没有恢复实验未捕获的RNA。
 
-## 双语言基础步骤与对照
+单细胞核RNA测序还涉及核内RNA与内含子计数规则。全长、非UMI方案的read counts又包含不同的扩增影响。使用函数前应先确认矩阵记录的是UMI counts、read counts，还是平台已经加工过的表达值。相同名称的“表达矩阵”可能不满足相同模型的输入条件。
 
-两侧先从共享 counts 出发，保存 counts checksum/总和，再执行相同 library-size 目标和 log1p。导出 normalization record、HVG 表、表达层语义及所选特征数。R 的 NormalizeData 与 Python 的 normalize_total/log1p 可以用于基础对照；Seurat VST 与 Scanpy 不同 HVG flavor 的结果差异应按方法差异报告。
+一个零表示本次实验和处理没有记录到这个基因的计数。原因可能是该细胞确实没有表达，也可能是表达较低而未被采到、分配失败或过滤所致。单个零不能证明基因在细胞内不存在；归一化也不能为这个零补回真实分子。
 
-检查零总量观测、空 gene set、Inf/NaN、重复名称及稀疏矩阵类型。图或表中的异常若来自空细胞或输入已经归一化，必须回到 counts 修复；不能再进行一次归一化以掩盖来源问题。
+### 原始计数、文库大小与基因ID
 
-## 选择后续分析的矩阵
+记`y_gc`为基因`g`在细胞`c`中的原始计数。下标只是帮助区分“哪一个基因、哪一个细胞”。R常用“基因×细胞”的矩阵，AnnData常用“细胞×基因”的矩阵。同一组数据的方向不同，求和轴就不同。
 
-PCA/邻居图使用明确的 normalized/HVG 表示；marker 通常使用未校正表达的合适尺度；pseudobulk 从 counts 聚合；module score 要记录其背景基因与输入层。保留一张任务—矩阵映射表，可以防止对象中的 active assay 或 X 改变后下游函数读错层。
+本章把一个细胞在当前参与计算的基因集合中的计数之和称为**library size（文库大小）**：
 
-## 既有方法稿的保留与衔接
+$$
+L_c=\sum_{g=1}^{G} y_{gc}.
+$$
 
-以下专题来自旧版长正文。历史节号保留用于追踪来源，当前阅读顺序以本章分节大纲为准。原稿中的示例输出属于来源输出；片段上的旧 validation_status 不因迁移或新核心测试而自动升级。
+`G`是参与求和的基因数，`L_c`是细胞`c`的总计数。它会随基因过滤改变。例如，先删去线粒体基因，再求总量，分母就不再等于原对象中的总UMI。正文和脚本必须说明分母来自哪个矩阵。
 
-### 原稿专题 4.4：Normalization、log transformation 与 feature selection
+矩阵行名还要区分稳定的gene ID与方便阅读的gene symbol。本章使用Ensembl gene ID作唯一键，把symbol保存在另一列。两个不同ID可能有相同symbol，直接把symbol改作行名容易产生重复或后缀。R/Python互换前，先核对ID和顺序，再比较数值。
 
-QC filtering 之后，normalization 将不同细胞的 library size 或 size factor 差异转成可比较的表达表示。OSCA 的 R/Bioconductor 示例使用 `quickCluster()`、`computeSumFactors()` 和 `logNormCounts()`；Scanpy 示例常用 `sc.pp.normalize_total()` 和 `sc.pp.log1p()`。这些函数服务于表达矩阵的分析表示，不改变 raw counts 的来源地位。读者保留 raw counts，是为了后续 differential expression、pseudobulk 或其他统计步骤可以回到合适的计数层。
+## 用三个示意细胞演算归一化 {#sec-ch06-library}
 
-feature selection 将高变基因或候选特征标记出来，帮助后续 PCA、neighbor graph、clustering 和 UMAP。R 示例中的 `modelGeneVarWithSpikes()`、`modelGeneVarByPoisson()` 和 Python 示例中的 `sc.pp.highly_variable_genes()` 都只产生分析候选集。HVG 数量、筛选方法和 batch-aware 设置会影响 embedding 和 clustering；本章只要求读者记录方法、参数和输出字段。章节不能把某个基因入选 HVG 写成该基因具有生物学驱动作用。
+以下矩阵完全为教学构造，**不是实验结果**。假设A、B来自相同表达组成，B由于技术采样记录到A的两倍计数；C用来说明表达组成变化怎样影响分母。真实实验中不能仅凭计数矩阵证明这个假设。
 
-normalization 与 feature selection 的顺序需要写清楚。读者应区分 filtering 后对象、normalized/log-transformed 表达层、HVG 标记和后续降维对象。若后续章节继续使用本章对象，章节之间应传递 object audit，单独传递代码不足以支撑复查。object audit 至少包括 input object class、raw counts location、QC fields、filtered cell count、normalization method、feature selection method 和 `validation_status`。
+| 基因 | 细胞A | 细胞B | 细胞C |
+|:---|---:|---:|---:|
+| gene1 | 10 | 20 | 10 |
+| gene2 | 20 | 40 | 20 |
+| gene3 | 0 | 0 | 0 |
+| gene4 | 70 | 140 | 270 |
+| library size | 100 | 200 | 300 |
 
-normalization 策略也需要解释范围。OSCA 将 library size normalization、deconvolution size factors 和 spike-in normalization 区分为不同策略：library size 或 deconvolution 适合多数探索性聚类和标记基因流程；spike-in normalization 适合研究 total RNA content 差异需要保留的场景。原稿第4章（现第5–7章）不要求读者在示例中比较所有策略，但要求记录采用了哪一种、输出层在哪里、是否会影响后续 differential expression 或 pseudobulk 分析。
+### 总量缩放：每一步都在算什么
 
-HVG 的保存方式会影响后续复查。OSCA 提示可以把 HVG 选择写入对象的 row-level metadata 或 `rowSubset()`，不一定要直接把对象裁剪到 HVG 子集。教材建议优先保留全量基因对象，并记录 HVG 标记字段；只有在明确的降维或建图步骤中才使用 HVG 子集。这样做可以避免后续 marker 查询、gene-set scoring 或 differential expression 时找不到非 HVG 基因。
+选择一个目标总量`K`，把每个细胞的计数先除以自己的library size，再乘`K`：
 
-R/Bioconductor 的 Zeisel 示例适合演示 `SingleCellExperiment` 对象中 raw counts、per-cell QC、size factor normalization 和 HVG 标记之间的关系。该示例来自 OSCA Zeisel mouse brain STRT-seq workflow，预期输出是对象字段和候选 HVG 列表，不是本地已生成结果。
+$$
+x_{gc}=K\,\frac{y_{gc}}{L_c}.
+$$
+
+`x_gc`是总量缩放后的值，通常不再是整数。为了手算方便，这里选`K=100`；真实PBMC示例选`K=10000`。
+
+A的gene1：`100×10/100=10`。B的gene1：`100×20/200=10`。C的gene1：`100×10/300≈3.333`。其余基因同理：
+
+| 基因 | A缩放后 | B缩放后 | C缩放后 |
+|:---|---:|---:|---:|
+| gene1 | 10 | 10 | 3.333 |
+| gene2 | 20 | 20 | 6.667 |
+| gene3 | 0 | 0 | 0 |
+| gene4 | 70 | 70 | 90 |
+| 列和 | 100 | 100 | 100 |
+
+A、B原本的原始计数全部相差两倍，缩放后完全一致。在设定的技术采样假设下，这正是希望消除的差异。总量缩放后的“10”表示统一尺度下的相对量，不能再读作“细胞内恰好有10个RNA分子”。
+
+### size factor有不同的定标方式
+
+也可以写成`x_gc=y_gc/s_c`，其中`s_c=L_c/K`称为size factor（尺度因子）。在本例`K=100`时，三个因子为1、2、3：B除以2，C除以3。
+
+有些方法把size factor的平均值定为1。三个library size的平均值为200，于是`f_c=L_c/200`得到0.5、1、1.5；除以这些因子，三个细胞的总量会是200，而非100。两种定标表达同样的相对深度，但缩放后的绝对数值不同。之后若再加固定伪计数并取对数，差异尤其影响低表达基因。比较方法时要记录定标、目标总量和对数底数。
+
+### 表达组成改变会牵动其他基因
+
+C的gene1、gene2与A有相同原始计数，gene4大幅增加，把C的总计数推到300。总量缩放后，gene1从10变成3.333。这个变化来自它占总量的比例下降，不能单凭它证明gene1发生了绝对下调。
+
+这称为**composition bias（组成偏倚）**：少数高表达或大量同向变化的基因影响分母，进而影响其他基因的相对值。library-size normalization隐含地借助整体表达组成来估计可比较尺度。不同细胞类型总RNA差异、活化导致广泛转录增强等情境，需要额外判断研究问题究竟关注相对组成还是总RNA变化。
+
+![source-backed schematic：教学构造的计数矩阵、总量缩放和自然对数变换；K=100，仅用于演算。](../../assets/figures/ch06/toy-normalization.png){#fig-ch06-toy}
+
+读图时，横轴三个细胞，纵轴四个基因；每个格子中的数值是实际计算结果，颜色表示该面板的值。三个面板的颜色范围各自定标，不能只凭色深跨面板比较。第一幅A、B相差两倍；第二幅A、B一致，C的gene1、gene2比例较低；第三幅高值被压缩，零仍为零。gene4在C较高这一设定不会因归一化而消失，但其他基因的相对变化需要结合组成解释。
+
+## 为什么取对数，伪计数怎样影响结果 {#sec-ch06-log}
+
+### 高表达基因怎样影响细胞间距离
+
+许多降维方法比较细胞表达向量之间的距离。原始示意矩阵中，A、B的欧氏距离为：
+
+$$
+d(A,B)=\sqrt{(20-10)^2+(40-20)^2+(0-0)^2+(140-70)^2}
+      =\sqrt{5400}\approx73.485.
+$$
+
+gene4贡献了`4900/5400≈90.7%`的平方距离。这样，一个高计数基因就可能占据大部分距离；同时，A、B的技术深度差异也进入距离。在我们的设定下，总量缩放先把A、B的距离变为0。取对数则进一步压缩高数值，让相对变化更容易参与比较。
+
+总量缩放与取对数解决不同问题。单独取对数不会自动消除library size差异；先取对数再按对数后的总量缩放，也不等于前面的公式。
+
+### log1p逐项演算
+
+本章主路线采用自然对数：
+
+$$
+z_{gc}=\ln(1+x_{gc}).
+$$
+
+`ln`表示以自然常数`e`为底的对数；函数`log1p(x)`计算`ln(1+x)`。加1使原来的零可以计算，也让稀疏矩阵中的零保留为零。
+
+| 缩放后的x | ln(1+x) | 阅读方式 |
+|---:|---:|:---|
+| 0 | 0 | 没有补出计数 |
+| 1 | 0.693 | 低值受加1明显影响 |
+| 2 | 1.099 | 翻倍后的差是0.406 |
+| 10 | 2.398 | 中等值被压缩 |
+| 20 | 3.045 | 比10高0.647 |
+| 70 | 4.263 | 高值进一步压缩 |
+| 90 | 4.511 | 70与90的差仅0.248 |
+
+Seurat的LogNormalize和本章Scanpy的`log1p`使用自然对数。scuttle的`logNormCounts`默认用`log2`。例如`log2(11)≈3.459`，`ln(11)≈2.398`；当底数和其他步骤都一致时，两者可通过`ln(11)/ln(2)`换算。把两种log值直接相减会制造数值差异。
+
+### 伪计数不是无关紧要的常数
+
+更一般地，可以计算`ln(x+a)`，其中`a>0`为伪计数。本章取`a=1`。两个值`x`和`2x`之间的差是：
+
+$$
+\Delta(x,a)=\ln(2x+a)-\ln(x+a)
+           =\ln\frac{2x+a}{x+a}.
+$$
+
+当`x=1,a=1`时，`Δ=ln(3/2)≈0.405`；当`x=100,a=1`时，`Δ=ln(201/101)≈0.688`，更接近`ln2≈0.693`。加1对低表达值的压缩更强。增大伪计数，会进一步减弱低值的相对差异。
+
+![source-backed schematic：相同的两倍变化，在不同表达量和伪计数下产生不同的对数差；曲线由公式计算。](../../assets/figures/ch06/pseudocount-effect.png){#fig-ch06-pseudocount}
+
+横轴是缩放后的`x`，采用对数刻度；纵轴是`ln(2x+a)-ln(x+a)`。不同颜色对应`a=0.1、1、10`，虚线为`ln2`。右侧高值逐渐接近虚线，左侧低值更受伪计数影响。因此，改变target sum也会改变表达值相对于固定伪计数的大小；“总量都变成相同值”不代表任意target sum对后续分析完全等价。
+
+如果伪计数不是1，原来的零变为`ln(a)`。这会改变零的数值含义和稀疏性。不要直接给大稀疏矩阵所有位置加任意常数，尤其不要先转成巨大的稠密矩阵。
+
+### 深读：先平均与先取对数为何不同 {#sec-ch06-log-order}
+
+两个示意细胞的缩放表达为0、8。先平均再取对数：
+
+$$
+\ln\left(1+\frac{0+8}{2}\right)=\ln5\approx1.609.
+$$
+
+先取对数再平均：
+
+$$
+\frac{\ln(1+0)+\ln(1+8)}{2}=\frac{\ln9}{2}\approx1.099.
+$$
+
+两者相差约0.510。因为对数是向下弯曲的函数，高值被压缩的程度更大，这两个运算不能交换。技术采样越稀疏，零和偶尔较大的值越多；即使总量缩放处理了深度，平均log表达及细胞距离仍可能与深度有关。
+
+OSCA.advanced使用CellBench的受控样本混合与分样案例讨论这一问题。阅读那个来源案例时，研究者知道各池的构造，才能判断出现的轨迹是否与采样深度有关。在本章PBMC中，仅凭UMAP与library size相关，不能直接认定所有结构都是技术伪影：细胞类型、细胞大小与深度也可能相关。
+
+可先把library size、检测基因数、样本来源叠加到降维图，检查结构是否被单一质量因素主导。下采样至较低深度可作为敏感性检查，但会丢弃计数并增加随机性；应保留原数据、记录随机种子和比较目的，不能把下采样后图形更整齐视为方法更正确。
+
+## 均值—方差关系与变换的局限 {#sec-ch06-variance}
+
+### 用三个数计算均值和方差
+
+假设某个基因在三个细胞中的计数为0、2、4。均值为：
+
+$$
+\bar y=(0+2+4)/3=2.
+$$
+
+样本方差为：
+
+$$
+s^2=\frac{(0-2)^2+(2-2)^2+(4-2)^2}{3-1}=4.
+$$
+
+方差描述围绕均值的分散程度。分母`n-1`是样本方差的约定，本章真实数据均值—方差表采用这一约定。如果另一个基因总在100左右浮动，即使相对变化很小，原始方差也可能大于低表达基因。直接按原始方差排序，往往偏向平均计数高的基因。
+
+计数还有自己的采样规律。简单Poisson模型中，均值为`μ`时，方差也为`μ`；采样量大，绝对波动就大。负二项模型允许额外波动：
+
+$$
+\operatorname{Var}(Y)=\mu+\frac{\mu^2}{\theta}.
+$$
+
+`Y`是随机计数，`μ`是模型预期计数，`θ`为正的离散程度参数；`θ`越大，第二项越小，模型越接近Poisson。另一些文献写成`μ+αμ²`，此时`α=1/θ`。这些都是模型关系；混合细胞类型、技术质量和其他生物变化会使实际观测偏离简单模型。
+
+### 对数降低高值影响，但没有让所有基因方差相等
+
+![local-run output：固定PBMC3k数据的原始均值—方差关系及log1p后的均值—方差关系；每个点为一个QC后保留的基因。](../../assets/figures/ch06/pbmc-mean-variance.png){#fig-ch06-mean-variance}
+
+左图横轴是基因在细胞中的平均原始计数，纵轴是样本方差，两轴都为对数刻度。虚线表示Poisson模型的`variance=mean`参考关系，没有对PBMC拟合这条线。高于参考线的点可能包含细胞类型、状态和技术异质性，不能直接把超出的部分全判为生物学变化。
+
+右图横轴是平均log1p表达，纵轴是log1p表达的样本方差，采用该面板标明的尺度。变换后关系仍有结构，说明“取对数”不等于“完全方差稳定”。后续HVG方法要比较一个基因与相似均值基因的预期变异。两个面板计算尺度不同，纵轴数值不能直接互换。
+
+### 深读：用近似公式理解变换 {#sec-ch06-delta}
+
+当随机值主要在均值`μ`附近波动，光滑函数`f`可以在附近作一阶近似。设`f(y)=ln(y+a)`，其变化斜率为`f'(μ)=1/(μ+a)`。因此：
+
+$$
+\operatorname{Var}\{\ln(Y+a)\}
+\approx [f'(\mu)]^2\operatorname{Var}(Y)
+=\frac{\mu+\mu^2/\theta}{(\mu+a)^2}.
+$$
+
+这个近似叫delta method。一阶近似忽略更高阶变化，对极低表达、零很多或分布偏斜明显的基因未必准确。公式说明高值的方差被更强地压缩，也说明变换后的方差仍依赖`μ`、`a`和`θ`。
+
+平方根变换常用于Poisson近似；更复杂的方差稳定变换尝试根据均值—方差趋势改变尺度。但减少均值依赖与保留生物学结构需要同时考虑。后续`ScaleData`把每个基因中心化、标准化，是另一个操作：它改变基因在距离中的权重，不能替代计数尺度的归一化。第7章再介绍其输入及PCA用途。
+
+## scran怎样从细胞池估计size factor {#sec-ch06-scran}
+
+### 为什么不直接照搬bulk RNA-seq的比值估计
+
+在bulk RNA-seq里，一个样本包含很多细胞，计数通常较密集，可以用多数基因的比值估计样本之间的尺度。在单细胞数据里，大量基因在某个细胞为零。逐基因比值容易出现0、无法相除或极不稳定的结果；某些基因还只在特定细胞类型表达。
+
+scran的pooling先把若干细胞计数相加。池化降低稀疏程度，便于从多数基因的相对量估计池的尺度。不同池共享部分细胞，池的估计值便成为关于单个细胞size factor的多个方程。deconvolution（反卷积）再解出各个细胞的因子。
+
+### 用重叠小池理解反卷积
+
+下面只是方程示意，三个细胞不能代表实际scran需要的数据规模。设三个未知因子为`f_1,f_2,f_3`，重叠池的尺度估计为：
+
+$$
+f_1+f_2=3,\qquad f_2+f_3=5,\qquad f_1+f_3=4.
+$$
+
+把第一和第三个式子相加，再减第二个，得到`2f_1=2`，所以`f_1=1`；随后`f_2=2`、`f_3=3`。把它们除以平均值2，可得到平均为1的因子0.5、1、1.5。
+
+真正的算法使用更多细胞、多个大小的重叠池及稳定化计算。方程示意只解释“为什么一个池的估计能帮助得到单细胞因子”。它没有演示真实数据中的参考构建、基因过滤和数值求解。
+
+### 预聚类的作用与假设
+
+如果把表达差异很大的细胞混在一起，“多数基因没有大幅变化”的假设可能较弱。`quickCluster`先形成较相似的细胞组；`computeSumFactors`在组内估计，并把组间尺度协调到一起。这里的初始组只是计算辅助，不能直接当成已经注释的细胞类型。
+
+`min.size=100`控制预分组的最小规模要求；`min.mean=0.1`用于排除平均计数太低、不利于稳定比值估计的基因。它们不是适用于任何数据的生物学阈值。特别小、极稀疏或组成复杂的数据，需要检查分组规模和因子是否为正、是否异常偏离。批次不均衡、广泛真实转录改变，也不能单靠池化保证得到正确的绝对尺度。
+
+本章用Windows串行参数`BiocParallel::SerialParam()`，保留稀疏矩阵。来源Python教程曾借助R桥接演示scran，并将矩阵转为稠密数组、使用`MulticoreParam`。直接照搬到Windows或大数据可能遇到并行支持及内存问题；本章采用独立R路线，Python主路线不依赖这个桥接。
+
+![local-run output：PBMC3k的library-size factor与scran factor比较，以及scran log2表达的均值—方差趋势。](../../assets/figures/ch06/pbmc-scran-diagnostics.png){#fig-ch06-scran}
+
+左图横、纵轴分别是平均定标为1的library-size factor和scran size factor，均为对数刻度；一条对角线表示两者相等。点代表细胞，颜色表示`quickCluster`的初始计算组。本次有10组，颜色没有细胞类型含义。多数点接近对角线时，两种尺度估计接近；偏离较大时，要回查组成、质量、初始分组和极端表达，不能直接认为其中一个方法已“纠错”。
+
+右图每个灰点为一个基因：横轴是scran归一化后log2表达的均值，纵轴是观测方差；蓝线为`modelGeneVar`拟合的技术背景趋势。蓝线以上的额外变异可供特征排序，趋势估计仍依赖模型假设。图中的偏离支持“值得关注这个基因”，没有建立差异表达的组间检验。
+
+## spike-in与总RNA：研究问题改变了尺度选择 {#sec-ch06-spike}
+
+### 外加RNA能提供什么参照
+
+spike-in是在实验中加入的外源RNA，例如ERCC。若每个细胞加入可比较的数量，且外源RNA与内源RNA受到可比的技术效率影响，spike-in可帮助估计技术捕获和处理尺度。使用它需要知道加入环节、加入量及实验是否满足这些假设。
+
+设两个示意细胞的spike-in counts都为100，内源RNA计数分别为1000和2000。如果外源参照可信，这提示两者技术效率接近，内源总量的两倍差异可能具有研究价值。按内源library size把总量压到相等，会改变对这个问题的表达。反过来，如果细胞B连spike-in都大约翻倍，技术效率差异就是需要考虑的解释。这只是条件示例，没有真实实验数据支持。
+
+spike-in也不是无条件的绝对RNA定量。加入量误差、外源与内源分子的长度和捕获差异、板间处理差异都会影响解释。只有实验参照可信时，才有依据讨论保留总RNA变化。
+
+### 来源专题：Richard的T细胞活化
+
+OSCA.basic在Richard T细胞活化案例中比较spike-in与内源去卷积因子。同一处理条件内，两种因子有相关性，提示它们都捕捉到部分技术差异；随刺激强度或时间改变，spike-in因子相对于内源因子下降。这与内源RNA增加、外源参照占比降低的解释相容，仍需结合实验参照的假设。
+
+想象一个基因本身RNA量大致不变，而其他转录程序在活化后增加。以内源总量归一化，它的比例会下降；以可信的外源参照归一化，则可能保留“它自身没有明显减少”的信息。来源对Malat1的比较正用于讨论这类尺度问题，不能脱离实验条件断言其变化方向。这一专题贡献的是**先确定比较问题，再选择归一化参照**的思路。
+
+本章PBMC3k没有这个活化实验设计，也没有按该方案加入的ERCC。因此，Richard案例不作为PBMC“总RNA升高”的证据。需要复用时，应先检查spike-in字段、加入方案、细胞状态及来源中的实际代码和图例，不能仅从章节摘要复制一个因子。
+
+### 来源专题：Zeisel脑细胞与旧稿衔接 {#sec-ch06-zeisel}
+
+旧稿使用`scRNAseq::ZeiselBrainData`演示SCE路线：读取脑细胞数据，识别线粒体和ERCC信息，完成QC，估计size factor，生成`logcounts`，再利用ERCC拟合技术变异并选特征。这条路线保留在本章，目的在于理解带spike-in的数据怎样连接统计对象。
+
+它与PBMC主案例有三点区别：组织和细胞组成不同；实验及技术噪声结构不同；存在可供单独建模的ERCC。ERCC用于估计技术趋势，与“全部使用ERCC做归一化”是两个选择，不要混为一步。当前样章环境没有安装`scRNAseq`，这一专题保持`source-backed`，不计入本章实测通过项。
+
+先从数据包读取，合并来源中同一基因的定位后缀，再按该来源的质量字段筛选。`aggregateAcrossFeatures`根据去掉`_loc数字`后的名称合并计数；这是Zeisel数据的特定结构，不能用同一正则规则合并所有数据的gene ID。`quickPerCellQC`使用该数据的分布判断异常，本例没有把PBMC固定阈值搬过来。
 
 ```r
-#| eval: false
-# source_path: materials/markdown/bioconductor_books/OSCA/code/osca.workflows-zeisel-mouse-brain-strt-seq/osca.workflows-zeisel-mouse-brain-strt-seq-chunk-001.R; materials/markdown/bioconductor_books/OSCA/code/osca.workflows-zeisel-mouse-brain-strt-seq/osca.workflows-zeisel-mouse-brain-strt-seq-chunk-004.R; materials/markdown/bioconductor_books/OSCA/code/osca.workflows-zeisel-mouse-brain-strt-seq/osca.workflows-zeisel-mouse-brain-strt-seq-chunk-009.R; materials/markdown/bioconductor_books/OSCA/code/osca.workflows-zeisel-mouse-brain-strt-seq/osca.workflows-zeisel-mouse-brain-strt-seq-chunk-013.R
-# language: R
-# framework: Bioconductor / SingleCellExperiment
-# data_source: scRNAseq::ZeiselBrainData()
-# input_object: SingleCellExperiment with raw counts, rowData(featureType), and ERCC spike-in metadata
-# expected_output: QC-filtered SingleCellExperiment with logcounts and top HVG identifiers
-# validation_status: smoke-planned
+# source_path: book/chapters/04-scrna-core-workflow/正文.md, section 4.4; OSCA Zeisel workflow
+# data_source: scRNAseq::ZeiselBrainData
+# input_object: source-bundled brain counts with featureType and ERCC altExp
+# expected_output: sce_zeisel, QC-retained SingleCellExperiment
+# validation_status: source-backed; not rerun, requires scRNAseq and source data
 library(scRNAseq)
 library(scater)
 library(scuttle)
 library(scran)
-
-sce.zeisel <- ZeiselBrainData()
-sce.zeisel <- aggregateAcrossFeatures(
-  sce.zeisel,
-  id = sub("_loc[0-9]+$", "", rownames(sce.zeisel))
-)
-
-stats <- perCellQCMetrics(
-  sce.zeisel,
-  subsets = list(Mt = rowData(sce.zeisel)$featureType == "mito")
-)
-qc <- quickPerCellQC(
-  stats,
-  percent_subsets = c("altexps_ERCC_percent", "subsets_Mt_percent")
-)
-qc.summary <- data.frame(
-  input_cells = nrow(stats),
-  discarded_cells = sum(qc$discard),
-  retained_cells = sum(!qc$discard),
-  validation_status = "smoke-planned"
-)
-sce.zeisel <- sce.zeisel[, !qc$discard]
-
-set.seed(1000)
-clusters <- quickCluster(sce.zeisel)
-sce.zeisel <- computeSumFactors(sce.zeisel, cluster = clusters)
-sce.zeisel <- logNormCounts(sce.zeisel)
-
-dec.zeisel <- modelGeneVarWithSpikes(sce.zeisel, "ERCC")
-top.hvgs <- getTopHVGs(dec.zeisel, prop = 0.1)
+sce_zeisel <- ZeiselBrainData()
+sce_zeisel <- aggregateAcrossFeatures(
+    sce_zeisel, id=sub("_loc[0-9]+$", "", rownames(sce_zeisel)))
+stats_zeisel <- perCellQCMetrics(
+    sce_zeisel, subsets=list(Mt=rowData(sce_zeisel)$featureType == "mito"))
+qc_zeisel <- quickPerCellQC(
+    stats_zeisel, percent_subsets=c("altexps_ERCC_percent", "subsets_Mt_percent"))
+sce_zeisel <- sce_zeisel[, !qc_zeisel$discard]
 ```
 
-## 实例数据与代码
+然后估计因子并生成logcounts，利用ERCC估计背景方差：
 
-### 输入约束明确的操作片段
+```r
+# source_path: book/chapters/04-scrna-core-workflow/正文.md, section 4.4
+# data_source: scRNAseq::ZeiselBrainData; complete loading/QC remains in source case
+# input_object: sce_zeisel, QC-retained SingleCellExperiment with counts and ERCC altExp
+# expected_output: logcounts, variance decomposition and selected gene IDs
+# validation_status: source-backed; not rerun in this chapter
+library(scran)
+library(scuttle)
+set.seed(42)
+initial_groups_zeisel <- quickCluster(sce_zeisel)
+sce_zeisel <- computeSumFactors(sce_zeisel, clusters=initial_groups_zeisel)
+sce_zeisel <- logNormCounts(sce_zeisel)
+dec_zeisel <- modelGeneVarWithSpikes(sce_zeisel, "ERCC")
+hvg_zeisel <- getTopHVGs(dec_zeisel, prop=0.1)
+```
 
-以下片段展示本章的一个审查或方法步骤。变量和输入文件必须来自真实前置步骤；完整流程需要继续核对来源、环境和产物。未独立运行的片段状态保持 `smoke-planned`。
+`sce_zeisel`是上一步完成来源案例加载和QC后的对象，不能由本章的PBMC对象直接替代；`"ERCC"`必须与该对象的`altExpNames`一致。最后一行按比例取特征，与主例固定2000个不同。新版本若提示`getTopHVGs`弃用，应按当前官方接口迁移并重新验证；来源代码的历史状态保留，不把这个未运行片段计入PBMC通过项。
+
+## 从模型预期理解Pearson residual与SCTransform {#sec-ch06-pearson}
+
+### 先建立一个“没有细胞特异组成变化”的模型
+
+考虑一个基因在所有细胞中占相同的RNA比例。把该基因的总计数除以全部细胞、全部基因的总计数，得到`p_g`。如果某细胞有`L_c`个计数，模型预期该基因贡献：
+
+$$
+\hat\mu_{gc}=L_c\,p_g,\qquad
+p_g=\frac{\sum_c y_{gc}}{\sum_c L_c}.
+$$
+
+`p_g`是模型中的基因比例，`μ̂_gc`是模型预期计数。“相同比例”是用于比较的零模型；真实的细胞类型或状态可能偏离它。深度较高的细胞在这个模型中自然有更高的预期计数。
+
+Pearson residual把观察值与预期值之差，除以模型预期波动的标准差：
+
+$$
+r_{gc}=\frac{y_{gc}-\hat\mu_{gc}}
+{\sqrt{\hat\mu_{gc}+\hat\mu_{gc}^{\,2}/\theta}}.
+$$
+
+例如`μ̂=10,θ=100`，方差为`10+100/100=11`，标准差约3.317。若实际计数`y=20`，残差为`10/3.317≈3.015`；若`y=5`，残差约`-1.508`。
+
+负残差表示相对于该模型预期偏低，允许出现负数。它不表示有“负的RNA”，也不等同于某处理条件下的统计学下调。残差的单位是模型标准差，不能拿它当原始counts传给DESeq2。
+
+### 为什么残差方差可用于选特征
+
+若一个基因符合模型，残差波动在理想条件下可围绕模型尺度。若它只在某些细胞类型中特别高表达，残差分布可能更分散。按残差方差排序，便提供一种寻找细胞间结构的方法。
+
+极端值可能让少数细胞主导方差，因此常对残差作截断。本章Python解析Pearson特征选择使用`theta=100`、`clip=None`；在实测版本中，默认截断界限为正负`sqrt(n_cells)`。这里`n_cells=2638`，界限约51.36。参数`θ`及截断规则必须与结果一起保存；不同规则会改变排名。
+
+![local-run output：PBMC3k解析Pearson residual特征选择，theta=100，按本次细胞数截断；每个点为一个基因。](../../assets/figures/ch06/pbmc-pearson-features.png){#fig-ch06-pearson}
+
+横轴是原始平均计数，采用对数刻度；纵轴是该基因的截断后残差方差。橙色为排名选中的2000个基因，灰色为其他保留基因；水平虚线1仅为模型尺度参考，不是P值阈值。右侧某些高均值基因仍可能被选择，左侧也可能出现高残差方差基因。不能只凭与虚线的相对位置给出疾病或调控结论。
+
+本例只计算特征排名及残差方差表，没有为全部基因生成稠密残差矩阵。大型数据中，一个“基因×细胞”的双精度稠密矩阵需要约`8×基因数×细胞数`字节；2万基因、10万细胞仅数值就约16GB，还未包括临时副本。选择特征与保存整张残差矩阵应分开考虑。
+
+### SCTransform的模型和对象输出
+
+SCTransform同样利用计数模型及Pearson residual处理表达与技术深度的关系，但它拟合并正则化基因层面的模型参数，具体设置还与版本、`vst.flavor`等有关。解析Pearson路线直接利用给定模型和离散参数。二者有共同原理，不能把它们的数值或HVG名单视为必须相同。
+
+本章Seurat扩展路线使用`vst.flavor="v2"`。保留RNA assay，另建SCT assay。输出层需要逐一认清：
+
+| 对象位置 | 本例含义 | 后续使用要点 |
+|:---|:---|:---|
+| RNA `counts` | QC后保留的原始UMI计数 | counts模型、样本聚合仍回到这里 |
+| RNA `data` | LogNormalize后的自然log1p表达 | 常规表达展示及基础流程 |
+| SCT `counts` | 模型校正后的UMI值 | 名称虽为counts，仍不能冒充RNA原始计数 |
+| SCT `data` | 校正UMI的log1p值 | 按SCT流程理解和使用 |
+| SCT `scale.data` | 模型残差的表示，通常经中心化 | SCT降维；本例只保留选中的特征 |
+
+`return.only.var.genes=TRUE`节省残差表示的空间，并不意味着RNA assay删掉了所有非HVG。本次`glmGamPoi`未安装，运行采用包支持的原生拟合路径。拟合出现`iteration limit reached`、`alternation limit reached`和`NaNs produced`警告；最终残差有限、RNA counts保留的检查通过，但尚未确认基因模型全部收敛。本例SCT保留“已执行、有拟合警告”的状态。
+
+迭代上限表示求解在允许的更新次数内没有满足相应停止条件；NaN表示某次计算得到了非数值结果。最终对象可用，并不能证明中间估计没有问题。研究数据出现这类警告时，应保留日志，检查受影响的基因、参数及拟合实现；需比较另一实现或更新依赖后重新运行，再决定是否采用SCT表示。本文没有声称原生路径与glmGamPoi等价。
+
+额外回归线粒体比例、细胞周期或条件变量，会改变保留的结构。若研究目标正是细胞周期或处理应答，先回归掉相关变量可能丢掉目标信号。不要把所有metadata字段都自动放进`vars.to.regress`。
+
+## 特征选择：选的是哪一种变化 {#sec-ch06-hvg}
+
+### HVG、marker和差异基因分别回答什么
+
+**HVG（highly variable gene，高变基因）**是在当前数据、当前尺度和选择规则下，具有较突出细胞间变异的基因。它适合帮助降维和形成表示空间。
+
+marker强调能区分某种细胞类型或状态的表达特征；差异表达基因来自明确组间比较和统计设计；“驱动基因”则还需要功能与机制证据。同一个基因可能属于多个集合，但这些名称不能互相替代。
+
+如果有数千个几乎只剩技术噪声的基因，它们一起参与距离计算可能稀释结构。特征选择降低这种影响，也控制计算成本。选择之后仍要保留完整QC后表达矩阵：没有进入HVG名单的低表达受体、转录因子或感兴趣基因，可能仍需查看和检验。
+
+### 比较相似均值下的变异
+
+一种常见思路是先描述平均表达与变异的通常关系，再寻找超出趋势的基因。Seurat的VST根据原始计数拟合均值—方差关系，标准化并处理极端值，再按标准化变异排序。Scanpy的`flavor="seurat"`则在log-normalized输入上处理均值和离散程度，按均值分箱进行标准化。参数名里都出现“seurat”，并不意味着它们对应同一算法。
+
+| 方法入口 | 需要的输入 | 排名或估计依据 | 本章状态 |
+|:---|:---|:---|:---|
+| Seurat `FindVariableFeatures`，`vst` | RNA原始counts；对象同时可有data | 均值校正后的标准化变异 | 固定PBMC实测 |
+| Scanpy `highly_variable_genes`，`seurat` | log-normalized表达 | 均值分箱后的标准化dispersion | 固定PBMC实测 |
+| Scanpy `seurat_v3`/`seurat_v3_paper` | 原始counts | VST相关路线，批次排名规则依flavor | 本章未运行；需scikit-misc |
+| scran `modelGeneVar` | logcounts | 观测方差减背景趋势 | 固定PBMC实测 |
+| 解析Pearson HVG | 原始counts | 模型残差方差 | 固定PBMC实测 |
+| scry `devianceFeatureSelection` | 原始counts | 与恒定比例模型的偏离 | 来源专题，未运行 |
+
+不要为了消除两种语言名单的差异，把已经取对数的矩阵传给要求counts的函数。应先把输入语义和算法对齐，再决定是否有必要复现同一方法。
+
+![local-run output：同一份PBMC3k数据的两种HVG选择；R为Seurat VST，Python为Scanpy seurat flavor。](../../assets/figures/ch06/pbmc-hvg-selection.png){#fig-ch06-hvg}
+
+两幅图的点都代表基因，橙色为各自选中的2000个HVG，灰色为其他基因。左图横轴为原始平均计数、纵轴为VST标准化变异；右图横轴为该算法报告的表达均值、纵轴为分箱标准化dispersion。坐标定义不同，不能把两个点的纵坐标直接相减。图用于判断选择是否只被平均表达支配，并定位极端基因；交集数只描述这次数据和设置的重合程度。
+
+### scran的方差分解与负的bio值
+
+`modelGeneVar`报告每个基因的平均log表达`mean`、观测方差`total`、拟合背景方差`tech`及剩余部分`bio=total-tech`。输出中的`bio`是一个估计量。某些基因位于拟合趋势之下，就会得到负值；这不意味着物理上的“生物学方差为负”，更不意味着基因被生物学抑制。
+
+用内源基因拟合趋势时，通常依赖多数基因主要反映背景波动的假设。背景里也可能包含研究者不关心的生物学变化，`tech`这个列名不能保证其中每一部分都被实验证明为技术噪声。
+
+若有可信spike-in，`modelGeneVarWithSpikes`可以借外源基因拟合趋势。OSCA的416B细胞来源案例用于讨论这个区别。UMI数据也可采用`modelGeneVarByPoisson`的Poisson背景路线，但若背景不符合单纯Poisson，或研究目标更关心log尺度上的分离，应审查选择的适用性。416B案例涉及板、处理和技术参照，本章没有把其数值迁移为PBMC阈值。
+
+### 深读：deviance提供另一种特征问题 {#sec-ch06-deviance}
+
+Python Best Practices以deviance（离差）演示特征选择。它问：如果这个基因在所有细胞中占固定比例，观察到的计数与这个模型相差多大？
+
+以binomial形式说明。细胞`c`总计数为`L_c`，其中某基因观察到`y_gc`个；模型预期为`L_c p_g`。比较这个共同模型与每个细胞都能恰好拟合自己观测值的模型，可得到：
+
+$$
+D_g=2\sum_c\left[
+y_{gc}\ln\frac{y_{gc}}{L_c p_g}
++(L_c-y_{gc})\ln
+\frac{L_c-y_{gc}}{L_c(1-p_g)}
+\right].
+$$
+
+第一项处理该基因的计数，第二项处理其余计数；求和把所有细胞的偏离合在一起，乘2来自似然比较的约定。遇到`0 ln0`时，按连续极限将这一项视为0；全零基因或`p_g`位于边界时需要实现中作专门处理。
+
+这个式子可从二项模型一步步得到。在给定总量$L_c$时，观察到$y_{gc}$的概率含有$p_g^{y_{gc}}(1-p_g)^{L_c-y_{gc}}$；取对数后，依赖比例的部分为$y_{gc}\ln p_g+(L_c-y_{gc})\ln(1-p_g)$。共同模型给所有细胞同一个$p_g$；允许每个细胞单独拟合时，它的比例为$y_{gc}/L_c$。将后一种模型的对数似然减去共同模型的对数似然，求和并乘2，组合系数相消，就得到上式。这里“饱和模型”指每个观测都可被单独恰好拟合的比较基准，并非已经获得更可信的生物学模型。
+
+再用两个等深度示意细胞算一次：各有100个总计数，该基因分别为10、30，则共同$p_g=(10+30)/200=0.2$，预期各20。代入得到$2[10\ln(10/20)+90\ln(90/80)+30\ln(30/20)+70\ln(70/80)]\approx12.97$。若两个细胞都恰好20，离差为0。12.97只描述这个示意的模型偏离；没有供体设计或检验条件，不能直接把它转换为本章的疾病差异P值。
+
+`D_g`越大，恒定比例模型越难解释该基因。这个排序没有比较“疾病与对照”，也没有供体层级设计，因此不能直接改名为差异表达显著性。来源使用`scry::devianceFeatureSelection`及前4000个基因，是该来源示例的设置；本章PBMC主例使用2000个HVG，不能把4000推广为通用数量。
+
+本地环境没有安装scry，未运行该专题。拟采用时，先把保存的原始counts装入SCE，检查输出字段、版本和基因ID，再与主路线比较邻居、聚类稳定性及研究目标。来源Python到R桥接会涉及矩阵转置和内存，不能只复制函数名。
+
+### 深读：CV²、数量、FDR与先验基因集合 {#sec-ch06-hvg-strategies}
+
+CV²为`s²/mean²`，衡量相对波动。它通常在取对数前的归一化表达上计算。OSCA.advanced的`modelGeneCV2`拟合CV²与均值的趋势，并用观察CV²与预期趋势之比排序。低丰度基因在稀有亚群中突然升高，可能得到较高排名；均值接近零时比值不稳定，较大的相对波动也可能只有很小的绝对变化。选择要与后续距离采用的尺度一致。
+
+HVG数量控制使用多少表达维度。2000只是本章的起点。若存在很多细胞类型，较多特征可能覆盖更多结构；若数据小且技术噪声强，增加特征可能引入噪声。稀有亚群的基因也可能被占多数的群体变化挤出前列。可以在同一QC和随机种子下比较1000、2000、3000等设置，观察目标亚群和邻居结构是否稳定，并保存结果而不是只挑最漂亮的一张图。
+
+按`bio>0`或FDR阈值选择，与固定前N个回答的问题不同。FDR是对一批检验的错误发现控制概念，依赖具体模型和检验；显著性较强不保证这个基因对距离构建贡献大。固定N个则确保规模，但也可能在整体变化弱时选入噪声。应记录规则和被选数量。
+
+先验基因集合适合目标明确的分析，例如只研究细胞周期。但它会限制能发现的其他结构。匹配gene set之前，检查其ID体系、物种与symbol版本；不能把Ensembl ID直接与symbol集合比较后，把全未匹配当作“没有信号”。旧来源中部分`msigdbr`字段还需按当前版本核实。
+
+线粒体、核糖体、免疫球蛋白和TCR相关基因是否从特征集合排除，应取决于研究问题。若目标是免疫活化，盲目删除可能丢失有意义的变化；若极端丰度遮蔽目标结构，可以做保留与排除的对照，完整表达矩阵仍保留这些基因。
+
+趋势也会受数据组成影响。假如某一平均表达区间里的许多基因都受同一种生物过程影响，它们的方差会把拟合曲线推高，原本值得关注的变化可能被当作背景减去。若某区间的基因特别密集，拟合也可能被这一区间支配。OSCA.advanced用Segerstolpe胰腺数据比较密度加权与不加权趋势：权重是为协调拟合依据，不能因为某条线更低就认定更好。
+
+协变量是模型里需要明确处理的其他因素，如板、样本或技术批次。OSCA用416B讨论按板分别估计趋势与在一个模型中加入协变量的区别。考虑两个示意基因：gene A在两批里的平均log表达分别为0和6，gene B分别为3和3；混合后的平均值都为3，但各自经历的均值—方差背景不同。只在合并模型中扣掉批次均值，未必能恢复每批自己的非线性趋势。`block`方式在批内拟合再汇总，`design`方式引入线性协变量，二者假设不同，不能视为同一个参数写法。
+
+批次字段必须来自真实metadata。若研究条件与批次完全重合，数据不能独立辨认两种影响；回归并不能补出缺少的实验对照。如果目标是处理造成的变化，不应先把该处理当成无趣协变量删除。这些来源案例贡献的是检查趋势依据和设计的步骤；它们没有为PBMC提供可直接套用的调整参数。
+
+## 多样本、子集与操作顺序 {#sec-ch06-multisample}
+
+### 按样本归一化与一起归一化何时相同
+
+课程讨论了按样本拆分后归一化的经验。先看最简单的固定目标总量公式：`x_gc=K y_gc/L_c`。如果各细胞使用相同基因集合、相同原始counts和相同`K`，每个细胞的运算只依赖自己的列。先拆分再算与放在一起算会得到相同值。
+
+不同结果可能来自基因过滤改变、使用了每组的中位数作target sum、不同的质量过滤，或改用了依赖其他细胞估计的模型。scran池化、SCTransform拟合和按批次HVG选择均需要检查参与估计的细胞组及参数。这些处理不能由“是否拆分”一个开关概括。
+
+归一化处理尺度，整合处理跨数据集的表示或匹配问题。即使按样本拟合模型，批次影响也可能残留；真实条件差异也可能与批次混在一起。是否整合、以什么表示开展下游分析，在第9章按实验设计讨论。
+
+### 提取细胞子集后，哪些步骤需要重做
+
+提取上皮细胞、T细胞等子集后，研究问题和变化范围改变，通常应重新选特征、降维和聚类。若采用固定`K`的总量缩放，基因集合不变且原始counts未变，仅删除其他细胞不会改变已有的单细胞缩放值。若重新过滤基因，分母随之改变；若重新拟合scran或SCT模型，估计也可能改变。
+
+操作时保留原始counts和子集来源，明确“哪些步骤重新执行、哪些参数保持”。对log-normalized表达再做`normalize_total`，会把对数值当成计数，得到另一种没有对应本章模型的结果。需要重算时，从保存的counts启动，而不是在加工后的矩阵上重复处理。
+
+供体、样本、条件和批次字段从第4、5章一直保留。本章单份PBMC标记`sample_id="PBMC3k"`，没有为它虚构多个生物学重复。多供体比较的统计单位和聚合方式在第10章展开。
+
+## 实例数据与代码 {#sec-ch06-code}
+
+### 固定输入、输出与运行约定
+
+本例使用10x公开PBMC3k的hg19 filtered gene-barcode matrix。输入目录包含`matrix.mtx`、`genes.tsv`和`barcodes.tsv`。原矩阵是32738个基因×2700个细胞；R/Python均从这三份相同文件读取，不先使用某一语言已经筛选好的对象。
+
+数据入口见[10x PBMC3k矩阵压缩包](https://cf.10xgenomics.com/samples/cell-exp/1.1.0/pbmc3k/pbmc3k_filtered_gene_bc_matrices.tar.gz)。下载后解压至自己的数据目录，确认hg19目录中的三份文件。下载前后都保留数据来源和版本；本章固定文件校验值见[本次实测记录](../../assets/code/ch06/validation-record.md)。
+
+可下载[完整R脚本](../../assets/code/ch06/normalization.R)、[完整Python脚本](../../assets/code/ch06/normalization.py)及[运行说明](../../assets/code/ch06/README.md)。脚本含检查、表格导出和验证记录，正文按同一脚本的region标记分段讲解。它们只接收这个固定PBMC3k输入，读取其他数据时应先适配输入及QC条件。脚本中固定形状的检查正是为了避免把换过的数据误认成已经核对的案例。
+
+两条路线都采用检测基因数`>200`且`<2500`、线粒体比例`<5%`，再保留至少在3个细胞检出的基因。这组阈值用于固定教程对照。不同组织、snRNA、化学版本和高RNA细胞可能需要不同阈值，不能直接用于所有数据。QC后应有2638个细胞、13656个基因，全部保留供后续查看。
+
+本章把基因过滤后的counts总和作为归一化分母，重新记录`normalization_library_size`。QC前计算的`total_counts`和`nCount_RNA`可能与这个分母不同，不能混用。两个完整脚本均把本章所用分母导出到`cell_metrics.csv`。
+
+### R路线：准备环境并读取对象 {#sec-ch06-r}
+
+使用已经安装Seurat、Matrix、SingleCellExperiment、scran、scuttle、sctransform、BiocParallel、jsonlite和digest的R项目环境。复现环境参见第3章；本次版本列在后面的实测表中。R项目`renv`库与Python虚拟环境分别管理。
+
+先定义输入与输出目录。下面示范相对于当前研究项目的路径，可按自己的实际解压位置修改；不要让不同实验重复使用同一个输出目录。将完整脚本的命令行参数读入方式换成这里的路径设置，只改变路径，不改变后续计算。
+
+```r
+# source_path: examples/chapter06/normalization.R, setup + region read
+# data_source: archived 10x PBMC3k hg19 matrix
+# input_object: matrix.mtx, genes.tsv, barcodes.tsv in input_dir
+# expected_output: Seurat RNA counts with unique gene and cell IDs
+# validation_status: local-run; setup paths are user-adjustable
+library(Seurat)
+library(Matrix)
+input_dir <- "data/pbmc3k/filtered_gene_bc_matrices/hg19"
+output_dir <- "results/ch06_r"
+dir.create(output_dir, recursive=TRUE, showWarnings=FALSE)
+
+genes <- read.delim(file.path(input_dir, "genes.tsv"), header=FALSE,
+                   col.names=c("gene_id", "symbol"), stringsAsFactors=FALSE)
+barcodes <- readLines(file.path(input_dir, "barcodes.tsv"))
+counts <- as(readMM(file.path(input_dir, "matrix.mtx")), "CsparseMatrix")
+rownames(counts) <- genes$gene_id
+colnames(counts) <- barcodes
+stopifnot(identical(dim(counts), c(32738L, 2700L)),
+          !anyDuplicated(rownames(counts)), !anyDuplicated(colnames(counts)))
+obj <- CreateSeuratObject(counts, project="PBMC3k", min.cells=0, min.features=0)
+obj$sample_id <- "PBMC3k"
+```
+
+`readMM`读取稀疏矩阵，`CsparseMatrix`保留稀疏形式；大量零不会以普通完整数组储存。`rownames`与`colnames`分别写入gene ID和barcode。`min.cells=0,min.features=0`使读取阶段不先执行另一组过滤，后续QC才能与Python逐项对齐。`obj`成为同时保存矩阵和metadata的Seurat对象。
+
+只看到对象成功创建还不够。检查`dim(counts)`、ID唯一性、计数是否为非负整数以及矩阵方向；完整脚本包含这些检查。gene symbol存于`genes`表，通过gene ID匹配，线粒体判断使用symbol，计数矩阵仍以gene ID为键。
+
+### R路线：QC与分母 {#sec-ch06-r-qc}
+
+先计算线粒体比例和检测基因数，再筛选细胞，最后筛选基因。把这个顺序记录下来；若先过滤基因再计算QC，检测基因数和线粒体分母可能改变。
+
+```r
+# source_path: examples/chapter06/normalization.R, region qc
+# data_source: PBMC3k from previous step
+# input_object: obj, genes
+# expected_output: counts_qc (13656 genes x 2638 cells) and per-cell denominator
+# validation_status: local-run; fixed tutorial QC
+mt_ids <- genes$gene_id[grepl("^MT-", genes$symbol)]
+obj[["percent.mt"]] <- PercentageFeatureSet(obj, features=mt_ids)
+keep <- obj$nFeature_RNA > 200 & obj$nFeature_RNA < 2500 & obj$percent.mt < 5
+obj <- subset(obj, cells=colnames(obj)[keep])
+counts_qc <- GetAssayData(obj, assay="RNA", layer="counts")
+obj <- subset(obj, features=rownames(obj)[Matrix::rowSums(counts_qc > 0) >= 3])
+counts_qc <- GetAssayData(obj, assay="RNA", layer="counts")
+normalization_library_size <- Matrix::colSums(counts_qc)
+stopifnot(all(normalization_library_size > 0))
+```
+
+`nFeature_RNA`是检测到的基因数，`percent.mt`是线粒体计数百分比。`counts_qc > 0`产生“是否检出”的矩阵，`rowSums`数出每个基因在多少细胞出现。`colSums`则求每个细胞的计数总量。两者方向不同，不能互换。
+
+### R路线：归一化、HVG与保存 {#sec-ch06-r-normalize}
+
+告诉Seurat对RNA assay做LogNormalize，目标总量为10000。输出表达进入RNA的`data`层，原始计数仍在`counts`层。
+
+```r
+# source_path: examples/chapter06/normalization.R, regions normalize, hvg, save
+# data_source: QC-retained PBMC3k
+# input_object: obj, counts_qc, normalization_library_size
+# expected_output: RNA data, 2000 HVG IDs and preserved-counts RDS
+# validation_status: local-run
+obj <- NormalizeData(obj, assay="RNA", normalization.method="LogNormalize",
+                     scale.factor=10000, verbose=FALSE)
+log_data <- GetAssayData(obj, assay="RNA", layer="data")
+scaled_counts <- counts_qc %*% Diagonal(x=10000 / normalization_library_size)
+dimnames(scaled_counts) <- dimnames(counts_qc)
+stopifnot(max(abs(Matrix::colSums(scaled_counts) - 10000)) < 1e-7,
+          max(abs(log_data - log1p(scaled_counts))) < 1e-10,
+          identical(GetAssayData(obj, assay="RNA", layer="counts"), counts_qc))
+
+obj <- FindVariableFeatures(obj, assay="RNA", selection.method="vst",
+                            nfeatures=2000, verbose=FALSE)
+hvg <- VariableFeatures(obj, assay="RNA")
+stopifnot(length(hvg) == 2000L, nrow(obj) == nrow(counts_qc))
+saveRDS(obj, file.path(output_dir, "pbmc3k_normalization.rds"))
+```
+
+`scaled_counts`用显式矩阵计算复核Seurat的输出，并没有替换对象中的counts。`nfeatures=2000`指定选择数量，`VariableFeatures`取出基因ID向量；检查`nrow(obj)`不变，确认选择特征没有删去其他基因。
+
+完整下载脚本还导出HVG指标、细胞质量表、三个矩阵及`normalization_record`。为了简洁，这一段只展示保存对象的最后操作；需要可核对的完整输出时运行完整脚本。Seurat对象含counts和data，本段尚未做`ScaleData`、PCA、邻居和聚类。
+
+### R扩展：scran与SCTransform {#sec-ch06-r-extensions}
+
+沿用上面的`counts_qc`创建SCE，让scran从同一份原始计数估计因子。`logNormCounts`产生log2表达，这条扩展路线与基础自然log1p的数值尺度不同。
+
+```r
+# source_path: examples/chapter06/normalization.R, region scran
+# data_source: same QC-retained PBMC3k
+# input_object: counts_qc, genes x cells sparse raw counts
+# expected_output: sce counts, sizeFactors, logcounts, variance decomposition
+# validation_status: local-run
+library(SingleCellExperiment)
+library(scran)
+library(scuttle)
+sce <- SingleCellExperiment(assays=list(counts=counts_qc))
+set.seed(42)
+initial_groups <- quickCluster(sce, min.size=100,
+                              BPPARAM=BiocParallel::SerialParam())
+sce <- computeSumFactors(sce, clusters=initial_groups, min.mean=0.1,
+                         BPPARAM=BiocParallel::SerialParam())
+stopifnot(all(is.finite(sizeFactors(sce))), all(sizeFactors(sce) > 0))
+sce <- logNormCounts(sce)
+decomposition <- modelGeneVar(sce)
+rowData(sce)$highly_variable <- rownames(sce) %in% getTopHVGs(decomposition, n=2000)
+stopifnot(identical(counts(sce), counts_qc), all(is.finite(logcounts(sce)@x)))
+saveRDS(sce, file.path(output_dir, "pbmc3k_scran.rds"))
+```
+
+`sizeFactors(sce)`保存每个细胞的尺度因子；`rowData`保存每个基因的标记。检查因子有限且大于零，排除无法归一化的数值。`getTopHVGs`在本次scran版本中产生弃用提示，但完成运行；官方提示后续迁移至scrapper接口。迁移时需重新确认排名字段、是否保留并列和阈值，不能只换函数名就宣称复现一致。
+
+SCTransform同样从RNA原始计数建立另一条路线，输出放在新的SCT assay：
+
+```r
+# source_path: examples/chapter06/normalization.R, region sct
+# data_source: same QC-retained PBMC3k
+# input_object: obj with RNA counts preserved
+# expected_output: obj_sct with SCT assay and finite residuals for 2000 features
+# validation_status: executed-with-fitting-warnings; final-object checks passed
+obj_sct <- SCTransform(obj, assay="RNA", new.assay.name="SCT",
+    variable.features.n=2000, vst.flavor="v2", seed.use=42,
+    return.only.var.genes=TRUE, verbose=FALSE)
+stopifnot(identical(GetAssayData(obj_sct, assay="RNA", layer="counts"), counts_qc))
+sct_residuals <- GetAssayData(obj_sct, assay="SCT", layer="scale.data")
+stopifnot(all(is.finite(sct_residuals)), length(VariableFeatures(obj_sct)) == 2000L)
+saveRDS(obj_sct, file.path(output_dir, "pbmc3k_sct.rds"))
+```
+
+`obj`与`obj_sct`分别保存主路线和SCT路线，便于回到明确的起点。`seed.use=42`记录模型中的随机设置。这里没有额外回归实验条件，也没有用SCT corrected counts替换RNA counts。
+
+### Python路线：读取与QC {#sec-ch06-python}
+
+使用含Scanpy、AnnData、NumPy、pandas和SciPy的独立环境。下面从与R完全相同的三份文件创建AnnData。SciPy读取的10x矩阵是基因×细胞，`.T`把它转成AnnData约定的细胞×基因。`obs`存细胞metadata，`var`存基因metadata。
 
 ```python
-#| eval: false
-# source_path: book/chapters/06-normalization-feature-selection/index.qmd; materials/raw/workbuddy_sc00_2026/sc-best-practices_ebook/02_Preprocessing_and_visualization/02_Normalization.md
-# data_source: 真实输入或本章所述公开数据；不生成替代数据
-# input_object: adata：X 为 raw counts，obs['sample_id'] 为捕获样本
-# expected_output: counts 保留、log-normalized X、HVG 标志
-# validation_status: smoke-planned
+# source_path: examples/chapter06/normalization.py, setup + region read
+# data_source: archived 10x PBMC3k hg19 matrix
+# input_object: matrix.mtx, genes.tsv, barcodes.tsv in input_dir
+# expected_output: adata, cells x genes sparse raw counts and a saved counts layer
+# validation_status: local-run; setup paths are user-adjustable
+from pathlib import Path
+import numpy as np
+import pandas as pd
 import scanpy as sc
+from scipy.io import mmread
+from scipy.sparse import csr_matrix
+
+input_dir = Path("data/pbmc3k/filtered_gene_bc_matrices/hg19")
+output_dir = Path("results/ch06_python")
+output_dir.mkdir(parents=True, exist_ok=True)
+genes = pd.read_csv(input_dir / "genes.tsv", sep="\t", header=None,
+                    names=["gene_id", "symbol"], dtype=str)
+barcodes = pd.read_csv(input_dir / "barcodes.tsv", header=None, dtype=str)[0]
+counts = csr_matrix(mmread(input_dir / "matrix.mtx").T, dtype=np.float64)
+adata = sc.AnnData(counts,
+    obs=pd.DataFrame(index=pd.Index(barcodes, name="cell_id")),
+    var=genes.set_index("gene_id"))
+assert adata.obs_names.is_unique and adata.var_names.is_unique
+assert counts.shape == (2700, 32738)
+adata.obs["sample_id"] = "PBMC3k"
 adata.layers["counts"] = adata.X.copy()
-sc.pp.normalize_total(adata, target_sum=1e4)
-sc.pp.log1p(adata)
-sc.pp.highly_variable_genes(adata, flavor="seurat", n_top_genes=2000,
-                          batch_key="sample_id")
-assert "counts" in adata.layers
-adata.var[["highly_variable"]].to_csv("hvg_flags.csv")
-# flavor='seurat_v3' 使用 counts，不能直接替换到同一输入位置。
 ```
 
-### R/Python 核心运行入口
+`adata.X`是当前主要表达矩阵；它的含义会随处理改变，所以复制原始矩阵到`layers["counts"]`。`.copy()`创建独立副本，避免后续操作只改变引用却无意覆盖原始值。`dtype=np.float64`便于归一化，原始数值仍须通过非负、整数性检查；数据类型为浮点数不代表数值已取对数。
 
-2026-10-03 六项固定数据入口与三组跨语言契约通过独立环境本地运行；状态为 `smoke-tested-fixed-input`。实际检查见[公开验证记录](../../assets/code/core/validation_record.json)。这些入口只覆盖下表指定任务，未运行的专项保留原状态。
+随后按与R相同的顺序筛选：
 
-| 语言 | case_id | 配套脚本 | 固定输入状态与范围 |
-|:---|:---|:---|:---|
-| R | `scst-core-pbmc-r` | [pbmc3k.R](../../assets/code/core/pbmc3k.R) | smoke-tested-fixed-input；PBMC 基础 post-count |
-| Python | `scst-core-pbmc-python` | [pbmc3k.py](../../assets/code/core/pbmc3k.py) | smoke-tested-fixed-input；PBMC 基础 post-count |
+```python
+# source_path: examples/chapter06/normalization.py, region qc
+# data_source: PBMC3k from previous step
+# input_object: adata with X and counts layer
+# expected_output: 2638 cells x 13656 genes, preserved counts and current denominator
+# validation_status: local-run; fixed tutorial QC
+adata.var["mt"] = adata.var["symbol"].str.startswith("MT-")
+sc.pp.calculate_qc_metrics(adata, qc_vars=["mt"], percent_top=None,
+                           log1p=False, inplace=True)
+keep = ((adata.obs.n_genes_by_counts > 200)
+        & (adata.obs.n_genes_by_counts < 2500)
+        & (adata.obs.pct_counts_mt < 5))
+adata = adata[keep].copy()
+sc.pp.filter_genes(adata, min_cells=3)
+counts_before = adata.layers["counts"].copy()
+adata.obs["normalization_library_size"] = np.asarray(counts_before.sum(axis=1)).ravel()
+assert (adata.obs.normalization_library_size > 0).all()
+```
 
-实际输入/输出目录及版本见公开配套代码中的输入说明；本地 runner 记录位于 `outputs/core_validation/`。完成下载或存在部分图表不等于案例成功，需核对退出状态及 manifest 的 checks。
+AnnData按`adata[细胞,基因]`切片。`adata[keep].copy()`同时筛选X、layers和对应metadata。这里`axis=1`表示在每个细胞内横向求基因计数之和，恰好对应R基因×细胞矩阵的`colSums`。原`total_counts`由QC阶段产生，本章另存基因过滤后的分母，防止两者混用。
 
-PBMC 两语言从同一 2700×32738 counts 开始，按固定教程规则各保留 2638 细胞、13656 基因；R/Python 分别形成 9/7 个计算聚类。counts、QC 与保留 barcode 一致，cluster 编号和候选标签继续需要复核。R 的 95 个 scDblFinder flag 在两语言共享记录，不作为额外删除规则；ambient RNA 校正尚未验证。
+### Python路线：总量缩放、log1p和HVG {#sec-ch06-python-normalize}
 
-### 预期输出与检查
+先让每行计数总和为10000，保存这一阶段；再取自然log1p，继续保存。这两个中间矩阵有助于解释图表，也让对象使用者知道X现在是什么。
 
-- 本章片段预期：counts 保留、log-normalized X、HVG 标志。
-- 输出中保留 sample/barcode/gene ID 与参数来源，按输入单位检查 shape、覆盖和数据语义。
-- 方法专项记录假设、必要数据层、参数、失败和解释限制；基础案例的通过状态不继承到专项。
+```python
+# source_path: examples/chapter06/normalization.py, regions normalize and hvg
+# data_source: QC-retained PBMC3k
+# input_object: adata.X raw counts; layers["counts"] preserved
+# expected_output: normalized/log1p layers, log1p X and 2000 HVG flags
+# validation_status: local-run
+sc.pp.normalize_total(adata, target_sum=10000)
+adata.layers["library_size_normalized"] = adata.X.copy()
+assert np.allclose(np.asarray(adata.X.sum(axis=1)).ravel(), 10000)
+sc.pp.log1p(adata)
+adata.layers["log1p_normalized"] = adata.X.copy()
+assert (adata.layers["counts"] != counts_before).nnz == 0
+assert np.isfinite(adata.X.data).all()
 
-## 结果解释边界
+sc.pp.highly_variable_genes(adata, flavor="seurat", n_top_genes=2000,
+                            subset=False)
+assert adata.n_vars == counts_before.shape[1]
+assert int(adata.var.highly_variable.sum()) == 2000
+```
 
-归一化和特征选择支持可比较的表示，不证明批次效应已经消失；删除技术相关变量也可能删除目标生物变化。
+`target_sum=10000`显式固定目标，避免不同数据分组使用各自默认目标。`subset=False`把结果写成`var["highly_variable"]`标记，同时保留完整基因集合。`means`、`dispersions`和`dispersions_norm`为函数返回的统计字段，绘图应使用与该flavor相配的字段。
+
+当前环境没有`scikit-misc`，本例未运行`seurat_v3`。若切换到它，需要满足额外依赖并指定原始counts layer；若沿用当前log1p X，就违反该方法的输入语义。方法名、输入矩阵和版本要一起修改并验证。
+
+### Python扩展：解析Pearson特征表与保存 {#sec-ch06-python-pearson}
+
+从保存的原始counts layer计算解析Pearson特征表，保持主路线X不变：
+
+```python
+# source_path: examples/chapter06/normalization.py, regions pearson and save
+# data_source: same QC-retained PBMC3k
+# input_object: adata.layers["counts"], nonnegative raw integer-valued counts
+# expected_output: Pearson HVG table and full-gene h5ad; main log1p X unchanged
+# validation_status: local-run; analytic feature selection, not SCT equivalence
+pearson_table = sc.experimental.pp.highly_variable_genes(
+    adata, layer="counts", flavor="pearson_residuals",
+    theta=100, clip=None, n_top_genes=2000, inplace=False)
+pearson_table.to_csv(output_dir / "pearson_hvg.csv", index_label="gene_id")
+assert np.isfinite(pearson_table["residual_variances"]).all()
+assert int(pearson_table.highly_variable.sum()) == 2000
+
+adata.uns["normalization_record"] = {
+    "method": "library-size + natural log1p", "target_sum": 10000,
+    "counts_layer": "counts", "hvg_flavor": "seurat",
+    "hvg_input": "log1p X", "n_top_genes": 2000,
+    "sample_id": "PBMC3k", "batch_key": "not used: one capture sample"}
+adata.write_h5ad(output_dir / "pbmc3k_normalization.h5ad", compression="gzip")
+```
+
+`inplace=False`返回独立结果表，所以主路线`var["highly_variable"]`继续表示Scanpy seurat flavor。如果把扩展结果覆盖进去，后续PCA就会在不知情时改用另一组基因。`uns`保存处理记录；完整脚本另外导出矩阵、ID、metadata和验证记录。
+
+## 阅读真实输出并比较两条路线 {#sec-ch06-results}
+
+### 归一化前后的“总量”分别是什么
+
+![local-run output：同一批PBMC细胞的原始library size、缩放后总量以及log1p表达之和；全部指标使用本章保留的基因集合。](../../assets/figures/ch06/pbmc-normalization-distributions.png){#fig-ch06-distributions}
+
+左图横轴为原始library size，纵轴为该范围的细胞数。QC后仍存在深度差异：本次最小556、中位数2213、最大8875。这些值受到本例数据、细胞QC和基因过滤共同影响，不能作为其他实验的通用正常范围。
+
+中图每个点为一个细胞，横轴为原始library size，纵轴为总量缩放后的计数之和；点位于10000附近。这是公式应满足的数值检查，不表示实验真的测到相同数量的RNA。若同一公式算完后仍明显不在10000，应检查是否取错层、求和方向错误、包含零总量或又删过基因。
+
+右图横轴为每个细胞`log1p`表达的和，纵轴为细胞数。本次范围约701—2910，并没有固定为10000。取对数是非线性变换，不保持原来的和；这个指标也不是细胞内RNA总量。检测基因数、表达分布与深度都会影响它。
+
+### 实测范围与数值对照
+
+2026-10-03运行了两份完整下载脚本，并核对输入文件、脚本和输出文件校验值。R使用R 4.6.0、Seurat 5.5.0、Matrix 1.7.5、SingleCellExperiment 1.34.0、scran 1.40.0、scuttle 1.22.0、sctransform 0.4.3；Python使用Scanpy 1.12.4、AnnData 0.13.2、NumPy 2.5.3、SciPy 1.18.1。实际环境、参数与命令保存在本地验证记录，精选摘要随书提供。
+
+| 检查 | 实际结果 | 含义 |
+|:---|:---|:---|
+| QC后细胞与基因ID及顺序 | 两语言一致 | 同一矩阵可逐项比较 |
+| QC后原始counts | 最大绝对差为0 | 读取与过滤结果完全一致 |
+| 总量缩放后的矩阵 | 最大绝对差约2.27×10⁻¹³ | 在数值精度内一致 |
+| 自然log1p矩阵 | 最大绝对差约8.88×10⁻¹⁶ | 在数值精度内一致 |
+| 各自HVG数量 | 都为2000 | 使用相同选择数量 |
+| HVG交集 | 1508 | 不同选择算法在本例的重合 |
+| HVG Jaccard | 1508/(2000+2000−1508)≈0.605 | 描述集合重合，不能评价生物学正确性 |
+
+Jaccard以交集大小除以并集大小。两个名单各有492个没有出现在另一个名单中。这来自所用算法与处理尺度的区别，不能将交集外的基因自动判为错误。
+
+R扩展路线还检查scran因子有限且为正、SCE原始counts未变、SCT残差有限且RNA原始counts保留；Python扩展检查解析Pearson特征表和2000个标记。scran/scuttle API弃用及R补丁版本提示均保留；SCT拟合有迭代/NaN警告，模型收敛检查待完成。这些通过项限于固定PBMC数据的数值和对象，不涵盖批次整合、聚类优劣、组间差异表达或生物学正确性。
+
+### 根据图和表决定下一步
+
+先看[均值—方差图](#fig-ch06-mean-variance)，判断是否直接按原始方差选择会偏向高均值基因；再看[HVG图](#fig-ch06-hvg)，定位两套算法选中的极端点。可按gene ID查询它们的symbol、在多少细胞检出以及是否来自极少数异常细胞。
+
+读[scran图](#fig-ch06-scran)时，检查明显偏离对角线的细胞是否有异常质量指标或组成；读[Pearson图](#fig-ch06-pearson)时，记住残差方差高只是模型偏离，可能由细胞类型、状态、质量或极端值造成。进入第7章后，再比较这些选择如何影响PCA、邻居和研究对象的分离，保持输入和参数记录可追溯。
+
+## 下一步该使用哪个矩阵 {#sec-ch06-matrices}
+
+| 后续任务 | 本章可提供的输入 | 检查事项 |
+|:---|:---|:---|
+| 基础PCA、邻居和聚类 | 所选HVG的log-normalized表达，再按选定流程标准化 | 第7章说明是否中心化、缩放及使用哪个assay/layer |
+| SCT路线降维 | SCT残差表示及其VariableFeatures | 按SCT流程使用，保留RNA原始counts |
+| marker表达图 | 明确的完整log-normalized表达，按方法选择assay | 非HVG仍可查看；图中尺度要标明 |
+| pseudobulk及DESeq2/PyDESeq2 | 按样本与细胞类型聚合的原始counts | 第10章处理生物学重复和配对设计 |
+| scVI等计数模型 | 模型要求的原始counts | 指定counts layer，不能传负残差或scaled data |
+| 通路/基因程序评分 | 该评分方法要求的表达尺度 | 背景基因、gene ID与表达层需一致 |
+
+AnnData的`raw`属性名称容易造成误解：若在取对数后执行`adata.raw=adata`，保存的就是当时的log表达，名称并不会把它还原为原始计数。本章通过明确命名的`layers["counts"]`保存原始计数；使用任何他人对象前都应检查数值及来源记录。
+
+不要只把HVG子矩阵保存为唯一数据对象。后续可能需要一个非HVG的受体或转录因子；只有完整counts和表达保留，才可以回到明确的输入状态重新分析。SCE还可通过`rowSubset(sce, "HVG")`保存选择标记；本章实测采用`rowData(sce)$highly_variable`。两者都保留完整行集合，真正取子矩阵留到明确的降维操作。
+
+## 常见问题怎样逐步排查 {#sec-ch06-troubleshooting}
+
+| 现象 | 先检查什么 | 处理方式 |
+|:---|:---|:---|
+| 归一化后出现NaN或Inf | 是否存在library size为0；层中是否已有负值或非有限值 | 回到原始输入检查与QC，不用随意填0掩盖问题 |
+| 每个细胞缩放后的和不为目标值 | 求和轴、当前层、基因集合和处理顺序 | 在取对数前、同一集合上复核公式 |
+| R/Python counts不同 | gene/cell ID及顺序、初次读取过滤、QC分母和严格不等号 | 先对齐这些条件，再比较变换数值 |
+| R/Python log值整体成比例 | 是否一边log2、一边自然对数 | 记录底数；仅在其他操作一致时换算 |
+| HVG函数警告输入不像counts | 选用了counts型flavor但传入log表达 | 明确指定保存的counts layer或RNA counts |
+| HVG少于或不同于预期 | 基因数量、零/非有限指标、并列规则及选择方法 | 阅读输出字段和日志，记录实际数量与原因 |
+| 有负的表达值 | 是否正在读Pearson residual或ScaleData结果 | 按该表示解释；不要把它当原始counts |
+| 感兴趣基因找不到 | 是否只保留HVG；ID和symbol是否混用 | 查完整矩阵与ID映射，避免靠字符串后缀猜测 |
+| 内存突然暴涨 | 是否调用`toarray`、`as.matrix`或保存全部残差 | 保留稀疏counts，分清特征表与稠密表示需求 |
+| 提取子集后图发生较大变化 | 是否重选HVG、重拟合模型、改了基因过滤或随机设置 | 分项比较并保留原始counts与子集来源 |
+| 回归后处理组差异消失 | 是否把研究条件或相关生物状态作为协变量回归 | 依据实验问题调整模型，保留对照结果 |
+| scran因子与library因子偏离 | 组成、预分组、极端基因、低计数和批次 | 联合检查质量和模型假设，不按图形偏离直接选“赢家” |
+
+排错时从输入开始：先确认计数、ID、metadata和矩阵方向，再看分母和变换，最后检查特征选择及下游表示。一个已经改变过的图不能反推此前每个步骤都正确。
+
+## 练习与参考答案 {#sec-ch06-exercises}
+
+练习使用手算、读图和修改参数。手算不必运行软件；涉及重跑的题目使用新的输出目录，避免覆盖本次对照。答案给出理由及容易出错的位置。
+
+### 练习1：总量与size factor {#ex-ch06-01}
+
+使用三个示意细胞，计算B的library size及`K=100`时的size factor。把B的gene2归一化。若改用平均为1的library-size factor，同一个基因是多少？
+
+<details>
+<summary>参考答案与常见错误</summary>
+
+B的library size为200。以K=100定标的因子为200/100=2，gene2为40/2=20。平均library size是200，所以B的平均定标因子为1，结果为40。两种结果有相同相对定标关系，但目标总量不同。常见错误是把“size factor一定均值为1”与“固定target sum”混为一种约定。
+
+</details>
+
+### 练习2：组成造成的变化 {#ex-ch06-02}
+
+A、C的gene1原始计数都是10，为什么缩放后分别为10和3.333？这能证明C的gene1绝对下调三倍吗？
+
+<details>
+<summary>参考答案与常见错误</summary>
+
+C的gene4增加，使总量从100变为300；gene1占总量的比例从0.1变为约0.0333。按共同总量缩放后表现为三倍差异。没有外部参照及实验假设，不能据此证明细胞内绝对RNA量三倍下调。常见错误是把归一化值直接读成分子数量。
+
+</details>
+
+### 练习3：伪计数与均值顺序 {#ex-ch06-03}
+
+算出x=1与2、x=100与200两对值在log1p后的差。再解释为什么[0,8]先平均后log1p与先log1p后平均不同。
+
+<details>
+<summary>参考答案与常见错误</summary>
+
+第一对为ln3−ln2≈0.405；第二对为ln201−ln101≈0.688。低值受加1影响更明显。先平均得到4，再log1p为ln5≈1.609；先变换再平均为ln9/2≈1.099。对数非线性，所以顺序不能交换。常见错误是把所有log差都当成原始倍数变化的对数，忽略伪计数。
+
+</details>
+
+### 练习4：均值与样本方差 {#ex-ch06-04}
+
+一个基因计数为[0,2,4]，另一个为[0,4,8]。分别计算均值和样本方差。后者方差更大能否直接说明它包含更多有意义的细胞状态信息？
+
+<details>
+<summary>参考答案与常见错误</summary>
+
+第一个均值2、样本方差4；第二个均值4、样本方差16。把所有值乘2会让均值乘2、方差乘4，两者表达形状完全相同。必须结合平均表达、技术尺度和研究设计判断变异。常见错误是直接把方差排名解释为生物学重要性排名。
+
+</details>
+
+### 练习5：重叠池与负残差 {#ex-ch06-05}
+
+解出f₁+f₂=3、f₂+f₃=5、f₁+f₃=4的三个因子，并让均值为1。另算μ̂=10、θ=100、观察计数5时的Pearson residual，解释负号。
+
+<details>
+<summary>参考答案与常见错误</summary>
+
+因子为1、2、3，平均定标后为0.5、1、1.5。残差为(5−10)/sqrt(11)≈−1.508，表示观察值低于模型预期约1.51个模型标准差。它既不是负计数，也没有建立两组之间的差异检验。常见错误是把这个残差当成log fold change。
+
+</details>
+
+### 练习6：读归一化分布图 {#ex-ch06-06}
+
+中图的缩放总和都为10000，右图的log1p总和却在约701—2910之间。这是程序错误吗？如果你发现中图总和不一致，应先看哪些信息？
+
+<details>
+<summary>参考答案与常见错误</summary>
+
+右图变化符合对数的非线性，不能要求其和仍为10000。中图若不一致，先确认画的是总量缩放阶段、同一基因集合和正确求和轴，再检查零总量及后续基因过滤。常见错误是把所有层都统称“归一化矩阵”，导致拿不同阶段互相检验。
+
+</details>
+
+### 练习7：判断函数输入 {#ex-ch06-07}
+
+当前AnnData的X已经是log1p，counts layer保存原始计数。要使用Scanpy seurat flavor、seurat_v3 flavor和解析Pearson HVG，各应读哪个矩阵？原始counts只因储存为浮点数就不再适用吗？
+
+<details>
+<summary>参考答案与常见错误</summary>
+
+seurat flavor使用当前log-normalized X；seurat_v3及解析Pearson使用counts layer，并确认依赖和具体接口。只要原始数值仍是非负整数值，浮点储存类型本身不会把它变成变换表达；但必须通过数值与来源检查。常见错误是按dtype猜处理历史，或被flavor名称里的seurat误导。
+
+</details>
+
+### 练习8：比较HVG名单 {#ex-ch06-08}
+
+两组名单各2000个，交集1508个，计算Jaccard。能否把另492个基因全部作为低可信基因删除？再用新目录各运行1000和3000个特征的设置，预期哪些基础结果应保持，哪些可能改变？
+
+<details>
+<summary>参考答案与常见错误</summary>
+
+并集为2492，Jaccard为1508/2492≈0.605。两种算法的选取依据不同，交集外基因不能据此判为错误。若只改HVG数量，QC后ID、原始counts和基础log-normalized值应不变；HVG标记及以后依赖特征的PCA、邻居可能改变。扩展SCT需检查“只保存HVG残差”的输出规模。1000/3000敏感性重跑是练习任务，本章通过记录仅覆盖2000设置。
+
+</details>
+
+### 练习9：多样本与子集 {#ex-ch06-09}
+
+两个样本使用同一基因集合和相同固定K。逐样本做library-size normalization与合在一起做，会不会自动产生不同结果？提取T细胞后只删细胞，与重新过滤基因，分母有何区别？
+
+<details>
+<summary>参考答案与常见错误</summary>
+
+固定K公式逐细胞独立，输入与基因集合相同就得到相同结果。仅删除其他细胞，不改变每个保留细胞在同一基因集合中的总量；重新过滤基因可能改变这个总量。scran/SCT等估计模型另需考虑共同参与估计的细胞。常见错误是把所有归一化算法视为相同操作，或者把拆分操作当成批次校正。
+
+</details>
+
+### 练习10：为下游选矩阵 {#ex-ch06-10}
+
+对象里同时有RNA counts、RNA data、SCT scale.data，以及HVG名单。供体×条件×细胞类型的pseudobulk、常规表达图和SCT路线PCA各使用什么？一个非HVG的受体能否继续查看？
+
+<details>
+<summary>参考答案与常见错误</summary>
+
+pseudobulk聚合RNA原始counts，并保留供体与条件；常规表达图使用明确的RNA log-normalized data及标注尺度；SCT路线PCA按SCT残差表示及其特征设置。非HVG受体可在完整保存的表达矩阵中查看。常见错误是用SCT corrected counts代替原始UMI，或者把HVG名单当成允许分析的唯一基因名单。
+
+</details>
+
+## 结果解释边界 {#sec-ch06-boundaries}
+
+本章固定PBMC运行支持读取、QC对齐、表达变换、所列特征选择及对象保存的数值结论。手算矩阵及伪计数曲线是明确标注的示意。来源专题解释方法条件；没有本地执行记录的案例继续保留未运行状态。
+
+归一化和HVG帮助建立表达表示，不能单独证明细胞类型、疾病机制、因果调控或绝对RNA变化。多样本统计仍需要真实的生物学重复与设计；整合表示不能替代原始计数及样本层级模型。
 
 ## 可晋级素材
 
-完成输入、方法与产物核对后，可将具体步骤整理为 code pattern 或 example。每项晋级需要自己的来源、适配条件、实际命令和验证记录；本章仅提供可审查的方法稿。
+本章配套两份独立脚本、七幅自制图及图源记录、练习答案、逐知识点素材使用台账。R/Python主路线及所列扩展已在固定PBMC数据上运行；Zeisel、Richard、416B、Segerstolpe、CellBench、scry及seurat_v3专题保持来源支持状态。图表和代码的技术检查与教学理解审阅分别记录。
 
-任务方法卡（本地管理层路径）：
-
-- `normalization` → `materials/markdown/code_library/methods/normalization.md`。
-- `feature-selection` → `materials/markdown/code_library/methods/feature-selection.md`。
-
-章级 `relations` 连接方法卡；方法卡连接来源代码单元与案例。本地完整来源、转录和运行产物均通过这些管理记录追溯，不作为公开书籍下载链接。
+已保留原有normalization、feature-selection方法ID及PBMC核心案例ID；本次新增验证案例使用独立的`scst-ch06-normalization-r`和`scst-ch06-normalization-python`，不改变此前六项核心实例的记录。详细正文、图表和代码先作为第6章样稿供本地审阅，按既定顺序修订后再校准第10、17章。

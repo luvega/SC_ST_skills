@@ -4,6 +4,7 @@
 |:---|:---|:---|:---|:---|
 | [scst_core_validation_registry.md](scst_core_validation_registry.md) | example-case | PBMC、8供体配对pseudobulk与Visium的六项R/Python实测登记；结论限于固定输入。 | `examples/core/` | public data, local run |
 | [core/README.md](core/README.md) | example-guide | 独立环境、输入契约、显式运行与跨项目下载脚本使用。 | `examples/core/publication_manifest.json` | official sources |
+| [chapter06/README.md](chapter06/README.md) | example-case | 第6章两语言PBMC归一化/HVG与scran、SCT、解析Pearson扩展，固定输入验证。 | `examples/chapter06/` | 10x, OSCA, Scanpy/Seurat |
 
 | [scst_book_light_example_registry.md](scst_book_light_example_registry.md) | example-case | SCST 在线教材轻量实例登记，当前默认 smoke-planned 或 source-backed。 | `references/book_chapter_map.md` | local |
 | [wolai_sp00_case_catalog.md](wolai_sp00_case_catalog.md) | example-case | wolai SP00 空间转录组课程候选案例目录，未声明本地跑通。 | `materials/markdown/wolai_sp00/wolai_pages.json` | wolai |

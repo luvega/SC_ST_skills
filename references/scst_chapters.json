@@ -174,7 +174,14 @@
       "materials/markdown/workbuddy_sc00_2026/documents/sc-best-practices_ebook/02_Preprocessing_and_visualization/02_Normalization.md",
       "materials/markdown/workbuddy_sc00_2026/documents/sc-best-practices_ebook/02_Preprocessing_and_visualization/03_Feature_selection.md",
       "materials/raw/workbuddy_sc00_2026/sc-best-practices_ebook/02_Preprocessing_and_visualization/02_Normalization.md",
-      "materials/raw/workbuddy_sc00_2026/sc-best-practices_ebook/02_Preprocessing_and_visualization/03_Feature_selection.md"
+      "materials/raw/workbuddy_sc00_2026/sc-best-practices_ebook/02_Preprocessing_and_visualization/03_Feature_selection.md",
+      "materials/markdown/workbuddy_sc00_2026/documents/OSCA_Book/markdown/OSCA.basic/02-normalization.md",
+      "materials/markdown/workbuddy_sc00_2026/documents/OSCA_Book/markdown/OSCA.basic/03-feature-selection.md",
+      "materials/markdown/workbuddy_sc00_2026/documents/OSCA_Book/markdown/OSCA.advanced/02-more-norm.md",
+      "materials/markdown/workbuddy_sc00_2026/documents/OSCA_Book/markdown/OSCA.advanced/03-more-hvgs.md",
+      "materials/markdown/workbuddy_sc00_2026/documents/课程素材/SC00单细胞-重构版/05-大结局-coding agent复用旧代码/全文转写/2071112152724594689.md",
+      "materials/markdown/workbuddy_sc00_2026/documents/课程素材/SC00单细胞-重构版/05-大结局-coding agent复用旧代码/口播精修稿.md",
+      "materials/markdown/workbuddy_sc00_2026/documents/课程素材/SC00单细胞-重构版/05-大结局-coding agent复用旧代码/智能纪要/2071112152724594689.md"
     ],
     "method_ids": [
       "normalization",
@@ -187,7 +194,13 @@
     "active_qmd": "book/chapters/06-normalization-feature-selection/index.qmd",
     "active_body": "book/chapters/06-normalization-feature-selection/正文.md",
     "course_anchor": "SC00/SP00 + WorkBuddy_SC00_2026",
-    "provenance_policy": "raw snapshot and derived full texts are local-only optional metadata; public prose is authored"
+    "provenance_policy": "raw snapshot and derived full texts are local-only optional metadata; public prose is authored",
+    "teaching_coverage": "references/teaching_coverage/ch06.jsonl",
+    "teaching_review_status": "pending-user-sample-review",
+    "teaching_case_ids": [
+      "scst-ch06-normalization-r",
+      "scst-ch06-normalization-python"
+    ]
   },
   {
     "id": "07",

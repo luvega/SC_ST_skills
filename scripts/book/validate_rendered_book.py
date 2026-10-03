@@ -110,6 +110,28 @@ def validate(render_root: Path = ROOT / "book/_book") -> dict:
                     result["failures"].append({"page": str(bundle), "error": "bundle-source-mismatch", "file": source.name})
     result["active_chapters"] = len(chapters)
     result["downloads_checked"] = len(definition["files"])
+    chapter06_manifest = ROOT / "examples/chapter06/publication_manifest.json"
+    if chapter06_manifest.is_file():
+        selected = json.loads(chapter06_manifest.read_text(encoding="utf-8"))
+        destination = render_root / "assets/code/ch06"
+        for item in selected["files"]:
+            source = ROOT / item["source"]
+            target = destination / item["target_name"]
+            if (not target.is_file() or hashlib.sha256(target.read_bytes()).hexdigest()
+                    != hashlib.sha256(source.read_bytes()).hexdigest()):
+                result["failures"].append({"page": str(target), "error": "chapter06-download-hash-mismatch"})
+        bundle = destination / "ch06_scripts.zip"
+        if not bundle.is_file():
+            result["failures"].append({"page": str(bundle), "error": "missing-chapter06-bundle"})
+        else:
+            with zipfile.ZipFile(bundle) as archive:
+                for item in selected["files"]:
+                    source = ROOT / item["source"]
+                    if (item["target_name"] not in archive.namelist()
+                        or hashlib.sha256(archive.read(item["target_name"])).hexdigest()
+                            != hashlib.sha256(source.read_bytes()).hexdigest()):
+                        result["failures"].append({"page": str(bundle), "error": "chapter06-bundle-source-mismatch", "file": item["target_name"]})
+        result["chapter06_downloads_checked"] = len(selected["files"])
     result["status"] = "passed" if not result["failures"] else "failed"
     return result
 

@@ -1,6 +1,9 @@
 * text=auto
 # Fixed-input validation hashes describe these exact maintained bytes.
 examples/core/* -text
+examples/chapter06/* -text
+book/assets/code/ch06/* -text
+scripts/book/build_ch06_figures.py -text
 environments/core-python/* -text
 environments/core-r/renv.lock -text
 environments/core-r/setup.R -text

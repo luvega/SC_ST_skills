@@ -30,3 +30,11 @@ relations:
 初稿还使用了本地 `academic-chinese-style` 和 `no-ai-slop`。当时未找到 `remove-ai-flavor` 和 `stop-slop`，因此没有记录为已执行。以上使用记录支持写作过程追溯，不证明代码可运行，也不增加生物学证据强度。
 
 Sepia 入口声明 MIT；其余两个本地入口未声明许可证。本书保存自行编写的说明与使用记录，不发布这些 skill 的全文、参考材料或私有范文。若以后复制其内容或公开分发样本，需要单独核对授权。
+
+## 第6章详细样稿改写，2026-10-03
+
+本轮先保存旧稿并建立`references/teaching_reviews/ch06_preflight.md`，列出八项缺陷和必须保留的内容。按用户确认的初学者教程要求重组正文，新增实验背景、数值演算、同章深读、连续R/Python路线、图表判读和带理由的练习答案。
+
+personal-writing-style用于确认语体范围：现有基金候选档案不构成教材个人风格证据。shuorenhua先核对术语、参数、来源、运行数值和解释边界，再处理主语、重复和口号式表达。sepia按technical tutorial处理旧稿的保留与重组，新增段落按write路线；初学者所需定义、递进和专业细节保留，不采用面向熟练工程师的省略。
+
+实际回读包括：示意与真实数据标签一致性、图中颜色与正文一致性、R/Python算法区别、原始counts保存、未运行来源案例状态，以及课程原转录与AI纪要的条件差异。源材料逐点台账位于`references/teaching_coverage/ch06.md`；修订与交付检查位于`references/teaching_reviews/ch06_delivery_review.md`。这次审阅没有确认个人教学风格，也没有代替用户的教学理解验收。

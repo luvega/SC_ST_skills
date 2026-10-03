@@ -39,6 +39,10 @@
 
 `examples/core/` 保存精选原创脚本；实际案例日志和数据位于 `outputs/core_validation/`。运行状态只适用于相应案例，不能据此认定教材来源片段也已验证。
 
+归一化与特征选择的详细教学入口为[第6章正文](../../book/chapters/06-normalization-feature-selection/正文.md)，配套[逐知识点素材台账](../../references/teaching_coverage/ch06.md)与[两语言示例](../../examples/chapter06/README.md)。完整脚本从同一份PBMC3k counts读取，保留全部QC后基因；[实测记录](../../examples/chapter06/validation.md)限定到该数据、脚本和参数。
+
+这是待用户反馈的详细样章。规划时可检索原有normalization、feature-selection候选，再读样章核对矩阵、算法及适配位置；来源Zeisel、Richard、416B、Segerstolpe、CellBench和未运行方法继续保留来源支持状态。不要把样章的PBMC通过项推广到所有来源片段或批次分析。
+
 ## 检索顺序
 
 1. 项目索引：`index.md`、`knowledge/_index.md`、`patterns/_index.md`、`examples/_index.md`、`flashcards/_index.md`、`references/_index.md`。

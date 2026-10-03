@@ -1,0 +1,845 @@
+[
+  {
+    "source": "wb-69e69606b4975cc9",
+    "lines": [
+      3,
+      48
+    ],
+    "point": "采样与计数尺度",
+    "question": "为什么同类细胞总计数差异很大？",
+    "anchor": "sec-ch06-sampling",
+    "action": "正文展开",
+    "reason": "以实验取样顺序重组动机，保留技术尺度假设；源码Zeisel设置另放专题。"
+  },
+  {
+    "source": "wb-69e69606b4975cc9",
+    "lines": [
+      50,
+      71
+    ],
+    "point": "library size与因子定标",
+    "question": "固定目标与平均因子为1如何换算？",
+    "anchor": "sec-ch06-library",
+    "action": "正文展开",
+    "reason": "用自制三细胞矩阵逐项演算，区分定标。",
+    "figures": [
+      "fig-ch06-toy"
+    ],
+    "exercises": [
+      "ex-ch06-01"
+    ],
+    "code": [
+      {
+        "path": "examples/chapter06/normalization.R",
+        "region": "normalize"
+      },
+      {
+        "path": "examples/chapter06/normalization.py",
+        "region": "normalize"
+      }
+    ]
+  },
+  {
+    "source": "wb-69e69606b4975cc9",
+    "lines": [
+      73,
+      83
+    ],
+    "point": "组成偏倚",
+    "question": "一个高表达基因为什么影响其他基因？",
+    "anchor": "sec-ch06-library",
+    "action": "正文展开",
+    "reason": "重构为明确标注的C细胞示意；不复用来源实验数值。",
+    "figures": [
+      "fig-ch06-toy"
+    ],
+    "exercises": [
+      "ex-ch06-02"
+    ]
+  },
+  {
+    "source": "wb-69e69606b4975cc9",
+    "lines": [
+      83,
+      120
+    ],
+    "point": "池化、重叠与预聚类",
+    "question": "稀疏单细胞怎样估计size factor？",
+    "anchor": "sec-ch06-scran",
+    "action": "正文展开",
+    "reason": "解释池化和重叠方程，初始组与细胞注释分开。",
+    "figures": [
+      "fig-ch06-scran"
+    ],
+    "exercises": [
+      "ex-ch06-05"
+    ],
+    "code": [
+      {
+        "path": "examples/chapter06/normalization.R",
+        "region": "scran"
+      }
+    ]
+  },
+  {
+    "source": "wb-69e69606b4975cc9",
+    "lines": [
+      121,
+      148
+    ],
+    "point": "外源RNA参照",
+    "question": "总RNA变化何时应保留？",
+    "anchor": "sec-ch06-spike",
+    "action": "正文展开",
+    "reason": "展开加入量与技术响应假设，示意与实验分开。"
+  },
+  {
+    "source": "wb-69e69606b4975cc9",
+    "lines": [
+      149,
+      206
+    ],
+    "point": "Richard活化专题",
+    "question": "刺激增强怎样影响参照与相对表达解释？",
+    "anchor": "sec-ch06-spike",
+    "action": "案例专题",
+    "reason": "保留因子相对变化及Malat1解释目的，明确与无ERCC的PBMC不同。",
+    "execution": "source-backed-not-rerun"
+  },
+  {
+    "source": "wb-69e69606b4975cc9",
+    "lines": [
+      207,
+      224
+    ],
+    "point": "logcounts与伪计数",
+    "question": "scuttle log2与Seurat自然log如何比较？",
+    "anchor": "sec-ch06-log",
+    "action": "正文展开",
+    "reason": "解释底数、零和稀疏性；不同定标不要求数值相同。",
+    "exercises": [
+      "ex-ch06-03"
+    ]
+  },
+  {
+    "source": "wb-1c362b7bba4461e4",
+    "lines": [
+      3,
+      10
+    ],
+    "point": "特征选择动机",
+    "question": "为什么不把所有噪声基因用于距离？",
+    "anchor": "sec-ch06-hvg",
+    "action": "正文展开",
+    "reason": "解释HVG、marker、DE与驱动基因的不同问题。"
+  },
+  {
+    "source": "wb-1c362b7bba4461e4",
+    "lines": [
+      122,
+      143
+    ],
+    "point": "均值—方差背景",
+    "question": "平均计数高为何常有更大方差？",
+    "anchor": "sec-ch06-variance",
+    "action": "正文展开",
+    "reason": "自制手算方差，真实PBMC图承接趋势。",
+    "figures": [
+      "fig-ch06-mean-variance"
+    ],
+    "exercises": [
+      "ex-ch06-04"
+    ]
+  },
+  {
+    "source": "wb-1c362b7bba4461e4",
+    "lines": [
+      143,
+      168
+    ],
+    "point": "方差分解与负bio",
+    "question": "total、tech、bio怎样读，负值意味着什么？",
+    "anchor": "sec-ch06-hvg",
+    "action": "正文展开",
+    "reason": "保留内源趋势可能包含无趣生物变化的假设，解释负估计量。",
+    "code": [
+      {
+        "path": "examples/chapter06/normalization.R",
+        "region": "scran"
+      }
+    ],
+    "figures": [
+      "fig-ch06-scran"
+    ]
+  },
+  {
+    "source": "wb-1c362b7bba4461e4",
+    "lines": [
+      169,
+      204
+    ],
+    "point": "416B与spike-in技术趋势",
+    "question": "ERCC归一化和ERCC拟合方差有何区别？",
+    "anchor": "sec-ch06-hvg",
+    "action": "案例专题",
+    "reason": "与Zeisel专题衔接，保留输入前提和来源运行边界。",
+    "execution": "source-backed-not-rerun"
+  },
+  {
+    "source": "wb-1c362b7bba4461e4",
+    "lines": [
+      205,
+      234
+    ],
+    "point": "Poisson背景",
+    "question": "没有spike-in时有哪些模型入口？",
+    "anchor": "sec-ch06-hvg",
+    "action": "深读专题",
+    "reason": "保留modelGeneVarByPoisson入口、假设和与内源背景的区别。",
+    "execution": "source-backed-not-rerun"
+  },
+  {
+    "source": "wb-1c362b7bba4461e4",
+    "lines": [
+      236,
+      277
+    ],
+    "point": "按板估计趋势",
+    "question": "批次均值和方差趋势能否混用？",
+    "anchor": "sec-ch06-hvg-strategies",
+    "action": "深读专题",
+    "reason": "用同章示意展开block/design差异，保留真实metadata要求。"
+  },
+  {
+    "source": "wb-1c362b7bba4461e4",
+    "lines": [
+      278,
+      297
+    ],
+    "point": "HVG数量与稀有群",
+    "question": "固定2000有何作用和限制？",
+    "anchor": "sec-ch06-hvg-strategies",
+    "action": "正文展开",
+    "reason": "解释维度、噪声与稀有亚群，敏感性重跑标为练习。",
+    "exercises": [
+      "ex-ch06-08"
+    ]
+  },
+  {
+    "source": "wb-1c362b7bba4461e4",
+    "lines": [
+      298,
+      362
+    ],
+    "point": "完整基因对象与选择标记",
+    "question": "非HVG为何还要保存？",
+    "anchor": "sec-ch06-matrices",
+    "action": "正文展开",
+    "reason": "保留rowData/rowSubset保存思路；实测只晋级rowData路线。",
+    "code": [
+      {
+        "path": "examples/chapter06/normalization.R",
+        "region": "hvg"
+      },
+      {
+        "path": "examples/chapter06/normalization.py",
+        "region": "hvg"
+      }
+    ],
+    "exercises": [
+      "ex-ch06-10"
+    ]
+  },
+  {
+    "source": "wb-d9a07b09f9b66206",
+    "lines": [
+      7,
+      28
+    ],
+    "point": "伪计数对低表达的影响",
+    "question": "相同两倍变化为何出现不同log差？",
+    "anchor": "sec-ch06-log",
+    "action": "正文展开",
+    "reason": "自制曲线与数值算例，保留尺度和伪计数联系。",
+    "figures": [
+      "fig-ch06-pseudocount"
+    ],
+    "exercises": [
+      "ex-ch06-03"
+    ]
+  },
+  {
+    "source": "wb-d9a07b09f9b66206",
+    "lines": [
+      29,
+      51
+    ],
+    "point": "因子中心化与缩放",
+    "question": "target sum改变后低值是否仍等价？",
+    "anchor": "sec-ch06-library",
+    "action": "深读专题",
+    "reason": "把来源伪计数效应融入定标与log1p主线；不照搬来源表达量数值。"
+  },
+  {
+    "source": "wb-d9a07b09f9b66206",
+    "lines": [
+      52,
+      66
+    ],
+    "point": "log与平均不可交换",
+    "question": "为什么缩放后仍可能留下深度结构？",
+    "anchor": "sec-ch06-log-order",
+    "action": "深读专题",
+    "reason": "用[0,8]显式演算并解释曲率。",
+    "exercises": [
+      "ex-ch06-03"
+    ]
+  },
+  {
+    "source": "wb-d9a07b09f9b66206",
+    "lines": [
+      67,
+      97
+    ],
+    "point": "CellBench与下采样",
+    "question": "怎样用受控数据辨认技术轨迹？",
+    "anchor": "sec-ch06-log-order",
+    "action": "案例专题",
+    "reason": "解释受控混合与PBMC条件不同，下采样是敏感性检查并记录损失。",
+    "execution": "source-backed-not-rerun"
+  },
+  {
+    "source": "wb-d9a07b09f9b66206",
+    "lines": [
+      98,
+      105
+    ],
+    "point": "替代变换",
+    "question": "完全消除均值依赖为什么仍需考虑信号？",
+    "anchor": "sec-ch06-delta",
+    "action": "深读专题",
+    "reason": "补delta近似，保留平方根等替代入口，不给未验证的默认方法。"
+  },
+  {
+    "source": "wb-d9a07b09f9b66206",
+    "lines": [
+      106,
+      111
+    ],
+    "point": "归一化与批次处理",
+    "question": "按样本归一化是否已消除批次？",
+    "anchor": "sec-ch06-multisample",
+    "action": "正文展开",
+    "reason": "明确不同任务，并手算固定K公式的逐细胞独立性。",
+    "exercises": [
+      "ex-ch06-09"
+    ]
+  },
+  {
+    "source": "wb-c740c0cd2a13577f",
+    "lines": [
+      7,
+      77
+    ],
+    "point": "Segerstolpe趋势权重",
+    "question": "基因密度如何影响曲线？",
+    "anchor": "sec-ch06-hvg-strategies",
+    "action": "深读专题",
+    "reason": "展开密度、背景抬高和加权比较，来源图不复制。",
+    "execution": "source-backed-not-rerun"
+  },
+  {
+    "source": "wb-c740c0cd2a13577f",
+    "lines": [
+      78,
+      138
+    ],
+    "point": "416B协变量与block",
+    "question": "相同总体均值为何可能有不同背景？",
+    "anchor": "sec-ch06-hvg-strategies",
+    "action": "深读专题",
+    "reason": "重述0/6与3/3的示意，解释block/design假设及条件不能自动回归。",
+    "execution": "source-backed-not-rerun"
+  },
+  {
+    "source": "wb-c740c0cd2a13577f",
+    "lines": [
+      139,
+      230
+    ],
+    "point": "CV²的尺度与比值",
+    "question": "稀有群的相对波动怎样参与排序？",
+    "anchor": "sec-ch06-hvg-strategies",
+    "action": "深读专题",
+    "reason": "补公式、均值近零及绝对方差问题，modelGeneCV2未运行。",
+    "execution": "source-backed-not-rerun"
+  },
+  {
+    "source": "wb-c740c0cd2a13577f",
+    "lines": [
+      233,
+      257
+    ],
+    "point": "趋势以上选择",
+    "question": "bio>0与固定N有何不同？",
+    "anchor": "sec-ch06-hvg-strategies",
+    "action": "深读专题",
+    "reason": "保留选取规则与规模不同的解释。"
+  },
+  {
+    "source": "wb-c740c0cd2a13577f",
+    "lines": [
+      258,
+      274
+    ],
+    "point": "显著性选择",
+    "question": "FDR强是否一定适合构造距离？",
+    "anchor": "sec-ch06-hvg-strategies",
+    "action": "深读专题",
+    "reason": "解释FDR依赖检验，不与表示质量等同。"
+  },
+  {
+    "source": "wb-c740c0cd2a13577f",
+    "lines": [
+      275,
+      325
+    ],
+    "point": "先验基因集合",
+    "question": "如何避免ID匹配为空及限制发现范围？",
+    "anchor": "sec-ch06-hvg-strategies",
+    "action": "深读专题",
+    "reason": "保留先验专题；旧msigdbr字段和ID匹配需要当前版本核实。",
+    "execution": "source-backed-not-rerun"
+  },
+  {
+    "source": "wb-c740c0cd2a13577f",
+    "lines": [
+      326,
+      370
+    ],
+    "point": "特定基因类别排除",
+    "question": "mt、ribo、Ig、TCR应不应该去掉？",
+    "anchor": "sec-ch06-hvg-strategies",
+    "action": "正文展开",
+    "reason": "按研究问题保留与排除作对照，完整表达保持。"
+  },
+  {
+    "source": "wb-029849c157dee2c8",
+    "lines": [
+      133,
+      165
+    ],
+    "point": "捕获与计数模型",
+    "question": "为什么UMI既有关生物量又有关技术采样？",
+    "anchor": "sec-ch06-sampling",
+    "action": "正文展开",
+    "reason": "融合OSCA动机，补UMI/read/zero与snRNA输入差别。"
+  },
+  {
+    "source": "wb-029849c157dee2c8",
+    "lines": [
+      135,
+      151
+    ],
+    "point": "负二项方差",
+    "question": "mu、alpha和theta分别控制什么？",
+    "anchor": "sec-ch06-variance",
+    "action": "正文展开",
+    "reason": "用本章符号解释两种参数写法，补近似变换。",
+    "exercises": [
+      "ex-ch06-04"
+    ]
+  },
+  {
+    "source": "wb-029849c157dee2c8",
+    "lines": [
+      200,
+      236
+    ],
+    "point": "shifted log与目标总量",
+    "question": "normalize_total和log1p分别改变什么？",
+    "anchor": "sec-ch06-python-normalize",
+    "action": "正文展开",
+    "reason": "主例固定10000并保存中间层，手算先讲原理。",
+    "code": [
+      {
+        "path": "examples/chapter06/normalization.py",
+        "region": "normalize"
+      }
+    ],
+    "figures": [
+      "fig-ch06-distributions"
+    ],
+    "exercises": [
+      "ex-ch06-06"
+    ]
+  },
+  {
+    "source": "wb-029849c157dee2c8",
+    "lines": [
+      237,
+      326
+    ],
+    "point": "scran桥接适配",
+    "question": "Windows大稀疏数据能否照搬toarray与多进程？",
+    "anchor": "sec-ch06-scran",
+    "action": "正文展开",
+    "reason": "独立R稀疏/串行替代稠密桥接，保留scran假设，不把来源14,814细胞输出冒充PBMC。",
+    "code": [
+      {
+        "path": "examples/chapter06/normalization.R",
+        "region": "scran"
+      }
+    ],
+    "conflict": "来源桥接示例的数据、平台、内存和并行设置与本章不同；按固定输入与Windows环境改写。"
+  },
+  {
+    "source": "wb-029849c157dee2c8",
+    "lines": [
+      327,
+      387
+    ],
+    "point": "解析Pearson与SCT",
+    "question": "负残差怎样形成，两个实现为何不能等同？",
+    "anchor": "sec-ch06-pearson",
+    "action": "正文展开",
+    "reason": "补预期、方差、手算、截断与SCT对象表；与论文和官方接口核对。",
+    "code": [
+      {
+        "path": "examples/chapter06/normalization.py",
+        "region": "pearson"
+      },
+      {
+        "path": "examples/chapter06/normalization.R",
+        "region": "sct"
+      }
+    ],
+    "figures": [
+      "fig-ch06-pearson"
+    ],
+    "exercises": [
+      "ex-ch06-05"
+    ],
+    "verification_urls": [
+      "https://doi.org/10.1186/s13059-021-02451-7",
+      "https://satijalab.org/seurat/reference/sctransform"
+    ]
+  },
+  {
+    "source": "wb-167274db857867c4",
+    "lines": [
+      133,
+      146
+    ],
+    "point": "特征选择与距离",
+    "question": "为什么全基因和选择集合要分开？",
+    "anchor": "sec-ch06-hvg",
+    "action": "正文展开",
+    "reason": "与OSCA原理合并，保留选择目的和完整对象。"
+  },
+  {
+    "source": "wb-167274db857867c4",
+    "lines": [
+      147,
+      185
+    ],
+    "point": "deviance零模型",
+    "question": "离差怎样衡量恒定比例模型的偏离？",
+    "anchor": "sec-ch06-deviance",
+    "action": "深读专题",
+    "reason": "自行推导二项离差，新增显式数值例，不把排名写成组间DE。",
+    "execution": "source-backed-not-rerun"
+  },
+  {
+    "source": "wb-167274db857867c4",
+    "lines": [
+      186,
+      241
+    ],
+    "point": "scry与4000特征示例",
+    "question": "source参数能否作为PBMC默认？",
+    "anchor": "sec-ch06-deviance",
+    "action": "案例专题",
+    "reason": "保留函数入口及来源4000设置；数据、依赖和当前版本另需验证。",
+    "execution": "source-backed-not-rerun"
+  },
+  {
+    "source": "wb-167274db857867c4",
+    "lines": [
+      242,
+      288
+    ],
+    "point": "deviance图及候选数量",
+    "question": "来源的mean-dispersion图怎样区别于本章HVG？",
+    "anchor": "sec-ch06-hvg",
+    "action": "重复合并",
+    "reason": "读图原则合并到本章实际HVG图，来源图和缓存排名不重复发布。",
+    "merged_into": [
+      "ch06-009",
+      "ch06-034"
+    ],
+    "figures": [
+      "fig-ch06-hvg"
+    ]
+  },
+  {
+    "source": "legacy-ch04",
+    "lines": [
+      82,
+      138
+    ],
+    "point": "旧稿完整Zeisel与对象保存",
+    "question": "旧稿输入到特征的连续步骤保留到哪里？",
+    "anchor": "sec-ch06-zeisel",
+    "action": "案例专题",
+    "reason": "保留读取、聚合、ERCC/mt QC、scran和spike方差；分段解释与PBMC差异。",
+    "execution": "source-backed-not-rerun"
+  },
+  {
+    "source": "legacy-ch04",
+    "lines": [
+      82,
+      93
+    ],
+    "point": "旧稿矩阵用途与rowSubset",
+    "question": "为什么不能只保存HVG矩阵？",
+    "anchor": "sec-ch06-matrices",
+    "action": "重复合并",
+    "reason": "有效说明融入主线与矩阵用途表，不保留孤立原稿块。",
+    "merged_into": [
+      "ch06-015"
+    ],
+    "exercises": [
+      "ex-ch06-10"
+    ]
+  },
+  {
+    "source": "wb-1c422b0334bda6b8",
+    "lines": [
+      373,
+      413
+    ],
+    "point": "原始课程按样本处理经验",
+    "question": "拆分、归一化、CellChat如何衔接？",
+    "anchor": "sec-ch06-multisample",
+    "action": "正文展开",
+    "reason": "原转录37:41—41:05的条件性经验转成可检查的公式与模型选择。",
+    "exercises": [
+      "ex-ch06-09"
+    ]
+  },
+  {
+    "source": "wb-f43f7421746c487d",
+    "lines": [
+      354,
+      375
+    ],
+    "point": "精修课程的定位作用",
+    "question": "精修稿是否可独立支持普遍规则？",
+    "anchor": "sec-ch06-multisample",
+    "action": "重复合并",
+    "reason": "同源内容回到原转录，精修稿只作为定位与措辞线索，未系统人工核对。",
+    "merged_into": [
+      "ch06-040"
+    ]
+  },
+  {
+    "source": "wb-09f910161d85e72b",
+    "lines": [
+      40,
+      47
+    ],
+    "point": "AI纪要的批次泛化",
+    "question": "按样本SCT是否保证消除通讯强度批次影响？",
+    "anchor": "sec-ch06-multisample",
+    "action": "不采用",
+    "reason": "拒绝把避免批次影响当普遍方法保证，正文按原转录条件和模型区别解释。",
+    "conflict": "纪要的概括弱化原转录数据质量相近的条件；固定K缩放逐细胞独立，模型拟合与批次处理需分别判断。"
+  },
+  {
+    "source": "wb-1c83f7dc3e9990c7",
+    "lines": [
+      1,
+      null
+    ],
+    "point": "同源译文身份关联",
+    "question": "译文是否作为独立专业证据计数？",
+    "anchor": "sec-ch06-library",
+    "action": "重复合并",
+    "reason": "身份和derived_from对应原英文；本轮未系统核对全文翻译质量，专业陈述回到原书。",
+    "merged_into": [
+      "ch06-001"
+    ]
+  },
+  {
+    "source": "wb-dfe85e91fd9d2bcc",
+    "lines": [
+      1,
+      null
+    ],
+    "point": "同源译文身份关联",
+    "question": "译文是否作为独立专业证据计数？",
+    "anchor": "sec-ch06-hvg",
+    "action": "重复合并",
+    "reason": "身份和derived_from对应原英文；本轮未系统核对全文翻译质量，专业陈述回到原书。",
+    "merged_into": [
+      "ch06-009"
+    ]
+  },
+  {
+    "source": "wb-bbd051f0511bd21b",
+    "lines": [
+      1,
+      null
+    ],
+    "point": "同源译文身份关联",
+    "question": "译文是否作为独立专业证据计数？",
+    "anchor": "sec-ch06-log-order",
+    "action": "重复合并",
+    "reason": "身份和derived_from对应原英文；本轮未系统核对全文翻译质量，专业陈述回到原书。",
+    "merged_into": [
+      "ch06-016"
+    ]
+  },
+  {
+    "source": "wb-2f8cf5a8c0e76e4c",
+    "lines": [
+      1,
+      null
+    ],
+    "point": "同源译文身份关联",
+    "question": "译文是否作为独立专业证据计数？",
+    "anchor": "sec-ch06-hvg-strategies",
+    "action": "重复合并",
+    "reason": "身份和derived_from对应原英文；本轮未系统核对全文翻译质量，专业陈述回到原书。",
+    "merged_into": [
+      "ch06-022"
+    ]
+  },
+  {
+    "source": "wb-7626bcc0a2878227",
+    "lines": [
+      1,
+      null
+    ],
+    "point": "同源译文身份关联",
+    "question": "译文是否作为独立专业证据计数？",
+    "anchor": "sec-ch06-python-normalize",
+    "action": "重复合并",
+    "reason": "身份和derived_from对应原英文；本轮未系统核对全文翻译质量，专业陈述回到原书。",
+    "merged_into": [
+      "ch06-029"
+    ]
+  },
+  {
+    "source": "wb-e7a0698ab95d3cbd",
+    "lines": [
+      1,
+      null
+    ],
+    "point": "同源译文身份关联",
+    "question": "译文是否作为独立专业证据计数？",
+    "anchor": "sec-ch06-deviance",
+    "action": "重复合并",
+    "reason": "身份和derived_from对应原英文；本轮未系统核对全文翻译质量，专业陈述回到原书。",
+    "merged_into": [
+      "ch06-035"
+    ]
+  },
+  {
+    "source": "wb-029849c157dee2c8",
+    "lines": [
+      1,
+      132
+    ],
+    "point": "来源网页导航与缓存环境",
+    "question": "网页外壳是否应进入正文？",
+    "anchor": "sec-ch06-code",
+    "action": "不采用",
+    "reason": "导航、主题和来源环境属于镜像层；本章保留必要输入与本次环境，避免无关页面文本。"
+  },
+  {
+    "source": "wb-167274db857867c4",
+    "lines": [
+      1,
+      132
+    ],
+    "point": "来源网页导航",
+    "question": "来源页目录是否贡献方法解释？",
+    "anchor": "sec-ch06-hvg",
+    "action": "不采用",
+    "reason": "网页导航不进入教材主线；参考来源仍保留。"
+  },
+  {
+    "source": "wb-69e69606b4975cc9",
+    "lines": [
+      225,
+      null
+    ],
+    "point": "来源SessionInfo和文献列表",
+    "question": "来源版本能否冒充本地运行版本？",
+    "anchor": "sec-ch06-results",
+    "action": "不采用",
+    "reason": "完整源码环境和书目保留本地；本章运行版本实际测得，引用转至官方章节与论文。"
+  },
+  {
+    "source": "wb-1c362b7bba4461e4",
+    "lines": [
+      363,
+      null
+    ],
+    "point": "来源SessionInfo和书目",
+    "question": "来源输出是否需要重复发布？",
+    "anchor": "sec-ch06-results",
+    "action": "不采用",
+    "reason": "来源环境不计入PBMC验证，原文及书目留在本地档案。"
+  },
+  {
+    "source": "wb-d9a07b09f9b66206",
+    "lines": [
+      112,
+      null
+    ],
+    "point": "进阶归一化环境与书目",
+    "question": "来源运行产物怎样与当前实测分开？",
+    "anchor": "sec-ch06-results",
+    "action": "不采用",
+    "reason": "仅采用方法推理；原环境与缓存输出不作为本章结果。"
+  },
+  {
+    "source": "wb-c740c0cd2a13577f",
+    "lines": [
+      371,
+      null
+    ],
+    "point": "进阶HVG环境与书目",
+    "question": "原例环境是否适用于当前复现？",
+    "anchor": "sec-ch06-results",
+    "action": "不采用",
+    "reason": "旧版本提示由当前接口资料核实，完整环境保留档案。"
+  },
+  {
+    "source": "wb-029849c157dee2c8",
+    "lines": [
+      388,
+      null
+    ],
+    "point": "原书作者与参考层",
+    "question": "是否复制来源尾页？",
+    "anchor": "sec-ch06-boundaries",
+    "action": "不采用",
+    "reason": "不复制尾页与资产；通过完整书籍链接保留署名出处，本文中文解释自行组织。"
+  },
+  {
+    "source": "wb-167274db857867c4",
+    "lines": [
+      289,
+      null
+    ],
+    "point": "原书作者与参考层",
+    "question": "素材署名怎样保留？",
+    "anchor": "sec-ch06-boundaries",
+    "action": "不采用",
+    "reason": "保留原书入口和本地完整原文，不复制镜像尾页。"
+  }
+]
