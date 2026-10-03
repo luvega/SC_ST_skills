@@ -1,0 +1,35 @@
+---
+title: "# 使用指南 {.unnumbered}"
+date: "2026-10-03"
+chapters_role: "front-matter"
+source_files: ["../references/scst_chapters.json"]
+status: "draft"
+claims: []
+relations: []
+execute:
+  eval: false
+---
+
+# 单细胞与空间组学研究任务手册 {.unnumbered .scst-body-title}
+
+本书面向需要读懂、选择和复用分析代码的研究者。25 章按研究任务安排：先确定实验设计与数据入口，再开展单细胞基础、条件比较、空间分析，最后用完整案例与分析 skill 组织工作。中文方法叙述保留英文软件、函数与对象名。
+
+## 从研究问题选择入口
+
+先写研究目标、独立重复、比较条件和数据层。基础表达分析可以从 QC、归一化、降维与注释进入；条件比较需要 donor/sample 和原始 counts；空间任务还需要观测单位、坐标、图像与切片层级。缺少的数据或设计条件随方案记录，图表中的比较须注明这些限制。
+
+R 以 Seurat 为基础入口，Python 以 Scanpy/AnnData 为基础入口；Bioconductor 支持对象与统计专项。方法选择依据任务和来源，不要求所有算法逐一双语言翻译。
+
+## 三套核心小数据
+
+| 数据 | 适用任务 | R/Python 对照 | 解释限制 |
+|:---|:---|:---|:---|
+| PBMC3K | post-count QC、表示、候选 marker | 同一底层 counts、genes、barcodes | 单供体；不能承担条件效应推断 |
+| Kang | 8 donor × 两条件的配对 pseudobulk | 同一 counts、metadata 和配对设计 | 供体为重复；不能把16样本写成16独立患者 |
+| Human Breast Cancer Visium | 输入、空间 QC、坐标与图像 | 同源矩阵与空间文件 | 基础读取不验证分割、解卷积或通讯 |
+
+## 怎样阅读代码状态
+
+`source-backed` 表示有来源；`smoke-planned` 表示已安排输入与检查、尚无相应运行证据。`smoke-tested`/`runner-backed` 只用于有实际记录的特定脚本和案例。通过基础案例不能自动提升轨迹、GRN、空间联合或其他专项的状态。
+
+每章说明输入、原理、选择、操作、预期检查、失败情形和解释限制。课程转录、译文、原始档案与运行输出保留在本地来源层；公开教材提供自有叙述、引用和精选配套脚本。原12章及其扩写正文已保留，迁移规则见[章节迁移说明](appendices/04-chapter-migration.qmd)。

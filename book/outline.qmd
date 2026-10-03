@@ -1,0 +1,204 @@
+---
+title: "# 全书任务与分节大纲 {.unnumbered}"
+date: "2026-10-03"
+chapters_role: "book-outline"
+source_files: ["../references/scst_chapters.json"]
+status: "draft"
+claims: []
+relations: []
+execute:
+  eval: false
+---
+
+# 全书任务与分节大纲 {.unnumbered .scst-body-title}
+
+全书按已批准的25章安排章节和分节。各章整合旧版方法稿与英文来源补充；正文保留 draft 状态，代码分别记录验证状态。
+
+## 研究设计与数据入口
+
+### [01 研究问题、实验设计与统计单位](chapters/01-research-design/index.qmd)
+
+- 把研究问题转成可分析的对象。
+- 独立重复、配对设计与混杂。
+- 先确定主结果，再安排分析顺序。
+- 设计审查的输出与停止条件。
+
+### [02 从测序到 count：上游流程与三行分析模型](chapters/02-upstream-count-provenance/index.qmd)
+
+- 上游入口需要哪些材料。
+- 选择上游路线与检查输出。
+- 在三个层级之间交接。
+- 来源追踪与失败处理。
+
+### [03 R/Python 可复现环境与项目组织](chapters/03-reproducible-environments/index.qmd)
+
+- 项目环境与语言分工。
+- 锁定依赖、平台与随机性。
+- 从指定路径读取数据并调用运行入口。
+- 核心案例的环境验收。
+
+### [04 表达对象、metadata 与 R/Python 互操作](chapters/04-data-objects-interoperability/index.qmd)
+
+- 矩阵方向与 assay/layer 语义。
+- 对象转换保留哪些信息。
+- 共享底层数据的双语言对照。
+- 字段损失与不允许的修补。
+
+## 单细胞基础分析
+
+### [05 单细胞与单核 RNA 数据质量控制](chapters/05-cell-quality-control/index.qmd)
+
+- 输入 counts 与每样本质量分布。
+- Doublet、ambient RNA 与 empty droplets 的区别。
+- 从 QC 图到可重复的过滤决定。
+- QC 输出如何进入后续研究。
+
+### [06 归一化、变换与高变基因选择](chapters/06-normalization-feature-selection/index.qmd)
+
+- 归一化解决的问题与不能补足的信息。
+- 高变基因选择及批次变量。
+- 双语言基础步骤与对照。
+- 选择后续分析的矩阵。
+
+### [07 降维、图构建与聚类](chapters/07-reduction-clustering/index.qmd)
+
+- PCA、图与 UMAP 分别表示什么。
+- 参数选择与聚类稳定性。
+- Seurat 与 Scanpy 基础入口。
+- 输出诊断与失败模式。
+
+### [08 细胞类型注释与标签复核](chapters/08-cell-type-annotation/index.qmd)
+
+- 先规定标签层级与参考适用范围。
+- Marker、自动分类与 reference mapping。
+- 注释记录与两语言对照。
+- 如何判定注释尚未完成。
+
+### [09 多样本与跨批次整合](chapters/09-sample-integration/index.qmd)
+
+- 先看未整合数据与实验布局。
+- 按数据和任务选择整合路线。
+- 评价批次混合与生物保留。
+- 整合失败时的回退。
+
+## 条件比较与机制假设
+
+### [10 Pseudobulk 与样本层级差异表达](chapters/10-pseudobulk-differential-expression/index.qmd)
+
+- 聚合单位与 count 守恒。
+- 配对 Kang 案例与模型设计。
+- R 与 Python 统计入口。
+- 输出检查与结论写法。
+
+### [11 细胞组成与差异丰度](chapters/11-differential-abundance/index.qmd)
+
+- 从每样本 cell count 开始。
+- 离散类型与连续邻域的选择。
+- 拟合之前审核样本与覆盖。
+- 复核组成差异的来源。
+
+### [12 通路、基因集评分与基因程序](chapters/12-pathways-gene-programs/index.qmd)
+
+- 先区分富集、评分与程序发现。
+- 基因集与背景的可追踪记录。
+- R/Python 方法入口与预期对象。
+- 从相对分数到研究假设。
+
+### [13 转录调控网络与扰动分析](chapters/13-grn-perturbation/index.qmd)
+
+- 明确网络输入与支持层级。
+- SCENIC/regulon 工作流的分步验收。
+- 扰动响应、优先级与预测。
+- 网络与预测结果的记录。
+
+### [14 轨迹、RNA velocity 与谱系证据](chapters/14-trajectory-velocity-lineage/index.qmd)
+
+- 轨迹的对象、root 与图结构。
+- RNA velocity 的必要输入。
+- 克隆与谱系的额外证据。
+- 输出、失败与分支路线。
+
+### [15 单细胞配体受体通讯分析](chapters/15-single-cell-communication/index.qmd)
+
+- 表达、数据库与样本三个入口。
+- 按问题选择 LR 与响应建模。
+- 建立可复核的候选表。
+- Sender、receiver 与条件比较的实施顺序。
+- 解释边界与后续实验。
+
+## 空间组学分析
+
+### [16 空间平台、观测单位与数据入口](chapters/16-spatial-platforms-inputs/index.qmd)
+
+- 用观测单位选择平台路线。
+- 审计 Space Ranger 与成像输出。
+- 以同源 Visium 数据建立 R/Python 入口。
+- 入口验收与分析范围。
+
+### [17 空间 QC、图像、坐标、分割与可视化](chapters/17-spatial-qc-geometry/index.qmd)
+
+- 表达质量需要组织位置作参照。
+- 坐标、单位与图像缩放。
+- 分割与分子归属的专项检查。
+- 空间图的可复核输出。
+
+### [18 空间变异基因与空间 domain](chapters/18-spatial-genes-domains/index.qmd)
+
+- 从空间假设选择检验。
+- 表达空间与几何空间如何共同分区。
+- SVG 与 domain 的循环使用。
+- 结果表、敏感性与下一步。
+
+### [19 空间邻域、niche 与共定位](chapters/19-spatial-neighborhood-niche/index.qmd)
+
+- 先定义邻域与组织窗口。
+- 从邻居组成定义 niche。
+- 共定位、富集与零模型。
+- 核对输出并查找错误。
+
+### [20 单细胞空间联合分析与解卷积](chapters/20-spatial-reference-deconvolution/index.qmd)
+
+- 确定联合任务与 reference 可用性。
+- 按观测单位选择模型。
+- 组成验收与预测边界。
+- 保存可重建的联合结果。
+
+### [21 空间样本层级统计与通讯](chapters/21-spatial-statistics-communication/index.qmd)
+
+- 样本层级与空间依赖。
+- 定义条件间空间比较。
+- 将空间支持接入通讯候选。
+- 报告效应、失败与实验需求。
+
+## 完整案例与复用
+
+### [22 多模态、CNV、ADT、ATAC 与免疫组库衔接](chapters/22-multimodal-links/index.qmd)
+
+- 先区分配对与非配对模态。
+- ADT 与 ATAC 的专项入口。
+- CNV 与克隆标签的解释。
+- 模态衔接与输出审核。
+
+### [23 多样本单细胞研究案例](chapters/23-multisample-case/index.qmd)
+
+- 案例输入与研究任务。
+- 将流程拆成可验收阶段。
+- R/Python 对照的比较项目。
+- 案例交付与失败解释。
+
+### [24 空间与单细胞联合研究案例](chapters/24-spatial-joint-case/index.qmd)
+
+- 同源空间输入与参考设计。
+- 空间基础阶段。
+- 联合建模阶段与单独验收。
+- 案例输出与验证状态更新。
+
+### [25 代码模板、结果记录与分析 skill 使用](chapters/25-templates-skill-use/index.qmd)
+
+- 先填写任务入口，再检索代码。
+- 方案包含可执行条件和待核查项。
+- 模板调用与结果记录。
+- 检索与方案的操作路径。
+- 跨项目复用与失败返回。
+- 维护与研究者复核。
+

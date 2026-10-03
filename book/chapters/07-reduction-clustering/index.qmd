@@ -1,0 +1,186 @@
+---
+title: "降维、图构建与聚类"
+date: "2026-10-03"
+chapters_role: "core-chapter"
+chapter_id: "07"
+status: "draft"
+tasks:
+  - "dimensionality-reduction"
+  - "clustering"
+  - "visualization"
+method_ids:
+  - "dimensionality-reduction"
+  - "clustering"
+  - "visualization"
+core_case_ids:
+  - "scst-core-pbmc-r"
+  - "scst-core-pbmc-python"
+source_files:
+  - "../../../book/chapters/04-scrna-core-workflow/正文.md"
+  - "../../../materials/markdown/workbuddy_sc00_2026/documents/sc-best-practices_ebook/02_Preprocessing_and_visualization/04_Dimensionality_Reduction.md"
+  - "../../../materials/markdown/workbuddy_sc00_2026/documents/sc-best-practices_ebook/03_Identifying_cellular_structure/01_Clustering.md"
+  - "../../../materials/raw/workbuddy_sc00_2026/sc-best-practices_ebook/02_Preprocessing_and_visualization/04_Dimensionality_Reduction.md"
+  - "../../../materials/raw/workbuddy_sc00_2026/sc-best-practices_ebook/03_Identifying_cellular_structure/01_Clustering.md"
+claims:
+  - claim: "正文为方法草稿；代码状态按片段和案例分别记录。"
+    evidence_status: "source-backed"
+relations:
+  - type: "applies_to"
+    target: "../../../materials/markdown/code_library/methods/dimensionality-reduction.md"
+    method_id: "dimensionality-reduction"
+  - type: "applies_to"
+    target: "../../../materials/markdown/code_library/methods/clustering.md"
+    method_id: "clustering"
+  - type: "applies_to"
+    target: "../../../materials/markdown/code_library/methods/visualization.md"
+    method_id: "visualization"
+  - type: "derived_from"
+    target: "../04-scrna-core-workflow/正文.md"
+skill_provenance:
+  - skill_name: "academic-chinese-style"
+    source: "local"
+    source_path_or_url: "C:/Users/xsui/.codex/skills/academic-chinese-style/SKILL.md"
+    used_for: "prose"
+    date: "2026-10-03"
+    output_status: "draft"
+    evidence_boundary: "文风审查不验证代码或生物学结论。"
+  - skill_name: "no-ai-slop"
+    source: "local"
+    source_path_or_url: "C:/Users/xsui/.codex/skills/no-ai-slop/SKILL.md"
+    used_for: "prose"
+    date: "2026-10-03"
+    output_status: "draft"
+    evidence_boundary: "remove-ai-flavor/stop-slop 文件未找到；按书籍写作规则手动审查，不声称执行这些 skill。"
+  - skill_name: "personal-writing-style"
+    source: "local"
+    source_path_or_url: "C:/Users/xsui/.codex/skills/personal-writing-style/SKILL.md"
+    used_for: "prose"
+    date: "2026-10-03"
+    output_status: "draft"
+    evidence_boundary: "现有档案仅覆盖中文基金候选观察；未宣称拟合个人教学风格。"
+  - skill_name: "shuorenhua"
+    source: "local"
+    source_path_or_url: "C:/Users/xsui/.codex/skills/shuorenhua/SKILL.md"
+    used_for: "prose"
+    date: "2026-10-03"
+    output_status: "draft"
+    evidence_boundary: "技术文档场景的局部表达审校，保留事实、术语和解释边界。"
+  - skill_name: "sepia"
+    source: "local"
+    source_path_or_url: "C:/Users/xsui/.codex/skills/sepia/SKILL.md"
+    used_for: "prose"
+    date: "2026-10-03"
+    output_status: "draft"
+    evidence_boundary: "先记录缺陷再作 technical tutorial refactor；不验证代码或生物学结论。"
+execute:
+  eval: false
+---
+
+# 降维、图构建与聚类 {.unnumbered .scst-body-title}
+
+降维把高维表达表示为少量坐标；邻居图把相似观测连接起来；聚类把图划分为候选群体。UMAP 是结果展示的一种形式，细胞类型和条件效应还需要 marker、样本覆盖与统计设计支持。
+
+## 本章分节大纲
+
+1. PCA、图与 UMAP 分别表示什么。
+2. 参数选择与聚类稳定性。
+3. Seurat 与 Scanpy 基础入口。
+4. 输出诊断与失败模式。
+
+## 课程来源
+
+SC00 与 SP00 课程提供任务情境和代码操作经验；WorkBuddy 2026 新课程提供补充问题、对象与方法材料。全文转录及译文只保留在本地来源层。本章结合下列英文方法材料编写中文叙述，包名、输入语义与验证边界分别核查。
+
+- `sc-best-practices_ebook/02_Preprocessing_and_visualization/04_Dimensionality_Reduction.md`（来源档案路径；不在本书镜像全文）。
+- `sc-best-practices_ebook/03_Identifying_cellular_structure/01_Clustering.md`（来源档案路径；不在本书镜像全文）。
+
+## 参考来源
+
+- [04_Dimensionality_Reduction](https://www.sc-best-practices.org/preprocessing-visualization/dimensionality-reduction)。英文来源用于方法与输入约束，不代表本地运行。
+- [01_Clustering](https://www.sc-best-practices.org/cellular-structure/clustering)。英文来源用于方法与输入约束，不代表本地运行。
+
+## 学习目标
+
+- 区分 PCA、neighbor graph、cluster 与 UMAP。
+- 审查聚类参数和样本覆盖。
+- 运行两语言基础入口并记录结果的可比部分。
+
+## PCA、图与 UMAP 分别表示什么
+
+PCA 在所选表达矩阵中寻找主要方差方向。检查方差解释、loading 和 PC 与 library size、mitochondrial fraction、batch 的关联，再决定用于建图的维数。归一化后是否 gene-wise scaling 是方法选择：scaling 会改变每个基因的权重，不能认定是所有数据必需的步骤。
+
+kNN 图依赖距离、所用表示、n_neighbors 与细胞覆盖。Leiden/Louvain 在图上寻找社区；UMAP 优化低维布局。UMAP 中簇间距离、方向、岛的大小及视觉空隙没有直接的效应量或发育时间解释。应在 PCA/latent space 中建图和聚类，避免在二维展示坐标上重新定义群体。
+
+## 参数选择与聚类稳定性
+
+同一数据使用多个 PC 数、邻居数和 resolution，可观察较大群体是否稳定，以及细分群体是否有一致 marker 和跨样本支持。resolution 越高通常得到更多群体，但 cluster 数量增加不能证明生物分辨率提高。对连续过程，可保留连续状态、pseudotime 或邻域，而不是强行划成大量类型。
+
+检查每个 cluster 的样本构成、细胞数、QC 分布和 marker 共表达。只由一名供体或一个 batch 构成的 cluster 可能是生物特异群，也可能是技术异常；需要保留这两种解释，不能仅根据 UMAP 分离删除。subclustering 时应重新审核特征与图，且记录父群体和 subset 条件。
+
+## Seurat 与 Scanpy 基础入口
+
+R 基础路线为 NormalizeData→FindVariableFeatures→ScaleData/RunPCA→FindNeighbors→FindClusters→RunUMAP；Python 基础路线为 normalize_total/log1p→highly_variable_genes→pca→neighbors→leiden→umap。两侧共享 counts、barcode 和主要参数，但方法内部实现与随机性可能不同。
+
+基础验收检查输出 embedding 的行数和 barcode 对应、cluster label 非空、每样本覆盖、marker 表和图文件。输入、QC metrics 与简单 count 聚合可精确对照；UMAP 坐标或 cluster 编号不要求逐值相同。未做人工 marker review 时，把 cell_type 记录为候选或未分配，不能从 cluster 数推定注释已完成。
+
+## 输出诊断与失败模式
+
+邻居图为空、只有一个 cluster、所有细胞被拆成单点群体、PCA 被单一 QC 指标主导、或者 embedding 行序错位时，应先查输入和图参数。小样本的 PCA 维数受 min(n_cells,n_features) 限制，不能固定要求 50 PCs。保存参数、seed、graph key、cluster key 和结果字段审计，再进入注释。
+
+## 实例数据与代码
+
+### 输入约束明确的操作片段
+
+以下片段展示本章的一个审查或方法步骤。变量和输入文件必须来自真实前置步骤；完整流程需要继续核对来源、环境和产物。未独立运行的片段状态保持 `smoke-planned`。
+
+```python
+#| eval: false
+# source_path: book/chapters/07-reduction-clustering/index.qmd; materials/raw/workbuddy_sc00_2026/sc-best-practices_ebook/02_Preprocessing_and_visualization/04_Dimensionality_Reduction.md
+# data_source: 真实输入或本章所述公开数据；不生成替代数据
+# input_object: adata：X 为 log-normalized expression，已有 HVG 标志
+# expected_output: PCA、邻居图、Leiden labels、UMAP
+# validation_status: smoke-planned
+import scanpy as sc
+sc.pp.pca(adata, n_comps=30, mask_var="highly_variable", random_state=0)
+sc.pp.neighbors(adata, n_neighbors=15, n_pcs=30, random_state=0)
+sc.tl.leiden(adata, resolution=0.5, flavor="igraph", n_iterations=2,
+             random_state=0, key_added="cluster")
+sc.tl.umap(adata, random_state=0)
+adata.obs[["cluster", "sample_id"]].to_csv("cluster_sample.csv")
+# PC/邻居数仅作起点；小对象需先检查可用 rank 和 cell 数。
+```
+
+### R/Python 核心运行入口
+
+2026-10-03 六项固定数据入口与三组跨语言契约通过独立环境本地运行；状态为 `smoke-tested-fixed-input`。实际检查见[公开验证记录](../../assets/code/core/validation_record.json)。这些入口只覆盖下表指定任务，未运行的专项保留原状态。
+
+| 语言 | case_id | 配套脚本 | 固定输入状态与范围 |
+|:---|:---|:---|:---|
+| R | `scst-core-pbmc-r` | [pbmc3k.R](../../assets/code/core/pbmc3k.R) | smoke-tested-fixed-input；PBMC 基础 post-count |
+| Python | `scst-core-pbmc-python` | [pbmc3k.py](../../assets/code/core/pbmc3k.py) | smoke-tested-fixed-input；PBMC 基础 post-count |
+
+实际输入/输出目录及版本见公开配套代码中的输入说明；本地 runner 记录位于 `outputs/core_validation/`。完成下载或存在部分图表不等于案例成功，需核对退出状态及 manifest 的 checks。
+
+PBMC 两语言从同一 2700×32738 counts 开始，按固定教程规则各保留 2638 细胞、13656 基因；R/Python 分别形成 9/7 个计算聚类。counts、QC 与保留 barcode 一致，cluster 编号和候选标签继续需要复核。R 的 95 个 scDblFinder flag 在两语言共享记录，不作为额外删除规则；ambient RNA 校正尚未验证。
+
+### 预期输出与检查
+
+- 本章片段预期：PCA、邻居图、Leiden labels、UMAP。
+- 输出中保留 sample/barcode/gene ID 与参数来源，按输入单位检查 shape、覆盖和数据语义。
+- 方法专项记录假设、必要数据层、参数、失败和解释限制；基础案例的通过状态不继承到专项。
+
+## 结果解释边界
+
+表达图上的群体是候选结构；二维相邻、分离或箭头形状不能证明细胞互作、条件效应或谱系关系。
+
+## 可晋级素材
+
+完成输入、方法与产物核对后，可将具体步骤整理为 code pattern 或 example。每项晋级需要自己的来源、适配条件、实际命令和验证记录；本章仅提供可审查的方法稿。
+
+任务方法卡（本地管理层路径）：
+
+- `dimensionality-reduction` → `materials/markdown/code_library/methods/dimensionality-reduction.md`。
+- `clustering` → `materials/markdown/code_library/methods/clustering.md`。
+- `visualization` → `materials/markdown/code_library/methods/visualization.md`。
+
+章级 `relations` 连接方法卡；方法卡连接来源代码单元与案例。本地完整来源、转录和运行产物均通过这些管理记录追溯，不作为公开书籍下载链接。

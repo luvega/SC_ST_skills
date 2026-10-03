@@ -1,0 +1,570 @@
+---
+title: "# 来源、许可、代码晋级与维护 {.unnumbered}"
+date: "2026-10-03"
+chapters_role: "appendix"
+source_files: ["../../references/scst_chapters.json", "../chapters/12-code-patterns-templates/正文.md", "../chapters/11-case-library/正文.md"]
+status: "draft"
+claims: []
+relations: []
+execute:
+  eval: false
+---
+
+# 来源、许可、代码晋级与维护 {.unnumbered .scst-body-title}
+
+本附录说明来源追踪、证据记录、许可、代码晋级与材料更新。检索和使用模板见[第25章](../chapters/25-templates-skill-use/index.qmd)。下列专题保留旧方法稿，其节号和历史环境记录属于原稿；新核心环境测试通过，也不改变原 runner 的状态。
+
+六项新的核心固定输入测试已于2026-10-03通过，见[验证记录](../assets/code/core/validation_record.json)；轨迹、GRN、解卷积、空间通讯等仍按各自来源和运行状态管理。课程转录、译文与原档案只在本地存放；精选原创代码、自有叙述及图件公开时，保留原数据/软件引用与许可。
+
+## 原稿专题 12.1：模板章的基本任务
+
+SCST 公开教材使用精选正文、轻量代码、来源支持的表格和可审查的案例说明。原始 PDF、视频、大型镜像、网盘附件和本地输出不进入 `book/`。代码模板既便于读者复制最小示例，也写清本仓库是否运行过这段代码。
+
+本章使用五个固定入口。`source-map.md` 说明材料属于 raw、derived Markdown、knowledge、patterns、examples 还是 book 层。`workflow-routing.md` 用 FASTQ-to-count、post-count QC/annotation/UMAP 和 downstream statistics 三行模型确定任务位置。`entry-schema.md` 规定 method note、code pattern、example case、flashcard 和 platform slice 的字段。`code-promotion.md` 规定晋级门槛。`validation.md` 规定何时可以写 `smoke-tested`、`validated` 或 `runner-backed`。
+
+下面的表把本章模板与前面章节连接起来。一个教材代码块可以很短，但不能省略来源、输入对象和验证状态。
+
+| 模板入口 | 解决的问题 | 典型来源 | 当前可用案例 |
+|:---|:---|:---|:---|
+| `code_pattern` | 把重复出现的代码逻辑压缩成可复用模式。 | `patterns/scst_book_light_examples.md`、`patterns/bioinform_code_logic_patterns.md` | `pbmc-qc-scanpy`、`spatial-communication`、`spatial-deconvolution` |
+| `example_case` | 把一个小数据入口、命令、预期输出和验证状态放在同一条记录中。 | `examples/scst_book_light_example_registry.md` | `scst-book-pbmc-qc`、`scst-book-visium-object-audit` |
+| `external_evidence` | 记录数据库、文献、gene/pathway 或临床证据的查询边界。 | `scst/references/external-skill-routing.md`、OSTA communication 章节 | `communication-record` |
+| `validation_record` | 记录本地命令、退出状态、产物和阻断原因。 | `validation.md`、example registry smoke attempt | PBMC QC smoke attempt blocked by missing `scanpy` |
+| `promotion_record` | 判断材料停留在候选、模式、示例还是 runner-backed workflow。 | `code-promotion.md` | 原稿第4–11章（当前主题见章节迁移表）的可晋级素材 |
+
+## 原稿专题 12.2：`code_pattern`：从来源代码到可复用模式
+
+`code_pattern` 记录一类可复用操作，不能代表一次完整分析。它必须写清语言、框架、输入对象、必需 metadata、核心函数、输出对象和验证状态。若没有 runner 或 smoke-test 证据，模式只能写成 `generated`、`needs_review`、`source-backed` 或 `smoke-planned`，不能写成 validated。
+
+SCST 已有的轻量模式表给出六个在线教材入口：`pbmc-qc-scanpy`、`zeisel-qc-bioc`、`program-score-dual`、`visium-object-audit`、`deconvolution-contract` 和 `communication-record`。这些条目适合嵌入教材正文，因为它们都能指向公开或来源支持的数据入口，但旧稿记录时多数缺少本地成功运行记录。
+
+`pbmc-qc-scanpy` 是一个典型 post-count QC 模式。它使用 `scanpy.datasets.pbmc3k()` 返回的 `AnnData` 对象，目标是在 `adata.obs` 中写入 QC 字段，并生成对象审计和参数记录。这个模式不能直接写成“PBMC3K QC 已跑通”，因为 example registry 中记录的 smoke attempt 在该历史记录使用的 Python 环境下被 `ModuleNotFoundError: No module named 'scanpy'` 阻断。
+
+```yaml
+code_pattern:
+  title: "PBMC3K Scanpy QC 模式"
+  source_path: "patterns/scst_book_light_examples.md; examples/scst_book_light_example_registry.md"
+  language: "Python"
+  framework: "Scanpy/AnnData"
+  analysis_row: "Post-count QC/annotation/UMAP"
+  data_source: "scanpy.datasets.pbmc3k()"
+  input_object: "AnnData"
+  required_metadata:
+    - "raw count matrix or counts layer"
+    - "cell-level metadata in adata.obs"
+    - "feature metadata in adata.var"
+  core_functions:
+    - "sc.pp.calculate_qc_metrics"
+    - "sc.pp.filter_cells"
+    - "sc.pp.filter_genes"
+    - "sc.pp.normalize_total"
+    - "sc.pp.log1p"
+  expected_output:
+    - "QC summary table"
+    - "parameter manifest"
+    - "object audit table"
+    - "validation manifest"
+  validation_status: "smoke-planned"
+  known_limits:
+    - "local smoke attempt is blocked because scanpy is missing in the current Python environment"
+    - "QC thresholds are technical screening settings, not biological conclusions"
+```
+
+`code_pattern` 写清可复用操作与验证范围，完整代码可以通过路径查看。若后续安装 `scanpy` 并成功生成四个预期产物，条目可以晋级到 `smoke-tested`。只复制课程或模式表中的代码，没有命令、退出状态和输出文件时，状态仍保持 `smoke-planned`。
+
+R/Bioconductor 侧的 `zeisel-qc-bioc` 使用 `scRNAseq::ZeiselBrainData()` 和 `SingleCellExperiment` 对象。它适合讲解每个细胞的 QC 字段如何进入 `colData`，但在本章中仍作为模板案例处理。
+
+```r
+#| eval: false
+#| source_path: patterns/scst_book_light_examples.md; examples/scst_book_light_example_registry.md
+#| language: R
+#| framework: Bioconductor/SingleCellExperiment
+#| data_source: scRNAseq::ZeiselBrainData()
+#| input_object: SingleCellExperiment
+#| expected_output: per-cell QC fields appended to colData plus an object-audit summary
+#| validation_status: smoke-planned
+library(scRNAseq)
+library(scater)
+library(SingleCellExperiment)
+
+sce <- ZeiselBrainData()
+qc <- perCellQCMetrics(sce)
+colData(sce) <- cbind(colData(sce), qc)
+
+object_audit <- list(
+  assays = assayNames(sce),
+  cell_metadata = colnames(colData(sce)),
+  feature_metadata = colnames(rowData(sce)),
+  reduced_dims = reducedDimNames(sce)
+)
+object_audit
+```
+
+这段代码的解释边界很窄。它只说明 `SingleCellExperiment` 可以承载 per-cell QC metadata，并把对象结构变成可审查清单。它不说明过滤阈值合理，也不说明聚类、注释或差异分析已经完成。阈值选择、过滤后对象和下游结果应在原稿第4章（现第5–7章）或具体 runner 中记录。
+
+空间侧的模式更需要写明观察单位。`bioinform_code_logic_patterns.md` 中的 `spatial-deconvolution`、`spatial-niche-domain` 和 `spatial-communication` 都属于 downstream statistics。它们依赖空间对象、坐标、cell type label、reference 或 ligand-receptor database。若模板只写“进行空间互作分析”，读者无法判断统计单位是 spot、bin、segmented cell、cluster 还是 neighborhood。
+
+```yaml
+# data_source: 原稿指定来源；未单独运行的片段保留原状态
+code_pattern:
+  title: "空间去卷积输入契约"
+  source_path: "patterns/bioinform_code_logic_patterns.md; patterns/scst_book_light_examples.md"
+  language: "R/Python"
+  framework: "RCTD/cell2location"
+  analysis_row: "Downstream statistics"
+  input_object:
+    spatial_query: "SpatialExperiment, Seurat, AnnData or platform-specific spatial object"
+    reference: "single-cell object with cell type labels"
+  required_metadata:
+    - "spatial coordinates or spot/bin identifiers"
+    - "raw or normalized expression layer explicitly named"
+    - "reference cell type labels"
+    - "sample, slide or library identifiers"
+  core_steps:
+    - "prepare reference and spatial query"
+    - "estimate spot/bin cell type composition"
+    - "write proportions or mapped labels back to the spatial object"
+  expected_output:
+    - "cell type proportion matrix"
+    - "mapped spatial object"
+    - "deconvolution parameter record"
+  validation_status: "source-backed"
+  known_limits:
+    - "source-backed contract only; no local RCTD or cell2location run is recorded here"
+    - "cell type proportions support reference-based interpretation, not direct proof of physical cell contact"
+```
+
+## 原稿专题 12.3：`example_case`：案例说明与运行入口
+
+`example_case` 比 `code_pattern` 更具体。它必须说明数据源、分析目标、入口命令、环境、预期输出、smoke-test 结果和来源关系。一个案例可以暂时没有成功运行，但不能缺少阻断记录。否则读者无法判断它是候选案例、计划中的 smoke test，还是已经可复现的最小示例。
+
+`scst-book-visium-object-audit` 是空间对象审计的轻量案例。它使用 `STexampleData::Visium_humanDLPFC()` 或 `scanpy.datasets.visium_sge()`，检查空间对象是否包含表达矩阵、metadata、坐标和图像相关字段；测试范围不含空间 domain 或通讯分析。
+
+```r
+#| eval: false
+#| source_path: patterns/scst_book_light_examples.md; examples/scst_book_light_example_registry.md
+#| language: R
+#| framework: Bioconductor/SpatialExperiment
+#| data_source: STexampleData::Visium_humanDLPFC()
+#| input_object: SpatialExperiment
+#| expected_output: coordinate and object summary for a Visium teaching object
+#| validation_status: smoke-planned
+library(STexampleData)
+library(SpatialExperiment)
+
+spe <- Visium_humanDLPFC()
+visium_audit <- list(
+  object_class = class(spe),
+  assays = assayNames(spe),
+  observation_metadata = colnames(colData(spe)),
+  feature_metadata = colnames(rowData(spe)),
+  spatial_coordinates = spatialCoordsNames(spe),
+  image_metadata = colnames(imgData(spe))
+)
+visium_audit
+```
+
+这个案例应在正文中直接说明它的学习目标：读者通过 `spatialCoordsNames(spe)` 和 `imgData(spe)` 检查坐标与图像 metadata 是否存在。若没有本地 runner 记录，不能写“本地验证显示 DLPFC 空间结构如何”。它只支持对象入口审计。
+
+PBMC QC 可用于说明验证元数据，因为仓库已经记录过一次失败的 smoke attempt。该记录保留失败原因，说明如何填写模板；只写“待运行”无法判断下一步需要处理什么。
+
+```powershell
+#| eval: false
+#| source_path: examples/scst_book_light_example_registry.md
+#| language: PowerShell
+#| framework: Scanpy/AnnData runner
+#| data_source: scanpy.datasets.pbmc3k()
+#| input_object: AnnData loaded by scripts/book/run_scst_book_pbmc_qc.py
+#| expected_output: qc_summary.tsv, parameter_manifest.json, object_audit.tsv, validation_manifest.json, smoke_test.log
+#| validation_status: smoke-planned
+python scripts\book\run_scst_book_pbmc_qc.py `
+  --case-id scst-book-pbmc-qc `
+  --data-source scanpy.datasets.pbmc3k `
+  --output-dir outputs\book\ch04\scst-book-pbmc-qc `
+  --min-genes 200 `
+  --min-cells 3 `
+  --target-sum 10000 `
+  --n-top-genes 2000
+```
+
+这次尝试产生了 `parameter_manifest.json`、`validation_manifest.json` 和 `smoke_test.log`，但没有生成 `qc_summary.tsv` 和 `object_audit.tsv`。阻断原因是该历史记录使用的 Python 环境缺少 `scanpy`。案例状态保持 `smoke-planned`，下一步是补齐运行环境；此失败与生物学解释无关。
+
+`example_case` 还可以承载 source-backed 合同模板。以 `scst-book-deconv-contract` 为例，当前没有本地运行，但它可以把 reference-query 契约写成可审查表。
+
+| 字段 | `scst-book-deconv-contract` 的正文记录 |
+|:---|:---|
+| `case_id` | `scst-book-deconv-contract` |
+| `source_path` | `patterns/scst_book_light_examples.md; patterns/bioinform_code_logic_patterns.md` |
+| `data_source` | source-backed RCTD/cell2location patterns |
+| `analysis_goal` | define reference-query contract before deconvolution |
+| `input_object` | spatial query plus single-cell reference |
+| `required_metadata` | coordinates, expression layer, sample id, reference cell type labels |
+| `expected_output` | method contract table, not cell type proportions from a local run |
+| `validation_status` | `source-backed` |
+| `promotion_blockers` | public data choice, environment, command, expected files and smoke-test output are not yet recorded |
+
+## 原稿专题 12.4：`external_evidence`：外部证据记录不能替代本地验证
+
+外部证据模板记录数据库、文献、gene、pathway 或临床证据，说明解释所用的证据通道；它不记录本地代码是否运行成功。`life-science-research` 的路由原则可用于证据分层：先限定 evidence lane，再说明查询对象、来源数据库、结果摘要和局限。外部证据用于限定 claim boundary，不能替代 runner、smoke test 或 source path。
+
+LR/communication 是最容易被过度解释的场景。OSTA 的 cell-cell communication 章节和本仓库的 `communication-record` 模式都提示，ligand-receptor database、sender/receiver labels、空间邻近关系和统计聚合方式必须分开记录。一个 LR score 可以提示候选通讯关系，但不能直接证明细胞间发生了真实信号传递。
+
+```yaml
+# data_source: 原稿指定来源；未单独运行的片段保留原状态
+external_evidence:
+  title: "LR communication evidence record"
+  source_path:
+    - "patterns/scst_book_light_examples.md"
+    - "patterns/bioinform_code_logic_patterns.md"
+    - "materials/markdown/bioconductor_books/workflow_case_catalog.md"
+  evidence_lane: "ligand-receptor database"
+  source_database: "CellChatDB through COMMOT/LIANA-style workflow references"
+  query_date: "not recorded in current SCST material"
+  query:
+    species: "human"
+    database: "CellChat"
+    signaling_type: "not fixed in template"
+  input_object: "annotated single-cell or spatial object with sender and receiver labels"
+  expected_output:
+    - "LR pair table"
+    - "pathway activity table"
+    - "communication network plot or evidence table"
+  result_summary: "template-level record only; no local database query result is asserted"
+  limitations:
+    - "database membership does not prove expression, spatial contact or signaling activity"
+    - "scores depend on cell grouping, expression layer, panel coverage and filtering rules"
+    - "local validation requires query date, package version, object hash and output table"
+  validation_status: "source-backed"
+```
+
+这个模板也适用于 pathway、gene set、clinical 或 dataset evidence。若原稿第10章（现第10/11/15/21章）要讨论 communication score，应把数据库版本、query date、sender/receiver 单位、过滤规则和多重检验策略写入 evidence record。若这些字段缺失，正文应使用“提示”“支持候选关系”或“用于生成假设”等表述，不能写成“证实通讯机制”。
+
+## 原稿专题 12.5：`validation_record`：让失败也成为可复用信息
+
+验证记录的核心是命令、输入、输出、退出状态和解释边界。`validation_status` 不是自由文本标签，而是由证据决定。来源页面可以支持 `source-backed`，计划中的公开数据示例可以支持 `smoke-planned`，成功命令和产物可以支持 `smoke-tested`，脚本化 runner、测试、manifest 和验证输出共同支持 `runner-backed`。
+
+| 状态 | 可以写什么 | 不能写什么 |
+|:---|:---|:---|
+| `source-backed` | 代码或结构来自课程、OSCA/OSTA 或管理层索引。 | 不能写本仓库已经运行。 |
+| `generated` / `needs_review` | 代码逻辑已被整理为候选模式。 | 不能写可复用模式已审查完毕。 |
+| `smoke-planned` | 有公开或来源支持的数据入口、预期输入输出和计划命令。 | 不能写 smoke test 通过。 |
+| `smoke-tested` | 本地命令、退出状态、关键输出和日志均已记录。 | 不能扩大为完整生物学验证。 |
+| `runner-backed` | runner、tests、manifest 和验证输出构成可重复执行表面。 | 不能把 source-paper 结论当成本地发现。 |
+
+PBMC QC smoke attempt 保留了失败前产生的 `parameter_manifest.json` 和 `validation_manifest.json`，其中记录参数与验证状态。`qc_summary.tsv` 与 `object_audit.tsv` 缺失，对象未成功加载到可审计阶段。模板分别记录已有产物和缺失产物，不能把整个案例简单标为“未做”。
+
+`source_path`: `book/chapters/12-code-patterns-templates/正文.md#12.5`  
+`data_source`: `原稿指定来源；未单独运行的片段保留原状态`  
+`input_object`: `以下原稿代码指定的对象；运行前核对前置步骤`  
+`expected_output`: `原稿所述对象/表格；需实测确认`  
+`validation_status`: `source-backed`  
+
+```json
+{
+  "case_id": "scst-book-pbmc-qc",
+  "source_path": "examples/scst_book_light_example_registry.md",
+  "command": "python scripts\\book\\run_scst_book_pbmc_qc.py --case-id scst-book-pbmc-qc --data-source scanpy.datasets.pbmc3k --output-dir outputs\\book\\ch04\\scst-book-pbmc-qc --min-genes 200 --min-cells 3 --target-sum 10000 --n-top-genes 2000",
+  "expected_outputs": [
+    "qc_summary.tsv",
+    "parameter_manifest.json",
+    "object_audit.tsv",
+    "validation_manifest.json",
+    "smoke_test.log"
+  ],
+  "observed_outputs": [
+    "parameter_manifest.json",
+    "validation_manifest.json",
+    "smoke_test.log"
+  ],
+  "missing_outputs": [
+    "qc_summary.tsv",
+    "object_audit.tsv"
+  ],
+  "blocker": "ModuleNotFoundError: No module named 'scanpy'",
+  "validation_status": "smoke-planned"
+}
+```
+
+这种失败记录可直接转化为下一轮工作项：补齐 Python 环境，重新运行命令，检查四个关键产物，只有在退出状态为 0 且产物完整时才升级状态。若运行后只得到部分文件，状态仍不能升级。失败记录还应保存在 `outputs/` 或 example registry 中，而不是写成正文中的结果图或生物学结论。
+
+## 原稿专题 12.6：`promotion_record`：从素材到 patterns、examples 和 flashcards
+
+代码晋级需要分层。`source snippet` 保留来源代码和路径；`pattern seed` 把同类代码归并；`reviewed pattern` 写清输入、依赖、对象和输出；`runnable example` 增加公开数据、命令、环境、预期输出和 smoke-test 结果；`runner-backed workflow` 再增加 runner、tests、manifests 和验证输出。原稿第12章（现第25章与维护附录）的模板让这些层级能互相转换。
+
+`bioinform_code_logic_patterns.md` 提供了一个模块级来源。它把代码逻辑分成 `fastq-to-count`、`post-count-qc`、`annotation-integration`、`trajectory-velocity`、`grn-regulon`、`gene-set-scoring`、`downstream-statistics`、`spatial-io-qc`、`spatial-deconvolution`、`spatial-niche-domain`、`spatial-communication` 和 `visualization`。这些条目都记录了 analysis row、frameworks、canonical source、required inputs、core steps、outputs 和 `validation_status`。它们适合成为 pattern seed，但在没有公开数据和 smoke test 前不能成为 runnable example。
+
+下面的晋级记录把 `spatial-communication` 写成原稿第10章（现第10/11/15/21章）可继续扩写的模板。
+
+```yaml
+# data_source: 原稿指定来源；未单独运行的片段保留原状态
+# input_object: 以下原稿代码指定的对象；运行前核对前置步骤
+# expected_output: 原稿所述对象/表格；需实测确认
+promotion_record:
+  pattern_id: "spatial-communication"
+  source_layer: "patterns"
+  source_path: "patterns/bioinform_code_logic_patterns.md"
+  course_anchor: "课程六｜细胞互作网络：配体-受体驱动的通讯建模（Communication）"
+  workflow_route:
+    row: "Downstream statistics"
+    platform_slice: "Xenium/CosMx/CODEX or annotated scRNA/spatial object"
+    endpoint: "LR pair table, pathway activity table, communication network plot"
+  entry_schema:
+    entry_type: "code-pattern"
+    required_metadata:
+      - "sender and receiver labels"
+      - "expression layer"
+      - "ligand-receptor database name and version"
+      - "query date"
+      - "grouping or spatial-neighborhood definition"
+  code_promotion:
+    current_level: "pattern seed"
+    next_level: "reviewed pattern"
+    blockers:
+      - "database version and query date are not fixed"
+      - "public example object and minimal command are not recorded"
+      - "no smoke-test output exists"
+  validation:
+    validation_status: "generated"
+    evidence_path: "patterns/bioinform_code_logic_patterns.md"
+```
+
+同一条素材也可以拆成 flashcard。flashcard 不保存长代码，只保存检索问题、简洁答案、标签和来源。已有 `scst_book_seed_cards.tsv` 中的 `scst-book-006` 记录了 LR/communication 的解释边界：LR/communication 结果不能直接证明机制，需要记录数据库、query date、统计单位和验证限制。这个 flashcard 可以反向提醒正文写作，避免原稿第10章（现第10/11/15/21章）把通信分数写成机制证实。
+
+| 可晋级对象 | 当前位置 | 推荐下一步 | 状态边界 |
+|:---|:---|:---|:---|
+| `pbmc-qc-scanpy` | `patterns/scst_book_light_examples.md` | 补齐 `scanpy` 环境并重跑 PBMC QC runner | 仍为 `smoke-planned` |
+| `zeisel-qc-bioc` | `patterns/scst_book_light_examples.md` | 建立 R smoke test，记录 `colData` 新增字段 | 仍为 `smoke-planned` |
+| `visium-object-audit` | `examples/scst_book_light_example_registry.md` | 运行 `STexampleData::Visium_humanDLPFC()` 对象审计 | 仍为 `smoke-planned` |
+| `spatial-deconvolution` | `patterns/bioinform_code_logic_patterns.md` | 固定 reference-query contract，再选择小型公开空间数据 | 当前是 `generated` 或 `source-backed` 合同 |
+| `spatial-communication` | `patterns/bioinform_code_logic_patterns.md` | 记录 LR database、query date、sender/receiver 单位和过滤规则 | 当前是 pattern seed，不是机制验证 |
+| SP00 Wolai niche/visualization/LR 课次 | `examples/wolai_sp00_case_catalog.md` | 补充公开数据、环境、runner 和 smoke test | 候选课程案例，不是 runnable example |
+
+## 原稿专题 12.7：后续章节复用格式
+
+后续章节扩写时，应先决定材料进入哪个模板，再写正文。原稿第4章（现第5–7章）的 QC 代码优先进入 `code_pattern` 和 `example_case`；原稿第5章（现第8/9章）的 annotation/integration 需要记录 reference label、marker fallback 和 annotation confidence；原稿第6章（现第12–14章）的 gene program、GRN 和 trajectory 需要记录 scoring、network 或 pseudotime 的解释边界；原稿第7–9章（当前主题见章节迁移表）的空间案例需要记录平台、观测单位、坐标、图像、segmentation 和 reference support；原稿第10章（现第10/11/15/21章）的下游统计必须记录统计单位、设计公式、数据库版本和多重检验策略；原稿第11章（现第23/24章）的案例库负责汇总晋级状态。
+
+下面的模板可以直接复制到后续章节，并根据具体案例压缩或扩展。
+
+```yaml
+code_block:
+  source_path:
+  language:
+  framework:
+  analysis_row:
+  platform_slice:
+  data_source:
+  input_object:
+  required_metadata:
+  expected_output:
+  validation_status:
+  eval: false
+```
+
+```yaml
+# source_path: book/chapters/12-code-patterns-templates/正文.md#12.7
+# expected_output: 原稿所述对象/表格；需实测确认
+example_case:
+  case_id:
+  source_relation:
+  data_source:
+  analysis_goal:
+  entry_command:
+  environment:
+  input_object:
+  expected_outputs:
+  observed_outputs:
+  smoke_test:
+    command:
+    exit_status:
+    log_path:
+  validation_status:
+  promotion_blockers:
+```
+
+```yaml
+# source_path: book/chapters/12-code-patterns-templates/正文.md#12.7
+# data_source: 原稿指定来源；未单独运行的片段保留原状态
+# input_object: 以下原稿代码指定的对象；运行前核对前置步骤
+# expected_output: 原稿所述对象/表格；需实测确认
+# validation_status: source-backed
+external_evidence:
+  evidence_lane: "dataset | literature | gene | pathway | clinical | ligand-receptor database"
+  source_database:
+  query_date:
+  query:
+  result_summary:
+  limitations:
+  claim_boundary:
+```
+
+```yaml
+# data_source: 原稿指定来源；未单独运行的片段保留原状态
+# input_object: 以下原稿代码指定的对象；运行前核对前置步骤
+# expected_output: 原稿所述对象/表格；需实测确认
+skill_alignment:
+  source_map:
+    source_layer:
+    source_path:
+    conversion_status:
+  workflow_route:
+    row:
+    platform_slice:
+    endpoint:
+  entry_schema:
+    entry_type:
+    required_metadata:
+  code_promotion:
+    current_level:
+    next_level:
+    blockers:
+  validation:
+    validation_status:
+    evidence_path:
+```
+
+这些模板应保持简短，但字段不能被随意删除。若某个字段暂时未知，应写明 `not recorded`、`not applicable` 或具体 blocker。空字段会让后续 agent 无法判断材料是否可以晋级，也容易让读者误以为代码已经被验证。
+
+## 原稿专题 12.8：结果解释边界
+
+模板只能约束来源、输入、输出和验证状态，不能替代统计设计和生物学验证。QC 指标只支持技术筛查；annotation label 需要 reference 或 marker 支撑；gene-set score、regulon activity、trajectory order、cell2location/RCTD proportion、niche/domain label 和 LR score 都属于下游解释对象，不能直接写成因果机制。若没有样本层级、比较设计或独立验证，正文应使用“提示”“支持候选解释”“用于生成假设”等有限表述。
+
+外部技能和插件同样不能改变证据等级。`life-science-research` 可以帮助区分 evidence lane；`ngs-analysis` 可以帮助识别输入类型和三行模型边界；`academic-research-suite` 和 `academic-chinese-style` 可以改进章节结构和语言。它们都不产生本仓库的本地运行证据。若某个技能实质性影响正文、图示、代码模板或引用记录，应在 frontmatter 或相关 source notes 中记录 skill provenance。
+
+本节提供可复用的记录格式，不产生新的分析结果。整理来源代码时，写清四项信息：来源路径，所属分析层级，输入输出与 metadata 的检查方法，以及支持当前验证状态的证据。四项信息明确后，代码块才适合进入公开教材正文。
+
+## 原稿专题 11.2：case entry schema
+
+`entry-schema.md` 要求 example case 写清 public 或 source-bundled 数据来源、分析目标、运行入口、环境要求、预期输出、smoke-test 命令和结果。原稿第11章（现第23/24章）把这些要求压缩成一个 case entry schema，供后续章节复用。该 schema 不要求每个字段都有成功值；当字段缺失时，应在 `promotion_blockers` 中记录缺失原因。
+
+| 字段 | 记录内容 | 审查问题 |
+|:---|:---|:---|
+| `case_id` | 稳定、可检索的案例编号。 | 是否能在 registry、runner、输出目录和正文中一致引用。 |
+| `source_layer` | 课程页、workflow catalog、pattern seed、example registry 或 runner 输出。 | 来源是否可追溯，是否混入未公开数据。 |
+| `route` | 三行模型中的分析层。 | 是否把 FASTQ-to-count、post-count 和 downstream statistics 混写。 |
+| `platform_slice` | `Scanpy/AnnData`、`Seurat`、`SingleCellExperiment/SpatialExperiment`、`Visium/Visium HD`、`Xenium/CosMx/CODEX` 等。 | 对象、平台和坐标系统是否足够窄。 |
+| `data_source` | public helper、source-bundled dataset、workflow source 或本地输出。 | 数据能否被读者获得或重建。 |
+| `entry_command` | runner、script、notebook 或明确的待运行入口。 | 是否能从同一入口生成预期输出。 |
+| `input_object` | 代码读取的对象类型和必要 metadata。 | raw counts、sample、batch、condition、coordinate 是否清楚。 |
+| `expected_outputs` | 表、对象、manifest、日志或 plot 的具体文件。 | 输出能否被验证，而不是只看屏幕图。 |
+| `validation_status` | `source-backed`、`smoke-planned`、`runnable-example` 或 `runner-backed` 等。 | 状态是否由证据支持。 |
+| `promotion_blockers` | 缺包、缺数据、缺 metadata、非公开路径、失败退出码等。 | blocker 是否具体到下一步可处理。 |
+| `claim_boundary` | 当前案例允许写出的结论。 | 是否避免把相关、评分、共定位或 deconvolution 写成因果或验证。 |
+
+```yaml
+#| eval: false
+#| source_path: scst/references/entry-schema.md; scst/references/code-promotion.md
+#| language: YAML
+#| framework: SCST/case-entry-schema
+#| data_source: SCST managed entry schema and promotion rules
+#| input_object: candidate case metadata
+#| expected_output: complete case entry record before promotion
+#| validation_status: source-backed
+case_id:
+source_layer:
+source_relation:
+route:
+platform_slice:
+data_source:
+entry_command:
+environment:
+input_object:
+required_metadata:
+expected_outputs:
+observed_outputs:
+validation_status:
+promotion_blockers:
+claim_boundary:
+next_promotion_step:
+```
+
+一个案例可以写清来源、输入与限制，仍然缺少运行条件。`source-backed` 案例说明这些信息；可运行案例还要有环境、命令、输出和日志。Schema 分别记录可读性与可运行性，避免把教学材料当作验证证据。
+
+## 原稿专题 11.3：晋级路径
+
+`code-promotion.md` 将晋级分为 source snippet、pattern seed、reviewed pattern、runnable example 和 runner-backed workflow。原稿第11章（现第23/24章）沿用这一层级，并在 book 层使用 `source-backed` 与 `smoke-planned` 标注尚未跑通的案例。状态升级必须由 artifact 支持，不能靠正文描述完成。
+
+Source-backed 案例的最低要求是来源可追溯。OSCA 的 Quality Control 章节、OSTA 的 Visium DLPFC workflow、SP00 的 niche analysis 候选页都能成为 source-backed 案例。但 source-backed 只说明“可以从这里学习或抽取”，不说明代码已经在当前仓库运行。
+
+Pattern seed 是把来源片段按任务归类。例如 `pbmc-qc-scanpy`、`program-score-dual`、`visium-object-audit`、`deconvolution-contract` 和 `communication-record` 都是轻量代码模式候选。它们已经有输入对象和目标输出的轮廓，但还需要更完整的 dependency、metadata 和失败模式记录。
+
+Reviewed pattern 要把输入假设写清。一个 `deconvolution-contract` pattern 至少要说明 spatial query、single-cell reference、cell type label 字段、gene ID 对齐和输出 proportion table。一个 `communication-record` pattern 至少要说明 LR database、sender/receiver 定义、空间邻接或距离约束、统计单位和 score table。
+
+Runnable example 和 runner-backed workflow 都需要本地证据。前者要求公开或 source-bundled 数据、命令、环境、预期输出和 smoke-test 结果；后者还要求脚本化 runner、tests、manifests 和 validation outputs。若缺少其中任一关键输出，应停在 `smoke-planned` 或 `source-backed`。
+
+```text
+#| eval: false
+#| source_path: scst/references/code-promotion.md; scst/references/validation.md
+#| language: Text
+#| framework: SCST/promotion-gate
+#| data_source: SCST code promotion and validation rules
+#| input_object: case entry with source, command and artifact evidence
+#| expected_output: allowed promotion level and missing blocker list
+#| validation_status: source-backed
+promotion_gate:
+  source-backed:
+    requires: source path or manifest
+    allowed_claim: provenance-backed reference or candidate
+  pattern-seed:
+    requires: grouped task-specific pattern
+    allowed_claim: candidate reusable pattern
+  reviewed-pattern:
+    requires: documented input assumptions, dependencies, object classes and outputs
+    allowed_claim: reusable pattern with known constraints
+  runnable-example:
+    requires: public data, command, environment, expected outputs and smoke-test result
+    allowed_claim: locally runnable example
+  runner-backed:
+    requires: scripted runner, tests, manifests and validation outputs
+    allowed_claim: reproducible workflow surface
+```
+
+晋级失败记录也保留在案例库。软件包缺失、网络下载失败、metadata 不足或输出文件缺失时，将原因写入 `promotion_blockers`，供后续 session 处理具体 blocker，并判断案例是否可用。
+
+## 原稿专题 11.8：material inventory gate 与 promotion record
+
+Material inventory gate 用于新增材料后的维护，而不是每次正文编辑都必须运行。原稿记录的该轮工作只在 book 层扩写原稿第11章（现第23/24章），并未新增 raw PDFs、videos、converted Markdown、original code、examples 或 patterns，因此不需要运行 `catalog_new_materials.py --write-report`。若后续把新的 PDF、视频、课程页、源代码、runner 或示例输出加入仓库，应先运行 material inventory gate，并审查 `outputs/maintenance/material_inventory/new_materials_report.md`。
+
+```powershell
+#| eval: false
+#| source_path: scst/references/validation.md
+#| language: PowerShell
+#| framework: SCST/material-inventory-gate
+#| data_source: SCST validation rules
+#| input_object: newly added PDFs, videos, converted Markdown, original code, examples, patterns or book chapters
+#| expected_output: outputs/maintenance/material_inventory/new_materials_report.md for review
+#| validation_status: source-backed
+python scripts\maintenance\catalog_new_materials.py --write-report
+```
+
+Promotion record 记录案例晋级所需的检查信息，与 case entry 一起维护，包括从 source-backed 到 runnable example 的中间状态。正文中可以放模板；正式晋级时，将具体 record 写入 `examples/`、`patterns/` 或相应 runner 输出目录。
+
+```yaml
+#| eval: false
+#| source_path: scst/references/entry-schema.md; scst/references/code-promotion.md; scst/references/validation.md
+#| language: YAML
+#| framework: SCST/case-promotion-record
+#| data_source: SCST entry schema, code promotion and validation rules
+#| input_object: case entry proposed for promotion
+#| expected_output: promotion decision record with evidence and blockers
+#| validation_status: source-backed
+case_promotion_record:
+  case_id:
+  source_layer:
+  source_relation:
+  route:
+  platform_slice:
+  data_source:
+  entry_command:
+  environment:
+  input_object:
+  expected_outputs:
+  observed_outputs:
+  validation_status_before:
+  validation_status_after:
+  promotion_decision:
+  promotion_blockers:
+  claim_boundary:
+  reviewer_notes:
+```
+
+原稿第11章（现第23/24章）提供案例审查格式。读者查看 case entry 后，应能判断来源是否可追溯、输入对象是否明确、输出证据是否存在、当前结论可以解释到什么程度。这四项明确后，再将课程素材整理到 `patterns/`、`examples/` 或后续 runner；未验证材料仍保留候选状态。

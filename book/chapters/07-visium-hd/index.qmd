@@ -1,0 +1,84 @@
+---
+title: "SP00 平台与空间数据结构"
+date: "2026-06-22"
+chapters_role: "chapter"
+source_files:
+  - "../../scst/references/workflow-routing.md"
+  - "../../scst/references/entry-schema.md"
+  - "../../knowledge/sources/Wolai_SP00_Spatial.md"
+  - "../../knowledge/methods/wolai_sp00_method_map.md"
+  - "../../knowledge/sources/OSTA.md"
+status: "draft"
+claims: []
+relations:
+  - type: "applies_to"
+    target: "../../scst/references/workflow-routing.md"
+---
+
+# SP00 平台与空间数据结构
+
+SP00 首先要求读者理解平台、分辨率和数据结构。Visium、Visium HD、Stereo-seq、Xenium、CosMx、CODEX 和 IMC 不能合并成一个泛化输入表。
+
+## 本章分节大纲
+
+- 平台选择：Visium、Visium HD、Stereo-seq、Xenium、CosMx、CODEX。
+- spot / bin / segmented cell / molecule table。
+- image scale factors 与坐标系统。
+- GEO 空间数据可用性判断。
+- `Visium/Visium HD` 与 `Xenium/CosMx/CODEX` platform slice 的分界。
+
+## 课程来源
+
+SP00 课程包含平台技术初探、课程一“理解不同的空转平台及数据格式”、Stereo-seq 上游分析和 GEO 数据可用性判断。方法图谱中 `platform-selection` 和 `data-structure` 是最高频任务。
+
+## 参考来源
+
+OSTA sequencing-based chapters 提供 `SpatialExperiment`、Visium、Visium HD、image metadata、coordinates 和 bin/spot workflows 的参考。`workflow-routing.md` 将 spot/bin workflows 路由到 `Visium/Visium HD` slice，将 segmented cell、molecule table、morphology/protein feature 路由到 `Xenium/CosMx/CODEX` slice。
+
+## 学习目标
+
+- 判断空间对象属于 spot、bin、segmented cell 还是 molecule/cell table。
+- 记录坐标单位、image scale factors、tissue mask 和 assay resolution。
+- 把平台选择问题和下游生物解释分开。
+- 为每个平台入口记录 source layer、object class、coordinate system、image metadata 和 validation status。
+
+## 实例数据与代码
+
+```r
+#| eval: false
+# validation_status: smoke-planned
+# data_source: STexampleData::Visium_humanDLPFC()
+# expected_output: SpatialExperiment object with spatial coordinates
+library(STexampleData)
+library(SpatialExperiment)
+
+spe <- Visium_humanDLPFC()
+dim(spe)
+head(spatialCoords(spe))
+```
+
+```python
+#| eval: false
+# validation_status: smoke-planned
+# data_source: scanpy.datasets.visium_sge()
+# expected_output: AnnData with obsm["spatial"]
+import scanpy as sc
+
+adata = sc.datasets.visium_sge(sample_id="V1_Mouse_Brain_Sagittal_Posterior")
+adata.obsm["spatial"][:5]
+```
+
+## 结果解释边界
+
+空间坐标可读不代表平台 QC 合格。读者需要检查 spot/bin 是否在组织内、图像与坐标是否匹配、每个空间单位是否有足够 counts 和 features。
+
+## 可晋级素材
+
+- `patterns/`：SpatialExperiment coordinate audit、Visium/Visium HD input manifest。
+- `examples/`：DLPFC 或 mouse brain Visium 轻量示例。
+- `flashcards/`：spot、bin、segmented cell、scale factor、in_tissue。
+
+| Platform slice | Minimum entry fields |
+|:---|:---|
+| `Visium/Visium HD` | spot/bin id, coordinates, `in_tissue`, image scale factors, count layer |
+| `Xenium/CosMx/CODEX` | cell id, segmentation source, coordinates, molecule/protein/morphology fields, image metadata |

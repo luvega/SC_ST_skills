@@ -1,0 +1,89 @@
+---
+title: "下游统计、LR/communication 与生物解释"
+date: "2026-06-22"
+chapters_role: "chapter"
+source_files:
+  - "../../scst/references/workflow-routing.md"
+  - "../../scst/references/code-promotion.md"
+  - "../../scst/references/validation.md"
+  - "../../knowledge/sources/Wolai_revised_SC00_course.md"
+  - "../../knowledge/sources/Wolai_SP00_Spatial.md"
+  - "../../knowledge/sources/OSTA.md"
+status: "draft"
+claims: []
+relations:
+  - type: "applies_to"
+    target: "../../scst/references/workflow-routing.md"
+---
+
+# 下游统计、LR/communication 与生物解释
+
+下游统计必须从 QC-passed objects 和明确的比较设计开始。SC00 的 communication 与 SP00 的 LR/communication 在统计输入上相似，但空间版本还需要坐标、邻接或距离约束。
+
+## 本章分节大纲
+
+- marker 与 pseudobulk。
+- differential abundance。
+- spatial domain comparison。
+- ligand-receptor database 记录。
+- communication score 的证据等级。
+- downstream statistics 进入案例库前的 validation gate。
+
+## 课程来源
+
+SC00 课程六覆盖细胞互作网络。SP00 课程六覆盖从空间转录组数据推断 LR。SP00 niche/domain、多切片整合和可视化章节也会产生下游统计问题。
+
+## 参考来源
+
+OSTA cell-cell communication 章节提供 CellChatDB/COMMOT 参考流程，OSCA 提供 marker detection、pseudobulk 和 multisample comparisons 的单细胞统计背景。`validation.md` 要求本章只在 runner、命令、输出和日志存在时把下游统计条目标为 `smoke-tested` 或 `runner-backed`。
+
+## 学习目标
+
+- 为 marker、pseudobulk DE、differential abundance、domain comparison 和 communication 记录统计单位。
+- 区分 ligand-receptor database hit、communication score 和实验验证。
+- 把 source-paper claims 和本地分析结果分开写。
+- 在晋级案例前记录 comparison design、patient/sample level、database version、expected outputs 和 validation status。
+
+## 实例数据与代码
+
+```r
+#| eval: false
+# validation_status: smoke-planned
+# data_source: scRNAseq::ZeiselBrainData()
+# expected_output: pseudobulk-ready grouping table
+library(scRNAseq)
+
+sce <- ZeiselBrainData()
+design_table <- data.frame(
+  cell = colnames(sce),
+  sample = sce$sample_name,
+  label = sce$level1class
+)
+head(design_table)
+```
+
+```text
+communication_record:
+  ligand_receptor_source: CellChatDB | OmniPath | user-defined
+  query_date: YYYY-MM-DD
+  unit: cell type pair | spatial neighborhood | spot/bin group
+  statistic: score | permutation p value | rank
+  claim_boundary: hypothesis-generating
+```
+
+## 结果解释边界
+
+关联不等于因果。空间共定位不等于直接互作证据。预后或治疗响应解释需要临床 metadata、患者层级分组和明确的分析设计。
+
+## 可晋级素材
+
+- `patterns/`：pseudobulk design table、communication evidence record、spatial comparison manifest。
+- `examples/`：Zeisel grouping table、CellChatDB query metadata template。
+- `flashcards/`：statistical unit、database source、LR score、claim boundary。
+
+| Evidence item | Allowed claim before runner evidence |
+|:---|:---|
+| marker or pseudobulk template | source-backed statistical design |
+| LR database hit | candidate interaction hypothesis |
+| communication score | model-derived ranking or score |
+| spatial co-localization | spatial association requiring validation |

@@ -1,0 +1,267 @@
+---
+title: "Pseudobulk 与样本层级差异表达"
+date: "2026-10-03"
+chapters_role: "core-chapter"
+chapter_id: "10"
+status: "draft"
+tasks:
+  - "pseudobulk"
+  - "differential"
+  - "differential-expression"
+method_ids:
+  - "pseudobulk"
+  - "differential"
+  - "differential-expression"
+core_case_ids:
+  - "scst-core-pseudobulk-r"
+  - "scst-core-pseudobulk-python"
+source_files:
+  - "../../../book/chapters/10-downstream-statistics/正文.md"
+  - "../../../materials/markdown/workbuddy_sc00_2026/documents/sc-best-practices_ebook/05_Dealing_with_conditions/01_Differential_gene_expression_analysis.md"
+  - "../../../materials/raw/workbuddy_sc00_2026/sc-best-practices_ebook/05_Dealing_with_conditions/01_Differential_gene_expression_analysis.md"
+claims:
+  - claim: "正文为方法草稿；代码状态按片段和案例分别记录。"
+    evidence_status: "source-backed"
+relations:
+  - type: "applies_to"
+    target: "../../../materials/markdown/code_library/methods/pseudobulk.md"
+    method_id: "pseudobulk"
+  - type: "applies_to"
+    target: "../../../materials/markdown/code_library/methods/differential.md"
+    method_id: "differential"
+  - type: "applies_to"
+    target: "../../../materials/markdown/code_library/methods/differential-expression.md"
+    method_id: "differential-expression"
+  - type: "derived_from"
+    target: "../10-downstream-statistics/正文.md"
+skill_provenance:
+  - skill_name: "academic-chinese-style"
+    source: "local"
+    source_path_or_url: "C:/Users/xsui/.codex/skills/academic-chinese-style/SKILL.md"
+    used_for: "prose"
+    date: "2026-10-03"
+    output_status: "draft"
+    evidence_boundary: "文风审查不验证代码或生物学结论。"
+  - skill_name: "no-ai-slop"
+    source: "local"
+    source_path_or_url: "C:/Users/xsui/.codex/skills/no-ai-slop/SKILL.md"
+    used_for: "prose"
+    date: "2026-10-03"
+    output_status: "draft"
+    evidence_boundary: "remove-ai-flavor/stop-slop 文件未找到；按书籍写作规则手动审查，不声称执行这些 skill。"
+  - skill_name: "personal-writing-style"
+    source: "local"
+    source_path_or_url: "C:/Users/xsui/.codex/skills/personal-writing-style/SKILL.md"
+    used_for: "prose"
+    date: "2026-10-03"
+    output_status: "draft"
+    evidence_boundary: "现有档案仅覆盖中文基金候选观察；未宣称拟合个人教学风格。"
+  - skill_name: "shuorenhua"
+    source: "local"
+    source_path_or_url: "C:/Users/xsui/.codex/skills/shuorenhua/SKILL.md"
+    used_for: "prose"
+    date: "2026-10-03"
+    output_status: "draft"
+    evidence_boundary: "技术文档场景的局部表达审校，保留事实、术语和解释边界。"
+  - skill_name: "sepia"
+    source: "local"
+    source_path_or_url: "C:/Users/xsui/.codex/skills/sepia/SKILL.md"
+    used_for: "prose"
+    date: "2026-10-03"
+    output_status: "draft"
+    evidence_boundary: "先记录缺陷再作 technical tutorial refactor；不验证代码或生物学结论。"
+execute:
+  eval: false
+---
+
+# Pseudobulk 与样本层级差异表达 {.unnumbered .scst-body-title}
+
+Pseudobulk 以供体或样本为重复，在每个 cell type 内加总原始 counts，再使用适合样本层级计数的模型检验条件差异。聚合方式、配对关系和 contrast 必须在结果表之前确定。
+
+## 本章分节大纲
+
+1. 聚合单位与 count 守恒。
+2. 配对 Kang 案例与模型设计。
+3. R 与 Python 统计入口。
+4. 输出检查与结论写法。
+
+## 课程来源
+
+SC00 与 SP00 课程提供任务情境和代码操作经验；WorkBuddy 2026 新课程提供补充问题、对象与方法材料。全文转录及译文只保留在本地来源层。本章结合下列英文方法材料编写中文叙述，包名、输入语义与验证边界分别核查。
+
+- `sc-best-practices_ebook/05_Dealing_with_conditions/01_Differential_gene_expression_analysis.md`（来源档案路径；不在本书镜像全文）。
+
+## 参考来源
+
+- [01_Differential_gene_expression_analysis](https://www.sc-best-practices.org/conditions/differential-gene-expression)。英文来源用于方法与输入约束，不代表本地运行。
+
+## 学习目标
+
+- 按样本和 cell type 求和 raw counts。
+- 审核配对设计、过滤和 contrast。
+- 比较两语言聚合一致性并复核 DE 输出。
+
+## 聚合单位与 count 守恒
+
+输入包括 raw counts、sample_id、donor_id/replicate、condition/label 和 cell_type。按 donor×condition 定义一个实验 sample，再在每个 cell type 内求和。平均 normalized expression 或把单个细胞当重复不等同于 counts pseudobulk。QC、标签和最少细胞规则应事先记录。
+
+聚合表一列/行对应一个 sample-cell_type 组合，metadata 与 count matrix 的顺序严格匹配。检查每组细胞数、总 counts、缺失组合、整数与非负值以及所有聚合计数是否与纳入细胞的总量一致。两语言共同输入时，聚合矩阵应在同一 gene/sample order 下精确一致。
+
+## 配对 Kang 案例与模型设计
+
+来源 Kang 对象含 8 个供体在 ctrl/stim 两条件的测量，共 16 个供体条件样本，不能描述为 16 个独立病人或疾病/健康比较 [@kang2018multiplexed]。核心验收可以只分析 CD14+ Monocytes，保留所有可用供体的配对关系。样本层级的模型可写为 ~ replicate + label，contrast 为 stim 相对于 ctrl。
+
+新版英文教学来源展示了 ~ label 并提到 PCA 中 replicate 不突出。教材采用配对结构的审核规则：实验配对关系不由 PCA 相关性决定，不能因为主成分未突出就删掉 donor。拟合前确认 pair coverage、design rank 和 residual degrees of freedom；缺配对时报告真实纳入方式，不通过补零制造生物重复。
+
+## R 与 Python 统计入口
+
+R 可使用 DESeq2、edgeR 或 limma-voom；Python 可使用 PyDESeq2，聚合可由 decoupler 或显式稀疏矩阵分组完成。R/Python 对照先固定 counts、metadata、gene filtering、reference level 和 design，再检查 log fold change 方向、结果列、有限数值和多重检验标记。不同包的离散度估计、默认过滤和收缩不同，不能要求所有 P 值完全一致。
+
+低表达过滤按 cell type 进行。保存纳入样本数、设计矩阵、library-size/normalization 摘要、效应量、统计量、P value、adjusted P value 与拟合失败原因。logFC shrinkage 和多重检验选择应显式记录，不在绘图时悄然改变统计结果。
+
+## 输出检查与结论写法
+
+火山图服务于已有结果表；先检查 contrast、样本异常、全部零基因、离群值和 NA padj。报告效应大小和不确定性，说明结论对应的 cell type、样本范围和刺激条件。只在一个 donor 或没有足够残差自由度的 label 中观察到变化，可以报告描述性表达模式，但不作群体层面的可靠检验。
+
+保存 design.csv、pseudobulk count matrix、DE table、参数与 validation manifest。一个基础模型成功拟合并不验证该 cell type 标签真实，也不证明上调基因是直接作用靶点。
+
+## 既有方法稿的保留与衔接
+
+以下专题来自旧版长正文。历史节号保留用于追踪来源，当前阅读顺序以本章分节大纲为准。原稿中的示例输出属于来源输出；片段上的旧 validation_status 不因迁移或新核心测试而自动升级。
+
+### 原稿专题 10.3：Pseudobulk DE：把细胞分辨率转成样本层级推断
+
+Pseudobulk DE 的核心是把同一 sample 和同一 label 下的细胞 counts 加总，形成 sample-label 组合。OSCA multisample 章节使用 chimeric mouse embryo 数据演示这一点：先在整合坐标中获得共同 label，再用 raw counts 按 `celltype.mapped` 和 `sample` 聚合。来源示例把 19,426 个 cell 组织成 186 个 pseudobulk columns；之后每个 label 可以单独进入 edgeR 或 limma-voom 统计模型。
+
+```r
+#| eval: false
+#| source_path: materials/markdown/bioconductor_books/OSCA/pages/osca.multisample-multi-sample-comparisons.md
+#| language: R
+#| framework: Bioconductor/scuttle/edgeR/SingleCellExperiment
+#| data_source: OSCA WT chimera multisample source example
+#| input_object: merged SingleCellExperiment with raw counts, celltype.mapped and sample metadata
+#| expected_output: pseudobulk SingleCellExperiment with one column per cell type and sample combination
+#| validation_status: source-backed
+library(scuttle)
+
+summed <- aggregateAcrossCells(
+  merged,
+  id = colData(merged)[, c("celltype.mapped", "sample")]
+)
+
+label <- "Mesenchyme"
+current <- summed[, label == summed$celltype.mapped]
+```
+
+聚合以后，统计单位变为 sample-label profile。OSCA 来源代码随后把某个 label 的 pseudobulk counts 转为 `edgeR::DGEList`，过滤细胞数过少的 sample-label 组合，过滤低表达基因，计算 normalization factors，并用包含 batch 或 paired design 的 design matrix 进行模型拟合。
+
+```r
+#| eval: false
+#| source_path: materials/markdown/bioconductor_books/OSCA/pages/osca.multisample-multi-sample-comparisons.md
+#| language: R
+#| framework: edgeR pseudobulk differential expression
+#| data_source: OSCA WT chimera multisample source example
+#| input_object: pseudobulk counts for one cell label with sample-level metadata
+#| expected_output: edgeR object and design ready for sample-level differential expression
+#| validation_status: source-backed
+library(edgeR)
+
+y <- DGEList(counts(current), samples = colData(current))
+
+discarded <- current$ncells < 10
+y <- y[, !discarded]
+
+keep <- filterByExpr(y, group = current$tomato)
+y <- y[keep, ]
+y <- calcNormFactors(y)
+
+design <- model.matrix(~ factor(pool) + tomato, y$samples)
+```
+
+这个例子说明 pseudobulk DE 的三个边界。第一，label 必须在不同 sample 或 condition 中有足够细胞，否则 profile 不稳定。第二，design matrix 要反映 batch、paired sample、donor 或 patient 等实验结构。第三，聚合必须使用 raw counts；用整合后的 corrected values 做 DE 会把真实条件差异和 batch correction 混在一起。OSCA differential abundance 章节也强调，corrected values 可用于共同聚类和 label 定义，但 DE 本身应回到未校正 counts 的 sample-level profile。
+
+本书的轻量示例可以生成 pseudobulk-ready grouping table，暂不直接运行 DE。下面的 Zeisel 示例来自在线教材轻量实例登记，当前没有本地 smoke-test 通过记录，因此只能标为 `smoke-planned`。
+
+```r
+#| eval: false
+#| source_path: references/book_chapter_map.md; examples/scst_book_light_example_registry.md
+#| language: R
+#| framework: Bioconductor/scRNAseq/SingleCellExperiment
+#| data_source: scRNAseq::ZeiselBrainData()
+#| input_object: SingleCellExperiment returned by scRNAseq
+#| expected_output: grouping table for later pseudobulk planning
+#| validation_status: smoke-planned
+library(scRNAseq)
+
+sce <- ZeiselBrainData()
+design_table <- data.frame(
+  cell = colnames(sce),
+  sample = sce$sample_name,
+  label = sce$level1class
+)
+
+head(design_table)
+```
+
+这个 smoke-planned 例子的目标是检查 `sample` 和 `label` 是否足以形成 sample-label 组合，暂不报告 DE。若 `sample_name` 缺失或所有细胞来自一个样本，示例不能晋级为 pseudobulk DE，只能作为对象审计或 marker 教学材料。
+
+## 实例数据与代码
+
+### 输入约束明确的操作片段
+
+以下片段展示本章的一个审查或方法步骤。变量和输入文件必须来自真实前置步骤；完整流程需要继续核对来源、环境和产物。未独立运行的片段状态保持 `smoke-planned`。
+
+```r
+#| eval: false
+# source_path: book/chapters/10-pseudobulk-differential-expression/index.qmd; materials/raw/workbuddy_sc00_2026/sc-best-practices_ebook/05_Dealing_with_conditions/01_Differential_gene_expression_analysis.md
+# data_source: 真实输入或本章所述公开数据；不生成替代数据
+# input_object: pb_counts：gene×sample 原始聚合 counts；design：行名匹配 sample
+# expected_output: 配对 ~replicate+label DESeq2 结果
+# validation_status: smoke-planned
+library(DESeq2)
+stopifnot(identical(colnames(pb_counts), rownames(design)))
+design$replicate <- factor(design$replicate)
+design$label <- relevel(factor(design$label), ref = "ctrl")
+mm <- model.matrix(~ replicate + label, data = design)
+stopifnot(qr(mm)$rank == ncol(mm))
+dds <- DESeqDataSetFromMatrix(pb_counts, design, ~ replicate + label)
+dds <- DESeq(dds)
+res <- results(dds, contrast = c("label", "stim", "ctrl"))
+write.csv(as.data.frame(res), "paired_pseudobulk_de.csv")
+# ctrl/stim 按来源实际 levels 核对；勿以细胞层级拟合替代聚合。
+```
+
+### R/Python 核心运行入口
+
+2026-10-03 六项固定数据入口与三组跨语言契约通过独立环境本地运行；状态为 `smoke-tested-fixed-input`。实际检查见[公开验证记录](../../assets/code/core/validation_record.json)。这些入口只覆盖下表指定任务，未运行的专项保留原状态。
+
+| 语言 | case_id | 配套脚本 | 固定输入状态与范围 |
+|:---|:---|:---|:---|
+| R | `scst-core-pseudobulk-r` | [kang_pseudobulk.R](../../assets/code/core/kang_pseudobulk.R) | smoke-tested-fixed-input；Kang 配对 pseudobulk |
+| Python | `scst-core-pseudobulk-python` | [kang_pseudobulk.py](../../assets/code/core/kang_pseudobulk.py) | smoke-tested-fixed-input；Kang 配对 pseudobulk |
+
+实际输入/输出目录及版本见公开配套代码中的输入说明；本地 runner 记录位于 `outputs/core_validation/`。完成下载或存在部分图表不等于案例成功，需核对退出状态及 manifest 的 checks。
+
+Kang 两语言均纳入 5696 个 CD14+ Monocytes，保留全部 8 供体两条件配对，聚合为 16 样本；原 15706 基因聚合矩阵逐元素一致，总 13052326 UMIs，过滤后 3765 基因使用 `~replicate+label`。本次 log2FC Pearson=0.99996821、绝对差中位数=0.00146037；不要求所有 P 值或显著列表相同。
+
+### 预期输出与检查
+
+- 本章片段预期：配对 ~replicate+label DESeq2 结果。
+- 输出中保留 sample/barcode/gene ID 与参数来源，按输入单位检查 shape、覆盖和数据语义。
+- 方法专项记录假设、必要数据层、参数、失败和解释限制；基础案例的通过状态不继承到专项。
+
+## 结果解释边界
+
+Pseudobulk 结果支持给定设计下的样本层级表达差异；单供体 PBMC、单切片 spots 或细胞随机拆分不能提供独立条件重复。
+
+## 可晋级素材
+
+完成输入、方法与产物核对后，可将具体步骤整理为 code pattern 或 example。每项晋级需要自己的来源、适配条件、实际命令和验证记录；本章仅提供可审查的方法稿。
+
+任务方法卡（本地管理层路径）：
+
+- `pseudobulk` → `materials/markdown/code_library/methods/pseudobulk.md`。
+- `differential` → `materials/markdown/code_library/methods/differential.md`。
+- `differential-expression` → `materials/markdown/code_library/methods/differential-expression.md`。
+
+章级 `relations` 连接方法卡；方法卡连接来源代码单元与案例。本地完整来源、转录和运行产物均通过这些管理记录追溯，不作为公开书籍下载链接。

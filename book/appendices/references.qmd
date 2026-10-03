@@ -1,0 +1,54 @@
+---
+title: "# 主要来源、软件与数据署名 {.unnumbered}"
+date: "2026-10-03"
+chapters_role: "appendix"
+source_files:
+  - "../references.bib"
+status: "draft"
+claims: []
+relations: []
+nocite: |
+  @amezquita2020osca, @crowell2025osta, @heumos2023bestpractices,
+  @kang2018multiplexed, @janesick2023highresolution, @hao2023seurat,
+  @wolf2018scanpy, @love2014deseq2, @muzellec2023pydeseq2
+---
+
+# 主要来源、软件与数据署名 {.unnumbered .scst-body-title}
+
+本页保留教材、核心数据与实际软件的主要出处。各章官方链接支持方法追溯；具体包、算法、数据库及数据原作者仍需按实际使用逐一引用。课程转录和完整译本仅为本地来源层，不作为公开书籍全文。这里的文献署名不表示其所有算法已由本项目验证。
+
+## 教材与方法来源
+
+| 来源 | 官方署名与版本记录 | 用途与公开边界 |
+|:---|:---|:---|
+| [OSCA](https://bioconductor.org/books/OSCA/) | Robert Amezquita、Aaron Lun、Stephanie Hicks、Raphael Gottardo 等；paper 为 Amezquita et al. 2020 [@amezquita2020osca]；本地书籍快照2026-06-21与WorkBuddy补充2026-10-03 | 对象、QC、统计和 Bioconductor 专项；官方教材列 CC BY 4.0，软件/数据各自许可继续适用。 |
+| [OSTA](https://bioconductor.org/books/release/OSTA/) | [官方引用附录](https://bioconductor.org/books/release/OSTA/pages/apx-citation.html)列 H. L. Crowell、Y. Dong 等及 bioRxiv 2025 预印本 [@crowell2025osta]；本地书籍快照2026-06-21与WorkBuddy补充2026-10-03 | 空间对象、平台、几何、样本与跨平台方法；预印本身份明确，未镜像教材全文或图片。 |
+| [Single-cell Best Practices](https://www.sc-best-practices.org/) | Lukas Heumos 等；方法综述为 Heumos et al. 2023 [@heumos2023bestpractices]；WorkBuddy来源导入日期2026-10-03 | Python/多模态/空间方法和必要输入；来源代码与本地原创适配分开记录，网站更新不追溯改变已有快照。 |
+| SC00/SP00及补充课程 | 来源作者、原课程路径和日期保留在本地 source manifest；中文译文标明派生关系 | 提供研究任务和教学语境；不发布课程全文、下载材料或未审核第三方图片。 |
+
+## 核心数据
+
+| 数据 | 原始出处与本次入口 | 限定用途与署名 |
+|:---|:---|:---|
+| PBMC3K | 10x Genomics；[Seurat官方教程](https://satijalab.org/seurat/articles/pbmc3k_tutorial)与[Scanpy原矩阵记录](https://scanpy.scverse.org/en/stable/tutorials/experimental/pearson_residuals.html) | 单供体基础流程；保留10x原数据条款及所用软件引用，未公开复制原矩阵。 |
+| Kang IFN-β | Kang et al. 2018 [@kang2018multiplexed]；[Best Practices DGE](https://www.sc-best-practices.org/conditions/differential-gene-expression/) 的 Lamin artifact | 8供体两条件配对，16供体条件样本；保留原作者与数据出处，不能改写成16独立患者。 |
+| Breast Visium | Janesick et al. 2023 [@janesick2023highresolution]；[OSTA.data](https://bioconductor.org/packages/OSTA.data/) 的 Visium_HumanBreast_Janesick，[OSF 5n4q3](https://osf.io/5n4q3/)及GSM7782699 | 单片基础空间入口；OSF原LICENSE.txt声明10x数据CC BY并要求署名。精选图注明来源，原图像目录与数据不公开镜像。 |
+
+## 实际软件与引用
+
+版本指2026-10-03独立环境的核心运行，不表示本书所有片段均使用该版本或已执行。完整依赖、输入与code/helper hashes见[公开验证记录](../assets/code/core/validation_record.json)。
+
+| 软件 | 实测版本 | 官方出处 |
+|:---|:---|:---|
+| Seurat | 5.5.0 | [官方作者/引用页](https://satijalab.org/seurat/authors)；Hao et al. 的官方条目采用2023 online年份 [@hao2023seurat]。 |
+| Scanpy / AnnData | 1.12.4 / 0.13.2 | [Scanpy官方引用](https://scanpy.readthedocs.io/en/stable/references.html)；Wolf、Angerer、Theis 2018 [@wolf2018scanpy]；AnnData另按官方包引用。 |
+| DESeq2 | 1.52.0 | [Bioconductor DESeq2](https://bioconductor.org/packages/DESeq2/)；Love、Huber、Anders 2014 [@love2014deseq2]。 |
+| PyDESeq2 | 0.5.4 | [官方引用与许可](https://pydeseq2.readthedocs.io/en/stable/)；Muzellec、Telenczuk、Cabeli、Andreux 2023 [@muzellec2023pydeseq2]；软件为MIT，数值实现与R可有差异。 |
+| SpatialExperiment / scDblFinder | 1.22.0 / 1.26.7 | 按各Bioconductor包的 `citation()` 引用；前者支持空间对象，后者在PBMC R入口生成审核flags，未作追加删除规则。 |
+
+SCST原创代码沿仓库MIT边界复用，自有教材文字沿仓库CC BY-NC 4.0说明。第三方数据、软件、课程与教材保留原许可和引用要求；方法书的许可不能自动转用于其中的全部数据或图件。
+
+## 参考文献
+
+::: {#refs}
+:::

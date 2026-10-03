@@ -1,0 +1,129 @@
+project:
+  type: book
+  output-dir: _book
+  resources:
+    - assets/code/core/**
+    - assets/figures/core-visium-spatial-qc.png
+    - assets/figures/core-visium-spatial-qc.provenance.json
+  render:
+    - index.qmd
+    - outline.qmd
+    - chapters/01-research-design/index.qmd
+    - chapters/02-upstream-count-provenance/index.qmd
+    - chapters/03-reproducible-environments/index.qmd
+    - chapters/04-data-objects-interoperability/index.qmd
+    - chapters/05-cell-quality-control/index.qmd
+    - chapters/06-normalization-feature-selection/index.qmd
+    - chapters/07-reduction-clustering/index.qmd
+    - chapters/08-cell-type-annotation/index.qmd
+    - chapters/09-sample-integration/index.qmd
+    - chapters/10-pseudobulk-differential-expression/index.qmd
+    - chapters/11-differential-abundance/index.qmd
+    - chapters/12-pathways-gene-programs/index.qmd
+    - chapters/13-grn-perturbation/index.qmd
+    - chapters/14-trajectory-velocity-lineage/index.qmd
+    - chapters/15-single-cell-communication/index.qmd
+    - chapters/16-spatial-platforms-inputs/index.qmd
+    - chapters/17-spatial-qc-geometry/index.qmd
+    - chapters/18-spatial-genes-domains/index.qmd
+    - chapters/19-spatial-neighborhood-niche/index.qmd
+    - chapters/20-spatial-reference-deconvolution/index.qmd
+    - chapters/21-spatial-statistics-communication/index.qmd
+    - chapters/22-multimodal-links/index.qmd
+    - chapters/23-multisample-case/index.qmd
+    - chapters/24-spatial-joint-case/index.qmd
+    - chapters/25-templates-skill-use/index.qmd
+    - cases/index.qmd
+    - cases/bioconductor-seed.qmd
+    - cases/training-2025-seed.qmd
+    - appendices/01-install-publish.qmd
+    - appendices/02-provenance-ci.qmd
+    - appendices/03-glossary.qmd
+    - appendices/04-chapter-migration.qmd
+    - appendices/05-source-maintenance.qmd
+    - appendices/references.qmd
+
+book:
+  title: "SCST：单细胞与空间组学研究任务手册"
+  subtitle: "从研究设计、R/Python 分析到可审查的代码复用"
+  author: ["SCST contributors"]
+  date: "2026-10-03"
+  site-url: "https://luvega.github.io/SC_ST_skills/"
+  repo-url: "https://github.com/luvega/SC_ST_skills"
+  repo-subdir: "book"
+  repo-branch: "main"
+  repo-actions: [source, issue]
+  chapters:
+    - index.qmd
+    - outline.qmd
+    - part: "研究设计与数据入口"
+      chapters:
+        - chapters/01-research-design/index.qmd
+        - chapters/02-upstream-count-provenance/index.qmd
+        - chapters/03-reproducible-environments/index.qmd
+        - chapters/04-data-objects-interoperability/index.qmd
+    - part: "单细胞基础分析"
+      chapters:
+        - chapters/05-cell-quality-control/index.qmd
+        - chapters/06-normalization-feature-selection/index.qmd
+        - chapters/07-reduction-clustering/index.qmd
+        - chapters/08-cell-type-annotation/index.qmd
+        - chapters/09-sample-integration/index.qmd
+    - part: "条件比较与机制假设"
+      chapters:
+        - chapters/10-pseudobulk-differential-expression/index.qmd
+        - chapters/11-differential-abundance/index.qmd
+        - chapters/12-pathways-gene-programs/index.qmd
+        - chapters/13-grn-perturbation/index.qmd
+        - chapters/14-trajectory-velocity-lineage/index.qmd
+        - chapters/15-single-cell-communication/index.qmd
+    - part: "空间组学分析"
+      chapters:
+        - chapters/16-spatial-platforms-inputs/index.qmd
+        - chapters/17-spatial-qc-geometry/index.qmd
+        - chapters/18-spatial-genes-domains/index.qmd
+        - chapters/19-spatial-neighborhood-niche/index.qmd
+        - chapters/20-spatial-reference-deconvolution/index.qmd
+        - chapters/21-spatial-statistics-communication/index.qmd
+    - part: "完整案例与复用"
+      chapters:
+        - chapters/22-multimodal-links/index.qmd
+        - chapters/23-multisample-case/index.qmd
+        - chapters/24-spatial-joint-case/index.qmd
+        - chapters/25-templates-skill-use/index.qmd
+    - part: "补充案例与附录"
+      chapters:
+        - cases/index.qmd
+        - cases/bioconductor-seed.qmd
+        - cases/training-2025-seed.qmd
+        - appendices/01-install-publish.qmd
+        - appendices/02-provenance-ci.qmd
+        - appendices/03-glossary.qmd
+        - appendices/04-chapter-migration.qmd
+        - appendices/05-source-maintenance.qmd
+        - appendices/references.qmd
+  search: true
+
+bibliography: references.bib
+filters:
+  - filters/single-chapter-title.lua
+
+format:
+  html:
+    theme: cosmo
+    css: assets/styles.css
+    toc: true
+    number-sections: true
+  pdf:
+    documentclass: scrreprt
+  epub:
+    cover-image: assets/cover-placeholder.svg
+
+execute:
+  eval: false
+  freeze: auto
+  echo: true
+  warning: false
+  message: false
+
+lang: zh

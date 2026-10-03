@@ -1,0 +1,26 @@
+---
+title: "# 术语表 {.unnumbered}"
+date: "2026-06-22"
+chapters_role: "appendix"
+source_files:
+  - "../../scst/references/workflow-routing.md"
+status: "draft"
+claims: []
+relations:
+  - type: "derived_from"
+    target: "../../scst/references/workflow-routing.md"
+---
+
+# 术语表 {.unnumbered .scst-body-title}
+
+| Term | 中文说明 |
+|:---|:---|
+| `FASTQ-to-count` | 从 FASTQ 到 count matrix 的上游计数生成 |
+| `post-count QC` | 矩阵级质量控制、doublet、ambient RNA、annotation 和 UMAP |
+| `downstream statistics` | DE、DA、marker、niche、CNV、trajectory、communication 等下游统计 |
+| `AnnData` | Scanpy 常用 Python 对象 |
+| `Seurat` | R 生态常用单细胞/空间对象体系 |
+| `SingleCellExperiment` | Bioconductor 单细胞对象 |
+| `SpatialExperiment` | Bioconductor 空间组学对象 |
+| `source-backed` | 有可追溯来源路径或 manifest |
+| `runnable-example` | 有数据、命令、预期输出和 smoke test 的本地可运行示例 |

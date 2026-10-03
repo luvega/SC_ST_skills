@@ -1,0 +1,39 @@
+{
+  "code_unit_count": 5007,
+  "mention_count": 25112,
+  "module_count": 16,
+  "flashcard_count": 27,
+  "source_counts": {
+    "bioconductor": 986,
+    "training_2025_source": 58,
+    "training_2025_mineru": 5,
+    "osca-workbuddy": 1182,
+    "osta-workbuddy": 698,
+    "scbest-workbuddy": 1522,
+    "course-workbuddy": 36,
+    "bioinform-registered": 514,
+    "scst-core-adaptation": 6
+  },
+  "language_counts": {
+    "r": 3440,
+    "python": 1529,
+    "shell": 38
+  },
+  "canonical_count": 4992,
+  "duplicate_group_count": 2171,
+  "registered_source_unavailable_count": 2,
+  "method_card_count": 85,
+  "legacy_unit_count": 1049,
+  "kind_counts": {
+    "code": 4992,
+    "commentary": 15
+  },
+  "source_encoding_counts": {
+    "utf-8": 514
+  },
+  "executable_candidate_count": 4977,
+  "validation_status_counts": {
+    "source-extracted-not-validated": 5001,
+    "smoke-tested-fixed-input": 6
+  }
+}

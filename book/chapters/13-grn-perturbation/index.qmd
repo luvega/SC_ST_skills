@@ -1,0 +1,213 @@
+---
+title: "转录调控网络与扰动分析"
+date: "2026-10-03"
+chapters_role: "core-chapter"
+chapter_id: "13"
+status: "draft"
+tasks:
+  - "grn-regulon"
+  - "perturbation"
+method_ids:
+  - "grn-regulon"
+  - "perturbation"
+core_case_ids: []
+source_files:
+  - "../../../book/chapters/06-seurat-bioconductor/正文.md"
+  - "../../../materials/markdown/workbuddy_sc00_2026/documents/sc-best-practices_ebook/06_Modeling_mechanisms/01_Gene_regulatory_networks.md"
+  - "../../../materials/markdown/workbuddy_sc00_2026/documents/sc-best-practices_ebook/05_Dealing_with_conditions/04_Perturbation_modeling.md"
+  - "../../../materials/raw/workbuddy_sc00_2026/sc-best-practices_ebook/06_Modeling_mechanisms/01_Gene_regulatory_networks.md"
+  - "../../../materials/raw/workbuddy_sc00_2026/sc-best-practices_ebook/05_Dealing_with_conditions/04_Perturbation_modeling.md"
+claims:
+  - claim: "正文为方法草稿；代码状态按片段和案例分别记录。"
+    evidence_status: "source-backed"
+relations:
+  - type: "applies_to"
+    target: "../../../materials/markdown/code_library/methods/grn-regulon.md"
+    method_id: "grn-regulon"
+  - type: "applies_to"
+    target: "../../../materials/markdown/code_library/methods/perturbation.md"
+    method_id: "perturbation"
+  - type: "derived_from"
+    target: "../06-seurat-bioconductor/正文.md"
+skill_provenance:
+  - skill_name: "academic-chinese-style"
+    source: "local"
+    source_path_or_url: "C:/Users/xsui/.codex/skills/academic-chinese-style/SKILL.md"
+    used_for: "prose"
+    date: "2026-10-03"
+    output_status: "draft"
+    evidence_boundary: "文风审查不验证代码或生物学结论。"
+  - skill_name: "no-ai-slop"
+    source: "local"
+    source_path_or_url: "C:/Users/xsui/.codex/skills/no-ai-slop/SKILL.md"
+    used_for: "prose"
+    date: "2026-10-03"
+    output_status: "draft"
+    evidence_boundary: "remove-ai-flavor/stop-slop 文件未找到；按书籍写作规则手动审查，不声称执行这些 skill。"
+  - skill_name: "personal-writing-style"
+    source: "local"
+    source_path_or_url: "C:/Users/xsui/.codex/skills/personal-writing-style/SKILL.md"
+    used_for: "prose"
+    date: "2026-10-03"
+    output_status: "draft"
+    evidence_boundary: "现有档案仅覆盖中文基金候选观察；未宣称拟合个人教学风格。"
+  - skill_name: "shuorenhua"
+    source: "local"
+    source_path_or_url: "C:/Users/xsui/.codex/skills/shuorenhua/SKILL.md"
+    used_for: "prose"
+    date: "2026-10-03"
+    output_status: "draft"
+    evidence_boundary: "技术文档场景的局部表达审校，保留事实、术语和解释边界。"
+  - skill_name: "sepia"
+    source: "local"
+    source_path_or_url: "C:/Users/xsui/.codex/skills/sepia/SKILL.md"
+    used_for: "prose"
+    date: "2026-10-03"
+    output_status: "draft"
+    evidence_boundary: "先记录缺陷再作 technical tutorial refactor；不验证代码或生物学结论。"
+execute:
+  eval: false
+---
+
+# 转录调控网络与扰动分析 {.unnumbered .scst-body-title}
+
+GRN 方法从共表达、motif 或先验网络提出 TF-target 候选关系；扰动分析研究外部处理造成的响应。两者可以提供互补证据，但推断网络不等于直接结合或因果调控图。
+
+## 本章分节大纲
+
+1. 明确网络输入与支持层级。
+2. SCENIC/regulon 工作流的分步验收。
+3. 扰动响应、优先级与预测。
+4. 网络与预测结果的记录。
+
+## 课程来源
+
+SC00 与 SP00 课程提供任务情境和代码操作经验；WorkBuddy 2026 新课程提供补充问题、对象与方法材料。全文转录及译文只保留在本地来源层。本章结合下列英文方法材料编写中文叙述，包名、输入语义与验证边界分别核查。
+
+- `sc-best-practices_ebook/06_Modeling_mechanisms/01_Gene_regulatory_networks.md`（来源档案路径；不在本书镜像全文）。
+- `sc-best-practices_ebook/05_Dealing_with_conditions/04_Perturbation_modeling.md`（来源档案路径；不在本书镜像全文）。
+
+## 参考来源
+
+- [01_Gene_regulatory_networks](https://www.sc-best-practices.org/mechanisms/gene-regulatory-networks)。英文来源用于方法与输入约束，不代表本地运行。
+- [04_Perturbation_modeling](https://www.sc-best-practices.org/conditions/perturbation-modeling)。英文来源用于方法与输入约束，不代表本地运行。
+
+## 学习目标
+
+- 分开记录 expression、motif 与 perturbation 支持。
+- 验收 grn/ctx/aucell 各阶段。
+- 识别预测评估中的样本泄漏。
+
+## 明确网络输入与支持层级
+
+输入包括 QC 表达、cell type/sample metadata、TF list、motif ranking/annotation 及 gene IDs。表达关联可以形成 TF-target 权重；motif 支持进一步筛选；regulon activity 汇总 target pattern。motif 是否存在、TF 是否表达与直接调控是否发生需要分列。
+
+靶向 panel、样本少、细胞类型混杂和 donor effect 可能改变共表达结构。先决定在同类细胞内建模，还是比较跨状态网络，再选择算法与样本处理。不得把算法 feature importance 的正负或大小自动解释为激活/抑制效应。
+
+## SCENIC/regulon 工作流的分步验收
+
+来源 pySCENIC 路线为 grn→ctx→aucell。grn 形成候选 association，ctx 结合 motif 数据库形成 regulon，aucell 计算 per-cell activity。每步记录输入、数据库版本、线程、随机种子和输出，先检查 TF/gene 覆盖与空结果，再进入可视化。
+
+跨条件比较应按 donor/sample 汇总 activity，或使用设计适当的模型。每细胞 AUCell 分数用于展示细胞状态，不能把成千上万细胞直接当独立条件重复。不同 motif 数据库或 gene sets 得到的 regulons 应对齐来源再比较。
+
+## 扰动响应、优先级与预测
+
+Augur 类分析优先排序哪些 cell types 的处理前后表达更可区分；scGen 等模型预测响应；CRISPR 数据还需要 guide assignment、multiplicity、non-targeting control 和 perturbation QC。分类 AUC、模型重建和预测相关性属于方法输出，不是效能或机制验证。
+
+扰动分析的对照要匹配 donor、batch 和时间。模型评估按供体/样本分割，避免同一供体细胞同时进入训练和测试导致泄漏。表达变化可以用于提出 TF 模块假设，但要用独立扰动、binding assay 或其他实验进一步审核。
+
+## 网络与预测结果的记录
+
+输出 TF-target association、regulon membership、activity matrix、database metadata、样本层级差异表和预测评估。失败包括 TF list 与 gene ID 不匹配、motif 资源缺失、输入无足够 variation 和设备/内存限制。保留缺口和 blocker，不用随机网络或空 AUC 表替代完成结果。
+
+## 既有方法稿的保留与衔接
+
+以下专题来自旧版长正文。历史节号保留用于追踪来源，当前阅读顺序以本章分节大纲为准。原稿中的示例输出属于来源输出；片段上的旧 validation_status 不因迁移或新核心测试而自动升级。
+
+### 原稿专题 6.4：GRN / regulon activity：网络推断结果如何进入可审查记录
+
+GRN/regulon inference 的输入比 gene-set scoring 更严格。它通常需要表达矩阵、TF 或 regulon database、cell metadata、预处理策略和可解释的 cell grouping。SC00 课程四把该任务定位为从扰动到机制的 GRN Inference；本仓库的 `bioinform_code_logic_patterns.md` 把 `grn-regulon` 归入 downstream statistics，状态是 `generated`，canonical source 为 `SC00_GRN/R/IO.R`，来源数量为 99。这个状态说明材料足以支持 pattern seed 写作，但不能写成本地 runner-backed workflow。
+
+本章用 regulon activity record 示范 GRN 记录方法，不复现 SCENIC 或 pySCENIC 的完整流程。读者需要记录 regulon activity matrix 如何进入对象、需要哪些 provenance 字段、哪些输出可以解释，哪些输出仍需验证。
+
+```yaml
+#| eval: false
+#| source_path: patterns/bioinform_code_logic_patterns.md; knowledge/methods/bioinform_code_logic_method_map.md
+#| language: YAML
+#| framework: SCENIC/pySCENIC-style regulon activity record
+#| data_source: generated G Bioinform code-logic pattern seed
+#| input_object: expression matrix, TF/regulon database, cell metadata
+#| expected_output: regulon activity matrix, TF module table, network plot provenance record
+#| validation_status: source-backed
+regulon_activity_record:
+  module_id: grn-regulon
+  analysis_row: downstream_statistics
+  canonical_source: SC00_GRN/R/IO.R
+  required_inputs:
+    - expression_matrix
+    - tf_or_regulon_database
+    - cell_metadata
+  core_steps:
+    - build_metacell_or_expression_input
+    - infer_regulon_or_tf_module
+    - calculate_regulon_activity_or_specificity
+  outputs:
+    - regulon_activity_matrix
+    - tf_module_table
+    - network_plot
+  pattern_seed_status: generated_pattern_seed
+  validation_status: source-backed
+```
+
+regulon activity 应按所用证据解释。`TF_A_activity` 高可以提示某个 TF module 在特定 cell type、cluster 或 condition 中更活跃；它不能说明 TF_A 在该样本中直接结合了每个 target gene，也不能说明 perturbation 后所有 target 的表达变化都由 TF_A 导致。若正文需要写“调控”，应加上证据类型：数据库推断、co-expression、motif enrichment、perturbation support、ChIP/ATAC support 或外部实验验证。
+
+| regulon 输出 | 可以写什么 | 需要避免什么 |
+|:---|:---|:---|
+| regulon activity matrix | 某个 TF module 的相对活性在 cell groups 之间不同 | TF 直接调控所有 target genes |
+| TF module table | module 的 target gene list 和来源可审查 | target list 等同当前样本中的真实调控边 |
+| specificity score | 某个 regulon 对 cell type 或 condition 更特异 | specificity 证明该 cell type 的命运决定机制 |
+| network plot | 关系结构便于展示候选调控模块 | network edge 被当成实验验证的调控边 |
+
+若使用 SCENIC/pySCENIC 或 decoupleR 这类工具，正文还应记录数据库版本和 gene ID 映射。不同物种、不同 TF list、不同 motif annotation 和不同 expression filtering 会改变 regulon activity。原稿第6章（现第12–14章）不复制本地训练代码，也不把 `patterns/` 中的 generated 条目提升为 reviewed pattern；它只给出进入 `patterns/` 或 `examples/` 前需要补齐的字段。
+
+## 实例数据与代码
+
+### 输入约束明确的操作片段
+
+以下片段展示本章的一个审查或方法步骤。变量和输入文件必须来自真实前置步骤；完整流程需要继续核对来源、环境和产物。未独立运行的片段状态保持 `smoke-planned`。
+
+```bash
+#| eval: false
+# source_path: book/chapters/13-grn-perturbation/index.qmd; materials/raw/workbuddy_sc00_2026/sc-best-practices_ebook/06_Modeling_mechanisms/01_Gene_regulatory_networks.md
+# data_source: 真实输入或本章所述公开数据；不生成替代数据
+# input_object: expression.loom、TF list、motif ranking 数据库均已核查
+# expected_output: 关联、regulons、AUCell 三阶段文件
+# validation_status: smoke-planned
+pyscenic grn expression.loom tf_list.txt -o adjacencies.tsv
+pyscenic ctx adjacencies.tsv motif_rankings.feather \
+  --annotations_fname motif_annotations.tbl \
+  --expression_mtx_fname expression.loom --output regulons.csv
+pyscenic aucell expression.loom regulons.csv -o aucell.loom
+# 此处需要真实数据库文件；不是核心 smoke-test 的已运行专项。
+```
+
+### 预期输出与检查
+
+- 本章片段预期：关联、regulons、AUCell 三阶段文件。
+- 输出中保留 sample/barcode/gene ID 与参数来源，按输入单位检查 shape、覆盖和数据语义。
+- 方法专项记录假设、必要数据层、参数、失败和解释限制；基础案例的通过状态不继承到专项。
+
+## 结果解释边界
+
+TF-target 权重、regulon AUC 和扰动预测提出机制假设；它们不能独立证实直接结合、调控方向或药物疗效。
+
+## 可晋级素材
+
+完成输入、方法与产物核对后，可将具体步骤整理为 code pattern 或 example。每项晋级需要自己的来源、适配条件、实际命令和验证记录；本章仅提供可审查的方法稿。
+
+任务方法卡（本地管理层路径）：
+
+- `grn-regulon` → `materials/markdown/code_library/methods/grn-regulon.md`。
+- `perturbation` → `materials/markdown/code_library/methods/perturbation.md`。
+
+章级 `relations` 连接方法卡；方法卡连接来源代码单元与案例。本地完整来源、转录和运行产物均通过这些管理记录追溯，不作为公开书籍下载链接。

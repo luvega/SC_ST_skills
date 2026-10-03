@@ -1,0 +1,13 @@
+SCST License Notice
+
+This repository contains multiple classes of material with different intended licensing boundaries.
+
+1. Original source code, validation scripts, and project automation written for this repository are intended to be reusable under the MIT License.
+
+2. Original book text, explanatory notes, and teaching-oriented prose written for this repository are intended to be shared under Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0), unless a later release states otherwise.
+
+3. Raw source materials, downloaded books, training PDFs, videos, extracted image mirrors, third-party code, and source-derived snippets retain their original copyright and license terms. Their presence in a local provenance layer does not grant redistribution rights.
+
+4. Generated summaries, code-pattern candidates, and example notes must preserve source provenance and validation status. Do not reuse them as verified analysis outputs unless runner or smoke-test evidence is recorded.
+
+Before redistributing any third-party material from `materials/`, confirm the original license and permission terms.

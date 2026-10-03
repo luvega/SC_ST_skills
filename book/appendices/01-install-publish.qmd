@@ -1,0 +1,39 @@
+---
+title: "# 安装与 GitHub Pages 发布 {.unnumbered}"
+date: "2026-06-22"
+chapters_role: "appendix"
+source_files:
+  - "../_quarto.yml"
+status: "draft"
+claims: []
+relations:
+  - type: "applies_to"
+    target: "../_quarto.yml"
+---
+
+# 安装与 GitHub Pages 发布 {.unnumbered .scst-body-title}
+
+本书使用 Quarto Book。Quarto books 支持 HTML、PDF、Word、EPUB 等输出，HTML book 也支持全文搜索和章节交叉引用 [@quarto-books]。
+
+## 本地预览与渲染
+
+教材中的代码静态展示，章节使用 `execute.eval: false`。科学实例由独立 runner 执行，书籍渲染不会运行 R/Python 分析。
+
+```powershell
+quarto preview book
+python scripts/book/stage_core_downloads.py
+python scripts/book/validate_book_structure.py
+python scripts/book/sync_chapter_bodies.py --check
+quarto render book --to html --no-execute
+python scripts/book/build_legacy_navigation.py
+python scripts/book/stage_core_downloads.py --check
+python scripts/book/validate_rendered_book.py
+```
+
+## GitHub Pages
+
+本仓库使用 GitHub Actions 渲染并发布 `book/_book/`。Quarto 官方文档列出 GitHub Pages 的三种方式：本地渲染到 `docs/`、`quarto publish`、以及 GitHub Actions 自动渲染发布 [@quarto-github-pages]。本项目默认使用 Actions，以避免提交 `_book/` 渲染产物。
+
+## 自动发布检查
+
+GitHub Actions 检查教材结构与正文同步，准备精选代码下载，再静态渲染 HTML。渲染后检查旧网址导航、本地链接与下载文件是否对应维护源。发布过程不执行科学分析，也不需要提交 freeze cache。

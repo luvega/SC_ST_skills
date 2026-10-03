@@ -1,0 +1,7 @@
+id	question	answer	tags	source
+scst-book-001	SCST 在线教材 v1 的主线是什么？	以 Wolai SC00 单细胞课程和 SP00 空间课程为主轴，OSCA/OSTA 作为参考代码和对象体系补强。	book;course-map	references/book_chapter_map.md
+scst-book-002	教材代码块默认应使用什么验证状态？	没有 runner 或 smoke-test 记录时使用 source-backed 或 smoke-planned，不写 validated。	book;validation	book/AGENTS.md
+scst-book-003	核心章节必须包含哪些固定小节？	课程来源、参考来源、学习目标、实例数据与代码、结果解释边界、可晋级素材。	book;chapter-contract	book/AGENTS.md
+scst-book-004	PBMC3K 在本书中适合演示什么？	post-count QC、AnnData/Scanpy 基础流程和轻量 smoke-planned 示例。	book;example	examples/scst_book_light_example_registry.md
+scst-book-005	Visium 示例在本书中首先检查什么？	检查空间坐标、image metadata、spot/bin 是否在组织内和对象结构。	book;spatial	examples/scst_book_light_example_registry.md
+scst-book-006	LR/communication 结果能直接证明机制吗？	不能。需要记录数据库、query date、统计单位和验证限制，只能作为假设生成证据。	book;claim-boundary	book/STYLE_GUIDE.md

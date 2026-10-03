@@ -1,0 +1,13 @@
+id	front	back	tags	source
+wolai-course-001	`reproducible-environment` 在 Wolai 改版课程中如何覆盖？	directly_covered；课程解释锚点：预备课｜构建可复现分析环境：Agent 时代的 pixi 工作流；不代表本地代码已验证。	wolai-course;reproducible-environment	references/wolai_course_manifest.csv
+wolai-course-002	`fastq-to-count` 在 Wolai 改版课程中如何覆盖？	not_directly_covered；课程解释锚点：课程未直接覆盖；不代表本地代码已验证。	wolai-course;fastq-to-count	references/wolai_course_manifest.csv
+wolai-course-003	`post-count-qc` 在 Wolai 改版课程中如何覆盖？	directly_covered；课程解释锚点：课程一｜单细胞数据质控：从原始矩阵到可信表达（QC & Preprocessing）；Seurat常用的命令自查表（v5.4）；scanpy常用命令自查表（v1.12）；不代表本地代码已验证。	wolai-course;post-count-qc	references/wolai_course_manifest.csv
+wolai-course-004	`annotation-integration` 在 Wolai 改版课程中如何覆盖？	directly_covered；课程解释锚点：课程二｜自动化细胞注释：从参考映射到知识驱动标注；课程三｜跨样本整合：构建统一单细胞图谱（Integration）；不代表本地代码已验证。	wolai-course;annotation-integration	references/wolai_course_manifest.csv
+wolai-course-005	`grn-regulon` 在 Wolai 改版课程中如何覆盖？	directly_covered；课程解释锚点：课程四｜从扰动到机制：重建转录调控网络（GRN Inference）；不代表本地代码已验证。	wolai-course;grn-regulon	references/wolai_course_manifest.csv
+wolai-course-006	`gene-set-scoring` 在 Wolai 改版课程中如何覆盖？	directly_covered；课程解释锚点：课程五｜基因程序建模：从Pathways到Programs；不代表本地代码已验证。	wolai-course;gene-set-scoring	references/wolai_course_manifest.csv
+wolai-course-007	`spatial-communication` 在 Wolai 改版课程中如何覆盖？	directly_covered；课程解释锚点：课程六｜细胞互作网络：配体-受体驱动的通讯建模（Communication）；不代表本地代码已验证。	wolai-course;spatial-communication	references/wolai_course_manifest.csv
+wolai-course-008	`trajectory-velocity` 在 Wolai 改版课程中如何覆盖？	directly_covered；课程解释锚点：课程七｜细胞命运推断：轨迹重建与谱系关系（Trajectory & Lineage）；不代表本地代码已验证。	wolai-course;trajectory-velocity	references/wolai_course_manifest.csv
+wolai-course-009	`visualization` 在 Wolai 改版课程中如何覆盖？	directly_covered；课程解释锚点：Seurat常用的命令自查表（v5.4）；scanpy常用命令自查表（v1.12）；不代表本地代码已验证。	wolai-course;visualization	references/wolai_course_manifest.csv
+wolai-course-010	`spatial-deconvolution` 在 Wolai 改版课程中如何覆盖？	not_directly_covered；课程解释锚点：课程未直接覆盖；不代表本地代码已验证。	wolai-course;spatial-deconvolution	references/wolai_course_manifest.csv
+wolai-course-011	`spatial-niche-domain` 在 Wolai 改版课程中如何覆盖？	not_directly_covered；课程解释锚点：课程未直接覆盖；不代表本地代码已验证。	wolai-course;spatial-niche-domain	references/wolai_course_manifest.csv
+wolai-course-012	`downstream-statistics` 在 Wolai 改版课程中如何覆盖？	not_directly_covered；课程解释锚点：课程未直接覆盖；不代表本地代码已验证。	wolai-course;downstream-statistics	references/wolai_course_manifest.csv

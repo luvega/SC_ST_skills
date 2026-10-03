@@ -1,0 +1,9 @@
+* text=auto
+# Fixed-input validation hashes describe these exact maintained bytes.
+examples/core/* -text
+environments/core-python/* -text
+environments/core-r/renv.lock -text
+environments/core-r/setup.R -text
+# Preserve the historical manuscripts and the body/QMD synchronization bytes.
+book/chapters/**/index.qmd -text
+book/chapters/**/正文.md -text

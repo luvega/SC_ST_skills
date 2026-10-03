@@ -1,0 +1,92 @@
+---
+title: "SP00 niche、domain 与单细胞空间联合分析"
+date: "2026-06-22"
+chapters_role: "chapter"
+source_files:
+  - "../../scst/references/workflow-routing.md"
+  - "../../scst/references/code-promotion.md"
+  - "../../knowledge/sources/Wolai_SP00_Spatial.md"
+  - "../../knowledge/methods/wolai_sp00_method_map.md"
+  - "../../examples/wolai_sp00_case_catalog.md"
+  - "../../patterns/bioinform_code_logic_patterns.md"
+status: "draft"
+claims: []
+relations:
+  - type: "derived_from"
+    target: "../../examples/wolai_sp00_case_catalog.md"
+---
+
+# SP00 niche、domain 与单细胞空间联合分析
+
+SP00 的核心问题之一是如何从空间结构解释细胞状态。联合分析要把 source provenance、paired scRNA/ST support 和 downstream support 分开判断，不能只用一个 yes/no 标签概括。
+
+## 本章分节大纲
+
+- niche 与 domain 的分析单位。
+- 多切片整合。
+- label transfer。
+- RCTD / cell2location。
+- paired support 与 reference support 的区分。
+- source provenance、paired support 和 downstream support 分列记录。
+
+## 课程来源
+
+SP00 课程包括空间生态位鉴定、多切片整合、GEO 数据可用性判断、niche analysis 和 RCTD/cell2location 相关材料。
+
+## 参考来源
+
+OSTA sequential workflows 覆盖 deconvolution、Visium HD、Xenium plus Visium aggregation、spatial domains 和 imputation。`bioinform_code_logic_patterns.md` 提供 RCTD、cell2location 和 spatial niche 的本地代码线索。`code-promotion.md` 要求联合分析条目在晋级前写清 reference 来源、query 对象、输出表和缺失 metadata。
+
+## 学习目标
+
+- 判断空间数据是否有 matched 或 external single-cell reference。
+- 区分 label transfer、deconvolution、domain detection 和 niche comparison。
+- 记录多切片整合的样本层级、坐标单位和 batch structure。
+- 分开记录 source provenance、paired scRNA/ST support、reference support 和 downstream support。
+
+## 实例数据与代码
+
+```r
+#| eval: false
+# validation_status: source-backed
+# source: OSTA deconvolution and Xenium plus Visium workflow patterns
+# expected_output: deconvolution result table or spatial metadata field
+deconv_record <- list(
+  method = "RCTD or cell2location",
+  spatial_query = "SpatialExperiment or AnnData",
+  reference = "matched scRNA/snRNA or external atlas",
+  output = "cell type proportion per spot/bin/cell"
+)
+deconv_record
+```
+
+```python
+#| eval: false
+# validation_status: smoke-planned
+# data_source: scanpy.datasets.visium_sge()
+# expected_output: neighborhood graph before domain analysis
+import scanpy as sc
+
+adata = sc.datasets.visium_sge(sample_id="V1_Mouse_Brain_Sagittal_Posterior")
+sc.pp.normalize_total(adata)
+sc.pp.log1p(adata)
+sc.pp.pca(adata)
+sc.pp.neighbors(adata)
+```
+
+## 结果解释边界
+
+Deconvolution 输出是比例或标签估计，不等同于单细胞真实位置。Niche 或 domain 是空间统计分组，只有在跨样本设计清楚时才能比较条件差异。
+
+## 可晋级素材
+
+- `patterns/`：reference-query contract、deconvolution result schema、niche/domain comparison table。
+- `examples/`：Visium small object plus reference availability checklist。
+- `flashcards/`：RCTD、cell2location、label transfer、domain、niche、paired support。
+
+| Support lane | Required record |
+|:---|:---|
+| Source provenance | course/source path, manifest or catalog record, conversion status |
+| Paired support | whether scRNA/snRNA and spatial data come from matched sample, cohort, or atlas |
+| Reference support | reference object, labels, species, tissue, preprocessing compatibility |
+| Downstream support | comparison design, sample level, statistical unit, validation status |

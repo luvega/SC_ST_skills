@@ -1,0 +1,50 @@
+{
+  "generated_at": "2026-06-22T02:12:35+00:00",
+  "count": 4,
+  "items": [
+    {
+      "block_id": "6T9XH8Cg4GKSmfq233aYCA",
+      "bucket": "wolai-secure-bigfile",
+      "object_path": "static/gYyyb1npbxRMQg375DF46i/Liu et al. - 2025 - Conserved spatial subtypes and cellular neighborhoods of cancer-associated fibroblasts revealed by s.pdf",
+      "alias": "Liu et al. - 2025 - Conserved spatial subtypes and cellular neighborhoods of cancer-associated fibroblasts revealed by s.pdf",
+      "size_bytes": 24415516,
+      "page_id": "bSNqzWoAHAcm3Loo4dRyhy",
+      "download_status": "downloaded",
+      "local_raw_path": "materials/raw/wolai_sp00/attachments/Liu-et-al.-2025-Conserved-spatial-subtypes-and-cellular-neighborhoods-of-cancer-associated-fibroblasts-revealed-by-s.pdf",
+      "sha256": "5b3d6d274e3b3e250592778cb633224c038068ff1d461816ecbc5e6b5ff7d6d8"
+    },
+    {
+      "block_id": "o8VtpvyTBECtb3f87k3dxN",
+      "bucket": "wolai-secure-bigfile",
+      "object_path": "static/n3rLyto54oJMK4P5UJXhJM/空转T细胞-Tissue-resident memory CD8 T cell diversity is spatiotemporally imprinted.pdf",
+      "alias": "空转T细胞-Tissue-resident memory CD8 T cell diversity is spatiotemporally imprinted.pdf",
+      "size_bytes": 38831451,
+      "page_id": "6vSPQWiY2CosTj7RBedsi9",
+      "download_status": "downloaded",
+      "local_raw_path": "materials/raw/wolai_sp00/attachments/空转T细胞-Tissue-resident-memory-CD8-T-cell-diversity-is-spatiotemporally-imprinted.pdf",
+      "sha256": "616faeecb148a02c29b4b2c5638ee4fab17f202f2e2abbfb9bb731b3fbed2be9"
+    },
+    {
+      "block_id": "95cTwLzyEdniwztuBx8kJ3",
+      "bucket": "wolai-secure-bigfile",
+      "object_path": "static/sTTD9sU9CSKfcLo3zrWwah/空转鼠-A spatiotemporal atlas of mouse liver homeostasis and regeneration.pdf",
+      "alias": "空转鼠-A spatiotemporal atlas of mouse liver homeostasis and regeneration.pdf",
+      "size_bytes": 35053380,
+      "page_id": "6vSPQWiY2CosTj7RBedsi9",
+      "download_status": "downloaded",
+      "local_raw_path": "materials/raw/wolai_sp00/attachments/空转鼠-A-spatiotemporal-atlas-of-mouse-liver-homeostasis-and-regeneration.pdf",
+      "sha256": "3b7509975a800e7a939e70eaa0db1fd6ffe82e234d9bc33d01297a9aeea66c77"
+    },
+    {
+      "block_id": "sQaejgGNKAmfbf2iachRnW",
+      "bucket": "wolai-secure-bigfile",
+      "object_path": "static/eL24aHQ9rgXL4R1HiKGT6z/空转算法-2024-NM-CAST.pdf",
+      "alias": "空转算法-2024-NM-CAST.pdf",
+      "size_bytes": 40756840,
+      "page_id": "6vSPQWiY2CosTj7RBedsi9",
+      "download_status": "downloaded",
+      "local_raw_path": "materials/raw/wolai_sp00/attachments/空转算法-2024-NM-CAST.pdf",
+      "sha256": "be3de554ea416add981b5467637db494b2f166638fdfda4a4fdf719933224675"
+    }
+  ]
+}

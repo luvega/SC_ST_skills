@@ -1,0 +1,26 @@
+{
+  "files": [
+    "examples/core/common.py", "examples/core/common.R",
+    "examples/core/pbmc3k.py", "examples/core/pbmc3k.R",
+    "examples/core/kang_pseudobulk.py", "examples/core/kang_pseudobulk.R",
+    "examples/core/visium.py", "examples/core/visium.R",
+    "examples/core/README.md", "examples/core/validation_record.json",
+    "environments/core-python/requirements.in",
+    "environments/core-python/requirements.lock.txt",
+    "environments/core-r/renv.lock",
+    "environments/core-r/setup.R"
+  ],
+  "source_urls": [
+    "https://satijalab.org/seurat/articles/pbmc3k_tutorial",
+    "https://scanpy.scverse.org/en/stable/tutorials/experimental/pearson_residuals.html",
+    "https://www.sc-best-practices.org/conditions/differential-gene-expression/",
+    "https://pydeseq2.readthedocs.io/",
+    "https://bioconductor.org/packages/DESeq2/",
+    "https://bioconductor.org/packages/OSTA.data/",
+    "https://osf.io/5n4q3/"
+  ],
+  "origin": "SCST original authored adaptations; data excluded",
+  "code_license": "MIT under repository LICENSE",
+  "text_license": "CC BY-NC 4.0 under repository LICENSE",
+  "validation_scope": "Six fixed-data core instances only; consult local manifests"
+}

@@ -1,0 +1,14 @@
+/* SCST book styles. Keep this lightweight so GitHub Pages rendering stays simple. */
+
+.validation-badge {
+  display: inline-block;
+  padding: 0.1rem 0.4rem;
+  border: 1px solid #4b5563;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-family: system-ui, sans-serif;
+}
+
+code {
+  white-space: pre-wrap;
+}

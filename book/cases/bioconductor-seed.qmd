@@ -1,0 +1,31 @@
+---
+title: "# Bioconductor OSTA/OSCA seed workflows {.unnumbered}"
+date: "2026-06-22"
+chapters_role: "case"
+source_files:
+  - "../../materials/markdown/bioconductor_books/workflow_case_catalog.md"
+  - "../../patterns/bioconductor_code_patterns.md"
+status: "draft"
+claims: []
+relations:
+  - type: "derived_from"
+    target: "../../materials/markdown/bioconductor_books/workflow_case_catalog.md"
+---
+
+# Bioconductor OSTA/OSCA seed workflows {.unnumbered .scst-body-title}
+
+**Validation badge:** `source-backed` / `pattern-seed`
+
+## Source
+
+This case family uses Bioconductor OSTA and OSCA pages, code snippets, and workflow-like chapters indexed in the local SCIO wiki.
+
+## Current use
+
+- Teach object and workflow structure.
+- Extract R/Bioconductor code patterns.
+- Build reviewed patterns after input object assumptions and package context are recorded.
+
+## Not yet claimed
+
+These source snippets are not automatically runnable local examples. A case must add data, command, environment, expected outputs, and smoke test before it can be marked `runnable-example`.

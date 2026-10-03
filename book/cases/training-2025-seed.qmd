@@ -1,0 +1,32 @@
+---
+title: "# 2025 中文培训 seed cases {.unnumbered}"
+date: "2026-06-22"
+chapters_role: "case"
+source_files:
+  - "../../knowledge/sources/Training_2025_Single_Cell_Spatial.md"
+  - "../../examples/training_2025_case_catalog.md"
+  - "../../patterns/training_2025_code_patterns.md"
+status: "draft"
+claims: []
+relations:
+  - type: "derived_from"
+    target: "../../examples/training_2025_case_catalog.md"
+---
+
+# 2025 中文培训 seed cases {.unnumbered .scst-body-title}
+
+**Validation badge:** `source-backed` / `pattern-seed`
+
+## Source
+
+This case family uses local 2025 single-cell and spatial training materials, MinerU Markdown, and code manifests.
+
+## Current use
+
+- Provide Chinese-facing method framing.
+- Identify practical workflows for Visium, 10X HD, Xenium, CosMx, CODEX, RCTD, cell2location, CNV, niche, trajectory, and communication.
+- Prioritize future reviewed patterns.
+
+## Boundary
+
+Training code is indexed and classified. It must not be presented as locally validated until a runner or smoke test records the evidence.

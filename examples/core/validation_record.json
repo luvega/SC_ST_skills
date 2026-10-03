@@ -1,0 +1,478 @@
+{
+  "validated_date": "2026-10-03",
+  "collected_at": "2026-10-03T03:36:11.456619+00:00",
+  "status": "passed",
+  "scope": "Six fixed teaching examples; biological interpretation and other methods not validated",
+  "cases": [
+    {
+      "case_id": "scst-core-pbmc-r",
+      "language": "R",
+      "status": "passed",
+      "completed_at": "2026-10-03 03:34:08 UTC",
+      "input_shape_cells_by_genes": [
+        2700,
+        32738
+      ],
+      "environment": {
+        "R": "R version 4.6.0 (2026-04-24 ucrt)",
+        "Seurat": "5.5.0",
+        "DESeq2": "1.52.0",
+        "SpatialExperiment": "1.22.0",
+        "scDblFinder": "1.26.7",
+        "Matrix": "1.7.5"
+      },
+      "checks": {
+        "raw_integer_counts": true,
+        "raw_counts_preserved": true,
+        "unique_ids": true,
+        "metadata_aligned": true,
+        "pca_graph_clusters_markers": true,
+        "scDblFinder_flags": true
+      },
+      "parameters": {
+        "seed": 42,
+        "qc": "200 < genes < 2500; mt < 5%; baseline-specific",
+        "hvg": 2000,
+        "pcs": 20,
+        "neighbors": 15,
+        "resolution": 0.5
+      },
+      "output_cells": 2638,
+      "output_genes": 13656,
+      "clusters": 9,
+      "doublet_flags": 95,
+      "limitations": [
+        "Single-donor tutorial; no condition differential inference",
+        "Ambient RNA correction unavailable without unfiltered droplets",
+        "Doublet calls kept as flags and not used as additional filter",
+        "Marker support requires annotation review"
+      ],
+      "script_path": "examples\\core\\pbmc3k.R",
+      "script_sha256": "9b2ae3bd439c8a29b1512f9bd58087eff7a7ca43fdfdd207327292d7dba19073",
+      "helper_path": "examples\\core\\common.R",
+      "helper_sha256": "e668fd28f1e92d4edd21fab6a5100d3a0a34546216c71320ff227d75f353c1fc",
+      "source_manifest_sha256": "4719d23eb9d865847f4eaac08ddcf22d265cc0bc66f33df8ad0904b536b1e83c"
+    },
+    {
+      "case_id": "scst-core-pbmc-python",
+      "language": "Python",
+      "status": "passed",
+      "completed_at": "2026-10-03T03:12:49.333231+00:00",
+      "input_shape_cells_by_genes": [
+        2700,
+        32738
+      ],
+      "environment": {
+        "python": "3.12.13",
+        "scanpy": "1.12.4",
+        "anndata": "0.13.2",
+        "numpy": "2.5.3",
+        "scipy": "1.18.1",
+        "pandas": "3.0.6",
+        "pydeseq2": "0.5.4"
+      },
+      "checks": {
+        "raw_integer_counts": true,
+        "raw_counts_preserved": true,
+        "unique_ids": true,
+        "metadata_aligned": true,
+        "pca_graph_clusters_markers": true,
+        "scDblFinder_flags_joined": true
+      },
+      "parameters": {
+        "seed": 42,
+        "qc": "200 < genes < 2500; mt < 5%; baseline-specific",
+        "hvg": 2000,
+        "pcs": 20,
+        "neighbors": 15,
+        "resolution": 0.5
+      },
+      "output_cells": 2638,
+      "output_genes": 13656,
+      "clusters": 7,
+      "limitations": [
+        "Single-donor tutorial; no condition differential inference",
+        "Ambient RNA correction unavailable without unfiltered droplets",
+        "R scDblFinder flags joined if available; flags not applied as additional filter",
+        "Marker support requires human annotation review"
+      ],
+      "script_path": "examples\\core\\pbmc3k.py",
+      "script_sha256": "0473e42972cdb693fc101095206c895dd9be2e9f132f7ea61665585d3a5275f3",
+      "helper_path": "examples\\core\\common.py",
+      "helper_sha256": "3f370a9b7b6e086fca51e6099e287ad04200b3ddfe5862284428b09a29efc319",
+      "source_manifest_sha256": "4719d23eb9d865847f4eaac08ddcf22d265cc0bc66f33df8ad0904b536b1e83c"
+    },
+    {
+      "case_id": "scst-core-pseudobulk-r",
+      "language": "R",
+      "status": "passed",
+      "completed_at": "2026-10-03 03:31:57 UTC",
+      "input_shape_cells_by_genes": [
+        5696,
+        15706
+      ],
+      "environment": {
+        "R": "R version 4.6.0 (2026-04-24 ucrt)",
+        "Seurat": "5.5.0",
+        "DESeq2": "1.52.0",
+        "SpatialExperiment": "1.22.0",
+        "scDblFinder": "1.26.7",
+        "Matrix": "1.7.5"
+      },
+      "checks": {
+        "eight_complete_donor_pairs": true,
+        "raw_integer_sum_aggregation": true,
+        "paired_design_full_rank": true,
+        "contrast_stim_vs_ctrl": true
+      },
+      "parameters": {
+        "cell_type": "CD14+ Monocytes",
+        "cell_min_genes": 200,
+        "gene_filter": ">=10 counts in >=8 pseudobulks",
+        "design": "~ replicate + label",
+        "contrast": [
+          "label",
+          "stim",
+          "ctrl"
+        ]
+      },
+      "pseudobulks": 16,
+      "modeled_genes": 3765,
+      "significant_genes": 2353,
+      "limitations": [
+        "CD14+ monocyte subset only",
+        "R and Python numerical and Cook's outlier implementations can differ",
+        "No clinical efficacy inference"
+      ],
+      "script_path": "examples\\core\\kang_pseudobulk.R",
+      "script_sha256": "d554446854d6350b8c2aa0b9fde265919d2cb5368b100d2bc0f8924781a54ecf",
+      "helper_path": "examples\\core\\common.R",
+      "helper_sha256": "e668fd28f1e92d4edd21fab6a5100d3a0a34546216c71320ff227d75f353c1fc",
+      "source_manifest_sha256": "d7c92082ed42bfcbe051a490c21c9ade5ad5471481dd1f4a9ed37793ee01620c"
+    },
+    {
+      "case_id": "scst-core-pseudobulk-python",
+      "language": "Python",
+      "status": "passed",
+      "completed_at": "2026-10-03T03:10:00.668589+00:00",
+      "input_shape_cells_by_genes": [
+        5696,
+        15706
+      ],
+      "environment": {
+        "python": "3.12.13",
+        "scanpy": "1.12.4",
+        "anndata": "0.13.2",
+        "numpy": "2.5.3",
+        "scipy": "1.18.1",
+        "pandas": "3.0.6",
+        "pydeseq2": "0.5.4"
+      },
+      "checks": {
+        "eight_complete_donor_pairs": true,
+        "raw_integer_sum_aggregation": true,
+        "paired_design_full_rank": true,
+        "contrast_stim_vs_ctrl": true
+      },
+      "parameters": {
+        "cell_type": "CD14+ Monocytes",
+        "cell_min_genes": 200,
+        "gene_filter": ">=10 counts in >=8 pseudobulks",
+        "design": "~ replicate + label",
+        "contrast": [
+          "label",
+          "stim",
+          "ctrl"
+        ]
+      },
+      "pseudobulks": 16,
+      "modeled_genes": 3765,
+      "significant_genes": 2421,
+      "limitations": [
+        "Specific CD14+ monocyte subset; does not validate other cell types",
+        "DESeq2/PyDESeq2 numerical and Cook's outlier implementations may differ",
+        "No clinical efficacy inference"
+      ],
+      "script_path": "examples\\core\\kang_pseudobulk.py",
+      "script_sha256": "45fa2132c0e7e03130005cea5b0061f2640b9bbe3419c1c4a66ebec701492d37",
+      "helper_path": "examples\\core\\common.py",
+      "helper_sha256": "3f370a9b7b6e086fca51e6099e287ad04200b3ddfe5862284428b09a29efc319",
+      "source_manifest_sha256": "d7c92082ed42bfcbe051a490c21c9ade5ad5471481dd1f4a9ed37793ee01620c"
+    },
+    {
+      "case_id": "scst-core-visium-r",
+      "language": "R",
+      "status": "passed",
+      "completed_at": "2026-10-03 03:32:27 UTC",
+      "input_shape_cells_by_genes": [
+        4992,
+        18085
+      ],
+      "environment": {
+        "R": "R version 4.6.0 (2026-04-24 ucrt)",
+        "Seurat": "5.5.0",
+        "DESeq2": "1.52.0",
+        "SpatialExperiment": "1.22.0",
+        "scDblFinder": "1.26.7",
+        "Matrix": "1.7.5"
+      },
+      "checks": {
+        "raw_integer_counts": true,
+        "unique_gene_and_spot_ids": true,
+        "coordinate_barcode_alignment": true,
+        "coordinates_inside_lowres_image": true,
+        "image_and_scalefactors_stored": true
+      },
+      "parameters": {
+        "x": "pxl_col_in_fullres",
+        "y": "pxl_row_in_fullres",
+        "scale": 0.0278,
+        "image_origin": "upper"
+      },
+      "image_shape": [
+        600,
+        543,
+        3
+      ],
+      "limitations": [
+        "One breast Visium section; no biological replication",
+        "No deconvolution, registration, domains, neighborhoods or communication inference validated",
+        "Does not validate Xenium, CosMx or Visium HD"
+      ],
+      "script_path": "examples\\core\\visium.R",
+      "script_sha256": "b36df18c73e0021616c23bfefd74f6e4b62dc6238ac9201f6aa616fd7e79584d",
+      "helper_path": "examples\\core\\common.R",
+      "helper_sha256": "e668fd28f1e92d4edd21fab6a5100d3a0a34546216c71320ff227d75f353c1fc",
+      "source_manifest_sha256": "28eb5b5b25c06bb884760f365387d41cc66cd02024c63373dd1b7529f1bdde4c"
+    },
+    {
+      "case_id": "scst-core-visium-python",
+      "language": "Python",
+      "status": "passed",
+      "completed_at": "2026-10-03T03:10:34.583925+00:00",
+      "input_shape_cells_by_genes": [
+        4992,
+        18085
+      ],
+      "environment": {
+        "python": "3.12.13",
+        "scanpy": "1.12.4",
+        "anndata": "0.13.2",
+        "numpy": "2.5.3",
+        "scipy": "1.18.1",
+        "pandas": "3.0.6",
+        "pydeseq2": "0.5.4"
+      },
+      "checks": {
+        "raw_integer_counts": true,
+        "unique_gene_and_spot_ids": true,
+        "coordinate_barcode_alignment": true,
+        "coordinates_inside_lowres_image": true,
+        "image_and_scalefactors_stored": true
+      },
+      "parameters": {
+        "x": "pxl_col_in_fullres",
+        "y": "pxl_row_in_fullres",
+        "scale": 0.027815122,
+        "image_origin": "upper"
+      },
+      "image_shape": [
+        600,
+        543,
+        3
+      ],
+      "limitations": [
+        "One breast Visium section; no biological replication",
+        "No deconvolution, registration, spatial domain, neighborhood or communication inference validated",
+        "Does not validate Xenium, CosMx or Visium HD"
+      ],
+      "script_path": "examples\\core\\visium.py",
+      "script_sha256": "238a3b2d0e363bd7e656ea410655097f2f5ad90f0e99e1730beda093caf86608",
+      "helper_path": "examples\\core\\common.py",
+      "helper_sha256": "3f370a9b7b6e086fca51e6099e287ad04200b3ddfe5862284428b09a29efc319",
+      "source_manifest_sha256": "28eb5b5b25c06bb884760f365387d41cc66cd02024c63373dd1b7529f1bdde4c"
+    }
+  ],
+  "comparisons": [
+    {
+      "dataset": "pbmc",
+      "status": "passed",
+      "checks": {
+        "shape_genes_by_observations": [
+          32738,
+          2700
+        ],
+        "total_counts": 6390631,
+        "all_entries_equal": true,
+        "ids_equal": true,
+        "qc_metrics_flags_and_retained_ids_identical": true,
+        "shared_doublet_audit_flags_identical": true,
+        "retained_cells": 2638
+      }
+    },
+    {
+      "dataset": "kang",
+      "status": "passed",
+      "checks": {
+        "shape_genes_by_observations": [
+          15706,
+          16
+        ],
+        "total_counts": 13052326,
+        "all_entries_equal": true,
+        "ids_equal": true,
+        "eight_pairs_and_design_identical": true,
+        "log2fc_pearson": 0.9999682145162172,
+        "log2fc_median_absolute_difference": 0.0014603692435543048
+      }
+    },
+    {
+      "dataset": "visium",
+      "status": "passed",
+      "checks": {
+        "shape_genes_by_observations": [
+          18085,
+          4992
+        ],
+        "total_counts": 115297808,
+        "all_entries_equal": true,
+        "ids_equal": true,
+        "coordinates_identical_scalefactors_qc_numerically_equivalent": true,
+        "scalefactor_serialization_tolerance": "rtol=1e-12; atol=1e-12"
+      }
+    }
+  ],
+  "sources": {
+    "pbmc": {
+      "source": "10x Genomics PBMC 3k v1",
+      "reference": "https://scanpy.scverse.org/en/stable/tutorials/experimental/pearson_residuals.html",
+      "license": "See original 10x dataset terms; data stay local",
+      "archive": {
+        "url": "https://cf.10xgenomics.com/samples/cell-exp/1.1.0/pbmc3k/pbmc3k_filtered_gene_bc_matrices.tar.gz",
+        "path": "outputs\\core_validation\\data\\pbmc\\pbmc3k_filtered_gene_bc_matrices.tar.gz",
+        "sha256": "847d6ebd9a1ec9a768f2be7e40ca42cbfe75ebeb6d76a4c24167041699dc28b5",
+        "bytes": 7621991
+      },
+      "files": [
+        {
+          "path": "outputs\\core_validation\\data\\pbmc\\filtered_gene_bc_matrices\\hg19\\barcodes.tsv",
+          "sha256": "58c2a224a2b4258f7e8799a18890bda6d23824b247b80db2b08a0dcc36a4c660"
+        },
+        {
+          "path": "outputs\\core_validation\\data\\pbmc\\filtered_gene_bc_matrices\\hg19\\genes.tsv",
+          "sha256": "8778dd78085086be6dcafa8334f95f7cf76b25526e8ef2b63186db5127a1492c"
+        },
+        {
+          "path": "outputs\\core_validation\\data\\pbmc\\filtered_gene_bc_matrices\\hg19\\matrix.mtx",
+          "sha256": "7d92358b9d29128a225c50f2a662d6ccca9c71bc665e0af82692ed1361eb94e4"
+        }
+      ],
+      "retrieved_at": "2026-10-03T02:49:29.551175+00:00",
+      "dataset": "pbmc"
+    },
+    "kang": {
+      "source": "Kang 2018, Single-cell best practices public Lamin artifact",
+      "reference": "https://www.sc-best-practices.org/conditions/differential-gene-expression/",
+      "instance": "theislab/sc-best-practices",
+      "key": "conditions/differential_gene_expression.h5ad",
+      "artifact_uid": "osmtqcMMwXHulZL10000",
+      "artifact_hash": "ZTgoCMhUx1g4jjw0uYk-kC",
+      "shape": [
+        24673,
+        15706
+      ],
+      "selected_cell_type": "CD14+ Monocytes",
+      "files": [
+        {
+          "path": "outputs\\core_validation\\data\\kang\\differential_gene_expression.h5ad",
+          "sha256": "229d767ff229cda5b8ec335ead831ef9eee3908bd763055515ce25874428deff"
+        },
+        {
+          "path": "outputs\\core_validation\\data\\kang\\counts.mtx",
+          "sha256": "f855656ae96d86671860072424e9ea40f2dcf903c062ab05e2b18f2bd2b17231"
+        },
+        {
+          "path": "outputs\\core_validation\\data\\kang\\cell_metadata.csv",
+          "sha256": "bcf91df74887f8299931d771954a0a1e724db5c2001d1c588ad87e43203bd995"
+        },
+        {
+          "path": "outputs\\core_validation\\data\\kang\\genes.csv",
+          "sha256": "a771dec414f707d60755ce549cedb367ac97a4a24b643bb66a31bbf00968fdf7"
+        }
+      ],
+      "license": "Original public artifact; redistribution not enabled; original study citation required",
+      "retrieved_at": "2026-10-03T02:55:17.950737+00:00",
+      "dataset": "kang"
+    },
+    "visium": {
+      "source": "OSTA.data OSF directory Visium_HumanBreast_Janesick",
+      "reference": "https://bioconductor.org/packages/OSTA.data",
+      "geo": "GSM7782699",
+      "node": "https://osf.io/5n4q3",
+      "retrieval_method": "Same OSF files as OSTA.data_load; downloaded recursively, locally zipped",
+      "license": "\nAttribution: https://www.10xgenomics.com/datasets\n\nIn each dataset link, the following text is given: \"This dataset is licensed under the Creative Commons Attribution license.\"\n\nThis license enables us to distribute the material in any medium or format, so long as attribution is given to the creator (see above).",
+      "archive": {
+        "path": "outputs\\core_validation\\data\\visium\\Visium_HumanBreast_Janesick.zip",
+        "sha256": "36db7ec020cd62f7a89b35f68db309a13f0a4fe6719b9c1d41e0b5b517462e83"
+      },
+      "files": [
+        {
+          "url": "https://osf.io/download/67zhk/",
+          "path": "outputs\\core_validation\\data\\visium\\Visium_HumanBreast_Janesick\\outs\\spatial\\tissue_lowres_image.png",
+          "sha256": "4edf63260b792b1219b2eda3b80e246deb6898f7a46e40908d69efac8f5b5d4b",
+          "bytes": 353413,
+          "osf_file_id": "678a6ad8d020ade614282a44",
+          "upstream_sha256": "4edf63260b792b1219b2eda3b80e246deb6898f7a46e40908d69efac8f5b5d4b",
+          "version": 1
+        },
+        {
+          "url": "https://osf.io/download/wfa4x/",
+          "path": "outputs\\core_validation\\data\\visium\\Visium_HumanBreast_Janesick\\outs\\spatial\\scalefactors_json.json",
+          "sha256": "050ed3a08e48bd99bb9055584b455390e7aa82c6aa8d4622676808e7145142c0",
+          "bytes": 205,
+          "osf_file_id": "678a6ad671213a117f2048a5",
+          "upstream_sha256": "050ed3a08e48bd99bb9055584b455390e7aa82c6aa8d4622676808e7145142c0",
+          "version": 1
+        },
+        {
+          "url": "https://osf.io/download/j8tsz/",
+          "path": "outputs\\core_validation\\data\\visium\\Visium_HumanBreast_Janesick\\outs\\spatial\\tissue_positions.csv",
+          "sha256": "fd8953276dad4f010ab1a876fb6eff78b7fca641e4ee1b268dd4d5e46fe33492",
+          "bytes": 189914,
+          "osf_file_id": "678a6ad97fa9fe85ee900c65",
+          "upstream_sha256": "fd8953276dad4f010ab1a876fb6eff78b7fca641e4ee1b268dd4d5e46fe33492",
+          "version": 1
+        },
+        {
+          "url": "https://osf.io/download/ycw5z/",
+          "path": "outputs\\core_validation\\data\\visium\\Visium_HumanBreast_Janesick\\outs\\filtered_feature_bc_matrix.h5",
+          "sha256": "6b00ec1f4abcafde2d2f140ea0456553dd47b8279c684a38eaa45adc09e72a4b",
+          "bytes": 33301941,
+          "osf_file_id": "678a6a8def80d1f2b6204eed",
+          "upstream_sha256": "6b00ec1f4abcafde2d2f140ea0456553dd47b8279c684a38eaa45adc09e72a4b",
+          "version": 1
+        },
+        {
+          "url": "https://osf.io/download/npkrj/",
+          "path": "outputs\\core_validation\\data\\visium\\Visium_HumanBreast_Janesick\\annotation.csv",
+          "sha256": "f681a7cc4c4250221c1efc9d39023acf5798fda313fccf7399f7f4346ce66d97",
+          "bytes": 164016,
+          "osf_file_id": "67ba26ef77d9278d08c3566a",
+          "upstream_sha256": "f681a7cc4c4250221c1efc9d39023acf5798fda313fccf7399f7f4346ce66d97",
+          "version": 1
+        },
+        {
+          "url": "https://osf.io/download/zp3yw/",
+          "path": "outputs\\core_validation\\data\\visium\\Visium_HumanBreast_Janesick\\LICENSE.txt",
+          "sha256": "130fda73e804a930e7b0bca81a6c6f9e6c820f5200e5cd874b5c8a0b1d4aec8e",
+          "bytes": 314,
+          "osf_file_id": "679a2a53c0025a89ffba708d",
+          "upstream_sha256": "130fda73e804a930e7b0bca81a6c6f9e6c820f5200e5cd874b5c8a0b1d4aec8e",
+          "version": 1
+        }
+      ],
+      "retrieved_at": "2026-10-03T02:50:08.077708+00:00",
+      "dataset": "visium"
+    }
+  }
+}

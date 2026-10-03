@@ -1,0 +1,32 @@
+---
+title: SCST 讲解与写作 skill 使用记录
+created: 2026-10-03
+type: maintenance
+status: active
+topics: [writing, provenance, textbook]
+source_files: []
+related: [book_chapter_map.md]
+wiki_role: maintenance
+source_count: 0
+last_reviewed: 2026-10-03
+claims: []
+relations:
+  - type: applies_to
+    target: book_chapter_map.md
+---
+
+# SCST 讲解与写作 skill 使用记录
+
+2026-10-03，用户指定 `personal-writing-style`、`shuorenhua`、`sepia`，用于本轮教材讲解和配套说明。已有方法稿按技术文档与教程审校，先记录问题，再作局部修订。来源、数字、代码、命令、引用、对象类型和解释边界均为保护项。方法章所需的固定栏目、操作步骤和必要科学对比继续保留。
+
+| Skill | 实际本地入口 | 本轮作用 | 记录边界 |
+|---|---|---|---|
+| personal-writing-style | `C:/Users/xsui/.codex/skills/personal-writing-style/SKILL.md` | 读取 `references/style-profile.md`，核对可用文体和规则确认状态 | 当前只有中文基金申请候选观察，未建立已确认的教学讲义风格；不把基金范例移用于教材事实，也不声称已匹配个人教学风格。 |
+| shuorenhua | `C:/Users/xsui/.codex/skills/shuorenhua/SKILL.md` | 按 docs 场景检查具体主语、动作、套话、语域和冗余，先保真再回读 | 保护术语、风险说明和可复现信息；不按短语表机械替换。 |
+| sepia | `C:/Users/xsui/.codex/skills/sepia/SKILL.md` | 采用 professional/technical tutorial 路由，对现有文稿先列缺陷再 refactor，新说明按 write 路由 | 不为制造自然感加入虚构经历、结果或作者习惯；固定教材结构本身不作为缺陷。 |
+
+实际补读范围包括：personal 的风格档案；shuorenhua 的 protected-spans、positive-style、operation-manual、structures 及适用场景/短语参考；sepia 的 professional-pass、domains/tech-articles、discourse-pass 第1–3节、style-pass 和 voice-skills。各审校记录列出逐章或逐文档发现及处理结果，位于本地 `outputs/maintenance/writing_style_review/`。共享 skill 文件和个人风格样本没有被复制、修改或登记为本轮新样本。
+
+初稿还使用了本地 `academic-chinese-style` 和 `no-ai-slop`。当时未找到 `remove-ai-flavor` 和 `stop-slop`，因此没有记录为已执行。以上使用记录支持写作过程追溯，不证明代码可运行，也不增加生物学证据强度。
+
+Sepia 入口声明 MIT；其余两个本地入口未声明许可证。本书保存自行编写的说明与使用记录，不发布这些 skill 的全文、参考材料或私有范文。若以后复制其内容或公开分发样本，需要单独核对授权。

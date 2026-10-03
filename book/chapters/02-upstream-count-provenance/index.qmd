@@ -1,0 +1,248 @@
+---
+title: "从测序到 count：上游流程与三行分析模型"
+date: "2026-10-03"
+chapters_role: "core-chapter"
+chapter_id: "02"
+status: "draft"
+tasks:
+  - "fastq-to-count"
+  - "provenance"
+  - "three-row-model"
+method_ids:
+  - "fastq-to-count"
+  - "provenance"
+  - "three-row-model"
+core_case_ids: []
+source_files:
+  - "../../../book/chapters/03-three-row-model/正文.md"
+  - "../../../materials/markdown/workbuddy_sc00_2026/documents/sc-best-practices_ebook/01_Introduction/03_Raw_data_processing.md"
+  - "../../../materials/markdown/workbuddy_sc00_2026/documents/OSTA_Book/02_Sequencing_based_Platforms/02_Reads_to_Counts.md"
+  - "../../../materials/raw/workbuddy_sc00_2026/sc-best-practices_ebook/01_Introduction/03_Raw_data_processing.md"
+  - "../../../materials/raw/workbuddy_sc00_2026/OSTA_Book/02_Sequencing_based_Platforms/02_Reads_to_Counts.md"
+claims:
+  - claim: "正文为方法草稿；代码状态按片段和案例分别记录。"
+    evidence_status: "source-backed"
+relations:
+  - type: "applies_to"
+    target: "../../../materials/markdown/code_library/methods/fastq-to-count.md"
+    method_id: "fastq-to-count"
+  - type: "applies_to"
+    target: "../../../materials/markdown/code_library/methods/provenance.md"
+    method_id: "provenance"
+  - type: "applies_to"
+    target: "../../../materials/markdown/code_library/methods/three-row-model.md"
+    method_id: "three-row-model"
+  - type: "derived_from"
+    target: "../03-three-row-model/正文.md"
+skill_provenance:
+  - skill_name: "academic-chinese-style"
+    source: "local"
+    source_path_or_url: "C:/Users/xsui/.codex/skills/academic-chinese-style/SKILL.md"
+    used_for: "prose"
+    date: "2026-10-03"
+    output_status: "draft"
+    evidence_boundary: "文风审查不验证代码或生物学结论。"
+  - skill_name: "no-ai-slop"
+    source: "local"
+    source_path_or_url: "C:/Users/xsui/.codex/skills/no-ai-slop/SKILL.md"
+    used_for: "prose"
+    date: "2026-10-03"
+    output_status: "draft"
+    evidence_boundary: "remove-ai-flavor/stop-slop 文件未找到；按书籍写作规则手动审查，不声称执行这些 skill。"
+  - skill_name: "personal-writing-style"
+    source: "local"
+    source_path_or_url: "C:/Users/xsui/.codex/skills/personal-writing-style/SKILL.md"
+    used_for: "prose"
+    date: "2026-10-03"
+    output_status: "draft"
+    evidence_boundary: "现有档案仅覆盖中文基金候选观察；未宣称拟合个人教学风格。"
+  - skill_name: "shuorenhua"
+    source: "local"
+    source_path_or_url: "C:/Users/xsui/.codex/skills/shuorenhua/SKILL.md"
+    used_for: "prose"
+    date: "2026-10-03"
+    output_status: "draft"
+    evidence_boundary: "技术文档场景的局部表达审校，保留事实、术语和解释边界。"
+  - skill_name: "sepia"
+    source: "local"
+    source_path_or_url: "C:/Users/xsui/.codex/skills/sepia/SKILL.md"
+    used_for: "prose"
+    date: "2026-10-03"
+    output_status: "draft"
+    evidence_boundary: "先记录缺陷再作 technical tutorial refactor；不验证代码或生物学结论。"
+execute:
+  eval: false
+---
+
+# 从测序到 count：上游流程与三行分析模型 {.unnumbered .scst-body-title}
+
+FASTQ-to-count 处理测序读段、barcode、UMI 和参考注释，输出 count matrix。post-count 层处理 QC、表示空间和标签；downstream statistics 层处理样本之间的差异与解释。三个层级的输入、输出和验收应分列。
+
+## 本章分节大纲
+
+1. 上游入口需要哪些材料。
+2. 选择上游路线与检查输出。
+3. 在三个层级之间交接。
+4. 来源追踪与失败处理。
+
+## 课程来源
+
+SC00 与 SP00 课程提供任务情境和代码操作经验；WorkBuddy 2026 新课程提供补充问题、对象与方法材料。全文转录及译文只保留在本地来源层。本章结合下列英文方法材料编写中文叙述，包名、输入语义与验证边界分别核查。
+
+- `sc-best-practices_ebook/01_Introduction/03_Raw_data_processing.md`（来源档案路径；不在本书镜像全文）。
+- `OSTA_Book/02_Sequencing_based_Platforms/02_Reads_to_Counts.md`（来源档案路径；不在本书镜像全文）。
+
+## 参考来源
+
+- [03_Raw_data_processing](https://www.sc-best-practices.org/introduction/raw-data-processing)。英文来源用于方法与输入约束，不代表本地运行。
+- [02_Reads_to_Counts](https://bioconductor.org/books/release/OSTA/pages/seq-reads-to-counts.html)。英文来源用于方法与输入约束，不代表本地运行。
+
+## 学习目标
+
+- 明确三行模型的输入输出。
+- 区分 raw/filtered counts 与上游技术来源。
+- 为 count 对象建立 provenance record。
+
+## 上游入口需要哪些材料
+
+上游入口包括 FASTQ 清单、read layout、chemistry、barcode whitelist、参考基因组、gene annotation 和 sample sheet。scRNA 与 snRNA 对 intronic reads 的处理可以不同；记录 aligner/quantifier、软件版本、参考构建版本和 count 配置，才能解释下游对象中 counts 的含义。公开数据只有矩阵时，应把上游状态写成来源提供，不能补写本地 FASTQ 处理。
+
+## 选择上游路线与检查输出
+
+10x 数据可以从平台提供的 Cell Ranger/Space Ranger 输出进入；其他体系需要与建库方案匹配的 barcode/UMI 提取和定量流程。Visium 的读段到矩阵还连接组织图像、spot/bin 地址和 scale factors；成像空间平台则常从 molecules、segmentation 与 cell-feature table 开始，不能强制套成同一 FASTQ 工作流。
+
+最小上游验收包括样本名称、读段配对、参考注释、映射及 barcode/UMI 指标、raw/filtered matrix 路径和 feature/barcode 一致性。filtered matrix 是平台细胞判定的结果；需要 empty-droplet 或 ambient 分析时，必须确认 unfiltered matrix 仍可获得。
+
+## 在三个层级之间交接
+
+Row 1 的交接物是 counts 与 provenance；Row 2 的交接物是保留 counts 的 QC 对象、标签和参数记录；Row 3 的交接物是样本层级的设计和结果表。修改 QC 阈值、标签或批次表示后，应记录哪些下游结果需要重算。不能用一个 final.rds/final.h5ad 覆盖所有中间对象后仍声称可以追踪每一步。
+
+目录中分别保留输入清单、参数、对象检查和运行日志。后续章节的代码默认从矩阵层开始，PBMC、Kang、Visium 核心小数据测试并不执行本章完整 FASTQ 路线。它们验证 Row 2 或 Row 3 的特定入口，不能自动晋级 Row 1。
+
+## 来源追踪与失败处理
+
+FASTQ 缺失、对象参考版本不明、barcodes 在合并后重复、genes 在不同注释间无法对应时，应先生成问题清单。参考版本不一致不宜通过简单字符串截断解决；需要记录 ID 映射来源和一对多处理规则。数据下载失败时保留 URL、时间和错误信息，不用另一个同名案例替换后沿用原 case_id。
+
+## 既有方法稿的保留与衔接
+
+以下专题来自旧版长正文。历史节号保留用于追踪来源，当前阅读顺序以本章分节大纲为准。原稿中的示例输出属于来源输出；片段上的旧 validation_status 不因迁移或新核心测试而自动升级。
+
+### 原稿专题 3.1：三行模型：把来源、对象和解释拆开
+
+三行模型来自 `scst/references/workflow-routing.md` 的任务路由，而不是来自某一次具体分析。它把单细胞和空间组学流程拆成三个可审查层级：Row 1 处理原始测序输入到 count matrix 的产生，Row 2 处理 count matrix 进入对象、QC、annotation、clustering 和 UMAP 的过程，Row 3 处理已经通过对象审查后的统计比较和生物学解释。这三个层级作为全书共用的判断模板：读者看到代码、对象或图形时，先判断其所在层级，再判断它能支持的结论范围。
+
+这个模型同时约束来源使用。SC00/SP00 课程提供学习顺序和任务名称，OSCA/OSTA 提供对象体系和参考代码，`patterns/`、`examples/`、`flashcards/` 提供后续可整理的素材入口。上述来源可以支持教学解释和代码定位，但不能自动升级为本地运行证据。除非某个示例已经记录数据、命令、环境、预期输出和 smoke-test 结果，本章只使用 `source-backed` 或 `smoke-planned` 描述其状态。
+
+旧第三章参照第二章的正文结构，先说明对象和边界，再在对应小节中列出案例，最后说明可晋级条件。案例用于审查三行模型。读者应检查每个案例的输入对象、输出对象、metadata 字段和 `validation_status`，不能从示例代码推导本章没有运行过的结果。
+
+### 原稿专题 3.2：案例总览：同一框架下的五类材料
+
+本章把三行模型写成五个可嵌入案例。Row 1 用 provenance card 说明上游参数如何交付给 count matrix；Row 2 用 PBMC3K、Zeisel 和 Visium 对象说明 post-count 审计；Row 3 用 deconvolution 与 LR communication 说明统计结果的记录边界。它们共同回答一个问题：同一份材料进入不同分析行时，哪些输入、输出和 metadata 必须被写清楚。
+
+| 教学案例 | 对应行 | 数据或对象 | 主要教学问题 | 状态 |
+|:---|:---|:---|:---|:---|
+| FASTQ-to-count provenance card | Row 1 | FASTQ + chemistry + reference genome + sample sheet | 上游参数如何交付 count matrix | `source-backed` |
+| PBMC3K / Zeisel post-count QC | Row 2 | `scanpy.datasets.pbmc3k()` / `scRNAseq::ZeiselBrainData()` | QC 字段如何写入 `AnnData.obs` 或 `colData(sce)` | `smoke-planned` |
+| Visium spatial object audit | Row 2 | `STexampleData::Visium_humanDLPFC()` / `scanpy.datasets.visium_sge()` / OSTA `Visium_HumanBreast_Janesick` | 坐标、图像和 spot/bin metadata 如何进入对象审计 | `smoke-planned` / `source-backed` |
+| Deconvolution contract | Row 3 | spatial query + single-cell reference + cell type labels | reference-query 契约如何限制解释 | `source-backed` |
+| LR communication record | Row 3 | OSTA CellChatDB / COMMOT source-backed snippets | LR database、panel coverage 和 score 解释边界如何记录 | `source-backed` |
+
+这五个案例不构成本地分析结果。它们是教学用的最小对象和代码契约，目标是让读者看到每一行如何交付材料，以及哪些信息缺失时不能继续提高解释强度。
+
+### 原稿专题 3.3：Row 1：FASTQ-to-count 与 provenance card
+
+Row 1 的对象是 FASTQ、barcode/UMI layout、chemistry、reference genome 和 sample sheet。它关心 reads 如何被解析、比对或计数，并形成 count matrix、feature table、barcode table 和 run manifest。单细胞上游流程中的 Cell Ranger、STARsolo 或平台厂商工具，以及空间平台中的 Space Ranger、SAW 或其他上游计数工具，都应先归入这一层。
+
+Row 1 可以用一个 provenance card 说明上游流程的交付边界。假设输入是一批 10x scRNA-seq FASTQ，分析者至少需要记录 chemistry、barcode/UMI layout、reference genome、sample sheet、pipeline name 和 pipeline version。`patterns/bioinform_code_logic_patterns.md` 将 `fastq-to-count` 概括为“配置 barcode/UMI 和参考基因组 -> 生成 count matrix -> 保留 feature/barcode metadata”，并把输出限定为 count matrix、feature/barcode tables 和 run manifest。这个案例不要求读者在本章运行 Cell Ranger 或 STARsolo；它要求读者说明 count matrix 从何而来，以及哪些上游参数必须随矩阵交付给 Row 2。
+
+```yaml
+#| eval: false
+#| source_path: patterns/bioinform_code_logic_patterns.md
+#| language: YAML
+#| framework: FASTQ-to-count route
+#| data_source: source-backed FASTQ-to-count pattern seed
+#| input_object: FASTQ files with chemistry, barcode/UMI layout, reference genome, and sample sheet
+#| expected_output: count matrix, feature/barcode metadata, and run manifest for Row 2 ingestion
+#| validation_status: source-backed
+row: FASTQ-to-count
+required_inputs:
+  - FASTQ files
+  - chemistry
+  - barcode_umi_layout
+  - reference_genome
+  - sample_sheet
+handoff_to_row_2:
+  - count_matrix
+  - feature_metadata
+  - barcode_metadata
+  - run_manifest
+```
+
+该 provenance card 的解释边界很窄。它可以支持“矩阵来源可追踪”这一判断，但不能支持 cell type、差异表达或空间结构结论。若 FASTQ、reference version 或 sample sheet 缺失，后续 Row 2 仍可演示对象操作，但正文应标注为来源不完整的 `source-backed` 教学输入。
+
+### 原稿专题 3.8：输入、输出和 metadata 契约
+
+三行之间通过输入、输出和 metadata 契约连接。Row 1 向 Row 2 交付矩阵和 feature/barcode metadata；Row 2 向 Row 3 交付 QC-passed object、annotation、embedding、cluster 和参数记录；Row 3 向案例库或后续章节交付统计表、模型对象、图形说明和解释边界。每一次交付都应保留上一层的最小 provenance，否则后续读者无法判断对象是否适合进入下一类分析。
+
+| 契约项 | Row 1 交付给 Row 2 | Row 2 交付给 Row 3 | Row 3 交付给解释层 |
+|:---|:---|:---|:---|
+| 输入身份 | FASTQ、chemistry、reference、sample sheet | count matrix 或封装对象 | QC-passed object、condition、label、coordinate |
+| 输出身份 | count matrix、feature/barcode metadata、run manifest | QC 字段、annotation、cluster、embedding、parameter manifest | statistic table、model result、plot-ready table、interpretation note |
+| metadata 最小项 | sample ID、library type、pipeline、reference version | raw-count location、filter rule、batch/sample/donor、label source | statistical unit、design formula、contrast、database/reference、multiple testing |
+| 解释边界 | 只说明计数来源 | 只说明对象状态和结构 | 说明统计比较及其限制 |
+
+这张表是后续章节的检查清单。读者在复制、改写或晋级一个片段前，应先确认它的输入是否来自上一层的合格输出，再确认新输出是否包含下一层所需 metadata。若某一项缺失，章节正文应写明缺口，而不是用默认假设补齐。
+
+### 原稿专题 3.9：route by request 与 platform slice
+
+`workflow-routing.md` 将请求先按任务归入三行，再按对象和平台选择 platform slice。普通 scRNA-seq/snRNA-seq 的 QC、annotation、clustering、UMAP、marker、integration 和 differential abundance 优先进入 `Scanpy/AnnData`、`Seurat` 或 `SingleCellExperiment` 路线。空间转录组需要进一步区分 `Visium/Visium HD` 的 spot/bin、`Xenium/CosMx/CODEX` 的 segmented cell、molecule/protein feature 和 image metadata。平台限定对象字段、坐标系统和可解释粒度。
+
+route by request 的实际功能是防止模板错配。同样是 QC，PBMC3K 的 `AnnData` QC 与 Visium HD bin-level QC 不共享同一套坐标和图像约束；同样是 communication，普通单细胞 ligand-receptor 表与空间邻近约束下的 LR 分数也不应混写。教材正文因此保留 platform slice 名称，并在每个示例中写明 `framework`、`input_object` 和 `expected_output`。
+
+## 实例数据与代码
+
+### 输入约束明确的操作片段
+
+以下片段展示本章的一个审查或方法步骤。变量和输入文件必须来自真实前置步骤；完整流程需要继续核对来源、环境和产物。未独立运行的片段状态保持 `smoke-planned`。
+
+```python
+#| eval: false
+# source_path: book/chapters/02-upstream-count-provenance/index.qmd; materials/raw/workbuddy_sc00_2026/sc-best-practices_ebook/01_Introduction/03_Raw_data_processing.md
+# data_source: 真实输入或本章所述公开数据；不生成替代数据
+# input_object: inputs.json：真实上游文件、参考及参数记录
+# expected_output: 缺输入清单；不执行 FASTQ 定量
+# validation_status: smoke-planned
+import json
+from pathlib import Path
+record = json.loads(Path("inputs.json").read_text(encoding="utf-8"))
+keys = ["sample_id", "chemistry", "reference", "quantifier_version",
+        "raw_matrix", "filtered_matrix"]
+missing = [k for k in keys if not record.get(k)]
+for k in ["raw_matrix", "filtered_matrix"]:
+    if record.get(k) and not Path(record[k]).exists():
+        missing.append(f"file:{k}")
+assert not missing, f"upstream provenance incomplete: {missing}"
+# 该检查不能替代 reads/barcode/UMI 指标审核。
+```
+
+### 预期输出与检查
+
+- 本章片段预期：缺输入清单；不执行 FASTQ 定量。
+- 输出中保留 sample/barcode/gene ID 与参数来源，按输入单位检查 shape、覆盖和数据语义。
+- 方法专项记录假设、必要数据层、参数、失败和解释限制；基础案例的通过状态不继承到专项。
+
+## 结果解释边界
+
+计数正确性、细胞质量与生物解释分别验收。post-count smoke test 不证明 FASTQ 处理、参考构建或成像分割正确。
+
+## 可晋级素材
+
+完成输入、方法与产物核对后，可将具体步骤整理为 code pattern 或 example。每项晋级需要自己的来源、适配条件、实际命令和验证记录；本章仅提供可审查的方法稿。
+
+任务方法卡（本地管理层路径）：
+
+- `fastq-to-count` → `materials/markdown/code_library/methods/fastq-to-count.md`。
+- `provenance` → `materials/markdown/code_library/methods/provenance.md`。
+- `three-row-model` → `materials/markdown/code_library/methods/three-row-model.md`。
+
+章级 `relations` 连接方法卡；方法卡连接来源代码单元与案例。本地完整来源、转录和运行产物均通过这些管理记录追溯，不作为公开书籍下载链接。

@@ -1,0 +1,38 @@
+---
+title: "# Citation、provenance 与 CI 规范 {.unnumbered}"
+date: "2026-06-22"
+chapters_role: "appendix"
+source_files:
+  - "../../scst/references/code-promotion.md"
+  - "../../scst/references/validation.md"
+status: "draft"
+claims: []
+relations:
+  - type: "derived_from"
+    target: "../../scst/references/validation.md"
+---
+
+# Citation、provenance 与 CI 规范 {.unnumbered .scst-body-title}
+
+## 来源记录
+
+- 原始来源路径记录在 `materials/`。
+- 教材章节引用来源摘要、manifest、模式文件或案例页，使用精选内容，不整批复制原始素材。
+- 来源代码先作为参考；有运行记录后，才能注明本地验证。
+
+## 必需检查
+
+```powershell
+python scripts\maintenance\validate_scio_wiki.py
+python -m pytest -q
+python -X utf8 C:\Users\xsui\.codex\skills\.system\skill-creator\scripts\quick_validate.py scst
+python scripts\book\validate_book_structure.py
+python scripts\book\sync_chapter_bodies.py --check
+python scripts\book\stage_core_downloads.py
+quarto render book --to html --no-execute
+python scripts\book\build_legacy_navigation.py
+python scripts\book\stage_core_downloads.py --check
+python scripts\book\validate_rendered_book.py
+```
+
+Windows 使用 `-X utf8` 读取中文 skill 文件。科学实例在独立环境中运行；上述渲染命令只生成书籍页面。本地没有 Quarto 时，记录缺失环境，GitHub Actions 成功后再确认远程渲染完成。

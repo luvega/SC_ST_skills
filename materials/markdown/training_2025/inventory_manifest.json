@@ -1,0 +1,1707 @@
+{
+  "generated_at": "2026-06-21T11:43:23+00:00",
+  "training_root": "materials/2025年单细胞空间培训",
+  "counts": {
+    ".csv": 2,
+    ".ipynb": 12,
+    ".mp4": 14,
+    ".pdf": 133,
+    ".pptx": 1,
+    ".py": 16,
+    ".r": 29,
+    ".sh": 1
+  },
+  "pdf_count": 133,
+  "video_count": 14,
+  "code_count": 61,
+  "pdf_size_bytes": 2091480049,
+  "video_size_bytes": 3783376410,
+  "code_size_bytes": 26264347,
+  "large_pdf_count_gt_10mb": 62,
+  "by_group": {
+    "reference": {
+      "files": 156,
+      "pdfs": 119,
+      "videos": 0,
+      "code": 37
+    },
+    "overview": {
+      "files": 1,
+      "pdfs": 1,
+      "videos": 0,
+      "code": 0
+    },
+    "course": {
+      "files": 51,
+      "pdfs": 13,
+      "videos": 14,
+      "code": 24
+    }
+  },
+  "files": [
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/10X HD + 单细胞/Microglial mechanisms drive amyloid-β clearance in immunized patients with Alzheimer’s disease   单细胞 snRNA  空间蛋白组  visium、 10X HD（图像分割）.pdf",
+      "source_relative_path": "参考文献/10X HD + 单细胞/Microglial mechanisms drive amyloid-β clearance in immunized patients with Alzheimer’s disease   单细胞 snRNA  空间蛋白组  visium、 10X HD（图像分割）.pdf",
+      "extension": ".pdf",
+      "size_bytes": 28535787,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/3D/Combining spatial transcriptomics and ECM imaging in 3D for mapping cellular interactions in the tumor microenvironment  3D空间转录组  细胞邻域  细胞niche  邻域通讯 细胞注释.pdf",
+      "source_relative_path": "参考文献/3D/Combining spatial transcriptomics and ECM imaging in 3D for mapping cellular interactions in the tumor microenvironment  3D空间转录组  细胞邻域  细胞niche  邻域通讯 细胞注释.pdf",
+      "extension": ".pdf",
+      "size_bytes": 9283897,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/CODEX  Xenium IMC CosMx/A constitutive interferon-high immunophenotype defines response to immunotherapy in colorectal cancer  结直肠癌  Xenium.pdf",
+      "source_relative_path": "参考文献/CODEX  Xenium IMC CosMx/A constitutive interferon-high immunophenotype defines response to immunotherapy in colorectal cancer  结直肠癌  Xenium.pdf",
+      "extension": ".pdf",
+      "size_bytes": 8638395,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/CODEX  Xenium IMC CosMx/A single-cell spatial chart of the airway wall reveals proinflammatory cellular ecosystems and their interactions in health and asthma 单细胞空间 Xenium 哮喘   细胞邻域  空间距离  重点关注.pdf",
+      "source_relative_path": "参考文献/CODEX  Xenium IMC CosMx/A single-cell spatial chart of the airway wall reveals proinflammatory cellular ecosystems and their interactions in health and asthma 单细胞空间 Xenium 哮喘   细胞邻域  空间距离  重点关注.pdf",
+      "extension": ".pdf",
+      "size_bytes": 15922849,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/CODEX  Xenium IMC CosMx/Cellular architecture of evolving neuroinflammatory lesions and multiple sclerosis pathology  Xenium  niche网络.pdf",
+      "source_relative_path": "参考文献/CODEX  Xenium IMC CosMx/Cellular architecture of evolving neuroinflammatory lesions and multiple sclerosis pathology  Xenium  niche网络.pdf",
+      "extension": ".pdf",
+      "size_bytes": 25006453,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/CODEX  Xenium IMC CosMx/Characterizing cell-type spatial relationships across length scales in spatially resolved omics data  衡量细胞的空间距离关系.pdf",
+      "source_relative_path": "参考文献/CODEX  Xenium IMC CosMx/Characterizing cell-type spatial relationships across length scales in spatially resolved omics data  衡量细胞的空间距离关系.pdf",
+      "extension": ".pdf",
+      "size_bytes": 4073513,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/CODEX  Xenium IMC CosMx/Conserved spatial subtypes and cellular neighborhoods of cancer-associated fibroblasts revealed by single-cell spatial multi-omic   visium、Xenium、CODEX、CosMx、MERSCOPE  空间通讯  空间距离  RCTD  NMF  细胞邻域 iStar、细胞微环境分亚型.pdf",
+      "source_relative_path": "参考文献/CODEX  Xenium IMC CosMx/Conserved spatial subtypes and cellular neighborhoods of cancer-associated fibroblasts revealed by single-cell spatial multi-omic   visium、Xenium、CODEX、CosMx、MERSCOPE  空间通讯  空间距离  RCTD  NMF  细胞邻域 iStar、细胞微环境分亚型.pdf",
+      "extension": ".pdf",
+      "size_bytes": 24625172,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/CODEX  Xenium IMC CosMx/CosMx.niche 课程素材.pdf",
+      "source_relative_path": "参考文献/CODEX  Xenium IMC CosMx/CosMx.niche 课程素材.pdf",
+      "extension": ".pdf",
+      "size_bytes": 28326214,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/CODEX  Xenium IMC CosMx/Integrative spatial analysis reveals tumor heterogeneity and immune colony niche related to clinical outcomes in small cell lung  空间  niche  windows 边界通讯.pdf",
+      "source_relative_path": "参考文献/CODEX  Xenium IMC CosMx/Integrative spatial analysis reveals tumor heterogeneity and immune colony niche related to clinical outcomes in small cell lung  空间  niche  windows 边界通讯.pdf",
+      "extension": ".pdf",
+      "size_bytes": 9005174,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/CODEX  Xenium IMC CosMx/Intratumour oxidative hotspots provide a niche for cancer cell dissemination(肿瘤异质性  H2O2 非遗传因素).pdf",
+      "source_relative_path": "参考文献/CODEX  Xenium IMC CosMx/Intratumour oxidative hotspots provide a niche for cancer cell dissemination(肿瘤异质性  H2O2 非遗传因素).pdf",
+      "extension": ".pdf",
+      "size_bytes": 25892696,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/CODEX  Xenium IMC CosMx/Investigativeneedlecorebiopsiessupport multimodal deep-data generation in glioblastoma   CODEX  细胞邻域  单核和单细胞的区别 CN聚类.pdf",
+      "source_relative_path": "参考文献/CODEX  Xenium IMC CosMx/Investigativeneedlecorebiopsiessupport multimodal deep-data generation in glioblastoma   CODEX  细胞邻域  单核和单细胞的区别 CN聚类.pdf",
+      "extension": ".pdf",
+      "size_bytes": 9907900,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/CODEX  Xenium IMC CosMx/Optimizing Xenium In Situ data utility by quality assessment and best-practice analysis workflows  Xenium流程分析优化.pdf",
+      "source_relative_path": "参考文献/CODEX  Xenium IMC CosMx/Optimizing Xenium In Situ data utility by quality assessment and best-practice analysis workflows  Xenium流程分析优化.pdf",
+      "extension": ".pdf",
+      "size_bytes": 27953715,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/CODEX  Xenium IMC CosMx/Single-cell multi-stage spatial evolutional map of esophageal carcinogenesis（Xenium  食管癌  细胞共定位  邻域通讯）.pdf",
+      "source_relative_path": "参考文献/CODEX  Xenium IMC CosMx/Single-cell multi-stage spatial evolutional map of esophageal carcinogenesis（Xenium  食管癌  细胞共定位  邻域通讯）.pdf",
+      "extension": ".pdf",
+      "size_bytes": 52853615,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/CODEX  Xenium IMC CosMx/Spatial andmultiomicsanalysisofhumanandmouse lung adenocarcinoma precursors reveals TIM-3 as a putative target for precancer interception  高精度空间转录组  细胞网络  肺腺癌.pdf",
+      "source_relative_path": "参考文献/CODEX  Xenium IMC CosMx/Spatial andmultiomicsanalysisofhumanandmouse lung adenocarcinoma precursors reveals TIM-3 as a putative target for precancer interception  高精度空间转录组  细胞网络  肺腺癌.pdf",
+      "extension": ".pdf",
+      "size_bytes": 33206333,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/CODEX  Xenium IMC CosMx/Spatial determinants of antibody-drug conjugateSHR-A1811 efficacy in neoadjuvant treatment forHER2-positive breast cancer Xenium WGS 细胞niche空间通讯 乳腺癌空间拓扑学关系预测预后.细胞网络.pdf",
+      "source_relative_path": "参考文献/CODEX  Xenium IMC CosMx/Spatial determinants of antibody-drug conjugateSHR-A1811 efficacy in neoadjuvant treatment forHER2-positive breast cancer Xenium WGS 细胞niche空间通讯 乳腺癌空间拓扑学关系预测预后.细胞网络.pdf",
+      "extension": ".pdf",
+      "size_bytes": 6793719,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/CODEX  Xenium IMC CosMx/Spatial mapping of immune cell environments in NF2-related schwannomatosis vestibular schwannoma IMC  细胞分割 细胞邻域  空间通讯  细胞网络.pdf",
+      "source_relative_path": "参考文献/CODEX  Xenium IMC CosMx/Spatial mapping of immune cell environments in NF2-related schwannomatosis vestibular schwannoma IMC  细胞分割 细胞邻域  空间通讯  细胞网络.pdf",
+      "extension": ".pdf",
+      "size_bytes": 10910940,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/CODEX  Xenium IMC CosMx/Spatial single-cell proteomics landscape decodes the tumor microenvironmental ecosystem of intrahepatic cholangiocarcinoma 单细胞 空间蛋白 邻域分析 CN.pdf",
+      "source_relative_path": "参考文献/CODEX  Xenium IMC CosMx/Spatial single-cell proteomics landscape decodes the tumor microenvironmental ecosystem of intrahepatic cholangiocarcinoma 单细胞 空间蛋白 邻域分析 CN.pdf",
+      "extension": ".pdf",
+      "size_bytes": 4590278,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/CODEX  Xenium IMC CosMx/Synovial tissue myeloid dendritic cell subsets exhibit distinct tissue-niche localization and function in health and rheumatoid arthritis  类风湿关节炎   CosMx  单细胞   空间  细胞niche  细胞邻域  共定位.pdf",
+      "source_relative_path": "参考文献/CODEX  Xenium IMC CosMx/Synovial tissue myeloid dendritic cell subsets exhibit distinct tissue-niche localization and function in health and rheumatoid arthritis  类风湿关节炎   CosMx  单细胞   空间  细胞niche  细胞邻域  共定位.pdf",
+      "extension": ".pdf",
+      "size_bytes": 12123931,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/CODEX  Xenium IMC CosMx/单细胞 + CODEX.pdf",
+      "source_relative_path": "参考文献/CODEX  Xenium IMC CosMx/单细胞 + CODEX.pdf",
+      "extension": ".pdf",
+      "size_bytes": 5590508,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/CODEX  Xenium IMC CosMx/细胞CN  细胞邻域通讯.pdf",
+      "source_relative_path": "参考文献/CODEX  Xenium IMC CosMx/细胞CN  细胞邻域通讯.pdf",
+      "extension": ".pdf",
+      "size_bytes": 11775774,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/CODEX  Xenium IMC CosMx/细胞分割  Xenium.pdf",
+      "source_relative_path": "参考文献/CODEX  Xenium IMC CosMx/细胞分割  Xenium.pdf",
+      "extension": ".pdf",
+      "size_bytes": 5644928,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/CODEX示例数据/BTCPilot_sample_clusters.csv",
+      "source_relative_path": "参考文献/CODEX示例数据/BTCPilot_sample_clusters.csv",
+      "extension": ".csv",
+      "size_bytes": 9060898,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/CODEX示例数据/BTCPilot_sample_clusters_CellNeighbor.csv",
+      "source_relative_path": "参考文献/CODEX示例数据/BTCPilot_sample_clusters_CellNeighbor.csv",
+      "extension": ".csv",
+      "size_bytes": 1046286,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/DSP/Advanced Science - 2024 - Zhang - Spatial Transcriptome‐Wide Profiling of Small Cell Lung Cancer Reveals Intra‐Tumoral.pdf",
+      "source_relative_path": "参考文献/DSP/Advanced Science - 2024 - Zhang - Spatial Transcriptome‐Wide Profiling of Small Cell Lung Cancer Reveals Intra‐Tumoral.pdf",
+      "extension": ".pdf",
+      "size_bytes": 12635176,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/NMF  单细胞空间/Mapping spatially resolved transcriptomes in human and mouse pulmonary fibrosis  空间转录组  NMF.pdf",
+      "source_relative_path": "参考文献/NMF  单细胞空间/Mapping spatially resolved transcriptomes in human and mouse pulmonary fibrosis  空间转录组  NMF.pdf",
+      "extension": ".pdf",
+      "size_bytes": 25657774,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/NMF  单细胞空间/Microbiome dysbiosis, neutrophil recruitment and mesenchymal transition of mesothelial cells promotes peritoneal metastasis 单细胞  微生物  WES  NMF 中性粒细胞.pdf",
+      "source_relative_path": "参考文献/NMF  单细胞空间/Microbiome dysbiosis, neutrophil recruitment and mesenchymal transition of mesothelial cells promotes peritoneal metastasis 单细胞  微生物  WES  NMF 中性粒细胞.pdf",
+      "extension": ".pdf",
+      "size_bytes": 23056581,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/scrna ATAC spatial/A comprehensive spatio-cellular map of the human hypothalamus  细胞图谱  人类下丘脑.pdf",
+      "source_relative_path": "参考文献/scrna ATAC spatial/A comprehensive spatio-cellular map of the human hypothalamus  细胞图谱  人类下丘脑.pdf",
+      "extension": ".pdf",
+      "size_bytes": 52851204,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/scrna ATAC spatial/Comprehensive single-cell aging atlas of healthy mammary tissues reveals shared epigenomic and transcriptomic signatures of aging and cancer（单细胞 + ATAC + 空间多组学   乳腺  衰老  癌症）.pdf",
+      "source_relative_path": "参考文献/scrna ATAC spatial/Comprehensive single-cell aging atlas of healthy mammary tissues reveals shared epigenomic and transcriptomic signatures of aging and cancer（单细胞 + ATAC + 空间多组学   乳腺  衰老  癌症）.pdf",
+      "extension": ".pdf",
+      "size_bytes": 32145235,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/scrna ATAC spatial/Cutaneous T cell lymphoma atlas reveals malignant TH2 cells supported by a B cell-rich tumor microenvironment  皮肤.pdf",
+      "source_relative_path": "参考文献/scrna ATAC spatial/Cutaneous T cell lymphoma atlas reveals malignant TH2 cells supported by a B cell-rich tumor microenvironment  皮肤.pdf",
+      "extension": ".pdf",
+      "size_bytes": 25590102,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/scrna ATAC spatial/Single-cell genotyping and transcriptomic profiling of mosaic focal cortical dysplasia   单细胞  空间   突变  突变细胞对邻域的影响.pdf",
+      "source_relative_path": "参考文献/scrna ATAC spatial/Single-cell genotyping and transcriptomic profiling of mosaic focal cortical dysplasia   单细胞  空间   突变  突变细胞对邻域的影响.pdf",
+      "extension": ".pdf",
+      "size_bytes": 29567139,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/scrna ATAC spatial/Spatially resolved transcriptomic analysis of the adult human prostate   前列腺  scRNA  scATAC visium  RCTD  CRAD  细胞定义  inferCNVpy.pdf",
+      "source_relative_path": "参考文献/scrna ATAC spatial/Spatially resolved transcriptomic analysis of the adult human prostate   前列腺  scRNA  scATAC visium  RCTD  CRAD  细胞定义  inferCNVpy.pdf",
+      "extension": ".pdf",
+      "size_bytes": 25551173,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/scrna ATAC spatial/Spatiotemporally resolved transcriptomics reveals the cellular dynamics of human retinal development 单细胞空间  视网膜 cell2location  COMMOT.pdf",
+      "source_relative_path": "参考文献/scrna ATAC spatial/Spatiotemporally resolved transcriptomics reveals the cellular dynamics of human retinal development 单细胞空间  视网膜 cell2location  COMMOT.pdf",
+      "extension": ".pdf",
+      "size_bytes": 4185785,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/Stereo-seq/Dynamic molecular atlas of cardiac fibrosis at single-cell resolution shows CD248 in cardiac fibroblasts orchestrates interaction  小鼠心肌纤维化  Stereo-seq  spotlight  cart疗法  小鼠模型  纤维化.pdf",
+      "source_relative_path": "参考文献/Stereo-seq/Dynamic molecular atlas of cardiac fibrosis at single-cell resolution shows CD248 in cardiac fibroblasts orchestrates interaction  小鼠心肌纤维化  Stereo-seq  spotlight  cart疗法  小鼠模型  纤维化.pdf",
+      "extension": ".pdf",
+      "size_bytes": 26545116,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/Stereo-seq/Single-cell spatial transcriptomics of tertiary lymphoid organ-like structures in human atherosclerotic plaques  单细胞空间  Stereo-seq细胞分割   动脉粥样硬化  B细胞  细胞注释.pdf",
+      "source_relative_path": "参考文献/Stereo-seq/Single-cell spatial transcriptomics of tertiary lymphoid organ-like structures in human atherosclerotic plaques  单细胞空间  Stereo-seq细胞分割   动脉粥样硬化  B细胞  细胞注释.pdf",
+      "extension": ".pdf",
+      "size_bytes": 24063828,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/Stereo-seq/Spatial transcriptomics reveals tryptophan metabolism restricting maturation of intratumoral tertiary lymphoid structures  华大Stereo-seq、单细胞  ATAC.pdf",
+      "source_relative_path": "参考文献/Stereo-seq/Spatial transcriptomics reveals tryptophan metabolism restricting maturation of intratumoral tertiary lymphoid structures  华大Stereo-seq、单细胞  ATAC.pdf",
+      "extension": ".pdf",
+      "size_bytes": 10328104,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/Stereo-seq/华大空转   乳腺癌  分子分型  细胞邻域  细胞注释  细胞通讯.pdf",
+      "source_relative_path": "参考文献/Stereo-seq/华大空转   乳腺癌  分子分型  细胞邻域  细胞注释  细胞通讯.pdf",
+      "extension": ".pdf",
+      "size_bytes": 8406208,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/Stereo-seq/单细胞  空间  visium  Stereo-seq  RCTD.pdf",
+      "source_relative_path": "参考文献/Stereo-seq/单细胞  空间  visium  Stereo-seq  RCTD.pdf",
+      "extension": ".pdf",
+      "size_bytes": 4004382,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/T细胞注释.pdf",
+      "source_relative_path": "参考文献/T细胞注释.pdf",
+      "extension": ".pdf",
+      "size_bytes": 2453843,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/visium/Integrated histopathology, spatial and single cell transcriptomics resolve cellular drivers of early and late alveolar damage in COVID-19  肺  新冠  WTA  单细胞空间.pdf",
+      "source_relative_path": "参考文献/visium/Integrated histopathology, spatial and single cell transcriptomics resolve cellular drivers of early and late alveolar damage in COVID-19  肺  新冠  WTA  单细胞空间.pdf",
+      "extension": ".pdf",
+      "size_bytes": 5178868,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/visium/Multi-omic profiling highlights factors associated with resistance to immuno-chemotherapy in non-small-cell lung cancer  细胞niche.pdf",
+      "source_relative_path": "参考文献/visium/Multi-omic profiling highlights factors associated with resistance to immuno-chemotherapy in non-small-cell lung cancer  细胞niche.pdf",
+      "extension": ".pdf",
+      "size_bytes": 23460569,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/visium/Precision targeting of β-catenin induces tumor reprogramming and immunity in hepatocellular cancers 空间转录组的数据整合解读.pdf",
+      "source_relative_path": "参考文献/visium/Precision targeting of β-catenin induces tumor reprogramming and immunity in hepatocellular cancers 空间转录组的数据整合解读.pdf",
+      "extension": ".pdf",
+      "size_bytes": 9497991,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/visium/Single-cell and spatial RNA sequencing identify divergent microenvironments and progression signatures in early- versus late-onset prostate cancer   单细胞空间  前列腺癌  细胞注释  NMF  衰老.pdf",
+      "source_relative_path": "参考文献/visium/Single-cell and spatial RNA sequencing identify divergent microenvironments and progression signatures in early- versus late-onset prostate cancer   单细胞空间  前列腺癌  细胞注释  NMF  衰老.pdf",
+      "extension": ".pdf",
+      "size_bytes": 41448182,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/visium/Single-cell and spatial transcriptome analyses reveal tumor heterogeneity and immune remodeling involved in pituitary neuroendocrine tumor progression  MIA分析  空间配受体共定位展示stlearn  垂体神经内分泌肿瘤.pdf",
+      "source_relative_path": "参考文献/visium/Single-cell and spatial transcriptome analyses reveal tumor heterogeneity and immune remodeling involved in pituitary neuroendocrine tumor progression  MIA分析  空间配受体共定位展示stlearn  垂体神经内分泌肿瘤.pdf",
+      "extension": ".pdf",
+      "size_bytes": 23082989,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/visium/SOAR elucidates biological insights and empowers drug discovery through spatial transcriptomics  空间通讯课件（visium）.pdf",
+      "source_relative_path": "参考文献/visium/SOAR elucidates biological insights and empowers drug discovery through spatial transcriptomics  空间通讯课件（visium）.pdf",
+      "extension": ".pdf",
+      "size_bytes": 17366976,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/visium/Spatial cellular architecture predicts prognosis in glioblastoma 空间网络  细胞分割Stardist  visium  NMF.pdf",
+      "source_relative_path": "参考文献/visium/Spatial cellular architecture predicts prognosis in glioblastoma 空间网络  细胞分割Stardist  visium  NMF.pdf",
+      "extension": ".pdf",
+      "size_bytes": 9709910,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/visium/Spatial immune scoring system predicts hepatocellular carcinoma recurrence 单细胞 visium  肝癌复发  DSP niche.pdf",
+      "source_relative_path": "参考文献/visium/Spatial immune scoring system predicts hepatocellular carcinoma recurrence 单细胞 visium  肝癌复发  DSP niche.pdf",
+      "extension": ".pdf",
+      "size_bytes": 6126328,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/visium/Spatial transcriptomics of the aging mouse brain reveals origins of inflammation in the white matter  小鼠脑  10X visium.pdf",
+      "source_relative_path": "参考文献/visium/Spatial transcriptomics of the aging mouse brain reveals origins of inflammation in the white matter  小鼠脑  10X visium.pdf",
+      "extension": ".pdf",
+      "size_bytes": 10472429,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/visium/Spatiotemporal single-cell roadmap of human skin wound healing  皮肤损伤  单细胞空间 milo  细胞丰度.pdf",
+      "source_relative_path": "参考文献/visium/Spatiotemporal single-cell roadmap of human skin wound healing  皮肤损伤  单细胞空间 milo  细胞丰度.pdf",
+      "extension": ".pdf",
+      "size_bytes": 10683588,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/visium/ulti-omic and spatial analysis of mouse kidneys highlights sex-specific differences in gene regulation across the lifespan.pdf",
+      "source_relative_path": "参考文献/visium/ulti-omic and spatial analysis of mouse kidneys highlights sex-specific differences in gene regulation across the lifespan.pdf",
+      "extension": ".pdf",
+      "size_bytes": 13074660,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/visium/小鼠脑  空间.pdf",
+      "source_relative_path": "参考文献/visium/小鼠脑  空间.pdf",
+      "extension": ".pdf",
+      "size_bytes": 9462124,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/visium/空间转录组  骨组织.pdf",
+      "source_relative_path": "参考文献/visium/空间转录组  骨组织.pdf",
+      "extension": ".pdf",
+      "size_bytes": 3274201,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/visium/细胞邻域通讯 VDJ  头颈癌  配受体共定位.pdf",
+      "source_relative_path": "参考文献/visium/细胞邻域通讯 VDJ  头颈癌  配受体共定位.pdf",
+      "extension": ".pdf",
+      "size_bytes": 9334445,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/WES + scRNA/外显子 + 单细胞  肺癌.pdf",
+      "source_relative_path": "参考文献/WES + scRNA/外显子 + 单细胞  肺癌.pdf",
+      "extension": ".pdf",
+      "size_bytes": 18139562,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/Xenium + HD/Spatial transcriptomics identifies molecular niche dysregulation associated with distal lung remodeling in pulmonary fibrosis(Xenium + HD，生态位 ，空间邻域windows).pdf",
+      "source_relative_path": "参考文献/Xenium + HD/Spatial transcriptomics identifies molecular niche dysregulation associated with distal lung remodeling in pulmonary fibrosis(Xenium + HD，生态位 ，空间邻域windows).pdf",
+      "extension": ".pdf",
+      "size_bytes": 19661567,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/单细胞  植物/单细胞  植物  根  root  微生物.pdf",
+      "source_relative_path": "参考文献/单细胞  植物/单细胞  植物  根  root  微生物.pdf",
+      "extension": ".pdf",
+      "size_bytes": 5365500,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/单细胞 + GWAS/Integrating microbial GWAS and single-cell transcriptomics reveals associations between host cell populations and the gut microb 单细胞 +  宏基因组  微生物  GWAS  肠道.pdf",
+      "source_relative_path": "参考文献/单细胞 + GWAS/Integrating microbial GWAS and single-cell transcriptomics reveals associations between host cell populations and the gut microb 单细胞 +  宏基因组  微生物  GWAS  肠道.pdf",
+      "extension": ".pdf",
+      "size_bytes": 19095051,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/单细胞文章/Distinct cellular mechanisms underlie chemotherapies and PD-L1 blockade combinations in triple-negative breast cancer 单细胞  三阴性乳腺癌.pdf",
+      "source_relative_path": "参考文献/单细胞文章/Distinct cellular mechanisms underlie chemotherapies and PD-L1 blockade combinations in triple-negative breast cancer 单细胞  三阴性乳腺癌.pdf",
+      "extension": ".pdf",
+      "size_bytes": 9357654,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/单细胞文章/Single-cell atlas of endothelial and mural cells across primary and metastatic brain tumors  单细胞 突变  脑胶质瘤.pdf",
+      "source_relative_path": "参考文献/单细胞文章/Single-cell atlas of endothelial and mural cells across primary and metastatic brain tumors  单细胞 突变  脑胶质瘤.pdf",
+      "extension": ".pdf",
+      "size_bytes": 9396691,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/单细胞文章/免疫细胞亚群注释文章.pdf",
+      "source_relative_path": "参考文献/单细胞文章/免疫细胞亚群注释文章.pdf",
+      "extension": ".pdf",
+      "size_bytes": 3286911,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/单细胞文章/小鼠肠道.pdf",
+      "source_relative_path": "参考文献/单细胞文章/小鼠肠道.pdf",
+      "extension": ".pdf",
+      "size_bytes": 8180219,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/单细胞文章/胃癌  基因组  单细胞  空间.pdf",
+      "source_relative_path": "参考文献/单细胞文章/胃癌  基因组  单细胞  空间.pdf",
+      "extension": ".pdf",
+      "size_bytes": 13502926,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/图谱/Functional tissue units in the Human Reference Atlas  正常人细胞功能单元.pdf",
+      "source_relative_path": "参考文献/图谱/Functional tissue units in the Human Reference Atlas  正常人细胞功能单元.pdf",
+      "extension": ".pdf",
+      "size_bytes": 2035144,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/多组学（单细胞空间基因组VDJ）/Single-cell and spatial genomic landscape of non-small cell lung cancer brain metastases（肺癌  脑转移  单细胞去污染cellbender、细胞丰度milo、NMF、RCTD、BCR分析）.pdf",
+      "source_relative_path": "参考文献/多组学（单细胞空间基因组VDJ）/Single-cell and spatial genomic landscape of non-small cell lung cancer brain metastases（肺癌  脑转移  单细胞去污染cellbender、细胞丰度milo、NMF、RCTD、BCR分析）.pdf",
+      "extension": ".pdf",
+      "size_bytes": 10847722,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/多组学（单细胞空间基因组VDJ）/Spatial single-cell protein landscape reveals vimentinhigh macrophages as immune-suppressive in the microenvironment of hepatoce 单细胞 空间  WES .pdf",
+      "source_relative_path": "参考文献/多组学（单细胞空间基因组VDJ）/Spatial single-cell protein landscape reveals vimentinhigh macrophages as immune-suppressive in the microenvironment of hepatoce 单细胞 空间  WES .pdf",
+      "extension": ".pdf",
+      "size_bytes": 43897898,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/多组学（单细胞空间基因组VDJ）/WES + scRNA + scATAC + CODEX  + Xenium 5k   （NG）  Xenium通讯 细胞注释 .pdf",
+      "source_relative_path": "参考文献/多组学（单细胞空间基因组VDJ）/WES + scRNA + scATAC + CODEX  + Xenium 5k   （NG）  Xenium通讯 细胞注释 .pdf",
+      "extension": ".pdf",
+      "size_bytes": 31551180,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/实验技术更新/Multiplexed spatial mapping of chromatin features, transcriptome and proteins in tissues(组织中的染色质特征、转录组和蛋白质的多路复用空间映射)  实验技术.pdf",
+      "source_relative_path": "参考文献/实验技术更新/Multiplexed spatial mapping of chromatin features, transcriptome and proteins in tissues(组织中的染色质特征、转录组和蛋白质的多路复用空间映射)  实验技术.pdf",
+      "extension": ".pdf",
+      "size_bytes": 9208029,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/实验技术更新/空间原位探针基因集的选择.pdf",
+      "source_relative_path": "参考文献/实验技术更新/空间原位探针基因集的选择.pdf",
+      "extension": ".pdf",
+      "size_bytes": 16747958,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/张泽民文章代码/Cross-tissue multicellular coordination and its rewiring in cancer.pdf",
+      "source_relative_path": "参考文献/张泽民文章代码/Cross-tissue multicellular coordination and its rewiring in cancer.pdf",
+      "extension": ".pdf",
+      "size_bytes": 24272424,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/张泽民文章代码/代码部分/Figure1b.ipynb",
+      "source_relative_path": "参考文献/张泽民文章代码/代码部分/Figure1b.ipynb",
+      "extension": ".ipynb",
+      "size_bytes": 2234,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/张泽民文章代码/代码部分/Figure1cde.R",
+      "source_relative_path": "参考文献/张泽民文章代码/代码部分/Figure1cde.R",
+      "extension": ".r",
+      "size_bytes": 5958,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/张泽民文章代码/代码部分/Figure1f.ipynb",
+      "source_relative_path": "参考文献/张泽民文章代码/代码部分/Figure1f.ipynb",
+      "extension": ".ipynb",
+      "size_bytes": 2567,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/张泽民文章代码/代码部分/Figure2c.R",
+      "source_relative_path": "参考文献/张泽民文章代码/代码部分/Figure2c.R",
+      "extension": ".r",
+      "size_bytes": 11743,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/张泽民文章代码/代码部分/Figure2de.R",
+      "source_relative_path": "参考文献/张泽民文章代码/代码部分/Figure2de.R",
+      "extension": ".r",
+      "size_bytes": 12593,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/张泽民文章代码/代码部分/Figure3ab.R",
+      "source_relative_path": "参考文献/张泽民文章代码/代码部分/Figure3ab.R",
+      "extension": ".r",
+      "size_bytes": 4358,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/张泽民文章代码/代码部分/Figure3cd.ipynb",
+      "source_relative_path": "参考文献/张泽民文章代码/代码部分/Figure3cd.ipynb",
+      "extension": ".ipynb",
+      "size_bytes": 19322,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/张泽民文章代码/代码部分/Figure3e.ipynb",
+      "source_relative_path": "参考文献/张泽民文章代码/代码部分/Figure3e.ipynb",
+      "extension": ".ipynb",
+      "size_bytes": 80795,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/张泽民文章代码/代码部分/Figure3g.R",
+      "source_relative_path": "参考文献/张泽民文章代码/代码部分/Figure3g.R",
+      "extension": ".r",
+      "size_bytes": 3603,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/张泽民文章代码/代码部分/Figure3hi.R",
+      "source_relative_path": "参考文献/张泽民文章代码/代码部分/Figure3hi.R",
+      "extension": ".r",
+      "size_bytes": 7789,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/张泽民文章代码/代码部分/Figure3j_step0.sh",
+      "source_relative_path": "参考文献/张泽民文章代码/代码部分/Figure3j_step0.sh",
+      "extension": ".sh",
+      "size_bytes": 2249,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/张泽民文章代码/代码部分/Figure3j_step1.ipynb",
+      "source_relative_path": "参考文献/张泽民文章代码/代码部分/Figure3j_step1.ipynb",
+      "extension": ".ipynb",
+      "size_bytes": 44396,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/张泽民文章代码/代码部分/Figure3j_step2.R",
+      "source_relative_path": "参考文献/张泽民文章代码/代码部分/Figure3j_step2.R",
+      "extension": ".r",
+      "size_bytes": 4441,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/张泽民文章代码/代码部分/Figure4a_step0.ipynb",
+      "source_relative_path": "参考文献/张泽民文章代码/代码部分/Figure4a_step0.ipynb",
+      "extension": ".ipynb",
+      "size_bytes": 18604,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/张泽民文章代码/代码部分/Figure4a_step1.R",
+      "source_relative_path": "参考文献/张泽民文章代码/代码部分/Figure4a_step1.R",
+      "extension": ".r",
+      "size_bytes": 3792,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/张泽民文章代码/代码部分/Figure4b_step0.ipynb",
+      "source_relative_path": "参考文献/张泽民文章代码/代码部分/Figure4b_step0.ipynb",
+      "extension": ".ipynb",
+      "size_bytes": 10072,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/张泽民文章代码/代码部分/Figure4b_step1.R",
+      "source_relative_path": "参考文献/张泽民文章代码/代码部分/Figure4b_step1.R",
+      "extension": ".r",
+      "size_bytes": 3399,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/张泽民文章代码/代码部分/Figure4c_step0.ipynb",
+      "source_relative_path": "参考文献/张泽民文章代码/代码部分/Figure4c_step0.ipynb",
+      "extension": ".ipynb",
+      "size_bytes": 5040,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/张泽民文章代码/代码部分/Figure4c_step1.R",
+      "source_relative_path": "参考文献/张泽民文章代码/代码部分/Figure4c_step1.R",
+      "extension": ".r",
+      "size_bytes": 4218,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/张泽民文章代码/代码部分/Figure4d_step0.ipynb",
+      "source_relative_path": "参考文献/张泽民文章代码/代码部分/Figure4d_step0.ipynb",
+      "extension": ".ipynb",
+      "size_bytes": 4023,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/张泽民文章代码/代码部分/Figure4d_step1.R",
+      "source_relative_path": "参考文献/张泽民文章代码/代码部分/Figure4d_step1.R",
+      "extension": ".r",
+      "size_bytes": 23000,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/张泽民文章代码/代码部分/Figure4e.ipynb",
+      "source_relative_path": "参考文献/张泽民文章代码/代码部分/Figure4e.ipynb",
+      "extension": ".ipynb",
+      "size_bytes": 118190,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/张泽民文章代码/代码部分/Figure4fg.R",
+      "source_relative_path": "参考文献/张泽民文章代码/代码部分/Figure4fg.R",
+      "extension": ".r",
+      "size_bytes": 9848,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/张泽民文章代码/代码部分/Figure4h.R",
+      "source_relative_path": "参考文献/张泽民文章代码/代码部分/Figure4h.R",
+      "extension": ".r",
+      "size_bytes": 2704,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/张泽民文章代码/代码部分/Figure4i.ipynb",
+      "source_relative_path": "参考文献/张泽民文章代码/代码部分/Figure4i.ipynb",
+      "extension": ".ipynb",
+      "size_bytes": 2447,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/张泽民文章代码/代码部分/Figure4jk.R",
+      "source_relative_path": "参考文献/张泽民文章代码/代码部分/Figure4jk.R",
+      "extension": ".r",
+      "size_bytes": 8479,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/张泽民文章代码/代码部分/Figure4l.R",
+      "source_relative_path": "参考文献/张泽民文章代码/代码部分/Figure4l.R",
+      "extension": ".r",
+      "size_bytes": 3238,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/张泽民文章代码/代码部分/Figure5b.ipynb",
+      "source_relative_path": "参考文献/张泽民文章代码/代码部分/Figure5b.ipynb",
+      "extension": ".ipynb",
+      "size_bytes": 431245,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/张泽民文章代码/代码部分/Figure5de.R",
+      "source_relative_path": "参考文献/张泽民文章代码/代码部分/Figure5de.R",
+      "extension": ".r",
+      "size_bytes": 4812,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/张泽民文章代码/代码部分/Figure5f.R",
+      "source_relative_path": "参考文献/张泽民文章代码/代码部分/Figure5f.R",
+      "extension": ".r",
+      "size_bytes": 5374,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/张泽民文章代码/代码部分/Figure5gh.R",
+      "source_relative_path": "参考文献/张泽民文章代码/代码部分/Figure5gh.R",
+      "extension": ".r",
+      "size_bytes": 4055,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/张泽民文章代码/代码部分/Figure5i.R",
+      "source_relative_path": "参考文献/张泽民文章代码/代码部分/Figure5i.R",
+      "extension": ".r",
+      "size_bytes": 8180,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/张泽民文章代码/代码部分/Figure5j.R",
+      "source_relative_path": "参考文献/张泽民文章代码/代码部分/Figure5j.R",
+      "extension": ".r",
+      "size_bytes": 3557,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/张泽民文章代码/代码部分/Figure5k.R",
+      "source_relative_path": "参考文献/张泽民文章代码/代码部分/Figure5k.R",
+      "extension": ".r",
+      "size_bytes": 2537,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/方法论/BANKSY.pdf",
+      "source_relative_path": "参考文献/方法论/BANKSY.pdf",
+      "extension": ".pdf",
+      "size_bytes": 12505117,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/方法论/Cecelia 空间转录组  细胞相互作用和细胞行为.pdf",
+      "source_relative_path": "参考文献/方法论/Cecelia 空间转录组  细胞相互作用和细胞行为.pdf",
+      "extension": ".pdf",
+      "size_bytes": 3785356,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/方法论/Cell2fate  RNA速率  nature methods.pdf",
+      "source_relative_path": "参考文献/方法论/Cell2fate  RNA速率  nature methods.pdf",
+      "extension": ".pdf",
+      "size_bytes": 8163568,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/方法论/DeepCellMap  空间转录组方法论   NC.pdf",
+      "source_relative_path": "参考文献/方法论/DeepCellMap  空间转录组方法论   NC.pdf",
+      "extension": ".pdf",
+      "size_bytes": 4359101,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/方法论/Differential abundance testing on single-cell data using k-nearest neighbor graphs  细胞丰度差异分析   knn邻域.pdf",
+      "source_relative_path": "参考文献/方法论/Differential abundance testing on single-cell data using k-nearest neighbor graphs  细胞丰度差异分析   knn邻域.pdf",
+      "extension": ".pdf",
+      "size_bytes": 7921415,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/方法论/Epithelial polarization by the planar cell polarity complex is exclusively non–cell autonomous  细胞极化.pdf",
+      "source_relative_path": "参考文献/方法论/Epithelial polarization by the planar cell polarity complex is exclusively non–cell autonomous  细胞极化.pdf",
+      "extension": ".pdf",
+      "size_bytes": 2210864,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/方法论/hdWGCNA运用文章.pdf",
+      "source_relative_path": "参考文献/方法论/hdWGCNA运用文章.pdf",
+      "extension": ".pdf",
+      "size_bytes": 8903012,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/方法论/Identification and characterization of cell niches in tissue from spatial omics data at single-cell resolution  高精度空间平台  niche分析.pdf",
+      "source_relative_path": "参考文献/方法论/Identification and characterization of cell niches in tissue from spatial omics data at single-cell resolution  高精度空间平台  niche分析.pdf",
+      "extension": ".pdf",
+      "size_bytes": 6779612,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/方法论/Inferring cell trajectories of spatial transcriptomics via optimal transport analysis  空间轨迹.pdf",
+      "source_relative_path": "参考文献/方法论/Inferring cell trajectories of spatial transcriptomics via optimal transport analysis  空间轨迹.pdf",
+      "extension": ".pdf",
+      "size_bytes": 8908943,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/方法论/Interpretable niche-based cell-cell communication inference using multi-view graph neural networks  空间细胞通讯方法论.pdf",
+      "source_relative_path": "参考文献/方法论/Interpretable niche-based cell-cell communication inference using multi-view graph neural networks  空间细胞通讯方法论.pdf",
+      "extension": ".pdf",
+      "size_bytes": 29376028,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/方法论/Learning tissue representation by identification of persistent local patterns in spatial omics data  细胞邻域分析   方法论.pdf",
+      "source_relative_path": "参考文献/方法论/Learning tissue representation by identification of persistent local patterns in spatial omics data  细胞邻域分析   方法论.pdf",
+      "extension": ".pdf",
+      "size_bytes": 8657807,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/方法论/Mapping the gene space at single-cell resolution with gene signal pattern analysis  单细胞通讯分析.pdf",
+      "source_relative_path": "参考文献/方法论/Mapping the gene space at single-cell resolution with gene signal pattern analysis  单细胞通讯分析.pdf",
+      "extension": ".pdf",
+      "size_bytes": 13242506,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/方法论/MCMICRO  细胞邻域.pdf",
+      "source_relative_path": "参考文献/方法论/MCMICRO  细胞邻域.pdf",
+      "extension": ".pdf",
+      "size_bytes": 3073501,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/方法论/Multiplexed spatial mapping of chromatin features, transcriptome and proteins in tissues(空间多模态方法论   ATAC RNA  基因  调控  蛋白).pdf",
+      "source_relative_path": "参考文献/方法论/Multiplexed spatial mapping of chromatin features, transcriptome and proteins in tissues(空间多模态方法论   ATAC RNA  基因  调控  蛋白).pdf",
+      "extension": ".pdf",
+      "size_bytes": 8888876,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/方法论/OmicVerse  单细胞空间基础分析全流程框架.pdf",
+      "source_relative_path": "参考文献/方法论/OmicVerse  单细胞空间基础分析全流程框架.pdf",
+      "extension": ".pdf",
+      "size_bytes": 13714520,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/方法论/Quantitative characterization of tissue states using multiomics and ecological spatial analysis  CODEX、CosMx  肝癌  结直肠癌  细胞邻域  细胞niche  hotspot.pdf",
+      "source_relative_path": "参考文献/方法论/Quantitative characterization of tissue states using multiomics and ecological spatial analysis  CODEX、CosMx  肝癌  结直肠癌  细胞邻域  细胞niche  hotspot.pdf",
+      "extension": ".pdf",
+      "size_bytes": 19237774,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/方法论/Resolving tissue complexity by multimodal spatial omics modeling with MISO（方法论）.pdf",
+      "source_relative_path": "参考文献/方法论/Resolving tissue complexity by multimodal spatial omics modeling with MISO（方法论）.pdf",
+      "extension": ".pdf",
+      "size_bytes": 9177489,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/方法论/scMalignantFinder   利用肿瘤细胞特征识别单细胞空间的恶性细胞.pdf",
+      "source_relative_path": "参考文献/方法论/scMalignantFinder   利用肿瘤细胞特征识别单细胞空间的恶性细胞.pdf",
+      "extension": ".pdf",
+      "size_bytes": 2031657,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/方法论/Spotiphy enables single-cell spatial whole transcriptomics across an entire section  单细胞空间联合或者单细胞级别的空间数据.pdf",
+      "source_relative_path": "参考文献/方法论/Spotiphy enables single-cell spatial whole transcriptomics across an entire section  单细胞空间联合或者单细胞级别的空间数据.pdf",
+      "extension": ".pdf",
+      "size_bytes": 29853689,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/方法论/STP single-cell partition for subcellular spatially-resolved transcriptomics  高精度空转细胞分割.pdf",
+      "source_relative_path": "参考文献/方法论/STP single-cell partition for subcellular spatially-resolved transcriptomics  高精度空转细胞分割.pdf",
+      "extension": ".pdf",
+      "size_bytes": 2945217,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/方法论/Systematic inference of super-resolution cell spatial profiles from histology images 高精度  单细胞空间数据训练  数据分析 .pdf",
+      "source_relative_path": "参考文献/方法论/Systematic inference of super-resolution cell spatial profiles from histology images 高精度  单细胞空间数据训练  数据分析 .pdf",
+      "extension": ".pdf",
+      "size_bytes": 4594497,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/方法论/Transcriptome analysis of archived tumors by Visium, GeoMx DSP, and Chromium reveals patient heterogeneity.pdf",
+      "source_relative_path": "参考文献/方法论/Transcriptome analysis of archived tumors by Visium, GeoMx DSP, and Chromium reveals patient heterogeneity.pdf",
+      "extension": ".pdf",
+      "size_bytes": 21439875,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/方法论/空间分析.pdf",
+      "source_relative_path": "参考文献/方法论/空间分析.pdf",
+      "extension": ".pdf",
+      "size_bytes": 17395729,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/方法论/空间转录组  识别细胞类型和状态 TACIT.pdf",
+      "source_relative_path": "参考文献/方法论/空间转录组  识别细胞类型和状态 TACIT.pdf",
+      "extension": ".pdf",
+      "size_bytes": 8825941,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/方法论/通过无分割训练学习对多路成像数据进行肿瘤异质性表征.pdf",
+      "source_relative_path": "参考文献/方法论/通过无分割训练学习对多路成像数据进行肿瘤异质性表征.pdf",
+      "extension": ".pdf",
+      "size_bytes": 6243103,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/空转细胞聚类/cl_niche.r",
+      "source_relative_path": "参考文献/空转细胞聚类/cl_niche.r",
+      "extension": ".r",
+      "size_bytes": 6458,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/空间代谢/Glycogen drives tumour initiation and progression in lung adenocarcinoma  肺腺癌 代谢 空间.pdf",
+      "source_relative_path": "参考文献/空间代谢/Glycogen drives tumour initiation and progression in lung adenocarcinoma  肺腺癌 代谢 空间.pdf",
+      "extension": ".pdf",
+      "size_bytes": 21867324,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/空间蛋白组/All-at-once spatial proteome profiling of complex tissue context with single-cell-type resolution by proximity proteomics 空间蛋白组.pdf",
+      "source_relative_path": "参考文献/空间蛋白组/All-at-once spatial proteome profiling of complex tissue context with single-cell-type resolution by proximity proteomics 空间蛋白组.pdf",
+      "extension": ".pdf",
+      "size_bytes": 19721982,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/空间蛋白组/Spatial proteomic characterization of HER2-positive breast tumors through neoadjuvant therapy predicts response 空间蛋白组 乳腺癌.pdf",
+      "source_relative_path": "参考文献/空间蛋白组/Spatial proteomic characterization of HER2-positive breast tumors through neoadjuvant therapy predicts response 空间蛋白组 乳腺癌.pdf",
+      "extension": ".pdf",
+      "size_bytes": 12637665,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/空间蛋白组/空间蛋白组  T细胞.pdf",
+      "source_relative_path": "参考文献/空间蛋白组/空间蛋白组  T细胞.pdf",
+      "extension": ".pdf",
+      "size_bytes": 4216730,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/突变/Advances in molecular pathology and therapy of non-small cell lung cancer 非小细胞肺癌  基因组  药物治疗.pdf",
+      "source_relative_path": "参考文献/突变/Advances in molecular pathology and therapy of non-small cell lung cancer 非小细胞肺癌  基因组  药物治疗.pdf",
+      "extension": ".pdf",
+      "size_bytes": 9888975,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/突变/Cryptic mitochondrial DNA mutations coincide with mid-late life and are pathophysiologically informative in single cells across tissues and species  线粒体突变  单细胞RNA + ATAC多组学.pdf",
+      "source_relative_path": "参考文献/突变/Cryptic mitochondrial DNA mutations coincide with mid-late life and are pathophysiologically informative in single cells across tissues and species  线粒体突变  单细胞RNA + ATAC多组学.pdf",
+      "extension": ".pdf",
+      "size_bytes": 1638949,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/突变/ctDNA  三阴性乳腺癌.pdf",
+      "source_relative_path": "参考文献/突变/ctDNA  三阴性乳腺癌.pdf",
+      "extension": ".pdf",
+      "size_bytes": 2393736,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/突变/Liver cancer recurrence predicted by immune-cell location and gene expression  免疫细胞位置预测癌症复发.pdf",
+      "source_relative_path": "参考文献/突变/Liver cancer recurrence predicted by immune-cell location and gene expression  免疫细胞位置预测癌症复发.pdf",
+      "extension": ".pdf",
+      "size_bytes": 1347798,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/突变/Pathogenic germline variants in Chinese pancreatic adenocarcinoma patients中国人群胰腺癌患者的致病性胚系变异.pdf",
+      "source_relative_path": "参考文献/突变/Pathogenic germline variants in Chinese pancreatic adenocarcinoma patients中国人群胰腺癌患者的致病性胚系变异.pdf",
+      "extension": ".pdf",
+      "size_bytes": 2627272,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/突变/Single-cell atlas of endothelial and mural cells across primary and metastatic brain tumors  单细胞 突变  脑胶质瘤.pdf",
+      "source_relative_path": "参考文献/突变/Single-cell atlas of endothelial and mural cells across primary and metastatic brain tumors  单细胞 突变  脑胶质瘤.pdf",
+      "extension": ".pdf",
+      "size_bytes": 9396691,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/综述/Breast cancer-pathogenesis and treatments(IF 40)  乳腺癌  系统治疗普及.pdf",
+      "source_relative_path": "参考文献/综述/Breast cancer-pathogenesis and treatments(IF 40)  乳腺癌  系统治疗普及.pdf",
+      "extension": ".pdf",
+      "size_bytes": 3491494,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/综述/Profiling cell identity and tissue architecture with single-cell and spatial transcriptomics  综述文章.pdf",
+      "source_relative_path": "参考文献/综述/Profiling cell identity and tissue architecture with single-cell and spatial transcriptomics  综述文章.pdf",
+      "extension": ".pdf",
+      "size_bytes": 8923956,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/综述/urrent cutting-edge omics techniques on musculoskeletal tissues and diseases  骨组织研究.pdf",
+      "source_relative_path": "参考文献/综述/urrent cutting-edge omics techniques on musculoskeletal tissues and diseases  骨组织研究.pdf",
+      "extension": ".pdf",
+      "size_bytes": 3163395,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/综述/空间niche综述.pdf",
+      "source_relative_path": "参考文献/综述/空间niche综述.pdf",
+      "extension": ".pdf",
+      "size_bytes": 2180486,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/综述/饮食-微生物组在癌症中的相互作用.pdf",
+      "source_relative_path": "参考文献/综述/饮食-微生物组在癌症中的相互作用.pdf",
+      "extension": ".pdf",
+      "size_bytes": 2890796,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/顶刊（单细胞空间外显子）/A rare PRIMER cell state in plant immunity  单细胞空间植物.pdf",
+      "source_relative_path": "参考文献/顶刊（单细胞空间外显子）/A rare PRIMER cell state in plant immunity  单细胞空间植物.pdf",
+      "extension": ".pdf",
+      "size_bytes": 18964936,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/顶刊（单细胞空间外显子）/Coordinated Cellular Neighborhoods Orchestrate Antitumoral Immunity at the Colorectal Cancer Invasive Front  结直肠癌  细胞邻域  CODEX  细胞邻域差异分析.pdf",
+      "source_relative_path": "参考文献/顶刊（单细胞空间外显子）/Coordinated Cellular Neighborhoods Orchestrate Antitumoral Immunity at the Colorectal Cancer Invasive Front  结直肠癌  细胞邻域  CODEX  细胞邻域差异分析.pdf",
+      "extension": ".pdf",
+      "size_bytes": 18568697,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/顶刊（单细胞空间外显子）/Cross-tissue multicellular coordination and its rewiring in cancer   BBKNN矫正   单细胞空间联合  Xenium分析   跨样本的细胞模块（CM）.pdf",
+      "source_relative_path": "参考文献/顶刊（单细胞空间外显子）/Cross-tissue multicellular coordination and its rewiring in cancer   BBKNN矫正   单细胞空间联合  Xenium分析   跨样本的细胞模块（CM）.pdf",
+      "extension": ".pdf",
+      "size_bytes": 23927424,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/顶刊（单细胞空间外显子）/Hallmarks of transcriptional intratumour heterogeneity across a thousand tumours  泛癌症千份数据  NMF.pdf",
+      "source_relative_path": "参考文献/顶刊（单细胞空间外显子）/Hallmarks of transcriptional intratumour heterogeneity across a thousand tumours  泛癌症千份数据  NMF.pdf",
+      "extension": ".pdf",
+      "size_bytes": 22875340,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/顶刊（单细胞空间外显子）/Histological signatures map anti-fibrotic factors in mouse and human lungs  单细胞 ATAC  visium  codex  空间  重点空间通讯.pdf",
+      "source_relative_path": "参考文献/顶刊（单细胞空间外显子）/Histological signatures map anti-fibrotic factors in mouse and human lungs  单细胞 ATAC  visium  codex  空间  重点空间通讯.pdf",
+      "extension": ".pdf",
+      "size_bytes": 16205817,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/顶刊（单细胞空间外显子）/Molecular and cellular dynamics of the developing human neocortex  单细胞空间ATAC.pdf",
+      "source_relative_path": "参考文献/顶刊（单细胞空间外显子）/Molecular and cellular dynamics of the developing human neocortex  单细胞空间ATAC.pdf",
+      "extension": ".pdf",
+      "size_bytes": 35330751,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/顶刊（单细胞空间外显子）/Molecular gradients shape synaptic specificity of a visuomotor transformation  单细胞基础分析.pdf",
+      "source_relative_path": "参考文献/顶刊（单细胞空间外显子）/Molecular gradients shape synaptic specificity of a visuomotor transformation  单细胞基础分析.pdf",
+      "extension": ".pdf",
+      "size_bytes": 99189845,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/顶刊（单细胞空间外显子）/Programs, origins and immunomodulatory functions of myeloid cells in glioma（nature 胶质瘤  单细胞空间ATAC、cNMF）.pdf",
+      "source_relative_path": "参考文献/顶刊（单细胞空间外显子）/Programs, origins and immunomodulatory functions of myeloid cells in glioma（nature 胶质瘤  单细胞空间ATAC、cNMF）.pdf",
+      "extension": ".pdf",
+      "size_bytes": 65172661,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/顶刊（单细胞空间外显子）/Single-cell transcriptomics reveal how root tissues adapt to soil stress  单细胞 植物  根.pdf",
+      "source_relative_path": "参考文献/顶刊（单细胞空间外显子）/Single-cell transcriptomics reveal how root tissues adapt to soil stress  单细胞 植物  根.pdf",
+      "extension": ".pdf",
+      "size_bytes": 94670163,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/顶刊（单细胞空间外显子）/Spatial mapping of transcriptomic plasticity in metastatic pancreatic cancer  visium 单细胞空间联合istar  细胞邻域（重点）  CosMx.pdf",
+      "source_relative_path": "参考文献/顶刊（单细胞空间外显子）/Spatial mapping of transcriptomic plasticity in metastatic pancreatic cancer  visium 单细胞空间联合istar  细胞邻域（重点）  CosMx.pdf",
+      "extension": ".pdf",
+      "size_bytes": 39481227,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/顶刊（单细胞空间外显子）/Spatially restricted immune and microbiota-driven adaptation of the gut（nature  visium + Xenium）.pdf",
+      "source_relative_path": "参考文献/顶刊（单细胞空间外显子）/Spatially restricted immune and microbiota-driven adaptation of the gut（nature  visium + Xenium）.pdf",
+      "extension": ".pdf",
+      "size_bytes": 12293755,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/顶刊（单细胞空间外显子）/The somatic mutation landscape of normal gastric epithelium  胃上皮  突变.pdf",
+      "source_relative_path": "参考文献/顶刊（单细胞空间外显子）/The somatic mutation landscape of normal gastric epithelium  胃上皮  突变.pdf",
+      "extension": ".pdf",
+      "size_bytes": 12724574,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/参考文献/顶刊（单细胞空间外显子）/Tissue-resident memory CD8 T cell diversity is spatiotemporally imprinted（HD + cellpose）.pdf",
+      "source_relative_path": "参考文献/顶刊（单细胞空间外显子）/Tissue-resident memory CD8 T cell diversity is spatiotemporally imprinted（HD + cellpose）.pdf",
+      "extension": ".pdf",
+      "size_bytes": 37591930,
+      "course": "参考文献",
+      "group": "reference"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/空间分析内容.pdf",
+      "source_relative_path": "空间分析内容.pdf",
+      "extension": ".pdf",
+      "size_bytes": 5143256,
+      "course": "root",
+      "group": "overview"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/第11课：10X HD （Stereo-seq bin 小于 50、slide-seq）基础分析梳理/scanpy.spatial.HD.py",
+      "source_relative_path": "第11课：10X HD （Stereo-seq bin 小于 50、slide-seq）基础分析梳理/scanpy.spatial.HD.py",
+      "extension": ".py",
+      "size_bytes": 3732,
+      "course": "第11课：10X HD （Stereo-seq bin 小于 50、slide-seq）基础分析梳理",
+      "group": "course"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/第11课：10X HD （Stereo-seq bin 小于 50、slide-seq）基础分析梳理/tissue_positions.py",
+      "source_relative_path": "第11课：10X HD （Stereo-seq bin 小于 50、slide-seq）基础分析梳理/tissue_positions.py",
+      "extension": ".py",
+      "size_bytes": 1052,
+      "course": "第11课：10X HD （Stereo-seq bin 小于 50、slide-seq）基础分析梳理",
+      "group": "course"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/第11课：10X HD （Stereo-seq bin 小于 50、slide-seq）基础分析梳理/第11课：10X HD （Stereo-seq bin 小于 50、slide-seq）基础分析梳理.mp4",
+      "source_relative_path": "第11课：10X HD （Stereo-seq bin 小于 50、slide-seq）基础分析梳理/第11课：10X HD （Stereo-seq bin 小于 50、slide-seq）基础分析梳理.mp4",
+      "extension": ".mp4",
+      "size_bytes": 363771590,
+      "course": "第11课：10X HD （Stereo-seq bin 小于 50、slide-seq）基础分析梳理",
+      "group": "course"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/第11课：10X HD （Stereo-seq bin 小于 50、slide-seq）基础分析梳理/第11课：10X HD （Stereo-seq bin 小于 50、slide-seq）基础分析梳理.pdf",
+      "source_relative_path": "第11课：10X HD （Stereo-seq bin 小于 50、slide-seq）基础分析梳理/第11课：10X HD （Stereo-seq bin 小于 50、slide-seq）基础分析梳理.pdf",
+      "extension": ".pdf",
+      "size_bytes": 9559407,
+      "course": "第11课：10X HD （Stereo-seq bin 小于 50、slide-seq）基础分析梳理",
+      "group": "course"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/第12课：10X HD （Stereo-seq bin 小于 50、slide-seq）依据邻域识别空间域与多样本整合/banksy.HD.py",
+      "source_relative_path": "第12课：10X HD （Stereo-seq bin 小于 50、slide-seq）依据邻域识别空间域与多样本整合/banksy.HD.py",
+      "extension": ".py",
+      "size_bytes": 6820,
+      "course": "第12课：10X HD （Stereo-seq bin 小于 50、slide-seq）依据邻域识别空间域与多样本整合",
+      "group": "course"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/第12课：10X HD （Stereo-seq bin 小于 50、slide-seq）依据邻域识别空间域与多样本整合/第12课：10X HD （Stereo-seq bin 小于 50、slide-seq）依据邻域识别空间域与多样本整合.mp4",
+      "source_relative_path": "第12课：10X HD （Stereo-seq bin 小于 50、slide-seq）依据邻域识别空间域与多样本整合/第12课：10X HD （Stereo-seq bin 小于 50、slide-seq）依据邻域识别空间域与多样本整合.mp4",
+      "extension": ".mp4",
+      "size_bytes": 232155655,
+      "course": "第12课：10X HD （Stereo-seq bin 小于 50、slide-seq）依据邻域识别空间域与多样本整合",
+      "group": "course"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/第12课：10X HD （Stereo-seq bin 小于 50、slide-seq）依据邻域识别空间域与多样本整合/第12课：10X HD （Stereo-seq bin 小于 50、slide-seq）依据邻域识别空间域与多样本整合.pdf",
+      "source_relative_path": "第12课：10X HD （Stereo-seq bin 小于 50、slide-seq）依据邻域识别空间域与多样本整合/第12课：10X HD （Stereo-seq bin 小于 50、slide-seq）依据邻域识别空间域与多样本整合.pdf",
+      "extension": ".pdf",
+      "size_bytes": 9119490,
+      "course": "第12课：10X HD （Stereo-seq bin 小于 50、slide-seq）依据邻域识别空间域与多样本整合",
+      "group": "course"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/第13课：10X HD （Stereo-seq bin 小于 50、slide-seq）空间注释/RCTD.CC.r",
+      "source_relative_path": "第13课：10X HD （Stereo-seq bin 小于 50、slide-seq）空间注释/RCTD.CC.r",
+      "extension": ".r",
+      "size_bytes": 2532,
+      "course": "第13课：10X HD （Stereo-seq bin 小于 50、slide-seq）空间注释",
+      "group": "course"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/第13课：10X HD （Stereo-seq bin 小于 50、slide-seq）空间注释/第13课：10X HD （Stereo-seq bin 小于 50、slide-seq）空间注释.mp4",
+      "source_relative_path": "第13课：10X HD （Stereo-seq bin 小于 50、slide-seq）空间注释/第13课：10X HD （Stereo-seq bin 小于 50、slide-seq）空间注释.mp4",
+      "extension": ".mp4",
+      "size_bytes": 225702840,
+      "course": "第13课：10X HD （Stereo-seq bin 小于 50、slide-seq）空间注释",
+      "group": "course"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/第13课：10X HD （Stereo-seq bin 小于 50、slide-seq）空间注释/第13课：10X HD （Stereo-seq bin 小于 50、slide-seq）空间注释.pdf",
+      "source_relative_path": "第13课：10X HD （Stereo-seq bin 小于 50、slide-seq）空间注释/第13课：10X HD （Stereo-seq bin 小于 50、slide-seq）空间注释.pdf",
+      "extension": ".pdf",
+      "size_bytes": 10712482,
+      "course": "第13课：10X HD （Stereo-seq bin 小于 50、slide-seq）空间注释",
+      "group": "course"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/第14课：10X HD （Stereo-seq bin 小于 50、slide-seq）细胞niche分析/scniche.hd.py",
+      "source_relative_path": "第14课：10X HD （Stereo-seq bin 小于 50、slide-seq）细胞niche分析/scniche.hd.py",
+      "extension": ".py",
+      "size_bytes": 3364,
+      "course": "第14课：10X HD （Stereo-seq bin 小于 50、slide-seq）细胞niche分析",
+      "group": "course"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/第14课：10X HD （Stereo-seq bin 小于 50、slide-seq）细胞niche分析/第14课：10X HD （Stereo-seq bin 小于 50、slide-seq）细胞niche分析.mp4",
+      "source_relative_path": "第14课：10X HD （Stereo-seq bin 小于 50、slide-seq）细胞niche分析/第14课：10X HD （Stereo-seq bin 小于 50、slide-seq）细胞niche分析.mp4",
+      "extension": ".mp4",
+      "size_bytes": 270196473,
+      "course": "第14课：10X HD （Stereo-seq bin 小于 50、slide-seq）细胞niche分析",
+      "group": "course"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/第14课：10X HD （Stereo-seq bin 小于 50、slide-seq）细胞niche分析/第14课：10X HD （Stereo-seq bin 小于 50、slide-seq）细胞niche分析.pdf",
+      "source_relative_path": "第14课：10X HD （Stereo-seq bin 小于 50、slide-seq）细胞niche分析/第14课：10X HD （Stereo-seq bin 小于 50、slide-seq）细胞niche分析.pdf",
+      "extension": ".pdf",
+      "size_bytes": 8381499,
+      "course": "第14课：10X HD （Stereo-seq bin 小于 50、slide-seq）细胞niche分析",
+      "group": "course"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/第16课：10X HD （Stereo-seq bin 小于 50、slide-seq）细胞邻域差异富集分析/coor.hd.diff.py",
+      "source_relative_path": "第16课：10X HD （Stereo-seq bin 小于 50、slide-seq）细胞邻域差异富集分析/coor.hd.diff.py",
+      "extension": ".py",
+      "size_bytes": 4505,
+      "course": "第16课：10X HD （Stereo-seq bin 小于 50、slide-seq）细胞邻域差异富集分析",
+      "group": "course"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/第16课：10X HD （Stereo-seq bin 小于 50、slide-seq）细胞邻域差异富集分析/第16课：10X HD （Stereo-seq bin 小于 50、slide-seq）细胞邻域差异富集分析.mp4",
+      "source_relative_path": "第16课：10X HD （Stereo-seq bin 小于 50、slide-seq）细胞邻域差异富集分析/第16课：10X HD （Stereo-seq bin 小于 50、slide-seq）细胞邻域差异富集分析.mp4",
+      "extension": ".mp4",
+      "size_bytes": 365157727,
+      "course": "第16课：10X HD （Stereo-seq bin 小于 50、slide-seq）细胞邻域差异富集分析",
+      "group": "course"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/第16课：10X HD （Stereo-seq bin 小于 50、slide-seq）细胞邻域差异富集分析/第16课：10X HD （Stereo-seq bin 小于 50、slide-seq）细胞邻域差异富集分析.pdf",
+      "source_relative_path": "第16课：10X HD （Stereo-seq bin 小于 50、slide-seq）细胞邻域差异富集分析/第16课：10X HD （Stereo-seq bin 小于 50、slide-seq）细胞邻域差异富集分析.pdf",
+      "extension": ".pdf",
+      "size_bytes": 9121347,
+      "course": "第16课：10X HD （Stereo-seq bin 小于 50、slide-seq）细胞邻域差异富集分析",
+      "group": "course"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/第一课：单细胞多样本基础分析梳理/scanpy_multi.py",
+      "source_relative_path": "第一课：单细胞多样本基础分析梳理/scanpy_multi.py",
+      "extension": ".py",
+      "size_bytes": 7574,
+      "course": "第一课：单细胞多样本基础分析梳理",
+      "group": "course"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/第一课：单细胞多样本基础分析梳理/第一课：单细胞多样本基础分析梳理.mp4",
+      "source_relative_path": "第一课：单细胞多样本基础分析梳理/第一课：单细胞多样本基础分析梳理.mp4",
+      "extension": ".mp4",
+      "size_bytes": 257879189,
+      "course": "第一课：单细胞多样本基础分析梳理",
+      "group": "course"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/第一课：单细胞多样本基础分析梳理/第一课：单细胞多样本基础分析梳理.pdf",
+      "source_relative_path": "第一课：单细胞多样本基础分析梳理/第一课：单细胞多样本基础分析梳理.pdf",
+      "extension": ".pdf",
+      "size_bytes": 10400884,
+      "course": "第一课：单细胞多样本基础分析梳理",
+      "group": "course"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/第七课：10X visium（Stereo-seq bin 大于 50） 空间通讯分析/COMMOT.py",
+      "source_relative_path": "第七课：10X visium（Stereo-seq bin 大于 50） 空间通讯分析/COMMOT.py",
+      "extension": ".py",
+      "size_bytes": 2739,
+      "course": "第七课：10X visium（Stereo-seq bin 大于 50） 空间通讯分析",
+      "group": "course"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/第七课：10X visium（Stereo-seq bin 大于 50） 空间通讯分析/SpaGene.r",
+      "source_relative_path": "第七课：10X visium（Stereo-seq bin 大于 50） 空间通讯分析/SpaGene.r",
+      "extension": ".r",
+      "size_bytes": 2440,
+      "course": "第七课：10X visium（Stereo-seq bin 大于 50） 空间通讯分析",
+      "group": "course"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/第七课：10X visium（Stereo-seq bin 大于 50） 空间通讯分析/第七课：10X visium（Stereo-seq bin 大于 50） 空间通讯分析.mp4",
+      "source_relative_path": "第七课：10X visium（Stereo-seq bin 大于 50） 空间通讯分析/第七课：10X visium（Stereo-seq bin 大于 50） 空间通讯分析.mp4",
+      "extension": ".mp4",
+      "size_bytes": 289997177,
+      "course": "第七课：10X visium（Stereo-seq bin 大于 50） 空间通讯分析",
+      "group": "course"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/第七课：10X visium（Stereo-seq bin 大于 50） 空间通讯分析/第七课：10X visium（Stereo-seq bin 大于 50） 空间通讯分析.pdf",
+      "source_relative_path": "第七课：10X visium（Stereo-seq bin 大于 50） 空间通讯分析/第七课：10X visium（Stereo-seq bin 大于 50） 空间通讯分析.pdf",
+      "extension": ".pdf",
+      "size_bytes": 9597117,
+      "course": "第七课：10X visium（Stereo-seq bin 大于 50） 空间通讯分析",
+      "group": "course"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/第三课：10X visium（Stereo-seq bin大于50）多样本基础分析梳理/scanpy.spatial.py",
+      "source_relative_path": "第三课：10X visium（Stereo-seq bin大于50）多样本基础分析梳理/scanpy.spatial.py",
+      "extension": ".py",
+      "size_bytes": 4870,
+      "course": "第三课：10X visium（Stereo-seq bin大于50）多样本基础分析梳理",
+      "group": "course"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/第三课：10X visium（Stereo-seq bin大于50）多样本基础分析梳理/第三课：10X visium（Stereo-seq bin大于50）多样本基础分析梳理.mp4",
+      "source_relative_path": "第三课：10X visium（Stereo-seq bin大于50）多样本基础分析梳理/第三课：10X visium（Stereo-seq bin大于50）多样本基础分析梳理.mp4",
+      "extension": ".mp4",
+      "size_bytes": 241286644,
+      "course": "第三课：10X visium（Stereo-seq bin大于50）多样本基础分析梳理",
+      "group": "course"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/第三课：10X visium（Stereo-seq bin大于50）多样本基础分析梳理/第三课：10X visium（Stereo-seq bin大于50）多样本基础分析梳理.pptx",
+      "source_relative_path": "第三课：10X visium（Stereo-seq bin大于50）多样本基础分析梳理/第三课：10X visium（Stereo-seq bin大于50）多样本基础分析梳理.pptx",
+      "extension": ".pptx",
+      "size_bytes": 15159739,
+      "course": "第三课：10X visium（Stereo-seq bin大于50）多样本基础分析梳理",
+      "group": "course"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/第九课：10X visium（Stereo-seq bin 大于 50）hotspot分析/hopspot.py",
+      "source_relative_path": "第九课：10X visium（Stereo-seq bin 大于 50）hotspot分析/hopspot.py",
+      "extension": ".py",
+      "size_bytes": 1298,
+      "course": "第九课：10X visium（Stereo-seq bin 大于 50）hotspot分析",
+      "group": "course"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/第九课：10X visium（Stereo-seq bin 大于 50）hotspot分析/spatial.hotspot.py",
+      "source_relative_path": "第九课：10X visium（Stereo-seq bin 大于 50）hotspot分析/spatial.hotspot.py",
+      "extension": ".py",
+      "size_bytes": 5709,
+      "course": "第九课：10X visium（Stereo-seq bin 大于 50）hotspot分析",
+      "group": "course"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/第九课：10X visium（Stereo-seq bin 大于 50）hotspot分析/第九课：10X visium（Stereo-seq bin 大于 50）hotspot分析.mp4",
+      "source_relative_path": "第九课：10X visium（Stereo-seq bin 大于 50）hotspot分析/第九课：10X visium（Stereo-seq bin 大于 50）hotspot分析.mp4",
+      "extension": ".mp4",
+      "size_bytes": 259356728,
+      "course": "第九课：10X visium（Stereo-seq bin 大于 50）hotspot分析",
+      "group": "course"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/第九课：10X visium（Stereo-seq bin 大于 50）hotspot分析/第九课：10X visium（Stereo-seq bin 大于 50）hotspot分析.pdf",
+      "source_relative_path": "第九课：10X visium（Stereo-seq bin 大于 50）hotspot分析/第九课：10X visium（Stereo-seq bin 大于 50）hotspot分析.pdf",
+      "extension": ".pdf",
+      "size_bytes": 1723361,
+      "course": "第九课：10X visium（Stereo-seq bin 大于 50）hotspot分析",
+      "group": "course"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/第二课：单细胞亚群注释与个性化分析梳理/cytotrace.r",
+      "source_relative_path": "第二课：单细胞亚群注释与个性化分析梳理/cytotrace.r",
+      "extension": ".r",
+      "size_bytes": 5633,
+      "course": "第二课：单细胞亚群注释与个性化分析梳理",
+      "group": "course"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/第二课：单细胞亚群注释与个性化分析梳理/mutinichenet.r",
+      "source_relative_path": "第二课：单细胞亚群注释与个性化分析梳理/mutinichenet.r",
+      "extension": ".r",
+      "size_bytes": 16188,
+      "course": "第二课：单细胞亚群注释与个性化分析梳理",
+      "group": "course"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/第二课：单细胞亚群注释与个性化分析梳理/run_infercnv.R",
+      "source_relative_path": "第二课：单细胞亚群注释与个性化分析梳理/run_infercnv.R",
+      "extension": ".r",
+      "size_bytes": 10725,
+      "course": "第二课：单细胞亚群注释与个性化分析梳理",
+      "group": "course"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/第二课：单细胞亚群注释与个性化分析梳理/scvelo.py",
+      "source_relative_path": "第二课：单细胞亚群注释与个性化分析梳理/scvelo.py",
+      "extension": ".py",
+      "size_bytes": 4449,
+      "course": "第二课：单细胞亚群注释与个性化分析梳理",
+      "group": "course"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/第二课：单细胞亚群注释与个性化分析梳理/Spatial.CNV.py",
+      "source_relative_path": "第二课：单细胞亚群注释与个性化分析梳理/Spatial.CNV.py",
+      "extension": ".py",
+      "size_bytes": 2919,
+      "course": "第二课：单细胞亚群注释与个性化分析梳理",
+      "group": "course"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/第二课：单细胞亚群注释与个性化分析梳理/第二课：单细胞亚群注释与个性化分析梳理.mp4",
+      "source_relative_path": "第二课：单细胞亚群注释与个性化分析梳理/第二课：单细胞亚群注释与个性化分析梳理.mp4",
+      "extension": ".mp4",
+      "size_bytes": 247701039,
+      "course": "第二课：单细胞亚群注释与个性化分析梳理",
+      "group": "course"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/第二课：单细胞亚群注释与个性化分析梳理/第二课：单细胞亚群注释与个性化分析梳理.pdf",
+      "source_relative_path": "第二课：单细胞亚群注释与个性化分析梳理/第二课：单细胞亚群注释与个性化分析梳理.pdf",
+      "extension": ".pdf",
+      "size_bytes": 10174291,
+      "course": "第二课：单细胞亚群注释与个性化分析梳理",
+      "group": "course"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/第五课：10X visium（Stereo-seq bin大于50）多样本细胞niche与注释/2025第五课：10X visium（Stereo-seq bin大于50）多样本细胞niche与注释.mp4",
+      "source_relative_path": "第五课：10X visium（Stereo-seq bin大于50）多样本细胞niche与注释/2025第五课：10X visium（Stereo-seq bin大于50）多样本细胞niche与注释.mp4",
+      "extension": ".mp4",
+      "size_bytes": 262710236,
+      "course": "第五课：10X visium（Stereo-seq bin大于50）多样本细胞niche与注释",
+      "group": "course"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/第五课：10X visium（Stereo-seq bin大于50）多样本细胞niche与注释/RCTD.CC.r",
+      "source_relative_path": "第五课：10X visium（Stereo-seq bin大于50）多样本细胞niche与注释/RCTD.CC.r",
+      "extension": ".r",
+      "size_bytes": 6781,
+      "course": "第五课：10X visium（Stereo-seq bin大于50）多样本细胞niche与注释",
+      "group": "course"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/第五课：10X visium（Stereo-seq bin大于50）多样本细胞niche与注释/Spatial.niche.py",
+      "source_relative_path": "第五课：10X visium（Stereo-seq bin大于50）多样本细胞niche与注释/Spatial.niche.py",
+      "extension": ".py",
+      "size_bytes": 3595,
+      "course": "第五课：10X visium（Stereo-seq bin大于50）多样本细胞niche与注释",
+      "group": "course"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/第五课：10X visium（Stereo-seq bin大于50）多样本细胞niche与注释/第五课：10X visium（Stereo-seq bin大于50）多样本细胞niche与注释.pdf",
+      "source_relative_path": "第五课：10X visium（Stereo-seq bin大于50）多样本细胞niche与注释/第五课：10X visium（Stereo-seq bin大于50）多样本细胞niche与注释.pdf",
+      "extension": ".pdf",
+      "size_bytes": 9942605,
+      "course": "第五课：10X visium（Stereo-seq bin大于50）多样本细胞niche与注释",
+      "group": "course"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/第八课：10X visium（Stereo-seq bin 大于 50）空间CNV分析/spatial.cnv.py",
+      "source_relative_path": "第八课：10X visium（Stereo-seq bin 大于 50）空间CNV分析/spatial.cnv.py",
+      "extension": ".py",
+      "size_bytes": 5073,
+      "course": "第八课：10X visium（Stereo-seq bin 大于 50）空间CNV分析",
+      "group": "course"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/第八课：10X visium（Stereo-seq bin 大于 50）空间CNV分析/第八课：10X visium（Stereo-seq bin 大于 50）空间CNV分析.mp4",
+      "source_relative_path": "第八课：10X visium（Stereo-seq bin 大于 50）空间CNV分析/第八课：10X visium（Stereo-seq bin 大于 50）空间CNV分析.mp4",
+      "extension": ".mp4",
+      "size_bytes": 251164399,
+      "course": "第八课：10X visium（Stereo-seq bin 大于 50）空间CNV分析",
+      "group": "course"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/第八课：10X visium（Stereo-seq bin 大于 50）空间CNV分析/第八课：10X visium（Stereo-seq bin 大于 50）空间CNV分析.pdf",
+      "source_relative_path": "第八课：10X visium（Stereo-seq bin 大于 50）空间CNV分析/第八课：10X visium（Stereo-seq bin 大于 50）空间CNV分析.pdf",
+      "extension": ".pdf",
+      "size_bytes": 8810391,
+      "course": "第八课：10X visium（Stereo-seq bin 大于 50）空间CNV分析",
+      "group": "course"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/第十课：10X visium（Stereo-seq bin 大于 50）细胞轨迹分析/spatial.tendency.py",
+      "source_relative_path": "第十课：10X visium（Stereo-seq bin 大于 50）细胞轨迹分析/spatial.tendency.py",
+      "extension": ".py",
+      "size_bytes": 2327,
+      "course": "第十课：10X visium（Stereo-seq bin 大于 50）细胞轨迹分析",
+      "group": "course"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/第十课：10X visium（Stereo-seq bin 大于 50）细胞轨迹分析/第十课：10X visium（Stereo-seq bin 大于 50）细胞轨迹分析.mp4",
+      "source_relative_path": "第十课：10X visium（Stereo-seq bin 大于 50）细胞轨迹分析/第十课：10X visium（Stereo-seq bin 大于 50）细胞轨迹分析.mp4",
+      "extension": ".mp4",
+      "size_bytes": 266473398,
+      "course": "第十课：10X visium（Stereo-seq bin 大于 50）细胞轨迹分析",
+      "group": "course"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/第十课：10X visium（Stereo-seq bin 大于 50）细胞轨迹分析/第十课：10X visium（Stereo-seq bin 大于 50）细胞轨迹分析.pdf",
+      "source_relative_path": "第十课：10X visium（Stereo-seq bin 大于 50）细胞轨迹分析/第十课：10X visium（Stereo-seq bin 大于 50）细胞轨迹分析.pdf",
+      "extension": ".pdf",
+      "size_bytes": 8613801,
+      "course": "第十课：10X visium（Stereo-seq bin 大于 50）细胞轨迹分析",
+      "group": "course"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/第四课：单细胞空间联合分析（RCTD、cell2location、iStar、spotiphy）/RCTD_visium.r",
+      "source_relative_path": "第四课：单细胞空间联合分析（RCTD、cell2location、iStar、spotiphy）/RCTD_visium.r",
+      "extension": ".r",
+      "size_bytes": 2416,
+      "course": "第四课：单细胞空间联合分析（RCTD、cell2location、iStar、spotiphy）",
+      "group": "course"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/第四课：单细胞空间联合分析（RCTD、cell2location、iStar、spotiphy）/Spatial_cell2location.py",
+      "source_relative_path": "第四课：单细胞空间联合分析（RCTD、cell2location、iStar、spotiphy）/Spatial_cell2location.py",
+      "extension": ".py",
+      "size_bytes": 5363,
+      "course": "第四课：单细胞空间联合分析（RCTD、cell2location、iStar、spotiphy）",
+      "group": "course"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/第四课：单细胞空间联合分析（RCTD、cell2location、iStar、spotiphy）/第四课：单细胞空间联合分析（RCTD、cell2location、iStar、spotiphy）.mp4",
+      "source_relative_path": "第四课：单细胞空间联合分析（RCTD、cell2location、iStar、spotiphy）/第四课：单细胞空间联合分析（RCTD、cell2location、iStar、spotiphy）.mp4",
+      "extension": ".mp4",
+      "size_bytes": 249823315,
+      "course": "第四课：单细胞空间联合分析（RCTD、cell2location、iStar、spotiphy）",
+      "group": "course"
+    },
+    {
+      "path": "materials/2025年单细胞空间培训/第四课：单细胞空间联合分析（RCTD、cell2location、iStar、spotiphy）/第四课：单细胞空间联合分析（RCTD、cell2location、iStar、spotiphy）.pdf",
+      "source_relative_path": "第四课：单细胞空间联合分析（RCTD、cell2location、iStar、spotiphy）/第四课：单细胞空间联合分析（RCTD、cell2location、iStar、spotiphy）.pdf",
+      "extension": ".pdf",
+      "size_bytes": 10137415,
+      "course": "第四课：单细胞空间联合分析（RCTD、cell2location、iStar、spotiphy）",
+      "group": "course"
+    }
+  ]
+}

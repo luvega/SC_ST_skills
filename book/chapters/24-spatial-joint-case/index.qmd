@@ -1,0 +1,285 @@
+---
+title: "空间与单细胞联合研究案例"
+date: "2026-10-03"
+chapters_role: "core-chapter"
+chapter_id: "24"
+status: "draft"
+tasks:
+  - "spatial-case"
+  - "joint-case"
+  - "case-study"
+method_ids:
+  - "spatial-case"
+  - "joint-case"
+  - "case-study"
+core_case_ids:
+  - "scst-core-visium-r"
+  - "scst-core-visium-python"
+source_files:
+  - "../../../book/chapters/11-case-library/正文.md"
+  - "../../../materials/markdown/workbuddy_sc00_2026/documents/OSTA_Book/01_Background/07_Example_Datasets.md"
+  - "../../../materials/markdown/workbuddy_sc00_2026/documents/OSTA_Book/06_Cross_Platform_Analyses/03_Workflow_Xenium_Visium.md"
+  - "../../../materials/markdown/workbuddy_sc00_2026/documents/sc-best-practices_ebook/09_Spatial_omics/05_Spatial_deconvolution.md"
+  - "../../../materials/raw/workbuddy_sc00_2026/OSTA_Book/01_Background/07_Example_Datasets.md"
+  - "../../../materials/raw/workbuddy_sc00_2026/OSTA_Book/06_Cross_Platform_Analyses/03_Workflow_Xenium_Visium.md"
+  - "../../../materials/raw/workbuddy_sc00_2026/sc-best-practices_ebook/09_Spatial_omics/05_Spatial_deconvolution.md"
+claims:
+  - claim: "正文为方法草稿；代码状态按片段和案例分别记录。"
+    evidence_status: "source-backed"
+relations:
+  - type: "applies_to"
+    target: "../../../materials/markdown/code_library/methods/spatial-case.md"
+    method_id: "spatial-case"
+  - type: "applies_to"
+    target: "../../../materials/markdown/code_library/methods/joint-case.md"
+    method_id: "joint-case"
+  - type: "applies_to"
+    target: "../../../materials/markdown/code_library/methods/case-study.md"
+    method_id: "case-study"
+  - type: "derived_from"
+    target: "../11-case-library/正文.md"
+skill_provenance:
+  - skill_name: "academic-chinese-style"
+    source: "local"
+    source_path_or_url: "C:/Users/xsui/.codex/skills/academic-chinese-style/SKILL.md"
+    used_for: "prose"
+    date: "2026-10-03"
+    output_status: "draft"
+    evidence_boundary: "文风审查不验证代码或生物学结论。"
+  - skill_name: "no-ai-slop"
+    source: "local"
+    source_path_or_url: "C:/Users/xsui/.codex/skills/no-ai-slop/SKILL.md"
+    used_for: "prose"
+    date: "2026-10-03"
+    output_status: "draft"
+    evidence_boundary: "remove-ai-flavor/stop-slop 文件未找到；按书籍写作规则手动审查，不声称执行这些 skill。"
+  - skill_name: "personal-writing-style"
+    source: "local"
+    source_path_or_url: "C:/Users/xsui/.codex/skills/personal-writing-style/SKILL.md"
+    used_for: "prose"
+    date: "2026-10-03"
+    output_status: "draft"
+    evidence_boundary: "现有档案仅覆盖中文基金候选观察；未宣称拟合个人教学风格。"
+  - skill_name: "shuorenhua"
+    source: "local"
+    source_path_or_url: "C:/Users/xsui/.codex/skills/shuorenhua/SKILL.md"
+    used_for: "prose"
+    date: "2026-10-03"
+    output_status: "draft"
+    evidence_boundary: "技术文档场景的局部表达审校，保留事实、术语和解释边界。"
+  - skill_name: "sepia"
+    source: "local"
+    source_path_or_url: "C:/Users/xsui/.codex/skills/sepia/SKILL.md"
+    used_for: "prose"
+    date: "2026-10-03"
+    output_status: "draft"
+    evidence_boundary: "先记录缺陷再作 technical tutorial refactor；不验证代码或生物学结论。"
+execute:
+  eval: false
+---
+
+# 空间与单细胞联合研究案例 {.unnumbered .scst-body-title}
+
+空间联合案例先完成同源 Visium 基础对象与几何检查，再审核单细胞 reference，决定是否进入标签转移或解卷积。基础案例与完整联合研究的完成状态分别记录。
+
+## 本章分节大纲
+
+1. 同源空间输入与参考设计。
+2. 空间基础阶段。
+3. 联合建模阶段与单独验收。
+4. 案例交付与状态升级。
+
+## 课程来源
+
+SC00 与 SP00 课程提供任务情境和代码操作经验；WorkBuddy 2026 新课程提供补充问题、对象与方法材料。全文转录及译文只保留在本地来源层。本章结合下列英文方法材料编写中文叙述，包名、输入语义与验证边界分别核查。
+
+- `OSTA_Book/01_Background/07_Example_Datasets.md`（来源档案路径；不在本书镜像全文）。
+- `OSTA_Book/06_Cross_Platform_Analyses/03_Workflow_Xenium_Visium.md`（来源档案路径；不在本书镜像全文）。
+- `sc-best-practices_ebook/09_Spatial_omics/05_Spatial_deconvolution.md`（来源档案路径；不在本书镜像全文）。
+
+## 参考来源
+
+- [07_Example_Datasets](https://bioconductor.org/books/release/OSTA/pages/bkg-example-datasets.html)。英文来源用于方法与输入约束，不代表本地运行。
+- [03_Workflow_Xenium_Visium](https://bioconductor.org/books/release/OSTA/pages/crs-workflow-xenvis.html)。英文来源用于方法与输入约束，不代表本地运行。
+- [05_Spatial_deconvolution](https://www.sc-best-practices.org/spatial/deconvolution)。英文来源用于方法与输入约束，不代表本地运行。
+
+## 学习目标
+
+- 完成同源 Visium 基础与几何验收。
+- 核对 spatial/reference 的真实关系。
+- 把联合建模与基础测试的状态分开。
+
+## 同源空间输入与参考设计
+
+Human Breast Cancer Visium 来源包含 expression、positions、scale factors 与组织图像，核心 R/Python 读取同一底层数据。OSTA 的 Janesick 跨平台材料还涉及 Xenium 与 Chromium，平台测量并非同一批细胞；相邻切片也不能视作严格单细胞位置真值。
+
+联合研究需要另行审核 reference 的组织、sample/donor、condition、cell labels 和共有特征。建立 spatial sample sheet、reference sample sheet 与两者关系表。来源材料含 reference 并不等于当前案例已下载、清洗和拟合它，交付时必须分开列完成项与待执行项。
+
+## 空间基础阶段
+
+先验收矩阵、in_tissue、坐标方向/单位与图像缩放，再完成 expression QC、基础表示和 spatial QC 图。保存 barcode-linked coordinates.csv，防止过滤后的矩阵与位置错位。记录 spot 混合单位，不能把基础聚类标签写成真实单细胞标签。
+
+基础测试以输入一致性、对象 shape、count sum、coordinates 和输出存在为验收。它没有分割或真实组成 ground truth，不能承担 segmentation、deconvolution 或 cell-cell communication 的完整验证。
+
+## 联合建模阶段与单独验收
+
+在 reference 覆盖、gene mapping 和 labels 审核后选择 RCTD/SPOTlight/cell2location 等任务路线。分别保留 signatures、模型/训练参数、预测矩阵与 uncertainty。比较合理参考组成与参数下的稳健性，并以独立组织学或高分辨率资料评估；共享表达 marker 的一致性只支持内部合理性。
+
+可进一步做 domain/niche 与样本层级空间统计，但需要保留每阶段的输入与 graph。只有一张 Visium 片时，输出描述和候选模式；多条件研究需补真实 donor 重复及跨片对齐设计。
+
+## 案例交付与状态升级
+
+交付包括同源数据入口、空间 QC/geometry audit、reference readiness、所选联合方法、预测/实测字段说明和需要的验证。基础 runner 的成功只升级基础 case IDs。reference 不满足条件或训练未运行时，方案写 smoke-planned/blocked，保留 blocker；不生成占位解卷积表冒充估计。
+
+## 既有方法稿的保留与衔接
+
+以下专题来自旧版长正文。历史节号保留用于追踪来源，当前阅读顺序以本章分节大纲为准。原稿中的示例输出属于来源输出；片段上的旧 validation_status 不因迁移或新核心测试而自动升级。
+
+### 原稿专题 11.5：SP00 轻量案例
+
+SP00 轻量案例以空间对象审计和 downstream contract 为主。`scst-book-visium-object-audit` 使用 `STexampleData::Visium_humanDLPFC()` 或 `scanpy.datasets.visium_sge()` 检查空间坐标和对象字段。该案例不回答 tissue mask、spatial domain、niche 或 communication 问题；它只确认后续空间分析是否有基本输入。
+
+```r
+#| eval: false
+#| source_path: examples/scst_book_light_example_registry.md; patterns/scst_book_light_examples.md
+#| language: R
+#| framework: Bioconductor/SpatialExperiment
+#| data_source: STexampleData::Visium_humanDLPFC()
+#| input_object: SpatialExperiment candidate object with spot-level coordinates and image metadata
+#| expected_output: coordinate summary, object field summary and image metadata checklist
+#| validation_status: smoke-planned
+case_record <- list(
+  case_id = "scst-book-visium-object-audit",
+  route = "post-count spatial object audit",
+  platform_slice = "Visium/Visium HD; SingleCellExperiment/SpatialExperiment",
+  input_object = "SpatialExperiment",
+  expected_outputs = c("coordinate_summary", "assay_names", "colData_columns", "imgData_columns"),
+  validation_status = "smoke-planned",
+  claim_boundary = "object structure only; no spatial domain or biology claim"
+)
+case_record
+```
+
+SP00 候选案例目录提供更宽的教学问题。空间生态位鉴定、多切片整合、GEO 空转数据可用性判断、Visium niche analysis、空间可视化和空间 LR 推断都已经出现在目录中。目录文本反复强调这些页面需要补充公开数据、环境、runner 和 smoke test 后才能升级为 runnable example。这条限制应写入每个 SP00 case entry。
+
+| SP00 候选主题 | 可能 route | 当前可写内容 | 不能提前写出的内容 |
+|:---|:---|:---|:---|
+| 空间生态位鉴定 | downstream statistics | niche/domain 的分析单位、输入对象和邻域定义。 | 具体组织结构或机制结论。 |
+| 多切片整合 | post-count spatial + downstream | slide/sample 层级、batch structure 和坐标单位。 | 已完成跨切片校正或条件差异。 |
+| GEO 空转数据可用性判断 | source discovery + object audit | accession、平台、文件类型和可下载性 checklist。 | 数据已可运行或质量合格。 |
+| Visium niche analysis | Visium downstream | spot/bin 单位、niche label、比较设计。 | niche 的生物学验证。 |
+| 空间可视化 | post-count spatial visualization | coordinate、image scale factor 和 plotting input。 | 图像所示模式的机制解释。 |
+| 空间 LR 推断 | communication/downstream statistics | LR database、sender/receiver、空间约束和 score record。 | 直接细胞互作或因果调控。 |
+
+`scst-book-deconv-contract` 和 `scst-book-communication-record` 是 SP00 与原稿第10章（现第10/11/15/21章）之间的桥接案例。前者关注 reference-query contract，后者关注 LR evidence record。两者当前都是 `source-backed`，因为它们记录方法输入和输出格式，但没有公开数据 runner 与 captured output。
+
+```yaml
+#| eval: false
+#| source_path: examples/scst_book_light_example_registry.md; patterns/scst_book_light_examples.md; book/chapters/09-joint-single-cell-spatial/正文.md
+#| language: YAML
+#| framework: SCST/deconvolution-contract
+#| data_source: source-backed RCTD/cell2location patterns
+#| input_object: spatial query plus matched or external single-cell reference
+#| expected_output: method contract table for deconvolution case promotion
+#| validation_status: source-backed
+case_id: scst-book-deconv-contract
+route: downstream statistics
+platform_slice: Visium/Visium HD; RCTD/cell2location
+input_object:
+  spatial_query: SpatialExperiment or AnnData
+  reference: SingleCellExperiment, Seurat or AnnData with cell type labels
+expected_outputs:
+  - reference_query_contract
+  - cell_type_label_field
+  - gene_id_compatibility_check
+  - proportion_or_abundance_output_schema
+claim_boundary: deconvolution output is an estimated composition or label; it is not direct cell location proof
+```
+
+```yaml
+#| eval: false
+#| source_path: examples/scst_book_light_example_registry.md; patterns/scst_book_light_examples.md; book/chapters/10-downstream-statistics/正文.md
+#| language: YAML
+#| framework: SCST/communication-record
+#| data_source: OSTA communication chapter and SCST downstream statistics template
+#| input_object: grouped cells, spatial neighborhoods, or spot/bin groups with sender and receiver labels
+#| expected_output: ligand-receptor evidence record with database and statistic metadata
+#| validation_status: source-backed
+case_id: scst-book-communication-record
+route: downstream statistics
+platform_slice: Xenium/CosMx/CODEX; Visium; ligand-receptor communication
+required_metadata:
+  - ligand_receptor_database
+  - database_version_or_query_date
+  - sender_receiver_definition
+  - spatial_constraint
+  - statistic_or_score_field
+claim_boundary: communication score is hypothesis-generating until supported by comparison design or external validation
+```
+
+SP00 案例的共性 blocker 是统计单位不清。spot、bin、segmented cell、molecule-derived cell、FOV、neighborhood 和 domain 不能混用。若 case entry 没有记录观测单位，后续 communication、niche 或 differential spatial pattern 结果都应停在候选状态。
+
+## 实例数据与代码
+
+### 输入约束明确的操作片段
+
+以下片段展示本章的一个审查或方法步骤。变量和输入文件必须来自真实前置步骤；完整流程需要继续核对来源、环境和产物。未独立运行的片段状态保持 `smoke-planned`。
+
+核心脚本的隔离环境与显式 input/output 调用方式见[配套 README](../../assets/code/core/README.md)。注释中的仓库入口用于定位，实际运行使用该说明中的解释器、项目 R library 与绝对输入/输出参数。
+
+```python
+#| eval: false
+# source_path: book/chapters/24-spatial-joint-case/index.qmd; materials/raw/workbuddy_sc00_2026/OSTA_Book/01_Background/07_Example_Datasets.md
+# data_source: 真实输入或本章所述公开数据；不生成替代数据
+# input_object: 核心 Visium 输入已独立准备；reference joint 尚需审核
+# expected_output: 空间基础脚本入口与 joint 未完成项
+# validation_status: smoke-planned
+# 从仓库根运行：
+# python examples/core/visium.py
+# Rscript examples/core/visium.R
+# 基础成功后另列 reference readiness、method 与 joint output contract。
+# 不以坐标/QC 图的成功替代解卷积、SVG/domain 或通讯实测。
+```
+
+### R/Python 核心运行入口
+
+2026-10-03 六项固定数据入口与三组跨语言契约通过独立环境本地运行；状态为 `smoke-tested-fixed-input`。实际检查见[公开验证记录](../../assets/code/core/validation_record.json)。这些入口只覆盖下表指定任务，未运行的专项保留原状态。
+
+| 语言 | case_id | 配套脚本 | 固定输入状态与范围 |
+|:---|:---|:---|:---|
+| R | `scst-core-visium-r` | [visium.R](../../assets/code/core/visium.R) | smoke-tested-fixed-input；Visium 读取、空间 QC 与坐标 |
+| Python | `scst-core-visium-python` | [visium.py](../../assets/code/core/visium.py) | smoke-tested-fixed-input；Visium 读取、空间 QC 与坐标 |
+
+实际输入/输出目录及版本见公开配套代码中的输入说明；本地 runner 记录位于 `outputs/core_validation/`。完成下载或存在部分图表不等于案例成功，需核对退出状态及 manifest 的 checks。
+
+Visium 同源两语言为4992 spots×18085 genes，总115297808 UMIs；spot IDs、逐元素 counts、坐标一致，图像与 scalefactors 保留，scale comparison 容限为1e-12。单片基础测试未验证 SVG/domain、niche、解卷积、registration 或通讯。
+
+### 实际空间 QC 图
+
+![同源 Breast Visium 的总计数与组织图像叠加](../../assets/figures/core-visium-spatial-qc.png)
+
+图中颜色表示 `log10(total_counts+1)`，规则点阵展示capture布局。该图用于检查位置/缩放和技术质量分布，不标定病理区域、细胞类型或通讯。
+
+图源标签：`local-run output`；source：`outputs/core_validation/visium_python/spatial_qc.png`。固定输入命令为 `outputs/core_validation/python/.venv/Scripts/python.exe examples/core/visium.py --input outputs/core_validation/data/visium --output outputs/core_validation/visium_python`，相对仓库根记录；[图件provenance](../../assets/figures/core-visium-spatial-qc.provenance.json)保留实际环境、参数及输入/code/helper/image SHA。代码为SCST原创适配；数据为OSTA.data 的 Visium_HumanBreast_Janesick / GSM7782699 / OSF 5n4q3，原数据 LICENSE.txt 为10x CC BY，保留来源署名 [@janesick2023highresolution]。本书仅精选这张小图，未复制原图像目录或分析大对象。
+
+### 预期输出与检查
+
+- 本章片段预期：空间基础脚本入口与 joint 未完成项。
+- 输出中保留 sample/barcode/gene ID 与参数来源，按输入单位检查 shape、覆盖和数据语义。
+- 方法专项记录假设、必要数据层、参数、失败和解释限制；基础案例的通过状态不继承到专项。
+
+## 结果解释边界
+
+同源基础输入不提供解卷积真值；跨平台预测与相邻切片关联不能证明精确细胞位置或真实通讯。
+
+## 可晋级素材
+
+完成输入、方法与产物核对后，可将具体步骤整理为 code pattern 或 example。每项晋级需要自己的来源、适配条件、实际命令和验证记录；本章仅提供可审查的方法稿。
+
+任务方法卡（本地管理层路径）：
+
+- `spatial-case` → `materials/markdown/code_library/methods/spatial-case.md`。
+- `joint-case` → `materials/markdown/code_library/methods/joint-case.md`。
+- `case-study` → `materials/markdown/code_library/methods/case-study.md`。
+
+章级 `relations` 连接方法卡；方法卡连接来源代码单元与案例。本地完整来源、转录和运行产物均通过这些管理记录追溯，不作为公开书籍下载链接。

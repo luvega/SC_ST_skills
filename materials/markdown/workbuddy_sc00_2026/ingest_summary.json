@@ -1,0 +1,21 @@
+{
+  "source_count": 388,
+  "source_roles": {
+    "original-english": 151,
+    "translation-unreviewed": 153,
+    "course-note-unreviewed": 39,
+    "edited-transcript-unreviewed": 17,
+    "transcript-unreviewed": 17,
+    "ai-summary-unreviewed": 11
+  },
+  "family_counts": {
+    "osca-workbuddy": 110,
+    "osta-workbuddy": 94,
+    "scbest-workbuddy": 100,
+    "course-workbuddy": 84
+  },
+  "code_count": 6304,
+  "output_literal_count": 1249,
+  "mention_count": 929,
+  "unresolved_link_count": 567
+}

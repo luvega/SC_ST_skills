@@ -1,0 +1,38 @@
+---
+title: "# 章节迁移与来源说明 {.unnumbered}"
+date: "2026-10-03"
+chapters_role: "appendix"
+source_files: ["../../references/scst_chapters.json"]
+status: "draft"
+claims: []
+relations: []
+execute:
+  eval: false
+---
+
+# 章节迁移与来源说明 {.unnumbered .scst-body-title}
+
+2026-10-03 版本按研究任务重排为25章。旧12章目录及长正文保留在仓库历史来源层，不进入当前导航和渲染范围。旧目录名曾与扩写后的实际主题不同，例如原05主要是注释/整合，原06主要是程序/GRN/轨迹；迁移以正文主题为准。
+
+| 原章 | 主要正文主题 | 新章承接 |
+|:---|:---|:---|
+| `01-introduction` | 第一章正文：导论：为什么需要 SCST | [01](../chapters/01-research-design/index.qmd)、[22](../chapters/22-multimodal-links/index.qmd) |
+| `02-environment-objects` | 第二章正文：可复现环境、对象与数据结构 | [03](../chapters/03-reproducible-environments/index.qmd)、[04](../chapters/04-data-objects-interoperability/index.qmd)、[22](../chapters/22-multimodal-links/index.qmd) |
+| `03-three-row-model` | 第三章正文：三行分析模型 | [02](../chapters/02-upstream-count-provenance/index.qmd) |
+| `04-scrna-core-workflow` | SC00 课程一：QC 与预处理 | [05](../chapters/05-cell-quality-control/index.qmd)、[06](../chapters/06-normalization-feature-selection/index.qmd)、[07](../chapters/07-reduction-clustering/index.qmd) |
+| `05-scanpy-anndata` | 第五章正文：注释、整合与 AnnData | [08](../chapters/08-cell-type-annotation/index.qmd)、[09](../chapters/09-sample-integration/index.qmd) |
+| `06-seurat-bioconductor` | 第六章正文：gene programs、GRN 与轨迹 | [12](../chapters/12-pathways-gene-programs/index.qmd)、[13](../chapters/13-grn-perturbation/index.qmd)、[14](../chapters/14-trajectory-velocity-lineage/index.qmd) |
+| `07-visium-hd` | 第七章正文：SP00 平台与空间数据结构 | [16](../chapters/16-spatial-platforms-inputs/index.qmd)、[17](../chapters/17-spatial-qc-geometry/index.qmd) |
+| `08-xenium-cosmx-codex` | 第八章正文：SP00 空间 QC、可视化与成像平台 | [17](../chapters/17-spatial-qc-geometry/index.qmd) |
+| `09-joint-single-cell-spatial` | 第九章正文：SP00 niche、domain 与单细胞空间联合分析 | [18](../chapters/18-spatial-genes-domains/index.qmd)、[19](../chapters/19-spatial-neighborhood-niche/index.qmd)、[20](../chapters/20-spatial-reference-deconvolution/index.qmd) |
+| `10-downstream-statistics` | 第十章正文：下游统计、LR/communication 与生物解释 | [01](../chapters/01-research-design/index.qmd)、[10](../chapters/10-pseudobulk-differential-expression/index.qmd)、[11](../chapters/11-differential-abundance/index.qmd)、[15](../chapters/15-single-cell-communication/index.qmd)、[21](../chapters/21-spatial-statistics-communication/index.qmd) |
+| `11-case-library` | 案例库 | [23](../chapters/23-multisample-case/index.qmd)、[24](../chapters/24-spatial-joint-case/index.qmd)、[25](../chapters/25-templates-skill-use/index.qmd) |
+| `12-code-patterns-templates` | 第十二章正文：代码模式与模板 | [25](../chapters/25-templates-skill-use/index.qmd) |
+
+## 来源、改写与验证
+
+课程转录、中文译本和英文抓取副本只作为本地 provenance。正文补充采用自有中文叙述，官方英文来源链接用于方法追溯。旧长正文中的有效论述、引用和代码按主题保留；迁入的历史节号仅用于来源追踪。原稿输出与代码状态不因迁移自动升级。
+
+`正文.md` 是当前章正文的编辑基准；`index.qmd` 保存相同正文和章级 YAML。同步工具只检查/更新当前25章，旧稿保留原样。
+
+文字审查使用实际读取的 academic-chinese-style、no-ai-slop，以及用户指定的 personal-writing-style、shuorenhua、sepia。个人档案目前只有中文基金申请的候选观察，没有已确认的教材写作规则；本书按原稿、用户要求和技术说明语体修改，不宣称已匹配个人教学风格。审查先保护术语、数字、引用、代码与解释限制，再修改有证据的套话和生硬表达。未找到的 remove-ai-flavor/stop-slop 不记作已执行；写作审查也不改变代码验证状态。

@@ -1,0 +1,198 @@
+{
+  "generated_at": "2026-06-21T10:45:42+00:00",
+  "bioconductor_version": "3.23",
+  "package_index_url": "https://bioconductor.org/packages/3.23/books/src/contrib/PACKAGES",
+  "raw_root": "materials/raw/bioconductor_books",
+  "markdown_root": "materials/markdown/bioconductor_books",
+  "packages": {
+    "OSTA": {
+      "package": "OSTA",
+      "version": "1.2.1",
+      "license": "CC BY 4.0",
+      "md5": "a8dd14052cb5784d5be219a3af896a7e",
+      "tarball_url": "https://bioconductor.org/packages/3.23/books/src/contrib/OSTA_1.2.1.tar.gz",
+      "source": "bioconductor-packages"
+    },
+    "OSCA": {
+      "package": "OSCA",
+      "version": "1.22.0",
+      "license": "CC BY 4.0",
+      "md5": "8395f439cac3b696db6d0f9a7aa1b08c",
+      "tarball_url": "https://bioconductor.org/packages/3.23/books/src/contrib/OSCA_1.22.0.tar.gz",
+      "source": "bioconductor-packages"
+    },
+    "OSCA.intro": {
+      "package": "OSCA.intro",
+      "version": "1.20.0",
+      "license": "CC BY 4.0",
+      "md5": "957751a3e5ba6535e6f6d41a735e4529",
+      "tarball_url": "https://bioconductor.org/packages/3.23/books/src/contrib/OSCA.intro_1.20.0.tar.gz",
+      "source": "bioconductor-packages"
+    },
+    "OSCA.basic": {
+      "package": "OSCA.basic",
+      "version": "1.20.0",
+      "license": "CC BY 4.0",
+      "md5": "8759719f0e25767de794a7a56cb8bbf2",
+      "tarball_url": "https://bioconductor.org/packages/3.23/books/src/contrib/OSCA.basic_1.20.0.tar.gz",
+      "source": "bioconductor-packages"
+    },
+    "OSCA.multisample": {
+      "package": "OSCA.multisample",
+      "version": "1.20.0",
+      "license": "CC BY 4.0",
+      "md5": "3da3d5c4d620ab3d6e41aa4e934dc75e",
+      "tarball_url": "https://bioconductor.org/packages/3.23/books/src/contrib/OSCA.multisample_1.20.0.tar.gz",
+      "source": "bioconductor-packages"
+    },
+    "OSCA.workflows": {
+      "package": "OSCA.workflows",
+      "version": "1.20.0",
+      "license": "CC BY 4.0",
+      "md5": "fe5bba03fe9721dcfe836b4812e43869",
+      "tarball_url": "https://bioconductor.org/packages/3.23/books/src/contrib/OSCA.workflows_1.20.0.tar.gz",
+      "source": "bioconductor-packages"
+    }
+  },
+  "missing_packages": [
+    "OSCA.advanced"
+  ],
+  "sources": {
+    "OSTA": {
+      "description": "Spatial transcriptomics analysis with Bioconductor",
+      "packages": [
+        "OSTA"
+      ],
+      "roots": [
+        "https://bioconductor.org/books/release/OSTA/"
+      ],
+      "release_links": [
+        "https://bioconductor.org/books/release/OSTA/",
+        "https://bioconductor.org/books/release/OSTA/index.html",
+        "https://bioconductor.org/books/release/OSTA/pages/apx-acknowledgments.html",
+        "https://bioconductor.org/books/release/OSTA/pages/apx-citation.html",
+        "https://bioconductor.org/books/release/OSTA/pages/apx-related-resources.html",
+        "https://bioconductor.org/books/release/OSTA/pages/apx-session-info.html",
+        "https://bioconductor.org/books/release/OSTA/pages/bkg-ecosystem.html",
+        "https://bioconductor.org/books/release/OSTA/pages/bkg-example-datasets.html",
+        "https://bioconductor.org/books/release/OSTA/pages/bkg-importing-data.html",
+        "https://bioconductor.org/books/release/OSTA/pages/bkg-infrastructure.html",
+        "https://bioconductor.org/books/release/OSTA/pages/bkg-introduction.html",
+        "https://bioconductor.org/books/release/OSTA/pages/bkg-python-interoperability.html",
+        "https://bioconductor.org/books/release/OSTA/pages/bkg-spatial-omics.html",
+        "https://bioconductor.org/books/release/OSTA/pages/crs-imputation.html",
+        "https://bioconductor.org/books/release/OSTA/pages/crs-spatial-registration.html",
+        "https://bioconductor.org/books/release/OSTA/pages/crs-workflow-xenvis.html",
+        "https://bioconductor.org/books/release/OSTA/pages/img-cell-cell-communication.html",
+        "https://bioconductor.org/books/release/OSTA/pages/img-intermediate-processing.html",
+        "https://bioconductor.org/books/release/OSTA/pages/img-introduction.html",
+        "https://bioconductor.org/books/release/OSTA/pages/img-neighborhood-analysis.html",
+        "https://bioconductor.org/books/release/OSTA/pages/img-quality-control.html",
+        "https://bioconductor.org/books/release/OSTA/pages/img-segmentation.html",
+        "https://bioconductor.org/books/release/OSTA/pages/img-sub-cellular-analysis.html",
+        "https://bioconductor.org/books/release/OSTA/pages/img-workflow-cosmx.html",
+        "https://bioconductor.org/books/release/OSTA/pages/img-workflow-xenium.html",
+        "https://bioconductor.org/books/release/OSTA/pages/ind-clustering.html",
+        "https://bioconductor.org/books/release/OSTA/pages/ind-dimensionality-reduction.html",
+        "https://bioconductor.org/books/release/OSTA/pages/ind-feature-selection-testing.html",
+        "https://bioconductor.org/books/release/OSTA/pages/ind-feature-set-signatures.html",
+        "https://bioconductor.org/books/release/OSTA/pages/ind-image-analysis.html",
+        "https://bioconductor.org/books/release/OSTA/pages/ind-normalization.html",
+        "https://bioconductor.org/books/release/OSTA/pages/ind-spatial-statistics.html",
+        "https://bioconductor.org/books/release/OSTA/pages/mult-diff-colocalization.html",
+        "https://bioconductor.org/books/release/OSTA/pages/mult-diff-spatial-patterns.html",
+        "https://bioconductor.org/books/release/OSTA/pages/mult-structure-based.html",
+        "https://bioconductor.org/books/release/OSTA/pages/seq-deconvolution.html",
+        "https://bioconductor.org/books/release/OSTA/pages/seq-intermediate-processing.html",
+        "https://bioconductor.org/books/release/OSTA/pages/seq-introduction.html",
+        "https://bioconductor.org/books/release/OSTA/pages/seq-quality-control.html",
+        "https://bioconductor.org/books/release/OSTA/pages/seq-reads-to-counts.html",
+        "https://bioconductor.org/books/release/OSTA/pages/seq-workflow-dlpfc.html",
+        "https://bioconductor.org/books/release/OSTA/pages/seq-workflow-visium-crc.html",
+        "https://bioconductor.org/books/release/OSTA/pages/seq-workflow-visium-hd-bin.html",
+        "https://bioconductor.org/books/release/OSTA/pages/seq-workflow-visium-hd-seg.html"
+      ],
+      "discovery_issues": []
+    },
+    "OSCA": {
+      "description": "Single-cell analysis with Bioconductor",
+      "packages": [
+        "OSCA",
+        "OSCA.intro",
+        "OSCA.basic",
+        "OSCA.advanced",
+        "OSCA.multisample",
+        "OSCA.workflows"
+      ],
+      "roots": [
+        "https://bioconductor.org/books/release/OSCA/",
+        "https://bioconductor.org/books/3.23/OSCA.intro/",
+        "https://bioconductor.org/books/3.23/OSCA.basic/",
+        "https://bioconductor.org/books/3.23/OSCA.advanced/",
+        "https://bioconductor.org/books/3.23/OSCA.multisample/",
+        "https://bioconductor.org/books/3.23/OSCA.workflows/"
+      ],
+      "release_links": [
+        "https://bioconductor.org/books/3.23/OSCA.basic/",
+        "https://bioconductor.org/books/3.23/OSCA.basic/cell-type-annotation.html",
+        "https://bioconductor.org/books/3.23/OSCA.basic/clustering.html",
+        "https://bioconductor.org/books/3.23/OSCA.basic/dimensionality-reduction.html",
+        "https://bioconductor.org/books/3.23/OSCA.basic/feature-selection.html",
+        "https://bioconductor.org/books/3.23/OSCA.basic/index.html",
+        "https://bioconductor.org/books/3.23/OSCA.basic/marker-detection.html",
+        "https://bioconductor.org/books/3.23/OSCA.basic/normalization.html",
+        "https://bioconductor.org/books/3.23/OSCA.basic/quality-control.html",
+        "https://bioconductor.org/books/3.23/OSCA.intro/",
+        "https://bioconductor.org/books/3.23/OSCA.intro/analysis-overview.html",
+        "https://bioconductor.org/books/3.23/OSCA.intro/getting-scrna-seq-datasets.html",
+        "https://bioconductor.org/books/3.23/OSCA.intro/index.html",
+        "https://bioconductor.org/books/3.23/OSCA.intro/installation.html",
+        "https://bioconductor.org/books/3.23/OSCA.intro/learning-r.html",
+        "https://bioconductor.org/books/3.23/OSCA.intro/the-singlecellexperiment-class.html",
+        "https://bioconductor.org/books/3.23/OSCA.multisample/",
+        "https://bioconductor.org/books/3.23/OSCA.multisample/ambient-problems.html",
+        "https://bioconductor.org/books/3.23/OSCA.multisample/chimeric-mouse-embryo-10x-genomics.html",
+        "https://bioconductor.org/books/3.23/OSCA.multisample/correction-diagnostics.html",
+        "https://bioconductor.org/books/3.23/OSCA.multisample/differential-abundance.html",
+        "https://bioconductor.org/books/3.23/OSCA.multisample/human-pbmcs-10x-genomics.html",
+        "https://bioconductor.org/books/3.23/OSCA.multisample/index.html",
+        "https://bioconductor.org/books/3.23/OSCA.multisample/integrating-datasets.html",
+        "https://bioconductor.org/books/3.23/OSCA.multisample/merged-hsc.html",
+        "https://bioconductor.org/books/3.23/OSCA.multisample/merged-pancreas.html",
+        "https://bioconductor.org/books/3.23/OSCA.multisample/multi-sample-comparisons.html",
+        "https://bioconductor.org/books/3.23/OSCA.multisample/using-corrected-values.html",
+        "https://bioconductor.org/books/3.23/OSCA.workflows/",
+        "https://bioconductor.org/books/3.23/OSCA.workflows/bach-mouse-mammary-gland-10x-genomics.html",
+        "https://bioconductor.org/books/3.23/OSCA.workflows/grun-human-pancreas-cel-seq2.html",
+        "https://bioconductor.org/books/3.23/OSCA.workflows/grun-mouse-hsc-cel-seq.html",
+        "https://bioconductor.org/books/3.23/OSCA.workflows/hca-human-bone-marrow-10x-genomics.html",
+        "https://bioconductor.org/books/3.23/OSCA.workflows/human-pbmc-with-surface-proteins-10x-genomics.html",
+        "https://bioconductor.org/books/3.23/OSCA.workflows/index.html",
+        "https://bioconductor.org/books/3.23/OSCA.workflows/lawlor-human-pancreas-smarter.html",
+        "https://bioconductor.org/books/3.23/OSCA.workflows/lun-416b-cell-line-smart-seq2.html",
+        "https://bioconductor.org/books/3.23/OSCA.workflows/messmer-hesc.html",
+        "https://bioconductor.org/books/3.23/OSCA.workflows/muraro-human-pancreas-cel-seq.html",
+        "https://bioconductor.org/books/3.23/OSCA.workflows/nestorowa-mouse-hsc-smart-seq2.html",
+        "https://bioconductor.org/books/3.23/OSCA.workflows/paul-mouse-hsc-mars-seq.html",
+        "https://bioconductor.org/books/3.23/OSCA.workflows/segerstolpe-human-pancreas-smart-seq2.html",
+        "https://bioconductor.org/books/3.23/OSCA.workflows/unfiltered-human-pbmcs-10x-genomics.html",
+        "https://bioconductor.org/books/3.23/OSCA.workflows/zeisel-mouse-brain-strt-seq.html",
+        "https://bioconductor.org/books/release/OSCA/",
+        "https://bioconductor.org/books/release/OSCA/book-contents.html",
+        "https://bioconductor.org/books/release/OSCA/contributors.html",
+        "https://bioconductor.org/books/release/OSCA/index.html"
+      ],
+      "discovery_issues": [
+        {
+          "url": "https://bioconductor.org/books/3.23/OSCA.advanced/",
+          "status": "http-404",
+          "error": "HTTP Error 404: Not Found"
+        }
+      ]
+    }
+  },
+  "notes": [
+    "Raw archives, extracted package sources, and image mirrors are local provenance assets.",
+    "Generated Markdown/code metadata are searchable SCIO wiki assets."
+  ]
+}

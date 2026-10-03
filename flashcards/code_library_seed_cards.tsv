@@ -1,0 +1,28 @@
+id	front	back	tags	source
+code-library-module-001	`load-data` 模块进入教材示例前需要补什么？	当前有 1829 个源代码单元；需要公开数据、环境说明、runner 和 smoke test 才能升级为可运行示例。	code-library;module	materials/markdown/code_library/code_units.jsonl
+code-library-module-002	`qc` 模块进入教材示例前需要补什么？	当前有 728 个源代码单元；需要公开数据、环境说明、runner 和 smoke test 才能升级为可运行示例。	code-library;module	materials/markdown/code_library/code_units.jsonl
+code-library-module-003	`normalization` 模块进入教材示例前需要补什么？	当前有 474 个源代码单元；需要公开数据、环境说明、runner 和 smoke test 才能升级为可运行示例。	code-library;module	materials/markdown/code_library/code_units.jsonl
+code-library-module-004	`dimensionality-reduction` 模块进入教材示例前需要补什么？	当前有 467 个源代码单元；需要公开数据、环境说明、runner 和 smoke test 才能升级为可运行示例。	code-library;module	materials/markdown/code_library/code_units.jsonl
+code-library-module-005	`clustering` 模块进入教材示例前需要补什么？	当前有 356 个源代码单元；需要公开数据、环境说明、runner 和 smoke test 才能升级为可运行示例。	code-library;module	materials/markdown/code_library/code_units.jsonl
+code-library-module-006	`reference` 模块进入教材示例前需要补什么？	当前有 316 个源代码单元；需要公开数据、环境说明、runner 和 smoke test 才能升级为可运行示例。	code-library;module	materials/markdown/code_library/code_units.jsonl
+code-library-module-007	`feature-selection` 模块进入教材示例前需要补什么？	当前有 294 个源代码单元；需要公开数据、环境说明、runner 和 smoke test 才能升级为可运行示例。	code-library;module	materials/markdown/code_library/code_units.jsonl
+code-library-module-008	`annotation` 模块进入教材示例前需要补什么？	当前有 215 个源代码单元；需要公开数据、环境说明、runner 和 smoke test 才能升级为可运行示例。	code-library;module	materials/markdown/code_library/code_units.jsonl
+code-library-module-009	`visualization` 模块进入教材示例前需要补什么？	当前有 117 个源代码单元；需要公开数据、环境说明、runner 和 smoke test 才能升级为可运行示例。	code-library;module	materials/markdown/code_library/code_units.jsonl
+code-library-module-010	`spatial` 模块进入教材示例前需要补什么？	当前有 100 个源代码单元；需要公开数据、环境说明、runner 和 smoke test 才能升级为可运行示例。	code-library;module	materials/markdown/code_library/code_units.jsonl
+code-library-module-011	`differential` 模块进入教材示例前需要补什么？	当前有 61 个源代码单元；需要公开数据、环境说明、runner 和 smoke test 才能升级为可运行示例。	code-library;module	materials/markdown/code_library/code_units.jsonl
+code-library-module-012	`communication` 模块进入教材示例前需要补什么？	当前有 18 个源代码单元；需要公开数据、环境说明、runner 和 smoke test 才能升级为可运行示例。	code-library;module	materials/markdown/code_library/code_units.jsonl
+code-library-module-013	`deconvolution` 模块进入教材示例前需要补什么？	当前有 13 个源代码单元；需要公开数据、环境说明、runner 和 smoke test 才能升级为可运行示例。	code-library;module	materials/markdown/code_library/code_units.jsonl
+code-library-module-014	`workflow` 模块进入教材示例前需要补什么？	当前有 11 个源代码单元；需要公开数据、环境说明、runner 和 smoke test 才能升级为可运行示例。	code-library;module	materials/markdown/code_library/code_units.jsonl
+code-library-module-015	`trajectory` 模块进入教材示例前需要补什么？	当前有 7 个源代码单元；需要公开数据、环境说明、runner 和 smoke test 才能升级为可运行示例。	code-library;module	materials/markdown/code_library/code_units.jsonl
+code-library-module-016	`niche` 模块进入教材示例前需要补什么？	当前有 1 个源代码单元；需要公开数据、环境说明、runner 和 smoke test 才能升级为可运行示例。	code-library;module	materials/markdown/code_library/code_units.jsonl
+code-library-framework-017	`general` 在 SCIO 代码库中覆盖什么？	当前有 2454 个代码单元或上下文；回到 code library modules 查看对应任务和源路径。	code-library;framework	materials/markdown/code_library/code_units.jsonl
+code-library-framework-018	`scanpy` 在 SCIO 代码库中覆盖什么？	当前有 837 个代码单元或上下文；回到 code library modules 查看对应任务和源路径。	code-library;framework	materials/markdown/code_library/code_units.jsonl
+code-library-framework-019	`bioconductor` 在 SCIO 代码库中覆盖什么？	当前有 751 个代码单元或上下文；回到 code library modules 查看对应任务和源路径。	code-library;framework	materials/markdown/code_library/code_units.jsonl
+code-library-framework-020	`seurat` 在 SCIO 代码库中覆盖什么？	当前有 654 个代码单元或上下文；回到 code library modules 查看对应任务和源路径。	code-library;framework	materials/markdown/code_library/code_units.jsonl
+code-library-framework-021	`spacexr-rctd` 在 SCIO 代码库中覆盖什么？	当前有 225 个代码单元或上下文；回到 code library modules 查看对应任务和源路径。	code-library;framework	materials/markdown/code_library/code_units.jsonl
+code-library-framework-022	`workflow` 在 SCIO 代码库中覆盖什么？	当前有 53 个代码单元或上下文；回到 code library modules 查看对应任务和源路径。	code-library;framework	materials/markdown/code_library/code_units.jsonl
+code-library-framework-023	`trajectory` 在 SCIO 代码库中覆盖什么？	当前有 17 个代码单元或上下文；回到 code library modules 查看对应任务和源路径。	code-library;framework	materials/markdown/code_library/code_units.jsonl
+code-library-framework-024	`cellchat` 在 SCIO 代码库中覆盖什么？	当前有 12 个代码单元或上下文；回到 code library modules 查看对应任务和源路径。	code-library;framework	materials/markdown/code_library/code_units.jsonl
+code-library-framework-025	`commot` 在 SCIO 代码库中覆盖什么？	当前有 2 个代码单元或上下文；回到 code library modules 查看对应任务和源路径。	code-library;framework	materials/markdown/code_library/code_units.jsonl
+code-library-framework-026	`cell2location` 在 SCIO 代码库中覆盖什么？	当前有 2 个代码单元或上下文；回到 code library modules 查看对应任务和源路径。	code-library;framework	materials/markdown/code_library/code_units.jsonl
+code-library-mentions-027	MinerU Markdown 中的函数/工具 mention 能直接当代码运行吗？	不能。mention 层有 25112 条记录，只说明资料提到了工具或函数；需要回到源文和代码单元确认实现。	code-library;mentions	materials/markdown/code_library/code_mentions.jsonl

@@ -1,0 +1,134 @@
+---
+title: "代码模式与模板"
+date: "2026-06-22"
+chapters_role: "chapter"
+source_files:
+  - "../../scst/SKILL.md"
+  - "../../scst/references/source-map.md"
+  - "../../scst/references/workflow-routing.md"
+  - "../../scst/references/entry-schema.md"
+  - "../../scst/references/code-promotion.md"
+  - "../../scst/references/validation.md"
+  - "../../patterns/scst_book_light_examples.md"
+status: "draft"
+claims: []
+relations:
+  - type: "derived_from"
+    target: "../../scst/references/entry-schema.md"
+---
+
+# 代码模式与模板
+
+本章定义公开书籍中的代码块、案例和证据项格式。详细 agent-facing 规则仍以 `scst/references/` 为准。
+
+## 本章分节大纲
+
+- code pattern template。
+- example case template。
+- external evidence template。
+- validation metadata。
+- 后续章节细化时的复用格式。
+- `source-map`、`workflow-routing`、`entry-schema`、`code-promotion`、`validation` 的模板化入口。
+
+## 课程来源
+
+SC00/SP00 课程代码进入本书前必须先降格为 source-backed snippet 或 pattern seed。课程页面能解释方法动机，但不能替代运行证据。
+
+## 参考来源
+
+`scst/references/entry-schema.md` 定义 managed note schema，`scst/references/code-promotion.md` 定义 source snippet、pattern seed、reviewed pattern、runnable example 和 runner-backed workflow 的晋级门槛。`source-map.md`、`workflow-routing.md` 和 `validation.md` 分别约束来源层、章节路由和验证声明。
+
+## 学习目标
+
+- 给每个代码块写清 source、input、output 和 validation status。
+- 把可公开的轻量代码与 raw sources、大文件和本地输出分离。
+- 为 pattern、example 和 flashcard 生成一致的 metadata。
+- 让每个模板都能回指 `scst` 的五个模块，而不是只记录代码片段本身。
+
+## 实例数据与代码
+
+```yaml
+code_block:
+  source_path: patterns/scst_book_light_examples.md
+  language: R
+  framework: Bioconductor
+  input_object: SingleCellExperiment
+  validation_status: smoke-planned
+  eval: false
+```
+
+```yaml
+example_case:
+  case_id: scst-book-visium-object-audit
+  data_source: STexampleData::Visium_humanDLPFC()
+  analysis_goal: inspect SpatialExperiment coordinates
+  validation_status: smoke-planned
+```
+
+## 结果解释边界
+
+代码模板只约束输入输出和可复用性。生物解释必须回到对应章节的统计单位、比较设计和 claim boundary。
+
+## 可晋级素材
+
+### Code pattern template
+
+```text
+title:
+language:
+framework:
+source_path:
+input_object:
+required_metadata:
+core_functions:
+output:
+validation_status:
+known_limits:
+```
+
+### Example case template
+
+```text
+validation_badge:
+data_source:
+analysis_goal:
+entry_command:
+environment:
+expected_outputs:
+smoke_test:
+source_relations:
+```
+
+### External evidence template
+
+```text
+evidence_lane: dataset | literature | gene | pathway | clinical
+source_database:
+query_date:
+query:
+result_summary:
+limitations:
+```
+
+### Skill alignment template
+
+```text
+source_map:
+  source_layer:
+  source_path:
+  conversion_status:
+workflow_route:
+  row:
+  platform_slice:
+  endpoint:
+entry_schema:
+  entry_type:
+  required_metadata:
+code_promotion:
+  current_level:
+  next_level:
+  blockers:
+validation:
+  validation_status:
+  evidence_path:
+```

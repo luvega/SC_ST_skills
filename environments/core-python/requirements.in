@@ -1,0 +1,10 @@
+# Windows core teaching validation; locked by uv pip compile after installation.
+# Analysis scripts are original SCST adaptations of official method documentation.
+scanpy
+pydeseq2
+python-igraph
+leidenalg
+lamindb
+pillow
+requests
+pytest

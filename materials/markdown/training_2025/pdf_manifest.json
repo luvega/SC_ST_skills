@@ -1,0 +1,2605 @@
+{
+  "generated_at": "2026-06-22T00:24:31+00:00",
+  "pdf_count": 133,
+  "status_counts": {
+    "converted": 133
+  },
+  "mineru": {
+    "api": "standard",
+    "engine": "cloud",
+    "token_value_logged": false,
+    "token_policy": "API credential is read only from the current process environment; the value is never persisted."
+  },
+  "items": [
+    {
+      "index": 1,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/10X HD + 单细胞/Microglial mechanisms drive amyloid-β clearance in immunized patients with Alzheimer’s disease   单细胞 snRNA  空间蛋白组  visium、 10X HD（图像分割）.pdf",
+      "source_relative_path": "参考文献/10X HD + 单细胞/Microglial mechanisms drive amyloid-β clearance in immunized patients with Alzheimer’s disease   单细胞 snRNA  空间蛋白组  visium、 10X HD（图像分割）.pdf",
+      "title_hint": "Microglial mechanisms drive amyloid-β clearance in immunized patients with Alzheimer’s disease   单细胞 snRNA  空间蛋白组  visium、 10X HD（图像分割）",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 28535787,
+      "output_dir": "materials/markdown/training_2025/mineru/001_Microglial-mechanisms-drive-amyloid-clearance-in-immunized-patients-with-Alzheimer-s-disea_21ba632cce",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/001_21ba632ccec3.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/001_Microglial-mechanisms-drive-amyloid-clearance-in-immunized-patients-with-Alzheimer-s-disea_21ba632cce/001_21ba632ccec3/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "api": "standard",
+      "engine": "cloud",
+      "warning": "MinerU exit code 1 after Markdown output was created."
+    },
+    {
+      "index": 2,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/3D/Combining spatial transcriptomics and ECM imaging in 3D for mapping cellular interactions in the tumor microenvironment  3D空间转录组  细胞邻域  细胞niche  邻域通讯 细胞注释.pdf",
+      "source_relative_path": "参考文献/3D/Combining spatial transcriptomics and ECM imaging in 3D for mapping cellular interactions in the tumor microenvironment  3D空间转录组  细胞邻域  细胞niche  邻域通讯 细胞注释.pdf",
+      "title_hint": "Combining spatial transcriptomics and ECM imaging in 3D for mapping cellular interactions in the tumor microenvironment  3D空间转录组  细胞邻域  细胞niche  邻域通讯 细胞注释",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 9283897,
+      "output_dir": "materials/markdown/training_2025/mineru/002_Combining-spatial-transcriptomics-and-ECM-imaging-in-3D-for-mapping-cellular-interactions_a6f58ae7cb",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/002_a6f58ae7cbe7.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/002_Combining-spatial-transcriptomics-and-ECM-imaging-in-3D-for-mapping-cellular-interactions_a6f58ae7cb/002_a6f58ae7cbe7/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "api": "standard",
+      "engine": "cloud",
+      "warning": "MinerU exit code 1 after Markdown output was created."
+    },
+    {
+      "index": 3,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/CODEX  Xenium IMC CosMx/A constitutive interferon-high immunophenotype defines response to immunotherapy in colorectal cancer  结直肠癌  Xenium.pdf",
+      "source_relative_path": "参考文献/CODEX  Xenium IMC CosMx/A constitutive interferon-high immunophenotype defines response to immunotherapy in colorectal cancer  结直肠癌  Xenium.pdf",
+      "title_hint": "A constitutive interferon-high immunophenotype defines response to immunotherapy in colorectal cancer  结直肠癌  Xenium",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 8638395,
+      "output_dir": "materials/markdown/training_2025/mineru/003_A-constitutive-interferon-high-immunophenotype-defines-response-to-immunotherapy-in-colore_b42e09abb2",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/003_b42e09abb29d.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/003_A-constitutive-interferon-high-immunophenotype-defines-response-to-immunotherapy-in-colore_b42e09abb2/003_b42e09abb29d/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "api": "standard",
+      "engine": "cloud",
+      "warning": "MinerU exit code 1 after Markdown output was created."
+    },
+    {
+      "index": 4,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/CODEX  Xenium IMC CosMx/A single-cell spatial chart of the airway wall reveals proinflammatory cellular ecosystems and their interactions in health and asthma 单细胞空间 Xenium 哮喘   细胞邻域  空间距离  重点关注.pdf",
+      "source_relative_path": "参考文献/CODEX  Xenium IMC CosMx/A single-cell spatial chart of the airway wall reveals proinflammatory cellular ecosystems and their interactions in health and asthma 单细胞空间 Xenium 哮喘   细胞邻域  空间距离  重点关注.pdf",
+      "title_hint": "A single-cell spatial chart of the airway wall reveals proinflammatory cellular ecosystems and their interactions in health and asthma 单细胞空间 Xenium 哮喘   细胞邻域  空间距离  重点关注",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 15922849,
+      "output_dir": "materials/markdown/training_2025/mineru/004_A-single-cell-spatial-chart-of-the-airway-wall-reveals-proinflammatory-cellular-ecosystems_9eaaa054cf",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/004_9eaaa054cf76.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/004_A-single-cell-spatial-chart-of-the-airway-wall-reveals-proinflammatory-cellular-ecosystems_9eaaa054cf/004_9eaaa054cf76/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "warning": "MinerU exit code 1"
+    },
+    {
+      "index": 5,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/CODEX  Xenium IMC CosMx/Cellular architecture of evolving neuroinflammatory lesions and multiple sclerosis pathology  Xenium  niche网络.pdf",
+      "source_relative_path": "参考文献/CODEX  Xenium IMC CosMx/Cellular architecture of evolving neuroinflammatory lesions and multiple sclerosis pathology  Xenium  niche网络.pdf",
+      "title_hint": "Cellular architecture of evolving neuroinflammatory lesions and multiple sclerosis pathology  Xenium  niche网络",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 25006453,
+      "output_dir": "materials/markdown/training_2025/mineru/005_Cellular-architecture-of-evolving-neuroinflammatory-lesions-and-multiple-sclerosis-patholo_7292830b92",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/005_7292830b9264.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/005_Cellular-architecture-of-evolving-neuroinflammatory-lesions-and-multiple-sclerosis-patholo_7292830b92/005_7292830b9264/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "api": "standard",
+      "engine": "cloud",
+      "warning": "MinerU exit code 1 after Markdown output was created."
+    },
+    {
+      "index": 6,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/CODEX  Xenium IMC CosMx/Characterizing cell-type spatial relationships across length scales in spatially resolved omics data  衡量细胞的空间距离关系.pdf",
+      "source_relative_path": "参考文献/CODEX  Xenium IMC CosMx/Characterizing cell-type spatial relationships across length scales in spatially resolved omics data  衡量细胞的空间距离关系.pdf",
+      "title_hint": "Characterizing cell-type spatial relationships across length scales in spatially resolved omics data  衡量细胞的空间距离关系",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 4073513,
+      "output_dir": "materials/markdown/training_2025/mineru/006_Characterizing-cell-type-spatial-relationships-across-length-scales-in-spatially-resolved_5d22ede6ab",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/006_5d22ede6ab6b.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/006_Characterizing-cell-type-spatial-relationships-across-length-scales-in-spatially-resolved_5d22ede6ab/006_5d22ede6ab6b/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "api": "standard",
+      "engine": "cloud",
+      "warning": "MinerU exit code 1 after Markdown output was created."
+    },
+    {
+      "index": 7,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/CODEX  Xenium IMC CosMx/Conserved spatial subtypes and cellular neighborhoods of cancer-associated fibroblasts revealed by single-cell spatial multi-omic   visium、Xenium、CODEX、CosMx、MERSCOPE  空间通讯  空间距离  RCTD  NMF  细胞邻域 iStar、细胞微环境分亚型.pdf",
+      "source_relative_path": "参考文献/CODEX  Xenium IMC CosMx/Conserved spatial subtypes and cellular neighborhoods of cancer-associated fibroblasts revealed by single-cell spatial multi-omic   visium、Xenium、CODEX、CosMx、MERSCOPE  空间通讯  空间距离  RCTD  NMF  细胞邻域 iStar、细胞微环境分亚型.pdf",
+      "title_hint": "Conserved spatial subtypes and cellular neighborhoods of cancer-associated fibroblasts revealed by single-cell spatial multi-omic   visium、Xenium、CODEX、CosMx、MERSCOPE  空间通讯  空间距离  RCTD  NMF  细胞邻域 iStar、细胞微环境分亚型",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 24625172,
+      "output_dir": "materials/markdown/training_2025/mineru/007_Conserved-spatial-subtypes-and-cellular-neighborhoods-of-cancer-associated-fibroblasts-rev_dd4f49208b",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/007_dd4f49208bc9.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/007_Conserved-spatial-subtypes-and-cellular-neighborhoods-of-cancer-associated-fibroblasts-rev_dd4f49208b/007_dd4f49208bc9/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "warning": "MinerU exit code 1"
+    },
+    {
+      "index": 8,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/CODEX  Xenium IMC CosMx/CosMx.niche 课程素材.pdf",
+      "source_relative_path": "参考文献/CODEX  Xenium IMC CosMx/CosMx.niche 课程素材.pdf",
+      "title_hint": "CosMx.niche 课程素材",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 28326214,
+      "output_dir": "materials/markdown/training_2025/mineru/008_CosMx.niche-课程素材_c4f1d7c8e6",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "materials/2025年单细胞空间培训/参考文献/CODEX  Xenium IMC CosMx/CosMx.niche 课程素材.pdf",
+      "returncode": 0,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/008_CosMx.niche-课程素材_c4f1d7c8e6/CosMx.niche 课程素材/CosMx.niche 课程素材.md"
+      ]
+    },
+    {
+      "index": 9,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/CODEX  Xenium IMC CosMx/Integrative spatial analysis reveals tumor heterogeneity and immune colony niche related to clinical outcomes in small cell lung  空间  niche  windows 边界通讯.pdf",
+      "source_relative_path": "参考文献/CODEX  Xenium IMC CosMx/Integrative spatial analysis reveals tumor heterogeneity and immune colony niche related to clinical outcomes in small cell lung  空间  niche  windows 边界通讯.pdf",
+      "title_hint": "Integrative spatial analysis reveals tumor heterogeneity and immune colony niche related to clinical outcomes in small cell lung  空间  niche  windows 边界通讯",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 9005174,
+      "output_dir": "materials/markdown/training_2025/mineru/009_Integrative-spatial-analysis-reveals-tumor-heterogeneity-and-immune-colony-niche-related-t_98b0d6e2af",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/009_98b0d6e2af73.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/009_Integrative-spatial-analysis-reveals-tumor-heterogeneity-and-immune-colony-niche-related-t_98b0d6e2af/009_98b0d6e2af73/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "warning": "MinerU exit code 1"
+    },
+    {
+      "index": 10,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/CODEX  Xenium IMC CosMx/Intratumour oxidative hotspots provide a niche for cancer cell dissemination(肿瘤异质性  H2O2 非遗传因素).pdf",
+      "source_relative_path": "参考文献/CODEX  Xenium IMC CosMx/Intratumour oxidative hotspots provide a niche for cancer cell dissemination(肿瘤异质性  H2O2 非遗传因素).pdf",
+      "title_hint": "Intratumour oxidative hotspots provide a niche for cancer cell dissemination(肿瘤异质性  H2O2 非遗传因素)",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 25892696,
+      "output_dir": "materials/markdown/training_2025/mineru/010_Intratumour-oxidative-hotspots-provide-a-niche-for-cancer-cell-dissemination-肿瘤异质性-H2O2-非遗_97c7e4c65c",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/010_97c7e4c65c6f.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/010_Intratumour-oxidative-hotspots-provide-a-niche-for-cancer-cell-dissemination-肿瘤异质性-H2O2-非遗_97c7e4c65c/010_97c7e4c65c6f/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "api": "standard",
+      "engine": "cloud",
+      "warning": "MinerU exit code 1 after Markdown output was created."
+    },
+    {
+      "index": 11,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/CODEX  Xenium IMC CosMx/Investigativeneedlecorebiopsiessupport multimodal deep-data generation in glioblastoma   CODEX  细胞邻域  单核和单细胞的区别 CN聚类.pdf",
+      "source_relative_path": "参考文献/CODEX  Xenium IMC CosMx/Investigativeneedlecorebiopsiessupport multimodal deep-data generation in glioblastoma   CODEX  细胞邻域  单核和单细胞的区别 CN聚类.pdf",
+      "title_hint": "Investigativeneedlecorebiopsiessupport multimodal deep-data generation in glioblastoma   CODEX  细胞邻域  单核和单细胞的区别 CN聚类",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 9907900,
+      "output_dir": "materials/markdown/training_2025/mineru/011_Investigativeneedlecorebiopsiessupport-multimodal-deep-data-generation-in-glioblastoma-COD_94bc0b8382",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/011_94bc0b8382d6.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/011_Investigativeneedlecorebiopsiessupport-multimodal-deep-data-generation-in-glioblastoma-COD_94bc0b8382/011_94bc0b8382d6/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "api": "standard",
+      "engine": "cloud",
+      "warning": "MinerU exit code 1 after Markdown output was created."
+    },
+    {
+      "index": 12,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/CODEX  Xenium IMC CosMx/Optimizing Xenium In Situ data utility by quality assessment and best-practice analysis workflows  Xenium流程分析优化.pdf",
+      "source_relative_path": "参考文献/CODEX  Xenium IMC CosMx/Optimizing Xenium In Situ data utility by quality assessment and best-practice analysis workflows  Xenium流程分析优化.pdf",
+      "title_hint": "Optimizing Xenium In Situ data utility by quality assessment and best-practice analysis workflows  Xenium流程分析优化",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 27953715,
+      "output_dir": "materials/markdown/training_2025/mineru/012_Optimizing-Xenium-In-Situ-data-utility-by-quality-assessment-and-best-practice-analysis-wo_7fc68ae67d",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/012_7fc68ae67d14.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/012_Optimizing-Xenium-In-Situ-data-utility-by-quality-assessment-and-best-practice-analysis-wo_7fc68ae67d/012_7fc68ae67d14/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "api": "standard",
+      "engine": "cloud",
+      "warning": "MinerU exit code 1 after Markdown output was created."
+    },
+    {
+      "index": 13,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/CODEX  Xenium IMC CosMx/Single-cell multi-stage spatial evolutional map of esophageal carcinogenesis（Xenium  食管癌  细胞共定位  邻域通讯）.pdf",
+      "source_relative_path": "参考文献/CODEX  Xenium IMC CosMx/Single-cell multi-stage spatial evolutional map of esophageal carcinogenesis（Xenium  食管癌  细胞共定位  邻域通讯）.pdf",
+      "title_hint": "Single-cell multi-stage spatial evolutional map of esophageal carcinogenesis（Xenium  食管癌  细胞共定位  邻域通讯）",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 52853615,
+      "output_dir": "materials/markdown/training_2025/mineru/013_Single-cell-multi-stage-spatial-evolutional-map-of-esophageal-carcinogenesis-Xenium-食管癌-细胞_8c2b11b643",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/013_8c2b11b64310.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/013_Single-cell-multi-stage-spatial-evolutional-map-of-esophageal-carcinogenesis-Xenium-食管癌-细胞_8c2b11b643/013_8c2b11b64310/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "api": "standard",
+      "engine": "cloud",
+      "warning": "MinerU exit code 1 after Markdown output was created."
+    },
+    {
+      "index": 14,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/CODEX  Xenium IMC CosMx/Spatial andmultiomicsanalysisofhumanandmouse lung adenocarcinoma precursors reveals TIM-3 as a putative target for precancer interception  高精度空间转录组  细胞网络  肺腺癌.pdf",
+      "source_relative_path": "参考文献/CODEX  Xenium IMC CosMx/Spatial andmultiomicsanalysisofhumanandmouse lung adenocarcinoma precursors reveals TIM-3 as a putative target for precancer interception  高精度空间转录组  细胞网络  肺腺癌.pdf",
+      "title_hint": "Spatial andmultiomicsanalysisofhumanandmouse lung adenocarcinoma precursors reveals TIM-3 as a putative target for precancer interception  高精度空间转录组  细胞网络  肺腺癌",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 33206333,
+      "output_dir": "materials/markdown/training_2025/mineru/014_Spatial-andmultiomicsanalysisofhumanandmouse-lung-adenocarcinoma-precursors-reveals-TIM-3_6795c62e7f",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/014_6795c62e7fe1.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/014_Spatial-andmultiomicsanalysisofhumanandmouse-lung-adenocarcinoma-precursors-reveals-TIM-3_6795c62e7f/014_6795c62e7fe1/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "warning": "MinerU exit code 1"
+    },
+    {
+      "index": 15,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/CODEX  Xenium IMC CosMx/Spatial determinants of antibody-drug conjugateSHR-A1811 efficacy in neoadjuvant treatment forHER2-positive breast cancer Xenium WGS 细胞niche空间通讯 乳腺癌空间拓扑学关系预测预后.细胞网络.pdf",
+      "source_relative_path": "参考文献/CODEX  Xenium IMC CosMx/Spatial determinants of antibody-drug conjugateSHR-A1811 efficacy in neoadjuvant treatment forHER2-positive breast cancer Xenium WGS 细胞niche空间通讯 乳腺癌空间拓扑学关系预测预后.细胞网络.pdf",
+      "title_hint": "Spatial determinants of antibody-drug conjugateSHR-A1811 efficacy in neoadjuvant treatment forHER2-positive breast cancer Xenium WGS 细胞niche空间通讯 乳腺癌空间拓扑学关系预测预后.细胞网络",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 6793719,
+      "output_dir": "materials/markdown/training_2025/mineru/015_Spatial-determinants-of-antibody-drug-conjugateSHR-A1811-efficacy-in-neoadjuvant-treatment_69bfc27f79",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/015_69bfc27f795f.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/015_Spatial-determinants-of-antibody-drug-conjugateSHR-A1811-efficacy-in-neoadjuvant-treatment_69bfc27f79/015_69bfc27f795f/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "warning": "MinerU exit code 1"
+    },
+    {
+      "index": 16,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/CODEX  Xenium IMC CosMx/Spatial mapping of immune cell environments in NF2-related schwannomatosis vestibular schwannoma IMC  细胞分割 细胞邻域  空间通讯  细胞网络.pdf",
+      "source_relative_path": "参考文献/CODEX  Xenium IMC CosMx/Spatial mapping of immune cell environments in NF2-related schwannomatosis vestibular schwannoma IMC  细胞分割 细胞邻域  空间通讯  细胞网络.pdf",
+      "title_hint": "Spatial mapping of immune cell environments in NF2-related schwannomatosis vestibular schwannoma IMC  细胞分割 细胞邻域  空间通讯  细胞网络",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 10910940,
+      "output_dir": "materials/markdown/training_2025/mineru/016_Spatial-mapping-of-immune-cell-environments-in-NF2-related-schwannomatosis-vestibular-schw_a945279bb9",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/016_a945279bb902.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/016_Spatial-mapping-of-immune-cell-environments-in-NF2-related-schwannomatosis-vestibular-schw_a945279bb9/016_a945279bb902/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "api": "standard",
+      "engine": "cloud",
+      "warning": "MinerU exit code 1 after Markdown output was created."
+    },
+    {
+      "index": 17,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/CODEX  Xenium IMC CosMx/Spatial single-cell proteomics landscape decodes the tumor microenvironmental ecosystem of intrahepatic cholangiocarcinoma 单细胞 空间蛋白 邻域分析 CN.pdf",
+      "source_relative_path": "参考文献/CODEX  Xenium IMC CosMx/Spatial single-cell proteomics landscape decodes the tumor microenvironmental ecosystem of intrahepatic cholangiocarcinoma 单细胞 空间蛋白 邻域分析 CN.pdf",
+      "title_hint": "Spatial single-cell proteomics landscape decodes the tumor microenvironmental ecosystem of intrahepatic cholangiocarcinoma 单细胞 空间蛋白 邻域分析 CN",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 4590278,
+      "output_dir": "materials/markdown/training_2025/mineru/017_Spatial-single-cell-proteomics-landscape-decodes-the-tumor-microenvironmental-ecosystem-of_5b17ede34b",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/017_5b17ede34bf3.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/017_Spatial-single-cell-proteomics-landscape-decodes-the-tumor-microenvironmental-ecosystem-of_5b17ede34b/017_5b17ede34bf3/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "api": "standard",
+      "engine": "cloud",
+      "warning": "MinerU exit code 1 after Markdown output was created."
+    },
+    {
+      "index": 18,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/CODEX  Xenium IMC CosMx/Synovial tissue myeloid dendritic cell subsets exhibit distinct tissue-niche localization and function in health and rheumatoid arthritis  类风湿关节炎   CosMx  单细胞   空间  细胞niche  细胞邻域  共定位.pdf",
+      "source_relative_path": "参考文献/CODEX  Xenium IMC CosMx/Synovial tissue myeloid dendritic cell subsets exhibit distinct tissue-niche localization and function in health and rheumatoid arthritis  类风湿关节炎   CosMx  单细胞   空间  细胞niche  细胞邻域  共定位.pdf",
+      "title_hint": "Synovial tissue myeloid dendritic cell subsets exhibit distinct tissue-niche localization and function in health and rheumatoid arthritis  类风湿关节炎   CosMx  单细胞   空间  细胞niche  细胞邻域  共定位",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 12123931,
+      "output_dir": "materials/markdown/training_2025/mineru/018_Synovial-tissue-myeloid-dendritic-cell-subsets-exhibit-distinct-tissue-niche-localization_f19358d241",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/018_f19358d24125.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/018_Synovial-tissue-myeloid-dendritic-cell-subsets-exhibit-distinct-tissue-niche-localization_f19358d241/018_f19358d24125/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "warning": "MinerU exit code 1"
+    },
+    {
+      "index": 19,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/CODEX  Xenium IMC CosMx/单细胞 + CODEX.pdf",
+      "source_relative_path": "参考文献/CODEX  Xenium IMC CosMx/单细胞 + CODEX.pdf",
+      "title_hint": "单细胞 + CODEX",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 5590508,
+      "output_dir": "materials/markdown/training_2025/mineru/019_单细胞-CODEX_787e8494ba",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "materials/2025年单细胞空间培训/参考文献/CODEX  Xenium IMC CosMx/单细胞 + CODEX.pdf",
+      "returncode": 0,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/019_单细胞-CODEX_787e8494ba/单细胞 + CODEX/单细胞 + CODEX.md"
+      ]
+    },
+    {
+      "index": 20,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/CODEX  Xenium IMC CosMx/细胞CN  细胞邻域通讯.pdf",
+      "source_relative_path": "参考文献/CODEX  Xenium IMC CosMx/细胞CN  细胞邻域通讯.pdf",
+      "title_hint": "细胞CN  细胞邻域通讯",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 11775774,
+      "output_dir": "materials/markdown/training_2025/mineru/020_细胞CN-细胞邻域通讯_ef71c3500a",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "materials/2025年单细胞空间培训/参考文献/CODEX  Xenium IMC CosMx/细胞CN  细胞邻域通讯.pdf",
+      "returncode": 0,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/020_细胞CN-细胞邻域通讯_ef71c3500a/细胞CN  细胞邻域通讯/细胞CN  细胞邻域通讯.md"
+      ]
+    },
+    {
+      "index": 21,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/CODEX  Xenium IMC CosMx/细胞分割  Xenium.pdf",
+      "source_relative_path": "参考文献/CODEX  Xenium IMC CosMx/细胞分割  Xenium.pdf",
+      "title_hint": "细胞分割  Xenium",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 5644928,
+      "output_dir": "materials/markdown/training_2025/mineru/021_细胞分割-Xenium_e1be1b6478",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "materials/2025年单细胞空间培训/参考文献/CODEX  Xenium IMC CosMx/细胞分割  Xenium.pdf",
+      "returncode": 0,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/021_细胞分割-Xenium_e1be1b6478/细胞分割  Xenium/细胞分割  Xenium.md"
+      ]
+    },
+    {
+      "index": 22,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/DSP/Advanced Science - 2024 - Zhang - Spatial Transcriptome‐Wide Profiling of Small Cell Lung Cancer Reveals Intra‐Tumoral.pdf",
+      "source_relative_path": "参考文献/DSP/Advanced Science - 2024 - Zhang - Spatial Transcriptome‐Wide Profiling of Small Cell Lung Cancer Reveals Intra‐Tumoral.pdf",
+      "title_hint": "Advanced Science - 2024 - Zhang - Spatial Transcriptome‐Wide Profiling of Small Cell Lung Cancer Reveals Intra‐Tumoral",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 12635176,
+      "output_dir": "materials/markdown/training_2025/mineru/022_Advanced-Science-2024-Zhang-Spatial-Transcriptome-Wide-Profiling-of-Small-Cell-Lung-Cancer_7e17c5a871",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/022_7e17c5a8715c.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/022_Advanced-Science-2024-Zhang-Spatial-Transcriptome-Wide-Profiling-of-Small-Cell-Lung-Cancer_7e17c5a871/022_7e17c5a8715c/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "api": "standard",
+      "engine": "cloud",
+      "warning": "MinerU exit code 1 after Markdown output was created."
+    },
+    {
+      "index": 23,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/NMF  单细胞空间/Mapping spatially resolved transcriptomes in human and mouse pulmonary fibrosis  空间转录组  NMF.pdf",
+      "source_relative_path": "参考文献/NMF  单细胞空间/Mapping spatially resolved transcriptomes in human and mouse pulmonary fibrosis  空间转录组  NMF.pdf",
+      "title_hint": "Mapping spatially resolved transcriptomes in human and mouse pulmonary fibrosis  空间转录组  NMF",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 25657774,
+      "output_dir": "materials/markdown/training_2025/mineru/023_Mapping-spatially-resolved-transcriptomes-in-human-and-mouse-pulmonary-fibrosis-空间转录组-NMF_34a9f7d7c8",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/023_34a9f7d7c80d.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/023_Mapping-spatially-resolved-transcriptomes-in-human-and-mouse-pulmonary-fibrosis-空间转录组-NMF_34a9f7d7c8/023_34a9f7d7c80d/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "api": "standard",
+      "engine": "cloud",
+      "warning": "MinerU exit code 1 after Markdown output was created."
+    },
+    {
+      "index": 24,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/NMF  单细胞空间/Microbiome dysbiosis, neutrophil recruitment and mesenchymal transition of mesothelial cells promotes peritoneal metastasis 单细胞  微生物  WES  NMF 中性粒细胞.pdf",
+      "source_relative_path": "参考文献/NMF  单细胞空间/Microbiome dysbiosis, neutrophil recruitment and mesenchymal transition of mesothelial cells promotes peritoneal metastasis 单细胞  微生物  WES  NMF 中性粒细胞.pdf",
+      "title_hint": "Microbiome dysbiosis, neutrophil recruitment and mesenchymal transition of mesothelial cells promotes peritoneal metastasis 单细胞  微生物  WES  NMF 中性粒细胞",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 23056581,
+      "output_dir": "materials/markdown/training_2025/mineru/024_Microbiome-dysbiosis-neutrophil-recruitment-and-mesenchymal-transition-of-mesothelial-cell_d25fe509f4",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/024_d25fe509f48c.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/024_Microbiome-dysbiosis-neutrophil-recruitment-and-mesenchymal-transition-of-mesothelial-cell_d25fe509f4/024_d25fe509f48c/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "api": "standard",
+      "engine": "cloud",
+      "warning": "MinerU exit code 1 after Markdown output was created."
+    },
+    {
+      "index": 25,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/scrna ATAC spatial/A comprehensive spatio-cellular map of the human hypothalamus  细胞图谱  人类下丘脑.pdf",
+      "source_relative_path": "参考文献/scrna ATAC spatial/A comprehensive spatio-cellular map of the human hypothalamus  细胞图谱  人类下丘脑.pdf",
+      "title_hint": "A comprehensive spatio-cellular map of the human hypothalamus  细胞图谱  人类下丘脑",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 52851204,
+      "output_dir": "materials/markdown/training_2025/mineru/025_A-comprehensive-spatio-cellular-map-of-the-human-hypothalamus-细胞图谱-人类下丘脑_d5acfb68c3",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/025_d5acfb68c32d.pdf",
+      "returncode": 0,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/025_A-comprehensive-spatio-cellular-map-of-the-human-hypothalamus-细胞图谱-人类下丘脑_d5acfb68c3/025_d5acfb68c32d/025_d5acfb68c32d.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "api": "standard",
+      "engine": "cloud"
+    },
+    {
+      "index": 26,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/scrna ATAC spatial/Comprehensive single-cell aging atlas of healthy mammary tissues reveals shared epigenomic and transcriptomic signatures of aging and cancer（单细胞 + ATAC + 空间多组学   乳腺  衰老  癌症）.pdf",
+      "source_relative_path": "参考文献/scrna ATAC spatial/Comprehensive single-cell aging atlas of healthy mammary tissues reveals shared epigenomic and transcriptomic signatures of aging and cancer（单细胞 + ATAC + 空间多组学   乳腺  衰老  癌症）.pdf",
+      "title_hint": "Comprehensive single-cell aging atlas of healthy mammary tissues reveals shared epigenomic and transcriptomic signatures of aging and cancer（单细胞 + ATAC + 空间多组学   乳腺  衰老  癌症）",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 32145235,
+      "output_dir": "materials/markdown/training_2025/mineru/026_Comprehensive-single-cell-aging-atlas-of-healthy-mammary-tissues-reveals-shared-epigenomic_8319aa4b9e",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/026_8319aa4b9e09.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/026_Comprehensive-single-cell-aging-atlas-of-healthy-mammary-tissues-reveals-shared-epigenomic_8319aa4b9e/026_8319aa4b9e09/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "warning": "MinerU exit code 1"
+    },
+    {
+      "index": 27,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/scrna ATAC spatial/Cutaneous T cell lymphoma atlas reveals malignant TH2 cells supported by a B cell-rich tumor microenvironment  皮肤.pdf",
+      "source_relative_path": "参考文献/scrna ATAC spatial/Cutaneous T cell lymphoma atlas reveals malignant TH2 cells supported by a B cell-rich tumor microenvironment  皮肤.pdf",
+      "title_hint": "Cutaneous T cell lymphoma atlas reveals malignant TH2 cells supported by a B cell-rich tumor microenvironment  皮肤",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 25590102,
+      "output_dir": "materials/markdown/training_2025/mineru/027_Cutaneous-T-cell-lymphoma-atlas-reveals-malignant-TH2-cells-supported-by-a-B-cell-rich-tum_4781520ad3",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/027_4781520ad379.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/027_Cutaneous-T-cell-lymphoma-atlas-reveals-malignant-TH2-cells-supported-by-a-B-cell-rich-tum_4781520ad3/027_4781520ad379/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "api": "standard",
+      "engine": "cloud",
+      "warning": "MinerU exit code 1 after Markdown output was created."
+    },
+    {
+      "index": 28,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/scrna ATAC spatial/Single-cell genotyping and transcriptomic profiling of mosaic focal cortical dysplasia   单细胞  空间   突变  突变细胞对邻域的影响.pdf",
+      "source_relative_path": "参考文献/scrna ATAC spatial/Single-cell genotyping and transcriptomic profiling of mosaic focal cortical dysplasia   单细胞  空间   突变  突变细胞对邻域的影响.pdf",
+      "title_hint": "Single-cell genotyping and transcriptomic profiling of mosaic focal cortical dysplasia   单细胞  空间   突变  突变细胞对邻域的影响",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 29567139,
+      "output_dir": "materials/markdown/training_2025/mineru/028_Single-cell-genotyping-and-transcriptomic-profiling-of-mosaic-focal-cortical-dysplasia-单细胞_fca7e635c5",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/028_fca7e635c5ba.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/028_Single-cell-genotyping-and-transcriptomic-profiling-of-mosaic-focal-cortical-dysplasia-单细胞_fca7e635c5/028_fca7e635c5ba/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "api": "standard",
+      "engine": "cloud",
+      "warning": "MinerU exit code 1 after Markdown output was created."
+    },
+    {
+      "index": 29,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/scrna ATAC spatial/Spatially resolved transcriptomic analysis of the adult human prostate   前列腺  scRNA  scATAC visium  RCTD  CRAD  细胞定义  inferCNVpy.pdf",
+      "source_relative_path": "参考文献/scrna ATAC spatial/Spatially resolved transcriptomic analysis of the adult human prostate   前列腺  scRNA  scATAC visium  RCTD  CRAD  细胞定义  inferCNVpy.pdf",
+      "title_hint": "Spatially resolved transcriptomic analysis of the adult human prostate   前列腺  scRNA  scATAC visium  RCTD  CRAD  细胞定义  inferCNVpy",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 25551173,
+      "output_dir": "materials/markdown/training_2025/mineru/029_Spatially-resolved-transcriptomic-analysis-of-the-adult-human-prostate-前列腺-scRNA-scATAC-vi_9fc4ff82ad",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/029_9fc4ff82ad38.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/029_Spatially-resolved-transcriptomic-analysis-of-the-adult-human-prostate-前列腺-scRNA-scATAC-vi_9fc4ff82ad/029_9fc4ff82ad38/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "api": "standard",
+      "engine": "cloud",
+      "warning": "MinerU exit code 1 after Markdown output was created."
+    },
+    {
+      "index": 30,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/scrna ATAC spatial/Spatiotemporally resolved transcriptomics reveals the cellular dynamics of human retinal development 单细胞空间  视网膜 cell2location  COMMOT.pdf",
+      "source_relative_path": "参考文献/scrna ATAC spatial/Spatiotemporally resolved transcriptomics reveals the cellular dynamics of human retinal development 单细胞空间  视网膜 cell2location  COMMOT.pdf",
+      "title_hint": "Spatiotemporally resolved transcriptomics reveals the cellular dynamics of human retinal development 单细胞空间  视网膜 cell2location  COMMOT",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 4185785,
+      "output_dir": "materials/markdown/training_2025/mineru/030_Spatiotemporally-resolved-transcriptomics-reveals-the-cellular-dynamics-of-human-retinal-d_b66beeee6b",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/030_b66beeee6b7f.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/030_Spatiotemporally-resolved-transcriptomics-reveals-the-cellular-dynamics-of-human-retinal-d_b66beeee6b/030_b66beeee6b7f/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "api": "standard",
+      "engine": "cloud",
+      "warning": "MinerU exit code 1 after Markdown output was created."
+    },
+    {
+      "index": 31,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/Stereo-seq/Dynamic molecular atlas of cardiac fibrosis at single-cell resolution shows CD248 in cardiac fibroblasts orchestrates interaction  小鼠心肌纤维化  Stereo-seq  spotlight  cart疗法  小鼠模型  纤维化.pdf",
+      "source_relative_path": "参考文献/Stereo-seq/Dynamic molecular atlas of cardiac fibrosis at single-cell resolution shows CD248 in cardiac fibroblasts orchestrates interaction  小鼠心肌纤维化  Stereo-seq  spotlight  cart疗法  小鼠模型  纤维化.pdf",
+      "title_hint": "Dynamic molecular atlas of cardiac fibrosis at single-cell resolution shows CD248 in cardiac fibroblasts orchestrates interaction  小鼠心肌纤维化  Stereo-seq  spotlight  cart疗法  小鼠模型  纤维化",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 26545116,
+      "output_dir": "materials/markdown/training_2025/mineru/031_Dynamic-molecular-atlas-of-cardiac-fibrosis-at-single-cell-resolution-shows-CD248-in-cardi_49a7bf02e0",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/031_49a7bf02e0b2.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/031_Dynamic-molecular-atlas-of-cardiac-fibrosis-at-single-cell-resolution-shows-CD248-in-cardi_49a7bf02e0/031_49a7bf02e0b2/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "warning": "MinerU exit code 1"
+    },
+    {
+      "index": 32,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/Stereo-seq/Single-cell spatial transcriptomics of tertiary lymphoid organ-like structures in human atherosclerotic plaques  单细胞空间  Stereo-seq细胞分割   动脉粥样硬化  B细胞  细胞注释.pdf",
+      "source_relative_path": "参考文献/Stereo-seq/Single-cell spatial transcriptomics of tertiary lymphoid organ-like structures in human atherosclerotic plaques  单细胞空间  Stereo-seq细胞分割   动脉粥样硬化  B细胞  细胞注释.pdf",
+      "title_hint": "Single-cell spatial transcriptomics of tertiary lymphoid organ-like structures in human atherosclerotic plaques  单细胞空间  Stereo-seq细胞分割   动脉粥样硬化  B细胞  细胞注释",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 24063828,
+      "output_dir": "materials/markdown/training_2025/mineru/032_Single-cell-spatial-transcriptomics-of-tertiary-lymphoid-organ-like-structures-in-human-at_77448e619a",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/032_77448e619a5a.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/032_Single-cell-spatial-transcriptomics-of-tertiary-lymphoid-organ-like-structures-in-human-at_77448e619a/032_77448e619a5a/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "api": "standard",
+      "engine": "cloud",
+      "warning": "MinerU exit code 1 after Markdown output was created."
+    },
+    {
+      "index": 33,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/Stereo-seq/Spatial transcriptomics reveals tryptophan metabolism restricting maturation of intratumoral tertiary lymphoid structures  华大Stereo-seq、单细胞  ATAC.pdf",
+      "source_relative_path": "参考文献/Stereo-seq/Spatial transcriptomics reveals tryptophan metabolism restricting maturation of intratumoral tertiary lymphoid structures  华大Stereo-seq、单细胞  ATAC.pdf",
+      "title_hint": "Spatial transcriptomics reveals tryptophan metabolism restricting maturation of intratumoral tertiary lymphoid structures  华大Stereo-seq、单细胞  ATAC",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 10328104,
+      "output_dir": "materials/markdown/training_2025/mineru/033_Spatial-transcriptomics-reveals-tryptophan-metabolism-restricting-maturation-of-intratumor_03a5a0d9dd",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/033_03a5a0d9ddf3.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/033_Spatial-transcriptomics-reveals-tryptophan-metabolism-restricting-maturation-of-intratumor_03a5a0d9dd/033_03a5a0d9ddf3/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "api": "standard",
+      "engine": "cloud",
+      "warning": "MinerU exit code 1 after Markdown output was created."
+    },
+    {
+      "index": 34,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/Stereo-seq/华大空转   乳腺癌  分子分型  细胞邻域  细胞注释  细胞通讯.pdf",
+      "source_relative_path": "参考文献/Stereo-seq/华大空转   乳腺癌  分子分型  细胞邻域  细胞注释  细胞通讯.pdf",
+      "title_hint": "华大空转   乳腺癌  分子分型  细胞邻域  细胞注释  细胞通讯",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 8406208,
+      "output_dir": "materials/markdown/training_2025/mineru/034_华大空转-乳腺癌-分子分型-细胞邻域-细胞注释-细胞通讯_88fa4f0f22",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "materials/2025年单细胞空间培训/参考文献/Stereo-seq/华大空转   乳腺癌  分子分型  细胞邻域  细胞注释  细胞通讯.pdf",
+      "returncode": 0,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/034_华大空转-乳腺癌-分子分型-细胞邻域-细胞注释-细胞通讯_88fa4f0f22/华大空转   乳腺癌  分子分型  细胞邻域  细胞注释  细胞通讯/华大空转   乳腺癌  分子分型  细胞邻域  细胞注释  细胞通讯.md"
+      ]
+    },
+    {
+      "index": 35,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/Stereo-seq/单细胞  空间  visium  Stereo-seq  RCTD.pdf",
+      "source_relative_path": "参考文献/Stereo-seq/单细胞  空间  visium  Stereo-seq  RCTD.pdf",
+      "title_hint": "单细胞  空间  visium  Stereo-seq  RCTD",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 4004382,
+      "output_dir": "materials/markdown/training_2025/mineru/035_单细胞-空间-visium-Stereo-seq-RCTD_db70f7760c",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "materials/2025年单细胞空间培训/参考文献/Stereo-seq/单细胞  空间  visium  Stereo-seq  RCTD.pdf",
+      "returncode": 0,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/035_单细胞-空间-visium-Stereo-seq-RCTD_db70f7760c/单细胞  空间  visium  Stereo-seq  RCTD/单细胞  空间  visium  Stereo-seq  RCTD.md"
+      ]
+    },
+    {
+      "index": 36,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/T细胞注释.pdf",
+      "source_relative_path": "参考文献/T细胞注释.pdf",
+      "title_hint": "T细胞注释",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 2453843,
+      "output_dir": "materials/markdown/training_2025/mineru/036_T细胞注释_e3a55d9952",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "materials/2025年单细胞空间培训/参考文献/T细胞注释.pdf",
+      "returncode": 0,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/036_T细胞注释_e3a55d9952/T细胞注释/T细胞注释.md"
+      ]
+    },
+    {
+      "index": 37,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/visium/Integrated histopathology, spatial and single cell transcriptomics resolve cellular drivers of early and late alveolar damage in COVID-19  肺  新冠  WTA  单细胞空间.pdf",
+      "source_relative_path": "参考文献/visium/Integrated histopathology, spatial and single cell transcriptomics resolve cellular drivers of early and late alveolar damage in COVID-19  肺  新冠  WTA  单细胞空间.pdf",
+      "title_hint": "Integrated histopathology, spatial and single cell transcriptomics resolve cellular drivers of early and late alveolar damage in COVID-19  肺  新冠  WTA  单细胞空间",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 5178868,
+      "output_dir": "materials/markdown/training_2025/mineru/037_Integrated-histopathology-spatial-and-single-cell-transcriptomics-resolve-cellular-drivers_d109a7b542",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/037_d109a7b54291.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/037_Integrated-histopathology-spatial-and-single-cell-transcriptomics-resolve-cellular-drivers_d109a7b542/037_d109a7b54291/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "api": "standard",
+      "engine": "cloud",
+      "warning": "MinerU exit code 1 after Markdown output was created."
+    },
+    {
+      "index": 38,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/visium/Multi-omic profiling highlights factors associated with resistance to immuno-chemotherapy in non-small-cell lung cancer  细胞niche.pdf",
+      "source_relative_path": "参考文献/visium/Multi-omic profiling highlights factors associated with resistance to immuno-chemotherapy in non-small-cell lung cancer  细胞niche.pdf",
+      "title_hint": "Multi-omic profiling highlights factors associated with resistance to immuno-chemotherapy in non-small-cell lung cancer  细胞niche",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 23460569,
+      "output_dir": "materials/markdown/training_2025/mineru/038_Multi-omic-profiling-highlights-factors-associated-with-resistance-to-immuno-chemotherapy_4a4654bff7",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/038_4a4654bff7a7.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/038_Multi-omic-profiling-highlights-factors-associated-with-resistance-to-immuno-chemotherapy_4a4654bff7/038_4a4654bff7a7/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "api": "standard",
+      "engine": "cloud",
+      "warning": "MinerU exit code 1 after Markdown output was created."
+    },
+    {
+      "index": 39,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/visium/Precision targeting of β-catenin induces tumor reprogramming and immunity in hepatocellular cancers 空间转录组的数据整合解读.pdf",
+      "source_relative_path": "参考文献/visium/Precision targeting of β-catenin induces tumor reprogramming and immunity in hepatocellular cancers 空间转录组的数据整合解读.pdf",
+      "title_hint": "Precision targeting of β-catenin induces tumor reprogramming and immunity in hepatocellular cancers 空间转录组的数据整合解读",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 9497991,
+      "output_dir": "materials/markdown/training_2025/mineru/039_Precision-targeting-of-catenin-induces-tumor-reprogramming-and-immunity-in-hepatocellular_c131fef94f",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/039_c131fef94fca.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/039_Precision-targeting-of-catenin-induces-tumor-reprogramming-and-immunity-in-hepatocellular_c131fef94f/039_c131fef94fca/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "api": "standard",
+      "engine": "cloud",
+      "warning": "MinerU exit code 1 after Markdown output was created."
+    },
+    {
+      "index": 40,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/visium/Single-cell and spatial RNA sequencing identify divergent microenvironments and progression signatures in early- versus late-onset prostate cancer   单细胞空间  前列腺癌  细胞注释  NMF  衰老.pdf",
+      "source_relative_path": "参考文献/visium/Single-cell and spatial RNA sequencing identify divergent microenvironments and progression signatures in early- versus late-onset prostate cancer   单细胞空间  前列腺癌  细胞注释  NMF  衰老.pdf",
+      "title_hint": "Single-cell and spatial RNA sequencing identify divergent microenvironments and progression signatures in early- versus late-onset prostate cancer   单细胞空间  前列腺癌  细胞注释  NMF  衰老",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 41448182,
+      "output_dir": "materials/markdown/training_2025/mineru/040_Single-cell-and-spatial-RNA-sequencing-identify-divergent-microenvironments-and-progressio_62ebde2631",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/040_62ebde2631ac.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/040_Single-cell-and-spatial-RNA-sequencing-identify-divergent-microenvironments-and-progressio_62ebde2631/040_62ebde2631ac/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "warning": "MinerU exit code 1"
+    },
+    {
+      "index": 41,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/visium/Single-cell and spatial transcriptome analyses reveal tumor heterogeneity and immune remodeling involved in pituitary neuroendocrine tumor progression  MIA分析  空间配受体共定位展示stlearn  垂体神经内分泌肿瘤.pdf",
+      "source_relative_path": "参考文献/visium/Single-cell and spatial transcriptome analyses reveal tumor heterogeneity and immune remodeling involved in pituitary neuroendocrine tumor progression  MIA分析  空间配受体共定位展示stlearn  垂体神经内分泌肿瘤.pdf",
+      "title_hint": "Single-cell and spatial transcriptome analyses reveal tumor heterogeneity and immune remodeling involved in pituitary neuroendocrine tumor progression  MIA分析  空间配受体共定位展示stlearn  垂体神经内分泌肿瘤",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 23082989,
+      "output_dir": "materials/markdown/training_2025/mineru/041_Single-cell-and-spatial-transcriptome-analyses-reveal-tumor-heterogeneity-and-immune-remod_7b9ada5ae5",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/041_7b9ada5ae551.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/041_Single-cell-and-spatial-transcriptome-analyses-reveal-tumor-heterogeneity-and-immune-remod_7b9ada5ae5/041_7b9ada5ae551/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "warning": "MinerU exit code 1"
+    },
+    {
+      "index": 42,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/visium/SOAR elucidates biological insights and empowers drug discovery through spatial transcriptomics  空间通讯课件（visium）.pdf",
+      "source_relative_path": "参考文献/visium/SOAR elucidates biological insights and empowers drug discovery through spatial transcriptomics  空间通讯课件（visium）.pdf",
+      "title_hint": "SOAR elucidates biological insights and empowers drug discovery through spatial transcriptomics  空间通讯课件（visium）",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 17366976,
+      "output_dir": "materials/markdown/training_2025/mineru/042_SOAR-elucidates-biological-insights-and-empowers-drug-discovery-through-spatial-transcript_33efa0c34f",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/042_33efa0c34f2a.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/042_SOAR-elucidates-biological-insights-and-empowers-drug-discovery-through-spatial-transcript_33efa0c34f/042_33efa0c34f2a/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "api": "standard",
+      "engine": "cloud",
+      "warning": "MinerU exit code 1 after Markdown output was created."
+    },
+    {
+      "index": 43,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/visium/Spatial cellular architecture predicts prognosis in glioblastoma 空间网络  细胞分割Stardist  visium  NMF.pdf",
+      "source_relative_path": "参考文献/visium/Spatial cellular architecture predicts prognosis in glioblastoma 空间网络  细胞分割Stardist  visium  NMF.pdf",
+      "title_hint": "Spatial cellular architecture predicts prognosis in glioblastoma 空间网络  细胞分割Stardist  visium  NMF",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 9709910,
+      "output_dir": "materials/markdown/training_2025/mineru/043_Spatial-cellular-architecture-predicts-prognosis-in-glioblastoma-空间网络-细胞分割Stardist-visium_c02fc67e63",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/043_c02fc67e63c6.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/043_Spatial-cellular-architecture-predicts-prognosis-in-glioblastoma-空间网络-细胞分割Stardist-visium_c02fc67e63/043_c02fc67e63c6/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "api": "standard",
+      "engine": "cloud",
+      "warning": "MinerU exit code 1 after Markdown output was created."
+    },
+    {
+      "index": 44,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/visium/Spatial immune scoring system predicts hepatocellular carcinoma recurrence 单细胞 visium  肝癌复发  DSP niche.pdf",
+      "source_relative_path": "参考文献/visium/Spatial immune scoring system predicts hepatocellular carcinoma recurrence 单细胞 visium  肝癌复发  DSP niche.pdf",
+      "title_hint": "Spatial immune scoring system predicts hepatocellular carcinoma recurrence 单细胞 visium  肝癌复发  DSP niche",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 6126328,
+      "output_dir": "materials/markdown/training_2025/mineru/044_Spatial-immune-scoring-system-predicts-hepatocellular-carcinoma-recurrence-单细胞-visium-肝癌复发_766e20c500",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/044_766e20c500a1.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/044_Spatial-immune-scoring-system-predicts-hepatocellular-carcinoma-recurrence-单细胞-visium-肝癌复发_766e20c500/044_766e20c500a1/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "api": "standard",
+      "engine": "cloud",
+      "warning": "MinerU exit code 1 after Markdown output was created."
+    },
+    {
+      "index": 45,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/visium/Spatial transcriptomics of the aging mouse brain reveals origins of inflammation in the white matter  小鼠脑  10X visium.pdf",
+      "source_relative_path": "参考文献/visium/Spatial transcriptomics of the aging mouse brain reveals origins of inflammation in the white matter  小鼠脑  10X visium.pdf",
+      "title_hint": "Spatial transcriptomics of the aging mouse brain reveals origins of inflammation in the white matter  小鼠脑  10X visium",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 10472429,
+      "output_dir": "materials/markdown/training_2025/mineru/045_Spatial-transcriptomics-of-the-aging-mouse-brain-reveals-origins-of-inflammation-in-the-wh_192957cce0",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/045_192957cce0f1.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/045_Spatial-transcriptomics-of-the-aging-mouse-brain-reveals-origins-of-inflammation-in-the-wh_192957cce0/045_192957cce0f1/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "api": "standard",
+      "engine": "cloud",
+      "warning": "MinerU exit code 1 after Markdown output was created."
+    },
+    {
+      "index": 46,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/visium/Spatiotemporal single-cell roadmap of human skin wound healing  皮肤损伤  单细胞空间 milo  细胞丰度.pdf",
+      "source_relative_path": "参考文献/visium/Spatiotemporal single-cell roadmap of human skin wound healing  皮肤损伤  单细胞空间 milo  细胞丰度.pdf",
+      "title_hint": "Spatiotemporal single-cell roadmap of human skin wound healing  皮肤损伤  单细胞空间 milo  细胞丰度",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 10683588,
+      "output_dir": "materials/markdown/training_2025/mineru/046_Spatiotemporal-single-cell-roadmap-of-human-skin-wound-healing-皮肤损伤-单细胞空间-milo-细胞丰度_673a44ab37",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/046_673a44ab376a.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/046_Spatiotemporal-single-cell-roadmap-of-human-skin-wound-healing-皮肤损伤-单细胞空间-milo-细胞丰度_673a44ab37/046_673a44ab376a/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "api": "standard",
+      "engine": "cloud",
+      "warning": "MinerU exit code 1 after Markdown output was created."
+    },
+    {
+      "index": 47,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/visium/ulti-omic and spatial analysis of mouse kidneys highlights sex-specific differences in gene regulation across the lifespan.pdf",
+      "source_relative_path": "参考文献/visium/ulti-omic and spatial analysis of mouse kidneys highlights sex-specific differences in gene regulation across the lifespan.pdf",
+      "title_hint": "ulti-omic and spatial analysis of mouse kidneys highlights sex-specific differences in gene regulation across the lifespan",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 13074660,
+      "output_dir": "materials/markdown/training_2025/mineru/047_ulti-omic-and-spatial-analysis-of-mouse-kidneys-highlights-sex-specific-differences-in-gen_af77098760",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/047_af7709876089.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/047_ulti-omic-and-spatial-analysis-of-mouse-kidneys-highlights-sex-specific-differences-in-gen_af77098760/047_af7709876089/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "api": "standard",
+      "engine": "cloud",
+      "warning": "MinerU exit code 1 after Markdown output was created."
+    },
+    {
+      "index": 48,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/visium/小鼠脑  空间.pdf",
+      "source_relative_path": "参考文献/visium/小鼠脑  空间.pdf",
+      "title_hint": "小鼠脑  空间",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 9462124,
+      "output_dir": "materials/markdown/training_2025/mineru/048_小鼠脑-空间_233b8ab849",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "materials/2025年单细胞空间培训/参考文献/visium/小鼠脑  空间.pdf",
+      "returncode": 0,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/048_小鼠脑-空间_233b8ab849/小鼠脑  空间/小鼠脑  空间.md"
+      ]
+    },
+    {
+      "index": 49,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/visium/空间转录组  骨组织.pdf",
+      "source_relative_path": "参考文献/visium/空间转录组  骨组织.pdf",
+      "title_hint": "空间转录组  骨组织",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 3274201,
+      "output_dir": "materials/markdown/training_2025/mineru/049_空间转录组-骨组织_e5f50fe34a",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "materials/2025年单细胞空间培训/参考文献/visium/空间转录组  骨组织.pdf",
+      "returncode": 0,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/049_空间转录组-骨组织_e5f50fe34a/空间转录组  骨组织/空间转录组  骨组织.md"
+      ]
+    },
+    {
+      "index": 50,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/visium/细胞邻域通讯 VDJ  头颈癌  配受体共定位.pdf",
+      "source_relative_path": "参考文献/visium/细胞邻域通讯 VDJ  头颈癌  配受体共定位.pdf",
+      "title_hint": "细胞邻域通讯 VDJ  头颈癌  配受体共定位",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 9334445,
+      "output_dir": "materials/markdown/training_2025/mineru/050_细胞邻域通讯-VDJ-头颈癌-配受体共定位_39801e9cc3",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "materials/2025年单细胞空间培训/参考文献/visium/细胞邻域通讯 VDJ  头颈癌  配受体共定位.pdf",
+      "returncode": 0,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/050_细胞邻域通讯-VDJ-头颈癌-配受体共定位_39801e9cc3/细胞邻域通讯 VDJ  头颈癌  配受体共定位/细胞邻域通讯 VDJ  头颈癌  配受体共定位.md"
+      ]
+    },
+    {
+      "index": 51,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/WES + scRNA/外显子 + 单细胞  肺癌.pdf",
+      "source_relative_path": "参考文献/WES + scRNA/外显子 + 单细胞  肺癌.pdf",
+      "title_hint": "外显子 + 单细胞  肺癌",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 18139562,
+      "output_dir": "materials/markdown/training_2025/mineru/051_外显子-单细胞-肺癌_e17679adf4",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "materials/2025年单细胞空间培训/参考文献/WES + scRNA/外显子 + 单细胞  肺癌.pdf",
+      "returncode": 0,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/051_外显子-单细胞-肺癌_e17679adf4/外显子 + 单细胞  肺癌/外显子 + 单细胞  肺癌.md"
+      ]
+    },
+    {
+      "index": 52,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/Xenium + HD/Spatial transcriptomics identifies molecular niche dysregulation associated with distal lung remodeling in pulmonary fibrosis(Xenium + HD，生态位 ，空间邻域windows).pdf",
+      "source_relative_path": "参考文献/Xenium + HD/Spatial transcriptomics identifies molecular niche dysregulation associated with distal lung remodeling in pulmonary fibrosis(Xenium + HD，生态位 ，空间邻域windows).pdf",
+      "title_hint": "Spatial transcriptomics identifies molecular niche dysregulation associated with distal lung remodeling in pulmonary fibrosis(Xenium + HD，生态位 ，空间邻域windows)",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 19661567,
+      "output_dir": "materials/markdown/training_2025/mineru/052_Spatial-transcriptomics-identifies-molecular-niche-dysregulation-associated-with-distal-lu_3c07f1a858",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/052_3c07f1a8585e.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/052_Spatial-transcriptomics-identifies-molecular-niche-dysregulation-associated-with-distal-lu_3c07f1a858/052_3c07f1a8585e/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "api": "standard",
+      "engine": "cloud",
+      "warning": "MinerU exit code 1 after Markdown output was created."
+    },
+    {
+      "index": 53,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/单细胞  植物/单细胞  植物  根  root  微生物.pdf",
+      "source_relative_path": "参考文献/单细胞  植物/单细胞  植物  根  root  微生物.pdf",
+      "title_hint": "单细胞  植物  根  root  微生物",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 5365500,
+      "output_dir": "materials/markdown/training_2025/mineru/053_单细胞-植物-根-root-微生物_021577342e",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "materials/2025年单细胞空间培训/参考文献/单细胞  植物/单细胞  植物  根  root  微生物.pdf",
+      "returncode": 0,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/053_单细胞-植物-根-root-微生物_021577342e/单细胞  植物  根  root  微生物/单细胞  植物  根  root  微生物.md"
+      ]
+    },
+    {
+      "index": 54,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/单细胞 + GWAS/Integrating microbial GWAS and single-cell transcriptomics reveals associations between host cell populations and the gut microb 单细胞 +  宏基因组  微生物  GWAS  肠道.pdf",
+      "source_relative_path": "参考文献/单细胞 + GWAS/Integrating microbial GWAS and single-cell transcriptomics reveals associations between host cell populations and the gut microb 单细胞 +  宏基因组  微生物  GWAS  肠道.pdf",
+      "title_hint": "Integrating microbial GWAS and single-cell transcriptomics reveals associations between host cell populations and the gut microb 单细胞 +  宏基因组  微生物  GWAS  肠道",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 19095051,
+      "output_dir": "materials/markdown/training_2025/mineru/054_Integrating-microbial-GWAS-and-single-cell-transcriptomics-reveals-associations-between-ho_e16e898515",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/054_e16e89851510.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/054_Integrating-microbial-GWAS-and-single-cell-transcriptomics-reveals-associations-between-ho_e16e898515/054_e16e89851510/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "api": "standard",
+      "engine": "cloud",
+      "warning": "MinerU exit code 1 after Markdown output was created."
+    },
+    {
+      "index": 55,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/单细胞文章/Distinct cellular mechanisms underlie chemotherapies and PD-L1 blockade combinations in triple-negative breast cancer 单细胞  三阴性乳腺癌.pdf",
+      "source_relative_path": "参考文献/单细胞文章/Distinct cellular mechanisms underlie chemotherapies and PD-L1 blockade combinations in triple-negative breast cancer 单细胞  三阴性乳腺癌.pdf",
+      "title_hint": "Distinct cellular mechanisms underlie chemotherapies and PD-L1 blockade combinations in triple-negative breast cancer 单细胞  三阴性乳腺癌",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 9357654,
+      "output_dir": "materials/markdown/training_2025/mineru/055_Distinct-cellular-mechanisms-underlie-chemotherapies-and-PD-L1-blockade-combinations-in-tr_061659556a",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/055_061659556ae1.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/055_Distinct-cellular-mechanisms-underlie-chemotherapies-and-PD-L1-blockade-combinations-in-tr_061659556a/055_061659556ae1/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "api": "standard",
+      "engine": "cloud",
+      "warning": "MinerU exit code 1 after Markdown output was created."
+    },
+    {
+      "index": 56,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/单细胞文章/Single-cell atlas of endothelial and mural cells across primary and metastatic brain tumors  单细胞 突变  脑胶质瘤.pdf",
+      "source_relative_path": "参考文献/单细胞文章/Single-cell atlas of endothelial and mural cells across primary and metastatic brain tumors  单细胞 突变  脑胶质瘤.pdf",
+      "title_hint": "Single-cell atlas of endothelial and mural cells across primary and metastatic brain tumors  单细胞 突变  脑胶质瘤",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 9396691,
+      "output_dir": "materials/markdown/training_2025/mineru/056_Single-cell-atlas-of-endothelial-and-mural-cells-across-primary-and-metastatic-brain-tumor_738cf5a53c",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/056_738cf5a53c1f.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/056_Single-cell-atlas-of-endothelial-and-mural-cells-across-primary-and-metastatic-brain-tumor_738cf5a53c/056_738cf5a53c1f/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "api": "standard",
+      "engine": "cloud",
+      "warning": "MinerU exit code 1 after Markdown output was created."
+    },
+    {
+      "index": 57,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/单细胞文章/免疫细胞亚群注释文章.pdf",
+      "source_relative_path": "参考文献/单细胞文章/免疫细胞亚群注释文章.pdf",
+      "title_hint": "免疫细胞亚群注释文章",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 3286911,
+      "output_dir": "materials/markdown/training_2025/mineru/057_免疫细胞亚群注释文章_7773a2ff41",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "materials/2025年单细胞空间培训/参考文献/单细胞文章/免疫细胞亚群注释文章.pdf",
+      "returncode": 0,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/057_免疫细胞亚群注释文章_7773a2ff41/免疫细胞亚群注释文章/免疫细胞亚群注释文章.md"
+      ]
+    },
+    {
+      "index": 58,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/单细胞文章/小鼠肠道.pdf",
+      "source_relative_path": "参考文献/单细胞文章/小鼠肠道.pdf",
+      "title_hint": "小鼠肠道",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 8180219,
+      "output_dir": "materials/markdown/training_2025/mineru/058_小鼠肠道_0ef72215c4",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "materials/2025年单细胞空间培训/参考文献/单细胞文章/小鼠肠道.pdf",
+      "returncode": 0,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/058_小鼠肠道_0ef72215c4/小鼠肠道/小鼠肠道.md"
+      ]
+    },
+    {
+      "index": 59,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/单细胞文章/胃癌  基因组  单细胞  空间.pdf",
+      "source_relative_path": "参考文献/单细胞文章/胃癌  基因组  单细胞  空间.pdf",
+      "title_hint": "胃癌  基因组  单细胞  空间",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 13502926,
+      "output_dir": "materials/markdown/training_2025/mineru/059_胃癌-基因组-单细胞-空间_caaf2ae201",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "materials/2025年单细胞空间培训/参考文献/单细胞文章/胃癌  基因组  单细胞  空间.pdf",
+      "returncode": 0,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/059_胃癌-基因组-单细胞-空间_caaf2ae201/胃癌  基因组  单细胞  空间/胃癌  基因组  单细胞  空间.md"
+      ]
+    },
+    {
+      "index": 60,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/图谱/Functional tissue units in the Human Reference Atlas  正常人细胞功能单元.pdf",
+      "source_relative_path": "参考文献/图谱/Functional tissue units in the Human Reference Atlas  正常人细胞功能单元.pdf",
+      "title_hint": "Functional tissue units in the Human Reference Atlas  正常人细胞功能单元",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 2035144,
+      "output_dir": "materials/markdown/training_2025/mineru/060_Functional-tissue-units-in-the-Human-Reference-Atlas-正常人细胞功能单元_0262104bb3",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/060_0262104bb344.pdf",
+      "returncode": 0,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/060_Functional-tissue-units-in-the-Human-Reference-Atlas-正常人细胞功能单元_0262104bb3/060_0262104bb344/060_0262104bb344.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "api": "standard",
+      "engine": "cloud"
+    },
+    {
+      "index": 61,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/多组学（单细胞空间基因组VDJ）/Single-cell and spatial genomic landscape of non-small cell lung cancer brain metastases（肺癌  脑转移  单细胞去污染cellbender、细胞丰度milo、NMF、RCTD、BCR分析）.pdf",
+      "source_relative_path": "参考文献/多组学（单细胞空间基因组VDJ）/Single-cell and spatial genomic landscape of non-small cell lung cancer brain metastases（肺癌  脑转移  单细胞去污染cellbender、细胞丰度milo、NMF、RCTD、BCR分析）.pdf",
+      "title_hint": "Single-cell and spatial genomic landscape of non-small cell lung cancer brain metastases（肺癌  脑转移  单细胞去污染cellbender、细胞丰度milo、NMF、RCTD、BCR分析）",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 10847722,
+      "output_dir": "materials/markdown/training_2025/mineru/061_Single-cell-and-spatial-genomic-landscape-of-non-small-cell-lung-cancer-brain-metastases-肺_e31d4e2da4",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/061_e31d4e2da4bf.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/061_Single-cell-and-spatial-genomic-landscape-of-non-small-cell-lung-cancer-brain-metastases-肺_e31d4e2da4/061_e31d4e2da4bf/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "api": "standard",
+      "engine": "cloud",
+      "warning": "MinerU exit code 1 after Markdown output was created."
+    },
+    {
+      "index": 62,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/多组学（单细胞空间基因组VDJ）/Spatial single-cell protein landscape reveals vimentinhigh macrophages as immune-suppressive in the microenvironment of hepatoce 单细胞 空间  WES .pdf",
+      "source_relative_path": "参考文献/多组学（单细胞空间基因组VDJ）/Spatial single-cell protein landscape reveals vimentinhigh macrophages as immune-suppressive in the microenvironment of hepatoce 单细胞 空间  WES .pdf",
+      "title_hint": "Spatial single-cell protein landscape reveals vimentinhigh macrophages as immune-suppressive in the microenvironment of hepatoce 单细胞 空间  WES ",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 43897898,
+      "output_dir": "materials/markdown/training_2025/mineru/062_Spatial-single-cell-protein-landscape-reveals-vimentinhigh-macrophages-as-immune-suppressi_0fb982665f",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/062_0fb982665f7a.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/062_Spatial-single-cell-protein-landscape-reveals-vimentinhigh-macrophages-as-immune-suppressi_0fb982665f/062_0fb982665f7a/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "api": "standard",
+      "engine": "cloud",
+      "warning": "MinerU exit code 1 after Markdown output was created."
+    },
+    {
+      "index": 63,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/多组学（单细胞空间基因组VDJ）/WES + scRNA + scATAC + CODEX  + Xenium 5k   （NG）  Xenium通讯 细胞注释 .pdf",
+      "source_relative_path": "参考文献/多组学（单细胞空间基因组VDJ）/WES + scRNA + scATAC + CODEX  + Xenium 5k   （NG）  Xenium通讯 细胞注释 .pdf",
+      "title_hint": "WES + scRNA + scATAC + CODEX  + Xenium 5k   （NG）  Xenium通讯 细胞注释 ",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 31551180,
+      "output_dir": "materials/markdown/training_2025/mineru/063_WES-scRNA-scATAC-CODEX-Xenium-5k-NG-Xenium通讯-细胞注释_50150a570f",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/063_50150a570fe2.pdf",
+      "returncode": 0,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/063_WES-scRNA-scATAC-CODEX-Xenium-5k-NG-Xenium通讯-细胞注释_50150a570f/063_50150a570fe2/063_50150a570fe2.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "api": "standard",
+      "engine": "cloud"
+    },
+    {
+      "index": 64,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/实验技术更新/Multiplexed spatial mapping of chromatin features, transcriptome and proteins in tissues(组织中的染色质特征、转录组和蛋白质的多路复用空间映射)  实验技术.pdf",
+      "source_relative_path": "参考文献/实验技术更新/Multiplexed spatial mapping of chromatin features, transcriptome and proteins in tissues(组织中的染色质特征、转录组和蛋白质的多路复用空间映射)  实验技术.pdf",
+      "title_hint": "Multiplexed spatial mapping of chromatin features, transcriptome and proteins in tissues(组织中的染色质特征、转录组和蛋白质的多路复用空间映射)  实验技术",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 9208029,
+      "output_dir": "materials/markdown/training_2025/mineru/064_Multiplexed-spatial-mapping-of-chromatin-features-transcriptome-and-proteins-in-tissues-组织_bf742514cc",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/064_bf742514cc0a.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/064_Multiplexed-spatial-mapping-of-chromatin-features-transcriptome-and-proteins-in-tissues-组织_bf742514cc/064_bf742514cc0a/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "api": "standard",
+      "engine": "cloud",
+      "warning": "MinerU exit code 1 after Markdown output was created."
+    },
+    {
+      "index": 65,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/实验技术更新/空间原位探针基因集的选择.pdf",
+      "source_relative_path": "参考文献/实验技术更新/空间原位探针基因集的选择.pdf",
+      "title_hint": "空间原位探针基因集的选择",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 16747958,
+      "output_dir": "materials/markdown/training_2025/mineru/065_空间原位探针基因集的选择_a2f08f1f28",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "materials/2025年单细胞空间培训/参考文献/实验技术更新/空间原位探针基因集的选择.pdf",
+      "returncode": 0,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/065_空间原位探针基因集的选择_a2f08f1f28/空间原位探针基因集的选择/空间原位探针基因集的选择.md"
+      ]
+    },
+    {
+      "index": 66,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/张泽民文章代码/Cross-tissue multicellular coordination and its rewiring in cancer.pdf",
+      "source_relative_path": "参考文献/张泽民文章代码/Cross-tissue multicellular coordination and its rewiring in cancer.pdf",
+      "title_hint": "Cross-tissue multicellular coordination and its rewiring in cancer",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 24272424,
+      "output_dir": "materials/markdown/training_2025/mineru/066_Cross-tissue-multicellular-coordination-and-its-rewiring-in-cancer_0954080f37",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "materials/2025年单细胞空间培训/参考文献/张泽民文章代码/Cross-tissue multicellular coordination and its rewiring in cancer.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/066_Cross-tissue-multicellular-coordination-and-its-rewiring-in-cancer_0954080f37/Cross-tissue multicellular coordination and its rewiring in cancer/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "warning": "MinerU exit code 1"
+    },
+    {
+      "index": 67,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/方法论/BANKSY.pdf",
+      "source_relative_path": "参考文献/方法论/BANKSY.pdf",
+      "title_hint": "BANKSY",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 12505117,
+      "output_dir": "materials/markdown/training_2025/mineru/067_BANKSY_ff6c3ef7e0",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "materials/2025年单细胞空间培训/参考文献/方法论/BANKSY.pdf",
+      "returncode": 0,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/067_BANKSY_ff6c3ef7e0/BANKSY/BANKSY.md"
+      ]
+    },
+    {
+      "index": 68,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/方法论/Cecelia 空间转录组  细胞相互作用和细胞行为.pdf",
+      "source_relative_path": "参考文献/方法论/Cecelia 空间转录组  细胞相互作用和细胞行为.pdf",
+      "title_hint": "Cecelia 空间转录组  细胞相互作用和细胞行为",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 3785356,
+      "output_dir": "materials/markdown/training_2025/mineru/068_Cecelia-空间转录组-细胞相互作用和细胞行为_c4809a9aca",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "materials/2025年单细胞空间培训/参考文献/方法论/Cecelia 空间转录组  细胞相互作用和细胞行为.pdf",
+      "returncode": 0,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/068_Cecelia-空间转录组-细胞相互作用和细胞行为_c4809a9aca/Cecelia 空间转录组  细胞相互作用和细胞行为/Cecelia 空间转录组  细胞相互作用和细胞行为.md"
+      ]
+    },
+    {
+      "index": 69,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/方法论/Cell2fate  RNA速率  nature methods.pdf",
+      "source_relative_path": "参考文献/方法论/Cell2fate  RNA速率  nature methods.pdf",
+      "title_hint": "Cell2fate  RNA速率  nature methods",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 8163568,
+      "output_dir": "materials/markdown/training_2025/mineru/069_Cell2fate-RNA速率-nature-methods_4892ccb097",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "materials/2025年单细胞空间培训/参考文献/方法论/Cell2fate  RNA速率  nature methods.pdf",
+      "returncode": 0,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/069_Cell2fate-RNA速率-nature-methods_4892ccb097/Cell2fate  RNA速率  nature methods/Cell2fate  RNA速率  nature methods.md"
+      ]
+    },
+    {
+      "index": 70,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/方法论/DeepCellMap  空间转录组方法论   NC.pdf",
+      "source_relative_path": "参考文献/方法论/DeepCellMap  空间转录组方法论   NC.pdf",
+      "title_hint": "DeepCellMap  空间转录组方法论   NC",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 4359101,
+      "output_dir": "materials/markdown/training_2025/mineru/070_DeepCellMap-空间转录组方法论-NC_d176fb4df5",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "materials/2025年单细胞空间培训/参考文献/方法论/DeepCellMap  空间转录组方法论   NC.pdf",
+      "returncode": 0,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/070_DeepCellMap-空间转录组方法论-NC_d176fb4df5/DeepCellMap  空间转录组方法论   NC/DeepCellMap  空间转录组方法论   NC.md"
+      ]
+    },
+    {
+      "index": 71,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/方法论/Differential abundance testing on single-cell data using k-nearest neighbor graphs  细胞丰度差异分析   knn邻域.pdf",
+      "source_relative_path": "参考文献/方法论/Differential abundance testing on single-cell data using k-nearest neighbor graphs  细胞丰度差异分析   knn邻域.pdf",
+      "title_hint": "Differential abundance testing on single-cell data using k-nearest neighbor graphs  细胞丰度差异分析   knn邻域",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 7921415,
+      "output_dir": "materials/markdown/training_2025/mineru/071_Differential-abundance-testing-on-single-cell-data-using-k-nearest-neighbor-graphs-细胞丰度差异分_f30ad1e7f5",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/071_f30ad1e7f5ff.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/071_Differential-abundance-testing-on-single-cell-data-using-k-nearest-neighbor-graphs-细胞丰度差异分_f30ad1e7f5/071_f30ad1e7f5ff/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "api": "standard",
+      "engine": "cloud",
+      "warning": "MinerU exit code 1 after Markdown output was created."
+    },
+    {
+      "index": 72,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/方法论/Epithelial polarization by the planar cell polarity complex is exclusively non–cell autonomous  细胞极化.pdf",
+      "source_relative_path": "参考文献/方法论/Epithelial polarization by the planar cell polarity complex is exclusively non–cell autonomous  细胞极化.pdf",
+      "title_hint": "Epithelial polarization by the planar cell polarity complex is exclusively non–cell autonomous  细胞极化",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 2210864,
+      "output_dir": "materials/markdown/training_2025/mineru/072_Epithelial-polarization-by-the-planar-cell-polarity-complex-is-exclusively-non-cell-autono_a6e50cffdf",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/072_a6e50cffdf43.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/072_Epithelial-polarization-by-the-planar-cell-polarity-complex-is-exclusively-non-cell-autono_a6e50cffdf/072_a6e50cffdf43/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "api": "standard",
+      "engine": "cloud",
+      "warning": "MinerU exit code 1 after Markdown output was created."
+    },
+    {
+      "index": 73,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/方法论/hdWGCNA运用文章.pdf",
+      "source_relative_path": "参考文献/方法论/hdWGCNA运用文章.pdf",
+      "title_hint": "hdWGCNA运用文章",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 8903012,
+      "output_dir": "materials/markdown/training_2025/mineru/073_hdWGCNA运用文章_b66b819d4f",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "materials/2025年单细胞空间培训/参考文献/方法论/hdWGCNA运用文章.pdf",
+      "returncode": 0,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/073_hdWGCNA运用文章_b66b819d4f/hdWGCNA运用文章/hdWGCNA运用文章.md"
+      ]
+    },
+    {
+      "index": 74,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/方法论/Identification and characterization of cell niches in tissue from spatial omics data at single-cell resolution  高精度空间平台  niche分析.pdf",
+      "source_relative_path": "参考文献/方法论/Identification and characterization of cell niches in tissue from spatial omics data at single-cell resolution  高精度空间平台  niche分析.pdf",
+      "title_hint": "Identification and characterization of cell niches in tissue from spatial omics data at single-cell resolution  高精度空间平台  niche分析",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 6779612,
+      "output_dir": "materials/markdown/training_2025/mineru/074_Identification-and-characterization-of-cell-niches-in-tissue-from-spatial-omics-data-at-si_19005bc29c",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/074_19005bc29c13.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/074_Identification-and-characterization-of-cell-niches-in-tissue-from-spatial-omics-data-at-si_19005bc29c/074_19005bc29c13/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "api": "standard",
+      "engine": "cloud",
+      "warning": "MinerU exit code 1 after Markdown output was created."
+    },
+    {
+      "index": 75,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/方法论/Inferring cell trajectories of spatial transcriptomics via optimal transport analysis  空间轨迹.pdf",
+      "source_relative_path": "参考文献/方法论/Inferring cell trajectories of spatial transcriptomics via optimal transport analysis  空间轨迹.pdf",
+      "title_hint": "Inferring cell trajectories of spatial transcriptomics via optimal transport analysis  空间轨迹",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 8908943,
+      "output_dir": "materials/markdown/training_2025/mineru/075_Inferring-cell-trajectories-of-spatial-transcriptomics-via-optimal-transport-analysis-空间轨迹_5dc0361f7a",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/075_5dc0361f7a2f.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/075_Inferring-cell-trajectories-of-spatial-transcriptomics-via-optimal-transport-analysis-空间轨迹_5dc0361f7a/075_5dc0361f7a2f/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "api": "standard",
+      "engine": "cloud",
+      "warning": "MinerU exit code 1 after Markdown output was created."
+    },
+    {
+      "index": 76,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/方法论/Interpretable niche-based cell-cell communication inference using multi-view graph neural networks  空间细胞通讯方法论.pdf",
+      "source_relative_path": "参考文献/方法论/Interpretable niche-based cell-cell communication inference using multi-view graph neural networks  空间细胞通讯方法论.pdf",
+      "title_hint": "Interpretable niche-based cell-cell communication inference using multi-view graph neural networks  空间细胞通讯方法论",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 29376028,
+      "output_dir": "materials/markdown/training_2025/mineru/076_Interpretable-niche-based-cell-cell-communication-inference-using-multi-view-graph-neural_591f58aa38",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/076_591f58aa3878.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/076_Interpretable-niche-based-cell-cell-communication-inference-using-multi-view-graph-neural_591f58aa38/076_591f58aa3878/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "api": "standard",
+      "engine": "cloud",
+      "warning": "MinerU exit code 1 after Markdown output was created."
+    },
+    {
+      "index": 77,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/方法论/Learning tissue representation by identification of persistent local patterns in spatial omics data  细胞邻域分析   方法论.pdf",
+      "source_relative_path": "参考文献/方法论/Learning tissue representation by identification of persistent local patterns in spatial omics data  细胞邻域分析   方法论.pdf",
+      "title_hint": "Learning tissue representation by identification of persistent local patterns in spatial omics data  细胞邻域分析   方法论",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 8657807,
+      "output_dir": "materials/markdown/training_2025/mineru/077_Learning-tissue-representation-by-identification-of-persistent-local-patterns-in-spatial-o_0dd0577d7e",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/077_0dd0577d7e36.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/077_Learning-tissue-representation-by-identification-of-persistent-local-patterns-in-spatial-o_0dd0577d7e/077_0dd0577d7e36/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "api": "standard",
+      "engine": "cloud",
+      "warning": "MinerU exit code 1 after Markdown output was created."
+    },
+    {
+      "index": 78,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/方法论/Mapping the gene space at single-cell resolution with gene signal pattern analysis  单细胞通讯分析.pdf",
+      "source_relative_path": "参考文献/方法论/Mapping the gene space at single-cell resolution with gene signal pattern analysis  单细胞通讯分析.pdf",
+      "title_hint": "Mapping the gene space at single-cell resolution with gene signal pattern analysis  单细胞通讯分析",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 13242506,
+      "output_dir": "materials/markdown/training_2025/mineru/078_Mapping-the-gene-space-at-single-cell-resolution-with-gene-signal-pattern-analysis-单细胞通讯分析_f9d89b7afe",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/078_f9d89b7afedd.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/078_Mapping-the-gene-space-at-single-cell-resolution-with-gene-signal-pattern-analysis-单细胞通讯分析_f9d89b7afe/078_f9d89b7afedd/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "api": "standard",
+      "engine": "cloud",
+      "warning": "MinerU exit code 1 after Markdown output was created."
+    },
+    {
+      "index": 79,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/方法论/MCMICRO  细胞邻域.pdf",
+      "source_relative_path": "参考文献/方法论/MCMICRO  细胞邻域.pdf",
+      "title_hint": "MCMICRO  细胞邻域",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 3073501,
+      "output_dir": "materials/markdown/training_2025/mineru/079_MCMICRO-细胞邻域_7dbff66f16",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "materials/2025年单细胞空间培训/参考文献/方法论/MCMICRO  细胞邻域.pdf",
+      "returncode": 0,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/079_MCMICRO-细胞邻域_7dbff66f16/MCMICRO  细胞邻域/MCMICRO  细胞邻域.md"
+      ]
+    },
+    {
+      "index": 80,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/方法论/Multiplexed spatial mapping of chromatin features, transcriptome and proteins in tissues(空间多模态方法论   ATAC RNA  基因  调控  蛋白).pdf",
+      "source_relative_path": "参考文献/方法论/Multiplexed spatial mapping of chromatin features, transcriptome and proteins in tissues(空间多模态方法论   ATAC RNA  基因  调控  蛋白).pdf",
+      "title_hint": "Multiplexed spatial mapping of chromatin features, transcriptome and proteins in tissues(空间多模态方法论   ATAC RNA  基因  调控  蛋白)",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 8888876,
+      "output_dir": "materials/markdown/training_2025/mineru/080_Multiplexed-spatial-mapping-of-chromatin-features-transcriptome-and-proteins-in-tissues-空间_e65c28f7e2",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/080_e65c28f7e205.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/080_Multiplexed-spatial-mapping-of-chromatin-features-transcriptome-and-proteins-in-tissues-空间_e65c28f7e2/080_e65c28f7e205/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "api": "standard",
+      "engine": "cloud",
+      "warning": "MinerU exit code 1 after Markdown output was created."
+    },
+    {
+      "index": 81,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/方法论/OmicVerse  单细胞空间基础分析全流程框架.pdf",
+      "source_relative_path": "参考文献/方法论/OmicVerse  单细胞空间基础分析全流程框架.pdf",
+      "title_hint": "OmicVerse  单细胞空间基础分析全流程框架",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 13714520,
+      "output_dir": "materials/markdown/training_2025/mineru/081_OmicVerse-单细胞空间基础分析全流程框架_7a2821ca26",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "materials/2025年单细胞空间培训/参考文献/方法论/OmicVerse  单细胞空间基础分析全流程框架.pdf",
+      "returncode": 0,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/081_OmicVerse-单细胞空间基础分析全流程框架_7a2821ca26/OmicVerse  单细胞空间基础分析全流程框架/OmicVerse  单细胞空间基础分析全流程框架.md"
+      ]
+    },
+    {
+      "index": 82,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/方法论/Quantitative characterization of tissue states using multiomics and ecological spatial analysis  CODEX、CosMx  肝癌  结直肠癌  细胞邻域  细胞niche  hotspot.pdf",
+      "source_relative_path": "参考文献/方法论/Quantitative characterization of tissue states using multiomics and ecological spatial analysis  CODEX、CosMx  肝癌  结直肠癌  细胞邻域  细胞niche  hotspot.pdf",
+      "title_hint": "Quantitative characterization of tissue states using multiomics and ecological spatial analysis  CODEX、CosMx  肝癌  结直肠癌  细胞邻域  细胞niche  hotspot",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 19237774,
+      "output_dir": "materials/markdown/training_2025/mineru/082_Quantitative-characterization-of-tissue-states-using-multiomics-and-ecological-spatial-ana_678e7bdaf2",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/082_678e7bdaf220.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/082_Quantitative-characterization-of-tissue-states-using-multiomics-and-ecological-spatial-ana_678e7bdaf2/082_678e7bdaf220/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "api": "standard",
+      "engine": "cloud",
+      "warning": "MinerU exit code 1 after Markdown output was created."
+    },
+    {
+      "index": 83,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/方法论/Resolving tissue complexity by multimodal spatial omics modeling with MISO（方法论）.pdf",
+      "source_relative_path": "参考文献/方法论/Resolving tissue complexity by multimodal spatial omics modeling with MISO（方法论）.pdf",
+      "title_hint": "Resolving tissue complexity by multimodal spatial omics modeling with MISO（方法论）",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 9177489,
+      "output_dir": "materials/markdown/training_2025/mineru/083_Resolving-tissue-complexity-by-multimodal-spatial-omics-modeling-with-MISO-方法论_ff9741a545",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/083_ff9741a54545.pdf",
+      "returncode": 0,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/083_Resolving-tissue-complexity-by-multimodal-spatial-omics-modeling-with-MISO-方法论_ff9741a545/083_ff9741a54545/083_ff9741a54545.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "api": "standard",
+      "engine": "cloud"
+    },
+    {
+      "index": 84,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/方法论/scMalignantFinder   利用肿瘤细胞特征识别单细胞空间的恶性细胞.pdf",
+      "source_relative_path": "参考文献/方法论/scMalignantFinder   利用肿瘤细胞特征识别单细胞空间的恶性细胞.pdf",
+      "title_hint": "scMalignantFinder   利用肿瘤细胞特征识别单细胞空间的恶性细胞",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 2031657,
+      "output_dir": "materials/markdown/training_2025/mineru/084_scMalignantFinder-利用肿瘤细胞特征识别单细胞空间的恶性细胞_8c4f03da0a",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "materials/2025年单细胞空间培训/参考文献/方法论/scMalignantFinder   利用肿瘤细胞特征识别单细胞空间的恶性细胞.pdf",
+      "returncode": 0,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/084_scMalignantFinder-利用肿瘤细胞特征识别单细胞空间的恶性细胞_8c4f03da0a/scMalignantFinder   利用肿瘤细胞特征识别单细胞空间的恶性细胞/scMalignantFinder   利用肿瘤细胞特征识别单细胞空间的恶性细胞.md"
+      ]
+    },
+    {
+      "index": 85,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/方法论/Spotiphy enables single-cell spatial whole transcriptomics across an entire section  单细胞空间联合或者单细胞级别的空间数据.pdf",
+      "source_relative_path": "参考文献/方法论/Spotiphy enables single-cell spatial whole transcriptomics across an entire section  单细胞空间联合或者单细胞级别的空间数据.pdf",
+      "title_hint": "Spotiphy enables single-cell spatial whole transcriptomics across an entire section  单细胞空间联合或者单细胞级别的空间数据",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 29853689,
+      "output_dir": "materials/markdown/training_2025/mineru/085_Spotiphy-enables-single-cell-spatial-whole-transcriptomics-across-an-entire-section-单细胞空间联_4ed2a52d69",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/085_4ed2a52d6989.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/085_Spotiphy-enables-single-cell-spatial-whole-transcriptomics-across-an-entire-section-单细胞空间联_4ed2a52d69/085_4ed2a52d6989/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "api": "standard",
+      "engine": "cloud",
+      "warning": "MinerU exit code 1 after Markdown output was created."
+    },
+    {
+      "index": 86,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/方法论/STP single-cell partition for subcellular spatially-resolved transcriptomics  高精度空转细胞分割.pdf",
+      "source_relative_path": "参考文献/方法论/STP single-cell partition for subcellular spatially-resolved transcriptomics  高精度空转细胞分割.pdf",
+      "title_hint": "STP single-cell partition for subcellular spatially-resolved transcriptomics  高精度空转细胞分割",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 2945217,
+      "output_dir": "materials/markdown/training_2025/mineru/086_STP-single-cell-partition-for-subcellular-spatially-resolved-transcriptomics-高精度空转细胞分割_a6615bf65c",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/086_a6615bf65c53.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/086_STP-single-cell-partition-for-subcellular-spatially-resolved-transcriptomics-高精度空转细胞分割_a6615bf65c/086_a6615bf65c53/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "api": "standard",
+      "engine": "cloud",
+      "warning": "MinerU exit code 1 after Markdown output was created."
+    },
+    {
+      "index": 87,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/方法论/Systematic inference of super-resolution cell spatial profiles from histology images 高精度  单细胞空间数据训练  数据分析 .pdf",
+      "source_relative_path": "参考文献/方法论/Systematic inference of super-resolution cell spatial profiles from histology images 高精度  单细胞空间数据训练  数据分析 .pdf",
+      "title_hint": "Systematic inference of super-resolution cell spatial profiles from histology images 高精度  单细胞空间数据训练  数据分析 ",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 4594497,
+      "output_dir": "materials/markdown/training_2025/mineru/087_Systematic-inference-of-super-resolution-cell-spatial-profiles-from-histology-images-高精度-单_4690097269",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/087_469009726964.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/087_Systematic-inference-of-super-resolution-cell-spatial-profiles-from-histology-images-高精度-单_4690097269/087_469009726964/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "api": "standard",
+      "engine": "cloud",
+      "warning": "MinerU exit code 1 after Markdown output was created."
+    },
+    {
+      "index": 88,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/方法论/Transcriptome analysis of archived tumors by Visium, GeoMx DSP, and Chromium reveals patient heterogeneity.pdf",
+      "source_relative_path": "参考文献/方法论/Transcriptome analysis of archived tumors by Visium, GeoMx DSP, and Chromium reveals patient heterogeneity.pdf",
+      "title_hint": "Transcriptome analysis of archived tumors by Visium, GeoMx DSP, and Chromium reveals patient heterogeneity",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 21439875,
+      "output_dir": "materials/markdown/training_2025/mineru/088_Transcriptome-analysis-of-archived-tumors-by-Visium-GeoMx-DSP-and-Chromium-reveals-patient_f4bff57675",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/088_f4bff5767577.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/088_Transcriptome-analysis-of-archived-tumors-by-Visium-GeoMx-DSP-and-Chromium-reveals-patient_f4bff57675/088_f4bff5767577/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "api": "standard",
+      "engine": "cloud",
+      "warning": "MinerU exit code 1 after Markdown output was created."
+    },
+    {
+      "index": 89,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/方法论/空间分析.pdf",
+      "source_relative_path": "参考文献/方法论/空间分析.pdf",
+      "title_hint": "空间分析",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 17395729,
+      "output_dir": "materials/markdown/training_2025/mineru/089_空间分析_de71fa3c7b",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "materials/2025年单细胞空间培训/参考文献/方法论/空间分析.pdf",
+      "returncode": 0,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/089_空间分析_de71fa3c7b/空间分析/空间分析.md"
+      ]
+    },
+    {
+      "index": 90,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/方法论/空间转录组  识别细胞类型和状态 TACIT.pdf",
+      "source_relative_path": "参考文献/方法论/空间转录组  识别细胞类型和状态 TACIT.pdf",
+      "title_hint": "空间转录组  识别细胞类型和状态 TACIT",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 8825941,
+      "output_dir": "materials/markdown/training_2025/mineru/090_空间转录组-识别细胞类型和状态-TACIT_d7980bba0f",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "materials/2025年单细胞空间培训/参考文献/方法论/空间转录组  识别细胞类型和状态 TACIT.pdf",
+      "returncode": 0,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/090_空间转录组-识别细胞类型和状态-TACIT_d7980bba0f/空间转录组  识别细胞类型和状态 TACIT/空间转录组  识别细胞类型和状态 TACIT.md"
+      ]
+    },
+    {
+      "index": 91,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/方法论/通过无分割训练学习对多路成像数据进行肿瘤异质性表征.pdf",
+      "source_relative_path": "参考文献/方法论/通过无分割训练学习对多路成像数据进行肿瘤异质性表征.pdf",
+      "title_hint": "通过无分割训练学习对多路成像数据进行肿瘤异质性表征",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 6243103,
+      "output_dir": "materials/markdown/training_2025/mineru/091_通过无分割训练学习对多路成像数据进行肿瘤异质性表征_aef96d1c08",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "materials/2025年单细胞空间培训/参考文献/方法论/通过无分割训练学习对多路成像数据进行肿瘤异质性表征.pdf",
+      "returncode": 0,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/091_通过无分割训练学习对多路成像数据进行肿瘤异质性表征_aef96d1c08/通过无分割训练学习对多路成像数据进行肿瘤异质性表征/通过无分割训练学习对多路成像数据进行肿瘤异质性表征.md"
+      ]
+    },
+    {
+      "index": 92,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/空间代谢/Glycogen drives tumour initiation and progression in lung adenocarcinoma  肺腺癌 代谢 空间.pdf",
+      "source_relative_path": "参考文献/空间代谢/Glycogen drives tumour initiation and progression in lung adenocarcinoma  肺腺癌 代谢 空间.pdf",
+      "title_hint": "Glycogen drives tumour initiation and progression in lung adenocarcinoma  肺腺癌 代谢 空间",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 21867324,
+      "output_dir": "materials/markdown/training_2025/mineru/092_Glycogen-drives-tumour-initiation-and-progression-in-lung-adenocarcinoma-肺腺癌-代谢-空间_7c2abdd8e7",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/092_7c2abdd8e737.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/092_Glycogen-drives-tumour-initiation-and-progression-in-lung-adenocarcinoma-肺腺癌-代谢-空间_7c2abdd8e7/092_7c2abdd8e737/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "api": "standard",
+      "engine": "cloud",
+      "warning": "MinerU exit code 1 after Markdown output was created."
+    },
+    {
+      "index": 93,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/空间蛋白组/All-at-once spatial proteome profiling of complex tissue context with single-cell-type resolution by proximity proteomics 空间蛋白组.pdf",
+      "source_relative_path": "参考文献/空间蛋白组/All-at-once spatial proteome profiling of complex tissue context with single-cell-type resolution by proximity proteomics 空间蛋白组.pdf",
+      "title_hint": "All-at-once spatial proteome profiling of complex tissue context with single-cell-type resolution by proximity proteomics 空间蛋白组",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 19721982,
+      "output_dir": "materials/markdown/training_2025/mineru/093_All-at-once-spatial-proteome-profiling-of-complex-tissue-context-with-single-cell-type-res_f10820a31b",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/093_f10820a31b33.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/093_All-at-once-spatial-proteome-profiling-of-complex-tissue-context-with-single-cell-type-res_f10820a31b/093_f10820a31b33/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "api": "standard",
+      "engine": "cloud",
+      "warning": "MinerU exit code 1 after Markdown output was created."
+    },
+    {
+      "index": 94,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/空间蛋白组/Spatial proteomic characterization of HER2-positive breast tumors through neoadjuvant therapy predicts response 空间蛋白组 乳腺癌.pdf",
+      "source_relative_path": "参考文献/空间蛋白组/Spatial proteomic characterization of HER2-positive breast tumors through neoadjuvant therapy predicts response 空间蛋白组 乳腺癌.pdf",
+      "title_hint": "Spatial proteomic characterization of HER2-positive breast tumors through neoadjuvant therapy predicts response 空间蛋白组 乳腺癌",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 12637665,
+      "output_dir": "materials/markdown/training_2025/mineru/094_Spatial-proteomic-characterization-of-HER2-positive-breast-tumors-through-neoadjuvant-ther_0b90974b67",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/094_0b90974b67ee.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/094_Spatial-proteomic-characterization-of-HER2-positive-breast-tumors-through-neoadjuvant-ther_0b90974b67/094_0b90974b67ee/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "api": "standard",
+      "engine": "cloud",
+      "warning": "MinerU exit code 1 after Markdown output was created."
+    },
+    {
+      "index": 95,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/空间蛋白组/空间蛋白组  T细胞.pdf",
+      "source_relative_path": "参考文献/空间蛋白组/空间蛋白组  T细胞.pdf",
+      "title_hint": "空间蛋白组  T细胞",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 4216730,
+      "output_dir": "materials/markdown/training_2025/mineru/095_空间蛋白组-T细胞_3cabfc0cbf",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "materials/2025年单细胞空间培训/参考文献/空间蛋白组/空间蛋白组  T细胞.pdf",
+      "returncode": 0,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/095_空间蛋白组-T细胞_3cabfc0cbf/空间蛋白组  T细胞/空间蛋白组  T细胞.md"
+      ]
+    },
+    {
+      "index": 96,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/突变/Advances in molecular pathology and therapy of non-small cell lung cancer 非小细胞肺癌  基因组  药物治疗.pdf",
+      "source_relative_path": "参考文献/突变/Advances in molecular pathology and therapy of non-small cell lung cancer 非小细胞肺癌  基因组  药物治疗.pdf",
+      "title_hint": "Advances in molecular pathology and therapy of non-small cell lung cancer 非小细胞肺癌  基因组  药物治疗",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 9888975,
+      "output_dir": "materials/markdown/training_2025/mineru/096_Advances-in-molecular-pathology-and-therapy-of-non-small-cell-lung-cancer-非小细胞肺癌-基因组-药物治疗_554b50985e",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/096_554b50985ee3.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/096_Advances-in-molecular-pathology-and-therapy-of-non-small-cell-lung-cancer-非小细胞肺癌-基因组-药物治疗_554b50985e/096_554b50985ee3/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "api": "standard",
+      "engine": "cloud",
+      "warning": "MinerU exit code 1 after Markdown output was created."
+    },
+    {
+      "index": 97,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/突变/Cryptic mitochondrial DNA mutations coincide with mid-late life and are pathophysiologically informative in single cells across tissues and species  线粒体突变  单细胞RNA + ATAC多组学.pdf",
+      "source_relative_path": "参考文献/突变/Cryptic mitochondrial DNA mutations coincide with mid-late life and are pathophysiologically informative in single cells across tissues and species  线粒体突变  单细胞RNA + ATAC多组学.pdf",
+      "title_hint": "Cryptic mitochondrial DNA mutations coincide with mid-late life and are pathophysiologically informative in single cells across tissues and species  线粒体突变  单细胞RNA + ATAC多组学",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 1638949,
+      "output_dir": "materials/markdown/training_2025/mineru/097_Cryptic-mitochondrial-DNA-mutations-coincide-with-mid-late-life-and-are-pathophysiological_e3062c0eb7",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/097_e3062c0eb7cc.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/097_Cryptic-mitochondrial-DNA-mutations-coincide-with-mid-late-life-and-are-pathophysiological_e3062c0eb7/097_e3062c0eb7cc/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "api": "standard",
+      "engine": "cloud",
+      "warning": "MinerU exit code 1 after Markdown output was created."
+    },
+    {
+      "index": 98,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/突变/ctDNA  三阴性乳腺癌.pdf",
+      "source_relative_path": "参考文献/突变/ctDNA  三阴性乳腺癌.pdf",
+      "title_hint": "ctDNA  三阴性乳腺癌",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 2393736,
+      "output_dir": "materials/markdown/training_2025/mineru/098_ctDNA-三阴性乳腺癌_eeab4e8f2b",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "materials/2025年单细胞空间培训/参考文献/突变/ctDNA  三阴性乳腺癌.pdf",
+      "returncode": 0,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/098_ctDNA-三阴性乳腺癌_eeab4e8f2b/ctDNA  三阴性乳腺癌/ctDNA  三阴性乳腺癌.md"
+      ]
+    },
+    {
+      "index": 99,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/突变/Liver cancer recurrence predicted by immune-cell location and gene expression  免疫细胞位置预测癌症复发.pdf",
+      "source_relative_path": "参考文献/突变/Liver cancer recurrence predicted by immune-cell location and gene expression  免疫细胞位置预测癌症复发.pdf",
+      "title_hint": "Liver cancer recurrence predicted by immune-cell location and gene expression  免疫细胞位置预测癌症复发",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 1347798,
+      "output_dir": "materials/markdown/training_2025/mineru/099_Liver-cancer-recurrence-predicted-by-immune-cell-location-and-gene-expression-免疫细胞位置预测癌症复发_6e80091c4b",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/099_6e80091c4b11.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/099_Liver-cancer-recurrence-predicted-by-immune-cell-location-and-gene-expression-免疫细胞位置预测癌症复发_6e80091c4b/099_6e80091c4b11/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "api": "standard",
+      "engine": "cloud",
+      "warning": "MinerU exit code 1 after Markdown output was created."
+    },
+    {
+      "index": 100,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/突变/Pathogenic germline variants in Chinese pancreatic adenocarcinoma patients中国人群胰腺癌患者的致病性胚系变异.pdf",
+      "source_relative_path": "参考文献/突变/Pathogenic germline variants in Chinese pancreatic adenocarcinoma patients中国人群胰腺癌患者的致病性胚系变异.pdf",
+      "title_hint": "Pathogenic germline variants in Chinese pancreatic adenocarcinoma patients中国人群胰腺癌患者的致病性胚系变异",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 2627272,
+      "output_dir": "materials/markdown/training_2025/mineru/100_Pathogenic-germline-variants-in-Chinese-pancreatic-adenocarcinoma-patients中国人群胰腺癌患者的致病性胚系变_c70b563812",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/100_c70b5638125d.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/100_Pathogenic-germline-variants-in-Chinese-pancreatic-adenocarcinoma-patients中国人群胰腺癌患者的致病性胚系变_c70b563812/100_c70b5638125d/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "api": "standard",
+      "engine": "cloud",
+      "warning": "MinerU exit code 1 after Markdown output was created."
+    },
+    {
+      "index": 101,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/突变/Single-cell atlas of endothelial and mural cells across primary and metastatic brain tumors  单细胞 突变  脑胶质瘤.pdf",
+      "source_relative_path": "参考文献/突变/Single-cell atlas of endothelial and mural cells across primary and metastatic brain tumors  单细胞 突变  脑胶质瘤.pdf",
+      "title_hint": "Single-cell atlas of endothelial and mural cells across primary and metastatic brain tumors  单细胞 突变  脑胶质瘤",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 9396691,
+      "output_dir": "materials/markdown/training_2025/mineru/101_Single-cell-atlas-of-endothelial-and-mural-cells-across-primary-and-metastatic-brain-tumor_96474d3817",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/101_96474d38178e.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/101_Single-cell-atlas-of-endothelial-and-mural-cells-across-primary-and-metastatic-brain-tumor_96474d3817/101_96474d38178e/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "api": "standard",
+      "engine": "cloud",
+      "warning": "MinerU exit code 1 after Markdown output was created."
+    },
+    {
+      "index": 102,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/综述/Breast cancer-pathogenesis and treatments(IF 40)  乳腺癌  系统治疗普及.pdf",
+      "source_relative_path": "参考文献/综述/Breast cancer-pathogenesis and treatments(IF 40)  乳腺癌  系统治疗普及.pdf",
+      "title_hint": "Breast cancer-pathogenesis and treatments(IF 40)  乳腺癌  系统治疗普及",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 3491494,
+      "output_dir": "materials/markdown/training_2025/mineru/102_Breast-cancer-pathogenesis-and-treatments-IF-40-乳腺癌-系统治疗普及_f9704a3a3f",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "materials/2025年单细胞空间培训/参考文献/综述/Breast cancer-pathogenesis and treatments(IF 40)  乳腺癌  系统治疗普及.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/102_Breast-cancer-pathogenesis-and-treatments-IF-40-乳腺癌-系统治疗普及_f9704a3a3f/Breast cancer-pathogenesis and treatments(IF 40)  乳腺癌  系统治疗普及/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "warning": "MinerU exit code 1"
+    },
+    {
+      "index": 103,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/综述/Profiling cell identity and tissue architecture with single-cell and spatial transcriptomics  综述文章.pdf",
+      "source_relative_path": "参考文献/综述/Profiling cell identity and tissue architecture with single-cell and spatial transcriptomics  综述文章.pdf",
+      "title_hint": "Profiling cell identity and tissue architecture with single-cell and spatial transcriptomics  综述文章",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 8923956,
+      "output_dir": "materials/markdown/training_2025/mineru/103_Profiling-cell-identity-and-tissue-architecture-with-single-cell-and-spatial-transcriptomi_1487c0e3db",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/103_1487c0e3db01.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/103_Profiling-cell-identity-and-tissue-architecture-with-single-cell-and-spatial-transcriptomi_1487c0e3db/103_1487c0e3db01/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "api": "standard",
+      "engine": "cloud",
+      "warning": "MinerU exit code 1 after Markdown output was created."
+    },
+    {
+      "index": 104,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/综述/urrent cutting-edge omics techniques on musculoskeletal tissues and diseases  骨组织研究.pdf",
+      "source_relative_path": "参考文献/综述/urrent cutting-edge omics techniques on musculoskeletal tissues and diseases  骨组织研究.pdf",
+      "title_hint": "urrent cutting-edge omics techniques on musculoskeletal tissues and diseases  骨组织研究",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 3163395,
+      "output_dir": "materials/markdown/training_2025/mineru/104_urrent-cutting-edge-omics-techniques-on-musculoskeletal-tissues-and-diseases-骨组织研究_e8558e6494",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/104_e8558e649445.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/104_urrent-cutting-edge-omics-techniques-on-musculoskeletal-tissues-and-diseases-骨组织研究_e8558e6494/104_e8558e649445/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "api": "standard",
+      "engine": "cloud",
+      "warning": "MinerU exit code 1 after Markdown output was created."
+    },
+    {
+      "index": 105,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/综述/空间niche综述.pdf",
+      "source_relative_path": "参考文献/综述/空间niche综述.pdf",
+      "title_hint": "空间niche综述",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 2180486,
+      "output_dir": "materials/markdown/training_2025/mineru/105_空间niche综述_c8f19deac4",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "materials/2025年单细胞空间培训/参考文献/综述/空间niche综述.pdf",
+      "returncode": 0,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/105_空间niche综述_c8f19deac4/空间niche综述/空间niche综述.md"
+      ]
+    },
+    {
+      "index": 106,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/综述/饮食-微生物组在癌症中的相互作用.pdf",
+      "source_relative_path": "参考文献/综述/饮食-微生物组在癌症中的相互作用.pdf",
+      "title_hint": "饮食-微生物组在癌症中的相互作用",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 2890796,
+      "output_dir": "materials/markdown/training_2025/mineru/106_饮食-微生物组在癌症中的相互作用_14cb029954",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "materials/2025年单细胞空间培训/参考文献/综述/饮食-微生物组在癌症中的相互作用.pdf",
+      "returncode": 0,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/106_饮食-微生物组在癌症中的相互作用_14cb029954/饮食-微生物组在癌症中的相互作用/饮食-微生物组在癌症中的相互作用.md"
+      ]
+    },
+    {
+      "index": 107,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/顶刊（单细胞空间外显子）/A rare PRIMER cell state in plant immunity  单细胞空间植物.pdf",
+      "source_relative_path": "参考文献/顶刊（单细胞空间外显子）/A rare PRIMER cell state in plant immunity  单细胞空间植物.pdf",
+      "title_hint": "A rare PRIMER cell state in plant immunity  单细胞空间植物",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 18964936,
+      "output_dir": "materials/markdown/training_2025/mineru/107_A-rare-PRIMER-cell-state-in-plant-immunity-单细胞空间植物_262831ae5f",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "materials/2025年单细胞空间培训/参考文献/顶刊（单细胞空间外显子）/A rare PRIMER cell state in plant immunity  单细胞空间植物.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/107_A-rare-PRIMER-cell-state-in-plant-immunity-单细胞空间植物_262831ae5f/A rare PRIMER cell state in plant immunity  单细胞空间植物/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "warning": "MinerU exit code 1"
+    },
+    {
+      "index": 108,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/顶刊（单细胞空间外显子）/Coordinated Cellular Neighborhoods Orchestrate Antitumoral Immunity at the Colorectal Cancer Invasive Front  结直肠癌  细胞邻域  CODEX  细胞邻域差异分析.pdf",
+      "source_relative_path": "参考文献/顶刊（单细胞空间外显子）/Coordinated Cellular Neighborhoods Orchestrate Antitumoral Immunity at the Colorectal Cancer Invasive Front  结直肠癌  细胞邻域  CODEX  细胞邻域差异分析.pdf",
+      "title_hint": "Coordinated Cellular Neighborhoods Orchestrate Antitumoral Immunity at the Colorectal Cancer Invasive Front  结直肠癌  细胞邻域  CODEX  细胞邻域差异分析",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 18568697,
+      "output_dir": "materials/markdown/training_2025/mineru/108_Coordinated-Cellular-Neighborhoods-Orchestrate-Antitumoral-Immunity-at-the-Colorectal-Canc_f08d163dfd",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/108_f08d163dfd80.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/108_Coordinated-Cellular-Neighborhoods-Orchestrate-Antitumoral-Immunity-at-the-Colorectal-Canc_f08d163dfd/108_f08d163dfd80/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "api": "standard",
+      "engine": "cloud",
+      "warning": "MinerU exit code 1 after Markdown output was created."
+    },
+    {
+      "index": 109,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/顶刊（单细胞空间外显子）/Cross-tissue multicellular coordination and its rewiring in cancer   BBKNN矫正   单细胞空间联合  Xenium分析   跨样本的细胞模块（CM）.pdf",
+      "source_relative_path": "参考文献/顶刊（单细胞空间外显子）/Cross-tissue multicellular coordination and its rewiring in cancer   BBKNN矫正   单细胞空间联合  Xenium分析   跨样本的细胞模块（CM）.pdf",
+      "title_hint": "Cross-tissue multicellular coordination and its rewiring in cancer   BBKNN矫正   单细胞空间联合  Xenium分析   跨样本的细胞模块（CM）",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 23927424,
+      "output_dir": "materials/markdown/training_2025/mineru/109_Cross-tissue-multicellular-coordination-and-its-rewiring-in-cancer-BBKNN矫正-单细胞空间联合-Xenium分_3a64cfb27c",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/109_3a64cfb27cb2.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/109_Cross-tissue-multicellular-coordination-and-its-rewiring-in-cancer-BBKNN矫正-单细胞空间联合-Xenium分_3a64cfb27c/109_3a64cfb27cb2/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "api": "standard",
+      "engine": "cloud",
+      "warning": "MinerU exit code 1 after Markdown output was created."
+    },
+    {
+      "index": 110,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/顶刊（单细胞空间外显子）/Hallmarks of transcriptional intratumour heterogeneity across a thousand tumours  泛癌症千份数据  NMF.pdf",
+      "source_relative_path": "参考文献/顶刊（单细胞空间外显子）/Hallmarks of transcriptional intratumour heterogeneity across a thousand tumours  泛癌症千份数据  NMF.pdf",
+      "title_hint": "Hallmarks of transcriptional intratumour heterogeneity across a thousand tumours  泛癌症千份数据  NMF",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 22875340,
+      "output_dir": "materials/markdown/training_2025/mineru/110_Hallmarks-of-transcriptional-intratumour-heterogeneity-across-a-thousand-tumours-泛癌症千份数据-N_b46b94832b",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/110_b46b94832b21.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/110_Hallmarks-of-transcriptional-intratumour-heterogeneity-across-a-thousand-tumours-泛癌症千份数据-N_b46b94832b/110_b46b94832b21/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "api": "standard",
+      "engine": "cloud",
+      "warning": "MinerU exit code 1 after Markdown output was created."
+    },
+    {
+      "index": 111,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/顶刊（单细胞空间外显子）/Histological signatures map anti-fibrotic factors in mouse and human lungs  单细胞 ATAC  visium  codex  空间  重点空间通讯.pdf",
+      "source_relative_path": "参考文献/顶刊（单细胞空间外显子）/Histological signatures map anti-fibrotic factors in mouse and human lungs  单细胞 ATAC  visium  codex  空间  重点空间通讯.pdf",
+      "title_hint": "Histological signatures map anti-fibrotic factors in mouse and human lungs  单细胞 ATAC  visium  codex  空间  重点空间通讯",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 16205817,
+      "output_dir": "materials/markdown/training_2025/mineru/111_Histological-signatures-map-anti-fibrotic-factors-in-mouse-and-human-lungs-单细胞-ATAC-visium_325f42d9e0",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/111_325f42d9e00b.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/111_Histological-signatures-map-anti-fibrotic-factors-in-mouse-and-human-lungs-单细胞-ATAC-visium_325f42d9e0/111_325f42d9e00b/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "api": "standard",
+      "engine": "cloud",
+      "warning": "MinerU exit code 1 after Markdown output was created."
+    },
+    {
+      "index": 112,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/顶刊（单细胞空间外显子）/Molecular and cellular dynamics of the developing human neocortex  单细胞空间ATAC.pdf",
+      "source_relative_path": "参考文献/顶刊（单细胞空间外显子）/Molecular and cellular dynamics of the developing human neocortex  单细胞空间ATAC.pdf",
+      "title_hint": "Molecular and cellular dynamics of the developing human neocortex  单细胞空间ATAC",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 35330751,
+      "output_dir": "materials/markdown/training_2025/mineru/112_Molecular-and-cellular-dynamics-of-the-developing-human-neocortex-单细胞空间ATAC_52aeb38400",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "materials/2025年单细胞空间培训/参考文献/顶刊（单细胞空间外显子）/Molecular and cellular dynamics of the developing human neocortex  单细胞空间ATAC.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/112_Molecular-and-cellular-dynamics-of-the-developing-human-neocortex-单细胞空间ATAC_52aeb38400/Molecular and cellular dynamics of the developing human neocortex  单细胞空间ATAC/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "warning": "MinerU exit code 1"
+    },
+    {
+      "index": 113,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/顶刊（单细胞空间外显子）/Molecular gradients shape synaptic specificity of a visuomotor transformation  单细胞基础分析.pdf",
+      "source_relative_path": "参考文献/顶刊（单细胞空间外显子）/Molecular gradients shape synaptic specificity of a visuomotor transformation  单细胞基础分析.pdf",
+      "title_hint": "Molecular gradients shape synaptic specificity of a visuomotor transformation  单细胞基础分析",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 99189845,
+      "output_dir": "materials/markdown/training_2025/mineru/113_Molecular-gradients-shape-synaptic-specificity-of-a-visuomotor-transformation-单细胞基础分析_c66f2fe9fc",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/113_c66f2fe9fcf3.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/113_Molecular-gradients-shape-synaptic-specificity-of-a-visuomotor-transformation-单细胞基础分析_c66f2fe9fc/113_c66f2fe9fcf3/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "api": "standard",
+      "engine": "cloud",
+      "warning": "MinerU exit code 1 after Markdown output was created."
+    },
+    {
+      "index": 114,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/顶刊（单细胞空间外显子）/Programs, origins and immunomodulatory functions of myeloid cells in glioma（nature 胶质瘤  单细胞空间ATAC、cNMF）.pdf",
+      "source_relative_path": "参考文献/顶刊（单细胞空间外显子）/Programs, origins and immunomodulatory functions of myeloid cells in glioma（nature 胶质瘤  单细胞空间ATAC、cNMF）.pdf",
+      "title_hint": "Programs, origins and immunomodulatory functions of myeloid cells in glioma（nature 胶质瘤  单细胞空间ATAC、cNMF）",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 65172661,
+      "output_dir": "materials/markdown/training_2025/mineru/114_Programs-origins-and-immunomodulatory-functions-of-myeloid-cells-in-glioma-nature-胶质瘤-单细胞空_f7d82e35d9",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/114_f7d82e35d931.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/114_Programs-origins-and-immunomodulatory-functions-of-myeloid-cells-in-glioma-nature-胶质瘤-单细胞空_f7d82e35d9/114_f7d82e35d931/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "api": "standard",
+      "engine": "cloud",
+      "warning": "MinerU exit code 1 after Markdown output was created."
+    },
+    {
+      "index": 115,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/顶刊（单细胞空间外显子）/Single-cell transcriptomics reveal how root tissues adapt to soil stress  单细胞 植物  根.pdf",
+      "source_relative_path": "参考文献/顶刊（单细胞空间外显子）/Single-cell transcriptomics reveal how root tissues adapt to soil stress  单细胞 植物  根.pdf",
+      "title_hint": "Single-cell transcriptomics reveal how root tissues adapt to soil stress  单细胞 植物  根",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 94670163,
+      "output_dir": "materials/markdown/training_2025/mineru/115_Single-cell-transcriptomics-reveal-how-root-tissues-adapt-to-soil-stress-单细胞-植物-根_fe4f042038",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/115_fe4f042038a2.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/115_Single-cell-transcriptomics-reveal-how-root-tissues-adapt-to-soil-stress-单细胞-植物-根_fe4f042038/115_fe4f042038a2/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "api": "standard",
+      "engine": "cloud",
+      "warning": "MinerU exit code 1 after Markdown output was created."
+    },
+    {
+      "index": 116,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/顶刊（单细胞空间外显子）/Spatial mapping of transcriptomic plasticity in metastatic pancreatic cancer  visium 单细胞空间联合istar  细胞邻域（重点）  CosMx.pdf",
+      "source_relative_path": "参考文献/顶刊（单细胞空间外显子）/Spatial mapping of transcriptomic plasticity in metastatic pancreatic cancer  visium 单细胞空间联合istar  细胞邻域（重点）  CosMx.pdf",
+      "title_hint": "Spatial mapping of transcriptomic plasticity in metastatic pancreatic cancer  visium 单细胞空间联合istar  细胞邻域（重点）  CosMx",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 39481227,
+      "output_dir": "materials/markdown/training_2025/mineru/116_Spatial-mapping-of-transcriptomic-plasticity-in-metastatic-pancreatic-cancer-visium-单细胞空间联_01e935c251",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/116_01e935c25164.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/116_Spatial-mapping-of-transcriptomic-plasticity-in-metastatic-pancreatic-cancer-visium-单细胞空间联_01e935c251/116_01e935c25164/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "api": "standard",
+      "engine": "cloud",
+      "warning": "MinerU exit code 1 after Markdown output was created."
+    },
+    {
+      "index": 117,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/顶刊（单细胞空间外显子）/Spatially restricted immune and microbiota-driven adaptation of the gut（nature  visium + Xenium）.pdf",
+      "source_relative_path": "参考文献/顶刊（单细胞空间外显子）/Spatially restricted immune and microbiota-driven adaptation of the gut（nature  visium + Xenium）.pdf",
+      "title_hint": "Spatially restricted immune and microbiota-driven adaptation of the gut（nature  visium + Xenium）",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 12293755,
+      "output_dir": "materials/markdown/training_2025/mineru/117_Spatially-restricted-immune-and-microbiota-driven-adaptation-of-the-gut-nature-visium-Xeni_3f387bc895",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/117_3f387bc89595.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/117_Spatially-restricted-immune-and-microbiota-driven-adaptation-of-the-gut-nature-visium-Xeni_3f387bc895/117_3f387bc89595/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "api": "standard",
+      "engine": "cloud",
+      "warning": "MinerU exit code 1 after Markdown output was created."
+    },
+    {
+      "index": 118,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/顶刊（单细胞空间外显子）/The somatic mutation landscape of normal gastric epithelium  胃上皮  突变.pdf",
+      "source_relative_path": "参考文献/顶刊（单细胞空间外显子）/The somatic mutation landscape of normal gastric epithelium  胃上皮  突变.pdf",
+      "title_hint": "The somatic mutation landscape of normal gastric epithelium  胃上皮  突变",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 12724574,
+      "output_dir": "materials/markdown/training_2025/mineru/118_The-somatic-mutation-landscape-of-normal-gastric-epithelium-胃上皮-突变_a145b23d48",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/118_a145b23d483f.pdf",
+      "returncode": 0,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/118_The-somatic-mutation-landscape-of-normal-gastric-epithelium-胃上皮-突变_a145b23d48/118_a145b23d483f/118_a145b23d483f.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "api": "standard",
+      "engine": "cloud"
+    },
+    {
+      "index": 119,
+      "source_path": "materials/2025年单细胞空间培训/参考文献/顶刊（单细胞空间外显子）/Tissue-resident memory CD8 T cell diversity is spatiotemporally imprinted（HD + cellpose）.pdf",
+      "source_relative_path": "参考文献/顶刊（单细胞空间外显子）/Tissue-resident memory CD8 T cell diversity is spatiotemporally imprinted（HD + cellpose）.pdf",
+      "title_hint": "Tissue-resident memory CD8 T cell diversity is spatiotemporally imprinted（HD + cellpose）",
+      "course": "参考文献",
+      "group": "reference",
+      "size_bytes": 37591930,
+      "output_dir": "materials/markdown/training_2025/mineru/119_Tissue-resident-memory-CD8-T-cell-diversity-is-spatiotemporally-imprinted-HD-cellpose_17d9f0d511",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/119_17d9f0d51181.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/119_Tissue-resident-memory-CD8-T-cell-diversity-is-spatiotemporally-imprinted-HD-cellpose_17d9f0d511/119_17d9f0d51181/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "api": "standard",
+      "engine": "cloud",
+      "warning": "MinerU exit code 1 after Markdown output was created."
+    },
+    {
+      "index": 120,
+      "source_path": "materials/2025年单细胞空间培训/空间分析内容.pdf",
+      "source_relative_path": "空间分析内容.pdf",
+      "title_hint": "空间分析内容",
+      "course": "root",
+      "group": "overview",
+      "size_bytes": 5143256,
+      "output_dir": "materials/markdown/training_2025/mineru/120_空间分析内容_fa72ed43ec",
+      "status": "converted",
+      "token_present": true,
+      "returncode": 0,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/120_空间分析内容_fa72ed43ec/空间分析内容/空间分析内容.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "mineru_input_path": "materials/2025年单细胞空间培训/空间分析内容.pdf"
+    },
+    {
+      "index": 121,
+      "source_path": "materials/2025年单细胞空间培训/第11课：10X HD （Stereo-seq bin 小于 50、slide-seq）基础分析梳理/第11课：10X HD （Stereo-seq bin 小于 50、slide-seq）基础分析梳理.pdf",
+      "source_relative_path": "第11课：10X HD （Stereo-seq bin 小于 50、slide-seq）基础分析梳理/第11课：10X HD （Stereo-seq bin 小于 50、slide-seq）基础分析梳理.pdf",
+      "title_hint": "第11课：10X HD （Stereo-seq bin 小于 50、slide-seq）基础分析梳理",
+      "course": "第11课：10X HD （Stereo-seq bin 小于 50、slide-seq）基础分析梳理",
+      "group": "course",
+      "size_bytes": 9559407,
+      "output_dir": "materials/markdown/training_2025/mineru/121_第11课-10X-HD-Stereo-seq-bin-小于-50-slide-seq-基础分析梳理_a4fa9dfdf8",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "materials/2025年单细胞空间培训/第11课：10X HD （Stereo-seq bin 小于 50、slide-seq）基础分析梳理/第11课：10X HD （Stereo-seq bin 小于 50、slide-seq）基础分析梳理.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/121_第11课-10X-HD-Stereo-seq-bin-小于-50-slide-seq-基础分析梳理_a4fa9dfdf8/第11课：10X HD （Stereo-seq bin 小于 50、slide-seq）基础分析梳理/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "warning": "MinerU exit code 1"
+    },
+    {
+      "index": 122,
+      "source_path": "materials/2025年单细胞空间培训/第12课：10X HD （Stereo-seq bin 小于 50、slide-seq）依据邻域识别空间域与多样本整合/第12课：10X HD （Stereo-seq bin 小于 50、slide-seq）依据邻域识别空间域与多样本整合.pdf",
+      "source_relative_path": "第12课：10X HD （Stereo-seq bin 小于 50、slide-seq）依据邻域识别空间域与多样本整合/第12课：10X HD （Stereo-seq bin 小于 50、slide-seq）依据邻域识别空间域与多样本整合.pdf",
+      "title_hint": "第12课：10X HD （Stereo-seq bin 小于 50、slide-seq）依据邻域识别空间域与多样本整合",
+      "course": "第12课：10X HD （Stereo-seq bin 小于 50、slide-seq）依据邻域识别空间域与多样本整合",
+      "group": "course",
+      "size_bytes": 9119490,
+      "output_dir": "materials/markdown/training_2025/mineru/122_第12课-10X-HD-Stereo-seq-bin-小于-50-slide-seq-依据邻域识别空间域与多样本整合_7b3b35f34e",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "outputs/training_2025/mineru_staging/122_7b3b35f34eb7.pdf",
+      "returncode": 0,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/122_第12课-10X-HD-Stereo-seq-bin-小于-50-slide-seq-依据邻域识别空间域与多样本整合_7b3b35f34e/122_7b3b35f34eb7/122_7b3b35f34eb7.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "api": "standard",
+      "engine": "cloud"
+    },
+    {
+      "index": 123,
+      "source_path": "materials/2025年单细胞空间培训/第13课：10X HD （Stereo-seq bin 小于 50、slide-seq）空间注释/第13课：10X HD （Stereo-seq bin 小于 50、slide-seq）空间注释.pdf",
+      "source_relative_path": "第13课：10X HD （Stereo-seq bin 小于 50、slide-seq）空间注释/第13课：10X HD （Stereo-seq bin 小于 50、slide-seq）空间注释.pdf",
+      "title_hint": "第13课：10X HD （Stereo-seq bin 小于 50、slide-seq）空间注释",
+      "course": "第13课：10X HD （Stereo-seq bin 小于 50、slide-seq）空间注释",
+      "group": "course",
+      "size_bytes": 10712482,
+      "output_dir": "materials/markdown/training_2025/mineru/123_第13课-10X-HD-Stereo-seq-bin-小于-50-slide-seq-空间注释_932346a267",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "materials/2025年单细胞空间培训/第13课：10X HD （Stereo-seq bin 小于 50、slide-seq）空间注释/第13课：10X HD （Stereo-seq bin 小于 50、slide-seq）空间注释.pdf",
+      "returncode": 0,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/123_第13课-10X-HD-Stereo-seq-bin-小于-50-slide-seq-空间注释_932346a267/第13课：10X HD （Stereo-seq bin 小于 50、slide-seq）空间注释/第13课：10X HD （Stereo-seq bin 小于 50、slide-seq）空间注释.md"
+      ]
+    },
+    {
+      "index": 124,
+      "source_path": "materials/2025年单细胞空间培训/第14课：10X HD （Stereo-seq bin 小于 50、slide-seq）细胞niche分析/第14课：10X HD （Stereo-seq bin 小于 50、slide-seq）细胞niche分析.pdf",
+      "source_relative_path": "第14课：10X HD （Stereo-seq bin 小于 50、slide-seq）细胞niche分析/第14课：10X HD （Stereo-seq bin 小于 50、slide-seq）细胞niche分析.pdf",
+      "title_hint": "第14课：10X HD （Stereo-seq bin 小于 50、slide-seq）细胞niche分析",
+      "course": "第14课：10X HD （Stereo-seq bin 小于 50、slide-seq）细胞niche分析",
+      "group": "course",
+      "size_bytes": 8381499,
+      "output_dir": "materials/markdown/training_2025/mineru/124_第14课-10X-HD-Stereo-seq-bin-小于-50-slide-seq-细胞niche分析_94f2fc9e97",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "materials/2025年单细胞空间培训/第14课：10X HD （Stereo-seq bin 小于 50、slide-seq）细胞niche分析/第14课：10X HD （Stereo-seq bin 小于 50、slide-seq）细胞niche分析.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/124_第14课-10X-HD-Stereo-seq-bin-小于-50-slide-seq-细胞niche分析_94f2fc9e97/第14课：10X HD （Stereo-seq bin 小于 50、slide-seq）细胞niche分析/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "warning": "MinerU exit code 1"
+    },
+    {
+      "index": 125,
+      "source_path": "materials/2025年单细胞空间培训/第16课：10X HD （Stereo-seq bin 小于 50、slide-seq）细胞邻域差异富集分析/第16课：10X HD （Stereo-seq bin 小于 50、slide-seq）细胞邻域差异富集分析.pdf",
+      "source_relative_path": "第16课：10X HD （Stereo-seq bin 小于 50、slide-seq）细胞邻域差异富集分析/第16课：10X HD （Stereo-seq bin 小于 50、slide-seq）细胞邻域差异富集分析.pdf",
+      "title_hint": "第16课：10X HD （Stereo-seq bin 小于 50、slide-seq）细胞邻域差异富集分析",
+      "course": "第16课：10X HD （Stereo-seq bin 小于 50、slide-seq）细胞邻域差异富集分析",
+      "group": "course",
+      "size_bytes": 9121347,
+      "output_dir": "materials/markdown/training_2025/mineru/125_第16课-10X-HD-Stereo-seq-bin-小于-50-slide-seq-细胞邻域差异富集分析_20a7f9e52b",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "materials/2025年单细胞空间培训/第16课：10X HD （Stereo-seq bin 小于 50、slide-seq）细胞邻域差异富集分析/第16课：10X HD （Stereo-seq bin 小于 50、slide-seq）细胞邻域差异富集分析.pdf",
+      "returncode": 1,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/125_第16课-10X-HD-Stereo-seq-bin-小于-50-slide-seq-细胞邻域差异富集分析_20a7f9e52b/第16课：10X HD （Stereo-seq bin 小于 50、slide-seq）细胞邻域差异富集分析/full.md"
+      ],
+      "reason": "MinerU exit code 1",
+      "warning": "MinerU exit code 1"
+    },
+    {
+      "index": 126,
+      "source_path": "materials/2025年单细胞空间培训/第一课：单细胞多样本基础分析梳理/第一课：单细胞多样本基础分析梳理.pdf",
+      "source_relative_path": "第一课：单细胞多样本基础分析梳理/第一课：单细胞多样本基础分析梳理.pdf",
+      "title_hint": "第一课：单细胞多样本基础分析梳理",
+      "course": "第一课：单细胞多样本基础分析梳理",
+      "group": "course",
+      "size_bytes": 10400884,
+      "output_dir": "materials/markdown/training_2025/mineru/126_第一课-单细胞多样本基础分析梳理_bf84f47261",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "materials/2025年单细胞空间培训/第一课：单细胞多样本基础分析梳理/第一课：单细胞多样本基础分析梳理.pdf",
+      "returncode": 0,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/126_第一课-单细胞多样本基础分析梳理_bf84f47261/第一课：单细胞多样本基础分析梳理/第一课：单细胞多样本基础分析梳理.md"
+      ]
+    },
+    {
+      "index": 127,
+      "source_path": "materials/2025年单细胞空间培训/第七课：10X visium（Stereo-seq bin 大于 50） 空间通讯分析/第七课：10X visium（Stereo-seq bin 大于 50） 空间通讯分析.pdf",
+      "source_relative_path": "第七课：10X visium（Stereo-seq bin 大于 50） 空间通讯分析/第七课：10X visium（Stereo-seq bin 大于 50） 空间通讯分析.pdf",
+      "title_hint": "第七课：10X visium（Stereo-seq bin 大于 50） 空间通讯分析",
+      "course": "第七课：10X visium（Stereo-seq bin 大于 50） 空间通讯分析",
+      "group": "course",
+      "size_bytes": 9597117,
+      "output_dir": "materials/markdown/training_2025/mineru/127_第七课-10X-visium-Stereo-seq-bin-大于-50-空间通讯分析_e5e875e083",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "materials/2025年单细胞空间培训/第七课：10X visium（Stereo-seq bin 大于 50） 空间通讯分析/第七课：10X visium（Stereo-seq bin 大于 50） 空间通讯分析.pdf",
+      "returncode": 0,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/127_第七课-10X-visium-Stereo-seq-bin-大于-50-空间通讯分析_e5e875e083/第七课：10X visium（Stereo-seq bin 大于 50） 空间通讯分析/第七课：10X visium（Stereo-seq bin 大于 50） 空间通讯分析.md"
+      ]
+    },
+    {
+      "index": 128,
+      "source_path": "materials/2025年单细胞空间培训/第九课：10X visium（Stereo-seq bin 大于 50）hotspot分析/第九课：10X visium（Stereo-seq bin 大于 50）hotspot分析.pdf",
+      "source_relative_path": "第九课：10X visium（Stereo-seq bin 大于 50）hotspot分析/第九课：10X visium（Stereo-seq bin 大于 50）hotspot分析.pdf",
+      "title_hint": "第九课：10X visium（Stereo-seq bin 大于 50）hotspot分析",
+      "course": "第九课：10X visium（Stereo-seq bin 大于 50）hotspot分析",
+      "group": "course",
+      "size_bytes": 1723361,
+      "output_dir": "materials/markdown/training_2025/mineru/128_第九课-10X-visium-Stereo-seq-bin-大于-50-hotspot分析_c370818704",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "materials/2025年单细胞空间培训/第九课：10X visium（Stereo-seq bin 大于 50）hotspot分析/第九课：10X visium（Stereo-seq bin 大于 50）hotspot分析.pdf",
+      "returncode": 0,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/128_第九课-10X-visium-Stereo-seq-bin-大于-50-hotspot分析_c370818704/第九课：10X visium（Stereo-seq bin 大于 50）hotspot分析/第九课：10X visium（Stereo-seq bin 大于 50）hotspot分析.md"
+      ]
+    },
+    {
+      "index": 129,
+      "source_path": "materials/2025年单细胞空间培训/第二课：单细胞亚群注释与个性化分析梳理/第二课：单细胞亚群注释与个性化分析梳理.pdf",
+      "source_relative_path": "第二课：单细胞亚群注释与个性化分析梳理/第二课：单细胞亚群注释与个性化分析梳理.pdf",
+      "title_hint": "第二课：单细胞亚群注释与个性化分析梳理",
+      "course": "第二课：单细胞亚群注释与个性化分析梳理",
+      "group": "course",
+      "size_bytes": 10174291,
+      "output_dir": "materials/markdown/training_2025/mineru/129_第二课-单细胞亚群注释与个性化分析梳理_9c27a70f6f",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "materials/2025年单细胞空间培训/第二课：单细胞亚群注释与个性化分析梳理/第二课：单细胞亚群注释与个性化分析梳理.pdf",
+      "returncode": 0,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/129_第二课-单细胞亚群注释与个性化分析梳理_9c27a70f6f/第二课：单细胞亚群注释与个性化分析梳理/第二课：单细胞亚群注释与个性化分析梳理.md"
+      ]
+    },
+    {
+      "index": 130,
+      "source_path": "materials/2025年单细胞空间培训/第五课：10X visium（Stereo-seq bin大于50）多样本细胞niche与注释/第五课：10X visium（Stereo-seq bin大于50）多样本细胞niche与注释.pdf",
+      "source_relative_path": "第五课：10X visium（Stereo-seq bin大于50）多样本细胞niche与注释/第五课：10X visium（Stereo-seq bin大于50）多样本细胞niche与注释.pdf",
+      "title_hint": "第五课：10X visium（Stereo-seq bin大于50）多样本细胞niche与注释",
+      "course": "第五课：10X visium（Stereo-seq bin大于50）多样本细胞niche与注释",
+      "group": "course",
+      "size_bytes": 9942605,
+      "output_dir": "materials/markdown/training_2025/mineru/130_第五课-10X-visium-Stereo-seq-bin大于50-多样本细胞niche与注释_24d20edfe4",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "materials/2025年单细胞空间培训/第五课：10X visium（Stereo-seq bin大于50）多样本细胞niche与注释/第五课：10X visium（Stereo-seq bin大于50）多样本细胞niche与注释.pdf",
+      "returncode": 0,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/130_第五课-10X-visium-Stereo-seq-bin大于50-多样本细胞niche与注释_24d20edfe4/第五课：10X visium（Stereo-seq bin大于50）多样本细胞niche与注释/第五课：10X visium（Stereo-seq bin大于50）多样本细胞niche与注释.md"
+      ]
+    },
+    {
+      "index": 131,
+      "source_path": "materials/2025年单细胞空间培训/第八课：10X visium（Stereo-seq bin 大于 50）空间CNV分析/第八课：10X visium（Stereo-seq bin 大于 50）空间CNV分析.pdf",
+      "source_relative_path": "第八课：10X visium（Stereo-seq bin 大于 50）空间CNV分析/第八课：10X visium（Stereo-seq bin 大于 50）空间CNV分析.pdf",
+      "title_hint": "第八课：10X visium（Stereo-seq bin 大于 50）空间CNV分析",
+      "course": "第八课：10X visium（Stereo-seq bin 大于 50）空间CNV分析",
+      "group": "course",
+      "size_bytes": 8810391,
+      "output_dir": "materials/markdown/training_2025/mineru/131_第八课-10X-visium-Stereo-seq-bin-大于-50-空间CNV分析_47515a9af9",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "materials/2025年单细胞空间培训/第八课：10X visium（Stereo-seq bin 大于 50）空间CNV分析/第八课：10X visium（Stereo-seq bin 大于 50）空间CNV分析.pdf",
+      "returncode": 0,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/131_第八课-10X-visium-Stereo-seq-bin-大于-50-空间CNV分析_47515a9af9/第八课：10X visium（Stereo-seq bin 大于 50）空间CNV分析/第八课：10X visium（Stereo-seq bin 大于 50）空间CNV分析.md"
+      ]
+    },
+    {
+      "index": 132,
+      "source_path": "materials/2025年单细胞空间培训/第十课：10X visium（Stereo-seq bin 大于 50）细胞轨迹分析/第十课：10X visium（Stereo-seq bin 大于 50）细胞轨迹分析.pdf",
+      "source_relative_path": "第十课：10X visium（Stereo-seq bin 大于 50）细胞轨迹分析/第十课：10X visium（Stereo-seq bin 大于 50）细胞轨迹分析.pdf",
+      "title_hint": "第十课：10X visium（Stereo-seq bin 大于 50）细胞轨迹分析",
+      "course": "第十课：10X visium（Stereo-seq bin 大于 50）细胞轨迹分析",
+      "group": "course",
+      "size_bytes": 8613801,
+      "output_dir": "materials/markdown/training_2025/mineru/132_第十课-10X-visium-Stereo-seq-bin-大于-50-细胞轨迹分析_585246c8a4",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "materials/2025年单细胞空间培训/第十课：10X visium（Stereo-seq bin 大于 50）细胞轨迹分析/第十课：10X visium（Stereo-seq bin 大于 50）细胞轨迹分析.pdf",
+      "returncode": 0,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/132_第十课-10X-visium-Stereo-seq-bin-大于-50-细胞轨迹分析_585246c8a4/第十课：10X visium（Stereo-seq bin 大于 50）细胞轨迹分析/第十课：10X visium（Stereo-seq bin 大于 50）细胞轨迹分析.md"
+      ]
+    },
+    {
+      "index": 133,
+      "source_path": "materials/2025年单细胞空间培训/第四课：单细胞空间联合分析（RCTD、cell2location、iStar、spotiphy）/第四课：单细胞空间联合分析（RCTD、cell2location、iStar、spotiphy）.pdf",
+      "source_relative_path": "第四课：单细胞空间联合分析（RCTD、cell2location、iStar、spotiphy）/第四课：单细胞空间联合分析（RCTD、cell2location、iStar、spotiphy）.pdf",
+      "title_hint": "第四课：单细胞空间联合分析（RCTD、cell2location、iStar、spotiphy）",
+      "course": "第四课：单细胞空间联合分析（RCTD、cell2location、iStar、spotiphy）",
+      "group": "course",
+      "size_bytes": 10137415,
+      "output_dir": "materials/markdown/training_2025/mineru/133_第四课-单细胞空间联合分析-RCTD-cell2location-iStar-spotiphy_9e4dbc475f",
+      "status": "converted",
+      "token_present": true,
+      "mineru_input_path": "materials/2025年单细胞空间培训/第四课：单细胞空间联合分析（RCTD、cell2location、iStar、spotiphy）/第四课：单细胞空间联合分析（RCTD、cell2location、iStar、spotiphy）.pdf",
+      "returncode": 0,
+      "markdown_outputs": [
+        "materials/markdown/training_2025/mineru/133_第四课-单细胞空间联合分析-RCTD-cell2location-iStar-spotiphy_9e4dbc475f/第四课：单细胞空间联合分析（RCTD、cell2location、iStar、spotiphy）/第四课：单细胞空间联合分析（RCTD、cell2location、iStar、spotiphy）.md"
+      ]
+    }
+  ]
+}

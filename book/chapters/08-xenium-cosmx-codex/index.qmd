@@ -1,0 +1,74 @@
+---
+title: "SP00 空间 QC、可视化与成像平台"
+date: "2026-06-22"
+chapters_role: "chapter"
+source_files:
+  - "../../knowledge/sources/Wolai_SP00_Spatial.md"
+  - "../../knowledge/methods/wolai_sp00_method_map.md"
+  - "../../knowledge/sources/OSTA.md"
+status: "draft"
+claims: []
+relations:
+  - type: "applies_to"
+    target: "../../scst/references/workflow-routing.md"
+---
+
+# SP00 空间 QC、可视化与成像平台
+
+本章连接 SP00 的空间 QC、空间可视化和成像型空间组学材料。Xenium、CosMx、CODEX 和 IMC 通常以 cell-level table、segmentation、morphology/protein features、spatial coordinates 和 image metadata 组合出现。
+
+## 本章分节大纲
+
+- spatial QC。
+- tissue mask 与坐标检查。
+- segmentation / morphology / protein features。
+- spatial plotting。
+- 可视化结果的解释边界。
+
+## 课程来源
+
+SP00 包含“空间转录组如何质控”“空间转录组可视化”和成像平台关键词。方法图谱显示 `visualization`、`qc`、`annotation` 和 `communication` 是本层主要任务。
+
+## 参考来源
+
+OSTA imaging-based chapters 覆盖 imaging QC、CosMx workflow、Xenium workflow、segmentation、neighborhood analysis 和 cell-cell communication。
+
+## 学习目标
+
+- 为空间 QC 图记录平台、坐标、segmentation 和 feature 类型。
+- 区分 transcript、protein、morphology 和 cell neighborhood 特征。
+- 用可视化检查对象质量，不把图像外观写成机制证据。
+
+## 实例数据与代码
+
+```r
+#| eval: false
+# validation_status: source-backed
+# source: OSTA imaging workflow patterns
+# expected_output: coordinate-level QC summary
+library(SpatialExperiment)
+
+qc_fields <- c("sum", "detected", "in_tissue")
+qc_fields
+```
+
+```python
+#| eval: false
+# validation_status: smoke-planned
+# data_source: scanpy.datasets.visium_sge()
+# expected_output: spatial plot command for visual QC
+import scanpy as sc
+
+adata = sc.datasets.visium_sge(sample_id="V1_Mouse_Brain_Sagittal_Posterior")
+sc.pl.spatial(adata, color=None, spot_size=1.3)
+```
+
+## 结果解释边界
+
+空间 QC 和可视化图只能说明数据结构、覆盖范围和异常区域。邻域富集、co-localization 或 communication 需要明确统计单位和 null model。
+
+## 可晋级素材
+
+- `patterns/`：spatial QC field checklist、spatial plot metadata、segmentation review table。
+- `examples/`：Visium spatial plot smoke-planned example。
+- `flashcards/`：image scale、segmentation、cell centroid、morphology feature。

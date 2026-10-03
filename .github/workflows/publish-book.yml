@@ -1,0 +1,62 @@
+name: Publish Quarto Book
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Quarto
+        uses: quarto-dev/quarto-actions/setup@v2
+        with:
+          version: '1.9.38'
+
+      - name: Validate book structure
+        run: |
+          python scripts/book/stage_core_downloads.py
+          python scripts/book/validate_book_structure.py
+          python scripts/book/sync_chapter_bodies.py --check
+
+      - name: Render Quarto book
+        env:
+          PYTHONUTF8: "1"
+        run: |
+          quarto render book --to html --no-execute
+          python scripts/book/build_legacy_navigation.py
+      - name: Check published downloads
+        run: |
+          python scripts/book/stage_core_downloads.py --check
+          python scripts/book/validate_rendered_book.py
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: book/_book
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,10 @@
+# Example Case Index
+
+| File | Type | One-line Description | Source Files | External References |
+|:---|:---|:---|:---|:---|
+| [scst_core_validation_registry.md](scst_core_validation_registry.md) | example-case | PBMC、8供体配对pseudobulk与Visium的六项R/Python实测登记；结论限于固定输入。 | `examples/core/` | public data, local run |
+| [core/README.md](core/README.md) | example-guide | 独立环境、输入契约、显式运行与跨项目下载脚本使用。 | `examples/core/publication_manifest.json` | official sources |
+
+| [scst_book_light_example_registry.md](scst_book_light_example_registry.md) | example-case | SCST 在线教材轻量实例登记，当前默认 smoke-planned 或 source-backed。 | `references/book_chapter_map.md` | local |
+| [wolai_sp00_case_catalog.md](wolai_sp00_case_catalog.md) | example-case | wolai SP00 空间转录组课程候选案例目录，未声明本地跑通。 | `materials/markdown/wolai_sp00/wolai_pages.json` | wolai |
+| [code_materials_teaching_index.md](code_materials_teaching_index.md) | example-case | 按任务模块组织的教材代码素材目录。 | `materials/markdown/code_library/code_units.jsonl` | generated |

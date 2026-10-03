@@ -1,0 +1,15 @@
+[project]
+name = "sc-st-skills"
+version = "0.2.0"
+description = "SCIO single-cell and spatial transcriptomics code-material wiki."
+requires-python = ">=3.10"
+dependencies = [
+  "beautifulsoup4",
+  "lxml",
+  "markdownify",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+

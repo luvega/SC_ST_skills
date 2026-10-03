@@ -1,0 +1,479 @@
+---
+title: "空间平台、观测单位与数据入口"
+date: "2026-10-03"
+chapters_role: "core-chapter"
+chapter_id: "16"
+status: "draft"
+tasks:
+  - "spatial"
+  - "platform-selection"
+  - "data-structure"
+method_ids:
+  - "spatial"
+  - "platform-selection"
+  - "data-structure"
+core_case_ids:
+  - "scst-core-visium-r"
+  - "scst-core-visium-python"
+source_files:
+  - "../../../book/chapters/07-visium-hd/正文.md"
+  - "../../../materials/markdown/workbuddy_sc00_2026/documents/OSTA_Book/01_Background/07_Example_Datasets.md"
+  - "../../../materials/markdown/workbuddy_sc00_2026/documents/OSTA_Book/02_Sequencing_based_Platforms/01_Introduction.md"
+  - "../../../materials/raw/workbuddy_sc00_2026/OSTA_Book/01_Background/07_Example_Datasets.md"
+  - "../../../materials/raw/workbuddy_sc00_2026/OSTA_Book/02_Sequencing_based_Platforms/01_Introduction.md"
+claims:
+  - claim: "正文为方法草稿；代码状态按片段和案例分别记录。"
+    evidence_status: "source-backed"
+relations:
+  - type: "applies_to"
+    target: "../../../materials/markdown/code_library/methods/spatial.md"
+    method_id: "spatial"
+  - type: "applies_to"
+    target: "../../../materials/markdown/code_library/methods/platform-selection.md"
+    method_id: "platform-selection"
+  - type: "applies_to"
+    target: "../../../materials/markdown/code_library/methods/data-structure.md"
+    method_id: "data-structure"
+  - type: "derived_from"
+    target: "../07-visium-hd/正文.md"
+skill_provenance:
+  - skill_name: "academic-chinese-style"
+    source: "local"
+    source_path_or_url: "C:/Users/xsui/.codex/skills/academic-chinese-style/SKILL.md"
+    used_for: "prose"
+    date: "2026-10-03"
+    output_status: "draft"
+    evidence_boundary: "文风审查不验证代码或生物学结论。"
+  - skill_name: "no-ai-slop"
+    source: "local"
+    source_path_or_url: "C:/Users/xsui/.codex/skills/no-ai-slop/SKILL.md"
+    used_for: "prose"
+    date: "2026-10-03"
+    output_status: "draft"
+    evidence_boundary: "remove-ai-flavor/stop-slop 文件未找到；按书籍写作规则手动审查，不声称执行这些 skill。"
+  - skill_name: "personal-writing-style"
+    source: "local"
+    source_path_or_url: "C:/Users/xsui/.codex/skills/personal-writing-style/SKILL.md"
+    used_for: "prose"
+    date: "2026-10-03"
+    output_status: "draft"
+    evidence_boundary: "现有档案仅覆盖中文基金候选观察；未宣称拟合个人教学风格。"
+  - skill_name: "shuorenhua"
+    source: "local"
+    source_path_or_url: "C:/Users/xsui/.codex/skills/shuorenhua/SKILL.md"
+    used_for: "prose"
+    date: "2026-10-03"
+    output_status: "draft"
+    evidence_boundary: "技术文档场景的局部表达审校，保留事实、术语和解释边界。"
+  - skill_name: "sepia"
+    source: "local"
+    source_path_or_url: "C:/Users/xsui/.codex/skills/sepia/SKILL.md"
+    used_for: "prose"
+    date: "2026-10-03"
+    output_status: "draft"
+    evidence_boundary: "先记录缺陷再作 technical tutorial refactor；不验证代码或生物学结论。"
+execute:
+  eval: false
+---
+
+# 空间平台、观测单位与数据入口 {.unnumbered .scst-body-title}
+
+空间数据的入口由测量原理与观测单位共同决定。一个 spot、一个 bin、一个分割细胞和一个分子坐标具有不同含义，分析前应先列出实际测量内容、表达特征覆盖和空间地址。
+
+## 本章分节大纲
+
+1. 用观测单位选择平台路线。
+2. 审计 Space Ranger 与成像输出。
+3. 以同源 Visium 数据建立 R/Python 入口。
+4. 入口验收与分析范围。
+
+## 课程来源
+
+SC00 与 SP00 课程提供任务情境和代码操作经验；WorkBuddy 2026 新课程提供补充问题、对象与方法材料。全文转录及译文只保留在本地来源层。本章结合下列英文方法材料编写中文叙述，包名、输入语义与验证边界分别核查。
+
+- `OSTA_Book/01_Background/07_Example_Datasets.md`（来源档案路径；不在本书镜像全文）。
+- `OSTA_Book/02_Sequencing_based_Platforms/01_Introduction.md`（来源档案路径；不在本书镜像全文）。
+
+## 参考来源
+
+- [07_Example_Datasets](https://bioconductor.org/books/release/OSTA/pages/bkg-example-datasets.html)。英文来源用于方法与输入约束，不代表本地运行。
+- [01_Introduction](https://bioconductor.org/books/release/OSTA/pages/seq-introduction.html)。英文来源用于方法与输入约束，不代表本地运行。
+
+## 学习目标
+
+- 辨认 spot/bin/cell/molecule 的观测单位。
+- 核查表达、坐标和图像输入。
+- 建立同源数据的 R/Python 空间基础入口。
+
+## 用观测单位选择平台路线
+
+测序型平台通常从表达矩阵、spot/bin 坐标和组织图像进入；成像型平台常提供 molecule table、cell boundaries、cell-feature matrix 与 FOV。Visium capture spot 可以含多个细胞，Visium HD 的小 bin 也不能无条件当作单细胞。Xenium、CosMx 等分割后的细胞标签依赖分割及转录本归属，靶向 panel 与全转录组的未测基因要区别记录。
+
+选平台时先看组织问题需要表达发现、亚细胞位置、细胞边界还是大面积覆盖，再检查 panel、灵敏度、组织保存、分辨率及成本条件。平台名称不直接决定所有下游方法；必须核查实际 assay、molecules、coordinates、images 和 sample hierarchy。
+
+## 审计 Space Ranger 与成像输出
+
+Visium 输入清单包括 filtered/raw feature matrix、tissue positions、scale factors、组织图像和运行版本。组织内标记 in_tissue、array 坐标与 pixel 坐标具有不同用途。只下载 h5 表达矩阵可以跑表达流程，但不能称完整空间入口。Space Ranger 不同版本的位置文件表头与命名存在差异，需要按版本解析。
+
+成像入口核查 molecule ID、gene ID、x/y/z、cell ID、FOV、质量指标和 polygon/mask 来源。cell-feature matrix 与 molecules 对照时记录未归属分子，跨 FOV 的 cell ID 必须保持唯一。用文件名相同或坐标数字相近代替坐标系审查容易形成伪重叠。
+
+## 以同源 Visium 数据建立 R/Python 入口
+
+核心 Visium 案例采用同一 Human Breast Cancer 数据输入，R 的 SpatialExperiment 入口与 Python 的 AnnData 入口分别核查矩阵、坐标、图像及 scale factors。本章精选的 Seurat 片段另作候选入口，保持 smoke-planned。来源 OSTA 也提供 OSTA.data_load('Visium_HumanBreast_Janesick') 的 SpatialExperiment 教学入口；函数返回对象可作为来源参照，不能默认与另一次下载及过滤结果完全等价。
+
+检查 gene/barcode 顺序、counts 总和、in_tissue、坐标范围与图像尺寸后，才比较两语言的 QC 输出。AnnData 的 obsm['spatial'] 与 uns['spatial'] 需保存明确含义；SPE 普通表达转换不保证图像元数据自动完整。
+
+## 入口验收与分析范围
+
+验收输出是输入清单、matrix/feature/barcode 审计、坐标语义表、图像记录和 sample sheet。只有一个 capture area 时可完成基础空间描述；条件比较需要多个独立生物样本。没有配对 reference 时可以先完成空间对象和 QC，不以另一组织的参考替代后沿用同一案例名称。
+
+缺图像、缺空间坐标、平台不明或 bin/cell 单位无法确定时，保留表达对象，并说明 blocker 的原因。平台入口的 smoke test 不验证细胞分割、解卷积或跨平台联合结论。
+
+## 既有方法稿的保留与衔接
+
+以下专题来自旧版长正文。历史节号保留用于追踪来源，当前阅读顺序以本章分节大纲为准。原稿中的示例输出属于来源输出；片段上的旧 validation_status 不因迁移或新核心测试而自动升级。
+
+### 原稿专题 7.1：平台选择：先确定观测单位
+
+SP00 课程把平台选择放在空间分析之前。这个顺序服务于一个具体问题：不同空间平台给出的观测单位不同，不能把 `spot`、`bin`、`segmented cell` 和 `molecule table` 合并成同一种输入。Visium 的典型入口是 spot 级 count matrix、空间坐标和组织图像。Visium HD 和 Stereo-seq 会引入更细的 bin；当结合 segmentation 时，bin 可以映射到近似 cell-level 的对象。Xenium、CosMx 和 CODEX 通常从 cell-level table、molecule table、segmentation boundary、FOV 或 protein/morphology features 进入。
+
+`workflow-routing.md` 因此把 `Visium/Visium HD` 与 `Xenium/CosMx/CODEX` 分成两个 platform slice。前者强调 spot/bin、image scale factors、tissue mask 和 count layer；后者强调 cell id、segmentation source、molecule/protein/morphology 字段和 image metadata。平台切片按对象和统计单位记录，不能仅凭工具偏好选择。
+
+SP00 方法图谱也支持这一分层。Wolai SP00 素材中，`platform-selection` 和 `data-structure` 是高频任务；平台关键词包括 `Stereo-seq`、`Visium`、`CosMx`、`Xenium`、`AnnData`、`SpatialData`、`SpatialExperiment` 和 `Visium HD`。平台选择和对象结构决定了如何开始分析。
+
+| Platform slice | 常见观测单位 | 最小入口字段 | 主要风险 |
+|:---|:---|:---|:---|
+| `Visium` | spot | barcode/spot id, `in_tissue`, array row/col, image scale factors, count matrix | spot 内混合多个细胞，图像比例和坐标错配会影响可视化与距离计算。 |
+| `Visium HD` | 2/8/16 µm bin, segmented cell | bin size, spatial coordinates, binned count layer, segmentation output when available | bin 与 cell 不是同一统计单位，segmented output 仍受分割误差影响。 |
+| `Stereo-seq` | bin1/bin20/bin50/cellbin | CID mapping, bin size, image registration, SAW output matrix | CID、坐标、bin 分辨率和 cellbin 来源需要同时记录。 |
+| `Xenium/CosMx` | cell, molecule, FOV | cell metadata, molecule table, segmentation boundary, panel genes | molecule-to-cell assignment 和 boundary 来源决定 cell-level matrix 的解释边界。 |
+| `CODEX/IMC` | cell, protein feature, image region | segmentation, antibody panel, morphology/protein features, coordinates | protein feature 与 RNA count 不是同一测量层。 |
+
+平台选择后的第一项记录应是观测单位。读者若只写“这是空间转录组数据”，后续代码很容易把 Visium spot 当成 cell，把 Visium HD bin 当成 segmentation-backed cell，或把 CosMx molecule table 当成已经完成分割的 cell matrix。原稿第7章（现第16/17章）的所有案例都围绕这个边界展开。
+
+### 原稿专题 7.2：Visium 输入契约：Space Ranger、图像与空间坐标
+
+Visium 的上游入口属于三行模型中的 FASTQ-to-count 层。它处理 FASTQ、barcode/UMI、reference、slide、image、area 和 Space Ranger 输出；它的 endpoint 是 count matrix、feature/barcode metadata、spatial 目录和图像配准相关文件。这个层级不能直接写成 tissue domain、niche 或细胞通讯结论。
+
+Wolai SP00 的 `Visium` 页给出一个 `spaceranger count` 示例。这个命令用于说明输入契约，尚无本仓库运行记录。命令中，`--fastqs` 指向测序 reads，`--transcriptome` 指向参考基因组，`--image` 指向组织图像，`--slide`、`--slidefile` 和 `--area` 指向 10x slide 和 capture area，`--localcores` 与 `--localmem` 记录运行资源。读者看到一个 Space Ranger 输出目录时，应能从这些字段反推数据如何生成。
+
+```bash
+#| eval: false
+#| source_path: materials/markdown/wolai_sp00/pages/Visium_7QyEGLNYkT9Ybt7jxWDDmX.md
+#| language: Bash
+#| framework: 10x Genomics Space Ranger/Visium
+#| data_source: Wolai SP00 Visium page
+#| input_object: FASTQs, mouse reference transcriptome, tissue image, slide layout file and capture area
+#| expected_output: Space Ranger output directory with count matrix, spatial coordinates and image metadata
+#| validation_status: source-backed
+spaceranger count --id="V1_Adult_Mouse_Brain" \
+  --transcriptome=references/refdata-gex-GRCm39-2024-A \
+  --fastqs=datasets/V1_Adult_Mouse_Brain_fastqs \
+  --image=datasets/V1_Adult_Mouse_Brain_image.tif \
+  --slide=V19L01-041 \
+  --slidefile=datasets/V1_Adult_Mouse_Brain_slide_V19L01-041.gpr \
+  --area=C1 \
+  --localcores=16 \
+  --localmem=128 \
+  --create-bam=true
+```
+
+Space Ranger 的输出还需要与图像尺度一起审查。SP00 的课程笔记把 Visium 坐标系统写成 `fullres`、`hires` 和 `lowres` 三个层级，并记录 `hires = fullres * tissue_hires_scalef`、`lowres = fullres * tissue_lowres_scalef`。同一 spot 在全分辨率图像和低分辨率预览图中的像素位置不同，必须通过 scale factor 转换。课程笔记中的 `spot_diameter_fullres` 例子说明，spot 的物理直径和图像像素之间还存在显式比例关系。
+
+```text
+#| eval: false
+#| source_path: materials/markdown/wolai_sp00/pages/第一课-细胞生态位_tv6ZzsbWfkS69wMCujyyTq.md
+#| language: Text
+#| framework: Visium image scale factors
+#| data_source: Wolai SP00 cell niche lesson notes
+#| input_object: full-resolution tissue image, hires/lowres image and scalefactors_json.json-style metadata
+#| expected_output: coordinate-scale audit notes for Visium spatial plotting
+#| validation_status: source-backed
+fullres
+hires = fullres * tissue_hires_scalef
+lowres = fullres * tissue_lowres_scalef
+
+"spot_diameter_fullres": 181.53227 pixel
+55 um / 181.5 pixel = 0.3 um/pixel = 300 nm/pixel
+```
+
+空间坐标和图像比例需要分别记录。`array_row`、`array_col` 描述阵列位置；`pxl_col_in_fullres` 和 `pxl_row_in_fullres` 描述全分辨率图像像素；hires/lowres 图像需要 scale factor。若正文只展示一张空间图而不记录这些字段，读者无法判断图像、spot 和表达矩阵是否处于同一坐标系统。
+
+| Visium 输入项 | 对应层级 | 审查问题 |
+|:---|:---|:---|
+| FASTQ 与 reference | FASTQ-to-count | reads、species、reference build 和 chemistry 是否匹配。 |
+| image、slide、slidefile、area | 图像配准 | 组织图像、slide layout 和 capture area 是否可追踪。 |
+| filtered matrix | post-count object | count matrix 是否保留 raw counts，barcode 是否可回到空间坐标。 |
+| `spatial` 目录 | 空间 metadata | spot positions、scale factors 和 tissue image 是否齐全。 |
+| `in_tissue` | spot 过滤入口 | 是否只代表组织覆盖，不代表 QC 已合格。 |
+
+### 原稿专题 7.4：Visium HD：binned output 与 segmented output
+
+Visium HD 需要在 Visium/Visium HD platform slice 内进一步区分观测单位。OSTA 中有两个相关工作流：`Workflow: Visium HD (binned)` 和 `Workflow: Visium HD (segmented)`。前者从 `binned_outputs` 读取 2/8/16 µm bin 的表达矩阵，后者从 Space Ranger v4 的 `segmented_outputs` 读取 H&E-segmented cell-level data。两者都属于 Visium HD，但统计单位不同。
+
+OSTA 的 binned 工作流用 `OSTA.data_load("VisiumHD_HumanColon_Oliveira")` 获取来源数据，再用 `TENxVisiumHD()` 读取 8 µm bins。这个案例适合说明 bin-level 输入：`bin_size = "008"` 指定观测单位，`images = "lowres"` 指定图像层级，`rowData(vhd8)$Symbol` 用于生成唯一 gene symbol。它是 source-backed 参考代码，不是本地运行记录。
+
+```r
+#| eval: false
+#| source_path: materials/markdown/bioconductor_books/OSTA/pages/seq-workflow-visium-hd-bin.md; materials/markdown/bioconductor_books/OSTA/code/seq-workflow-visium-hd-bin/seq-workflow-visium-hd-bin-chunk-002.R
+#| language: R
+#| framework: Bioconductor/VisiumIO/SpatialExperiment/Visium HD
+#| data_source: OSTA.data::VisiumHD_HumanColon_Oliveira
+#| input_object: Space Ranger Visium HD binned output archive
+#| expected_output: SpatialExperiment object for 8 um Visium HD bins with gene symbols and image metadata
+#| validation_status: source-backed
+library(OSTA.data)
+library(VisiumIO)
+
+id <- "VisiumHD_HumanColon_Oliveira"
+pa <- OSTA.data_load(id)
+
+dir.create(td <- tempfile())
+unzip(pa, exdir = td)
+
+vhd8 <- TENxVisiumHD(
+    spacerangerOut = td,
+    processing = "filtered",
+    format = "h5",
+    images = "lowres",
+    bin_size = "008"
+) |>
+    import()
+
+gs <- rowData(vhd8)$Symbol
+rownames(vhd8) <- make.unique(gs)
+vhd8
+```
+
+同一工作流还读取 `binned_outputs/square_008um/deconvolution.csv.gz`，并把 `DeconClass`、`DeconLabel1` 和 `DeconLabel2` 加入 `colData(vhd8)`。这些字段可以作为教学案例说明：来源数据已经提供了 deconvolution annotations，但正文不能把它们写成当前仓库的分析结果。若后续使用这些 labels，需要记录 reference、method、patient/sample 选择和验证状态。
+
+```r
+#| eval: false
+#| source_path: materials/markdown/bioconductor_books/OSTA/pages/seq-workflow-visium-hd-bin.md; materials/markdown/bioconductor_books/OSTA/code/seq-workflow-visium-hd-bin/seq-workflow-visium-hd-bin-chunk-004.R; materials/markdown/bioconductor_books/OSTA/code/seq-workflow-visium-hd-bin/seq-workflow-visium-hd-bin-chunk-006.R
+#| language: R
+#| framework: Bioconductor/SpatialExperiment/Visium HD
+#| data_source: OSTA.data::VisiumHD_HumanColon_Oliveira
+#| input_object: deconvolution.csv.gz from binned_outputs/square_008um
+#| expected_output: source-backed DeconClass, DeconLabel1 and DeconLabel2 columns attached to colData(vhd8)
+#| validation_status: source-backed
+gz <- "binned_outputs/square_008um/deconvolution.csv.gz"
+df <- read.csv(file.path(td, gz), row.names = 2)
+df <- df[complete.cases(df), -1]
+
+vhd8 <- vhd8[, rownames(df)]
+names(df) <- c("DeconClass", "DeconLabel1", "DeconLabel2")
+colData(vhd8)[names(df)] <- df
+
+table(vhd8$DeconClass)
+head(colData(vhd8)[c("DeconClass", "DeconLabel1", "DeconLabel2")])
+```
+
+OSTA 的 segmented 工作流使用 Space Ranger v4 的 `segmented_outputs`，并用 `TENxVisiumHD(segmented_outputs = seg)` 读入 cell-level data。来源页说明，Visium HD 从 June 2025 起可直接输出 H&E-segmented cell-level data，但也明确提醒 segmentation methods 的比较研究仍未充分建立。教材应保留这个限制：cell-level output 只是更接近细胞单位，不等于每个 observation 都是无误差的真实单细胞。
+
+```r
+#| eval: false
+#| source_path: materials/markdown/bioconductor_books/OSTA/pages/seq-workflow-visium-hd-seg.md; materials/markdown/bioconductor_books/OSTA/code/seq-workflow-visium-hd-seg/seq-workflow-visium-hd-seg-chunk-003.R
+#| language: R
+#| framework: Bioconductor/VisiumIO/SpatialExperiment/Visium HD segmented output
+#| data_source: OSTA.data::VisiumHD_HumanColon_Oliveira
+#| input_object: Space Ranger v4 segmented_outputs directory
+#| expected_output: SpatialExperiment object representing H&E-segmented Visium HD cell-level observations
+#| validation_status: source-backed
+id <- "VisiumHD_HumanColon_Oliveira"
+pa <- OSTA.data_load(id)
+
+dir.create(td <- tempfile())
+unzip(pa, exdir = td)
+
+seg <- file.path(td, "segmented_outputs")
+spe <- TENxVisiumHD(
+    format = "h5",
+    images = "lowres",
+    segmented_outputs = seg
+) |>
+    import()
+
+gs <- rowData(spe)$Symbol
+rownames(spe) <- make.unique(gs)
+
+# needed for ggspavis-style visual checks
+spe$in_tissue <- TRUE
+spe
+```
+
+segmented output 还可以转换为 `SpatialFeatureExperiment`，用 `colGeometry` 保存 cell segmentation boundaries。OSTA 来源代码展示了 bounding box 下的 cell masks，并用 2 µm bin-to-cell mapping 估计 cell area 和 nucleus fraction。这个例子说明 Visium HD segmented output 的空间结构比传统 Visium spot 更细，但仍依赖 segmentation boundary、bin mapping 和 `in_nucleus` 标记。
+
+```r
+#| eval: false
+#| source_path: materials/markdown/bioconductor_books/OSTA/pages/seq-workflow-visium-hd-seg.md; materials/markdown/bioconductor_books/OSTA/code/seq-workflow-visium-hd-seg/seq-workflow-visium-hd-seg-chunk-018.R; materials/markdown/bioconductor_books/OSTA/code/seq-workflow-visium-hd-seg/seq-workflow-visium-hd-seg-chunk-020.R
+#| language: R
+#| framework: Bioconductor/SpatialFeatureExperiment/Visium HD segmentation
+#| data_source: OSTA.data::VisiumHD_HumanColon_Oliveira
+#| input_object: SpatialExperiment with segmentation masks and bin-to-cell mapping
+#| expected_output: SpatialFeatureExperiment with cell segmentation geometry and bin mapping summaries
+#| validation_status: source-backed
+library(SpatialFeatureExperiment)
+
+sfe <- toSpatialFeatureExperiment(spe)
+
+box <- c(
+    xmin = 56e3, xmax = 58e3,
+    ymin = 15e3, ymax = 16e3
+)
+
+geo <- colGeometry(crop(sfe, box))
+plot(st_geometry(geo), col = rep(colors(), 2))
+
+names(bin) <- bin <- c("square_008um", "square_016um")
+ncs <- lapply(bin, \(um) {
+    ns <- lapply(spe$map, \(df) unique(df[[um]]))
+    as.vector(table(unlist(ns)))
+})
+sapply(ncs, summary)
+```
+
+OSTA segmented 工作流还用 matched Chromium scRNA-seq reference 和 `SingleR` 做 cell-level label transfer。来源页同时提示，即使每个 observation 目标上代表一个细胞，边界区域的 partial volume effects、segmentation errors、紧密细胞区域和 transcripts local diffusion 仍会影响结果。因此，本章把 `SingleR` label transfer 写成注释入口，而不是细胞类型已经被本地验证的结论。
+
+```r
+#| eval: false
+#| source_path: materials/markdown/bioconductor_books/OSTA/pages/seq-workflow-visium-hd-seg.md; materials/markdown/bioconductor_books/OSTA/code/seq-workflow-visium-hd-seg/seq-workflow-visium-hd-seg-chunk-031.R; materials/markdown/bioconductor_books/OSTA/code/seq-workflow-visium-hd-seg/seq-workflow-visium-hd-seg-chunk-035.R; materials/markdown/bioconductor_books/OSTA/code/seq-workflow-visium-hd-seg/seq-workflow-visium-hd-seg-chunk-037.R
+#| language: R
+#| framework: Bioconductor/SingleCellExperiment/SingleR/Visium HD
+#| data_source: OSTA.data::Chromium_HumanColon_Oliveira and OSTA Visium HD segmented workflow
+#| input_object: Visium HD cell-level SpatialFeatureExperiment plus matched Chromium single-cell reference
+#| expected_output: pruned Level1 labels attached to Visium HD cell-level observations
+#| validation_status: source-backed
+library(SingleCellExperiment)
+library(SingleR)
+library(DropletUtils)
+
+id <- "Chromium_HumanColon_Oliveira"
+pa <- OSTA.data_load(id)
+
+dir.create(td <- tempfile())
+unzip(pa, exdir = td)
+
+fs <- list.files(td, full.names = TRUE)
+h5 <- grep("h5$", fs, value = TRUE)
+sce <- read10xCounts(h5, col.names = TRUE)
+
+csv <- grep("csv$", fs, value = TRUE)
+cd <- read.csv(csv, row.names = 1)
+colData(sce)[names(cd)] <- cd[colnames(sce), ]
+
+rownames(sce) <- make.unique(rowData(sce)$Symbol)
+sce <- sce[, sce$QCFilter == "Keep"]
+sce$Level1 <- gsub("\\s", ".", sce$Level1)
+
+sfe <- normalizeRnaCounts.se(sfe)
+.sce <- normalizeRnaCounts.se(sce)
+
+res <- SingleR(test = sfe, ref = .sce, labels = .sce$Level1, aggr.ref = TRUE)
+sfe$Level1 <- factor(res$pruned.labels)
+table(sfe$Level1)
+```
+
+Visium HD 的 binned output 与 segmented output 可以同时存在，但不能混写统计单位。8 µm bin 的 `DeconLabel1` 和 segmented cell 的 `Level1` label 都可能指向细胞类型，但前者是 bin-level deconvolution annotation，后者是 segmentation-backed cell-level label transfer。正文和后续案例必须在表格中保留这一区别。
+
+| Visium HD 材料 | 观测单位 | 主要字段 | 可支持的教学用途 | 不应直接声称 |
+|:---|:---|:---|:---|:---|
+| `binned_outputs/square_008um` | 8 µm bin | bin coordinates, counts, `DeconClass`, `DeconLabel1/2` | 说明 bin-level object audit、bin 分辨率和来源注释字段。 | 不能把 bin annotation 写成单细胞注释。 |
+| `binned_outputs/square_016um` | 16 µm bin | counts, coordinates, deconvolution-ready matrix | 说明更粗 bin 对稀疏性和混合表达的影响。 | 不能与 8 µm bin 直接合并解释。 |
+| `segmented_outputs` | segmented cell-level observation | cell id, `map`, `in_nucleus`, segmentation geometry | 说明 segmentation-aware object 和 label transfer 入口。 | 不能假设 segmentation 完全准确。 |
+| matched Chromium reference | single cell | `Level1`, `Level2`, QCFilter | 说明 reference-query contract。 | 不能替代空间层面的独立验证。 |
+
+### 原稿专题 7.5：GEO 空间数据可用性：能读入不等于可分析
+
+SP00 的 GEO 课程把公开数据可用性作为独立任务。空间数据经常存在一个中间状态：表达矩阵可以下载，坐标也能读取，但图像、scale factors、segmentation 或 sample metadata 不完整。这样的数据可以用于部分教学或 exploratory audit，却不一定能支撑空间距离、图像配准、niche 或 communication 分析。
+
+Wolai SP00 的 GEO 课程以 CosMx 非标准格式为例，强调表达矩阵和细胞坐标是核心信息，其他文件可影响可视化和对象完整性。这个原则也适用于 Visium/Visium HD：若只有 count matrix 和 barcode，却缺少 `spatial` 目录、tissue image 或 `scalefactors_json.json`，读者可以做表达层审计，但不能声称空间图像配准或距离分析已经具备完整输入。
+
+判断公开数据是否可用，应先检查文件，再核对所需方法的输入。Visium 至少要检查 filtered matrix、tissue positions、scale factors 和 tissue image。Visium HD 要进一步记录 bin size、binned outputs、segmented outputs 是否存在。Xenium/CosMx/CODEX 要检查 cell metadata、molecule table、segmentation boundary、FOV 或 protein panel。没有这些字段时，正文应写缺失项，而不是用泛化语言补齐。
+
+| 数据可用性问题 | Visium/Visium HD 审查项 | 成像型平台审查项 | 可推进的层级 |
+|:---|:---|:---|:---|
+| 只有 count matrix | feature/barcode matrix, gene metadata | expression matrix | 表达对象审计；不推进空间绘图。 |
+| 有坐标但无图像 | tissue positions, array row/col, pixel coordinates | cell coordinates, FOV position | 坐标分布审计；不解释图像配准。 |
+| 有图像但无 scale factors | hires/lowres/fullres image relation | image coordinate transform | 图像浏览；不做距离或 overlay 解释。 |
+| 有 segmentation 但无 molecule table | segmented output only | polygons/cell boundaries only | segmentation 审计；不解释 transcript assignment。 |
+| 有 reference labels | deconvolution or label-transfer output | cell type annotation table | 候选注释；需要 reference 和方法记录。 |
+
+```text
+#| eval: false
+#| source_path: materials/markdown/wolai_sp00/pages/果子SP00空间转录组-第3次课-这个数据能用吗-GEO中的空转数据_u3jpyVeB1EACJ79bj5wwSe.md
+#| language: Text
+#| framework: SCST spatial data availability audit
+#| data_source: Wolai SP00 GEO spatial data lesson
+#| input_object: public GEO spatial transcriptomics record with non-standard file organization
+#| expected_output: minimum availability decision for expression matrix, coordinates, image, segmentation and metadata
+#| validation_status: source-backed
+Minimum public-data audit:
+- expression matrix: present / missing
+- observation coordinates: present / missing
+- image or FOV metadata: present / missing
+- scale factors or coordinate transform: present / missing
+- segmentation boundaries: present / missing / not applicable
+- molecule table: present / missing / not applicable
+- sample and condition metadata: present / missing
+- validation_status: source-backed or smoke-planned until a runner records command and output
+```
+
+这类审计避免把“能读入”误写成“可分析”。一个 GEO 项目若缺少 full-resolution image，仍可用于表达矩阵 QC 或部分 annotation；若缺少 scale factor，空间 overlay 的解释就需要暂停；若缺少 sample-level metadata，多切片或组间比较就不能进入 downstream statistics。原稿第7章（现第16/17章）只要求读者把缺失项写清楚。
+
+## 实例数据与代码
+
+### 输入约束明确的操作片段
+
+以下片段展示本章的一个审查或方法步骤。变量和输入文件必须来自真实前置步骤；完整流程需要继续核对来源、环境和产物。未独立运行的片段状态保持 `smoke-planned`。
+
+```r
+#| eval: false
+# source_path: book/chapters/16-spatial-platforms-inputs/index.qmd; materials/raw/workbuddy_sc00_2026/OSTA_Book/01_Background/07_Example_Datasets.md
+# data_source: 真实输入或本章所述公开数据；不生成替代数据
+# input_object: data_dir：同一 Visium Space Ranger 输出，含矩阵及 spatial 子目录
+# expected_output: Seurat counts 与 image/position 入口
+# validation_status: smoke-planned
+library(Seurat)
+obj <- Load10X_Spatial(data.dir = data_dir,
+                      filename = "filtered_feature_bc_matrix.h5",
+                      assay = "Spatial", slice = "breast")
+stopifnot(ncol(obj) > 0, length(Images(obj)) > 0)
+coords <- GetTissueCoordinates(obj)
+write.csv(coords, "coordinates.csv")
+# 审计 in_tissue、坐标方向/scale factors；不能只检查对象非空。
+```
+
+### R/Python 核心运行入口
+
+2026-10-03 六项固定数据入口与三组跨语言契约通过独立环境本地运行；状态为 `smoke-tested-fixed-input`。实际检查见[公开验证记录](../../assets/code/core/validation_record.json)。这些入口只覆盖下表指定任务，未运行的专项保留原状态。
+
+| 语言 | case_id | 配套脚本 | 固定输入状态与范围 |
+|:---|:---|:---|:---|
+| R | `scst-core-visium-r` | [visium.R](../../assets/code/core/visium.R) | smoke-tested-fixed-input；Visium 读取、空间 QC 与坐标 |
+| Python | `scst-core-visium-python` | [visium.py](../../assets/code/core/visium.py) | smoke-tested-fixed-input；Visium 读取、空间 QC 与坐标 |
+
+实际输入/输出目录及版本见公开配套代码中的输入说明；本地 runner 记录位于 `outputs/core_validation/`。完成下载或存在部分图表不等于案例成功，需核对退出状态及 manifest 的 checks。
+
+Visium 同源两语言为4992 spots×18085 genes，总115297808 UMIs；spot IDs、逐元素 counts、坐标一致，图像与 scalefactors 保留，scale comparison 容限为1e-12。单片基础测试未验证 SVG/domain、niche、解卷积、registration 或通讯。
+
+### 预期输出与检查
+
+- 本章片段预期：Seurat counts 与 image/position 入口。
+- 输出中保留 sample/barcode/gene ID 与参数来源，按输入单位检查 shape、覆盖和数据语义。
+- 方法专项记录假设、必要数据层、参数、失败和解释限制；基础案例的通过状态不继承到专项。
+
+## 结果解释边界
+
+平台空间分辨率不等于分析对象的单细胞纯度；一个切片中的大量 spots 不提供大量独立生物重复。
+
+## 可晋级素材
+
+完成输入、方法与产物核对后，可将具体步骤整理为 code pattern 或 example。每项晋级需要自己的来源、适配条件、实际命令和验证记录；本章仅提供可审查的方法稿。
+
+任务方法卡（本地管理层路径）：
+
+- `spatial` → `materials/markdown/code_library/methods/spatial.md`。
+- `platform-selection` → `materials/markdown/code_library/methods/platform-selection.md`。
+- `data-structure` → `materials/markdown/code_library/methods/data-structure.md`。
+
+章级 `relations` 连接方法卡；方法卡连接来源代码单元与案例。本地完整来源、转录和运行产物均通过这些管理记录追溯，不作为公开书籍下载链接。

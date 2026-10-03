@@ -1,0 +1,55 @@
+{
+  "reviewed": "2026-10-03",
+  "policy": "Source declarations are recorded per source; third-party figures/data and package citations require separate checks. Local mirrors and translations are not publishing bundles.",
+  "sources": [
+    {
+      "id": "osca-workbuddy",
+      "name": "Orchestrating Single-Cell Analysis with Bioconductor",
+      "source_url": "https://bioconductor.org/books/release/OSCA/",
+      "local_version": "WorkBuddy 55-page English mirror; landing v1.22.0 / Bioconductor 3.23",
+      "text": {"declaration": "CC BY 4.0", "evidence": "https://bioconductor.org/books/release/OSCA/", "scope": "Book-owned text; retain authors, book, URL, changes and snapshot version"},
+      "code": {"declaration": "Book package CC BY 4.0 (multisample current DESCRIPTION says CC BY)", "evidence": ["https://raw.githubusercontent.com/OSCA-source/OSCA.intro/master/DESCRIPTION", "https://raw.githubusercontent.com/OSCA-source/OSCA.basic/master/DESCRIPTION", "https://raw.githubusercontent.com/OSCA-source/OSCA.advanced/master/DESCRIPTION", "https://raw.githubusercontent.com/OSCA-source/OSCA.multisample/master/DESCRIPTION", "https://raw.githubusercontent.com/OSCA-source/OSCA.workflows/master/DESCRIPTION"], "scope": "Book snippets; software package licenses and CITATION remain separate"},
+      "images": {"declaration": "No blanket promotion", "scope": "Review each attribution/caption and original publication or data license before public reuse"},
+      "version_note": "Live OSCA.basic master now redirects substantial material to scrapbook; current multisample depends on scrapper. Local 55-page mirror is a fixed teaching provenance version and must not be advertised as current APIs."
+    },
+    {
+      "id": "osta-workbuddy",
+      "name": "Orchestrating Spatial Transcriptomics Analysis with Bioconductor",
+      "source_url": "https://lmweber.org/OSTA/",
+      "source_repository": "https://github.com/lmweber/OSTA",
+      "local_version": "v1.3.1; compiled 2026-07-11; 46 English Markdown files",
+      "text": {"declaration": "CC BY 4.0", "evidence": "https://raw.githubusercontent.com/lmweber/OSTA/devel/DESCRIPTION", "scope": "Book-owned prose with attribution and changes"},
+      "code": {"declaration": "CC BY 4.0", "evidence": "https://raw.githubusercontent.com/lmweber/OSTA/devel/DESCRIPTION", "scope": "Book package source; downstream packages/data retain their own terms"},
+      "images": {"declaration": "Review selected figure individually", "scope": "The package declaration is not evidence that externally reproduced figures or microscopy data have the same terms"},
+      "version_note": "Keep earlier SCST OSTA Bioconductor mirror in place. WorkBuddy v1.3.1 uses Quarto chunks; changes are indexed as distinct source versions."
+    },
+    {
+      "id": "scbest-workbuddy",
+      "name": "Single-cell Best Practices",
+      "source_url": "https://www.sc-best-practices.org/",
+      "source_repository": "https://github.com/theislab/single-cell-best-practices",
+      "local_version": "50 English content pages; snapshot 2026-09-08; 50 unreviewed translated pages",
+      "text": {"declaration": "Repository LICENSE Apache 2.0; website-specific or third-party exceptions must be inspected", "evidence": "https://raw.githubusercontent.com/theislab/single-cell-best-practices/master/LICENSE", "scope": "Repository-owned materials; keep copyright/license and mark modifications"},
+      "code": {"declaration": "Apache 2.0 repository LICENSE", "evidence": "https://raw.githubusercontent.com/theislab/single-cell-best-practices/master/LICENSE", "scope": "Repository-owned notebooks/scripts, with dependency/data licenses checked separately"},
+      "images": {"declaration": "Not cleared as a group", "scope": "Review captions, original figure copyright and attribution before reuse; 387 mirrored images remain local"},
+      "citation": {"doi": "10.1038/s41576-023-00586-w", "evidence": "https://github.com/theislab/single-cell-best-practices"}
+    },
+    {
+      "id": "course-workbuddy",
+      "name": "SC00 course transcripts and derivatives",
+      "source_url": "local snapshot E:/WorkBuddy/SC00_2026/课程素材",
+      "text": {"declaration": "Redistribution permission not established", "scope": "Local search, original pedagogical synthesis and short attributed references only"},
+      "code": {"declaration": "Per-file license needs review", "scope": "Do not publicly publish all extracted course code as original SCST code"},
+      "images": {"declaration": "Not cleared", "scope": "Screenshots and course assets remain local"},
+      "human_review": "Transcripts, edited prose, translations and AI summaries have not been systematically human-verified"
+    },
+    {
+      "id": "bioinform-registered",
+      "name": "Previously registered G:/Bioinform code",
+      "source_url": "materials/markdown/bioinform_code_logic/code_manifest.jsonl",
+      "text": {"declaration": "Per-project review required"},
+      "code": {"declaration": "Per-file original license review required", "scope": "Only pre-registered paths are read; candidate code is local-only pending review"},
+      "images": {"declaration": "No assets copied"}
+    }
+  ]
+}

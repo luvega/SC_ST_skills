@@ -1,0 +1,811 @@
+[
+  {
+    "id": "01",
+    "slug": "01-research-design",
+    "title": "研究问题、实验设计与统计单位",
+    "part": "研究设计与数据入口",
+    "tasks": [
+      "research-design",
+      "sample-metadata",
+      "statistical-unit"
+    ],
+    "old_chapters": [
+      "01-introduction",
+      "10-downstream-statistics"
+    ],
+    "source_files": [
+      "book/chapters/01-introduction/正文.md",
+      "book/chapters/10-downstream-statistics/正文.md",
+      "materials/markdown/workbuddy_sc00_2026/documents/sc-best-practices_ebook/01_Introduction/02_Single-cell_RNA_sequencing.md",
+      "materials/markdown/workbuddy_sc00_2026/documents/sc-best-practices_ebook/05_Dealing_with_conditions/01_Differential_gene_expression_analysis.md",
+      "materials/raw/workbuddy_sc00_2026/sc-best-practices_ebook/01_Introduction/02_Single-cell_RNA_sequencing.md",
+      "materials/raw/workbuddy_sc00_2026/sc-best-practices_ebook/05_Dealing_with_conditions/01_Differential_gene_expression_analysis.md"
+    ],
+    "method_ids": [
+      "research-design",
+      "sample-metadata",
+      "statistical-unit"
+    ],
+    "core_case_ids": [],
+    "active_qmd": "book/chapters/01-research-design/index.qmd",
+    "active_body": "book/chapters/01-research-design/正文.md",
+    "course_anchor": "SC00/SP00 + WorkBuddy_SC00_2026",
+    "provenance_policy": "raw snapshot and derived full texts are local-only optional metadata; public prose is authored"
+  },
+  {
+    "id": "02",
+    "slug": "02-upstream-count-provenance",
+    "title": "从测序到 count：上游流程与三行分析模型",
+    "part": "研究设计与数据入口",
+    "tasks": [
+      "fastq-to-count",
+      "provenance",
+      "three-row-model"
+    ],
+    "old_chapters": [
+      "03-three-row-model"
+    ],
+    "source_files": [
+      "book/chapters/03-three-row-model/正文.md",
+      "materials/markdown/workbuddy_sc00_2026/documents/sc-best-practices_ebook/01_Introduction/03_Raw_data_processing.md",
+      "materials/markdown/workbuddy_sc00_2026/documents/OSTA_Book/02_Sequencing_based_Platforms/02_Reads_to_Counts.md",
+      "materials/raw/workbuddy_sc00_2026/sc-best-practices_ebook/01_Introduction/03_Raw_data_processing.md",
+      "materials/raw/workbuddy_sc00_2026/OSTA_Book/02_Sequencing_based_Platforms/02_Reads_to_Counts.md"
+    ],
+    "method_ids": [
+      "fastq-to-count",
+      "provenance",
+      "three-row-model"
+    ],
+    "core_case_ids": [],
+    "active_qmd": "book/chapters/02-upstream-count-provenance/index.qmd",
+    "active_body": "book/chapters/02-upstream-count-provenance/正文.md",
+    "course_anchor": "SC00/SP00 + WorkBuddy_SC00_2026",
+    "provenance_policy": "raw snapshot and derived full texts are local-only optional metadata; public prose is authored"
+  },
+  {
+    "id": "03",
+    "slug": "03-reproducible-environments",
+    "title": "R/Python 可复现环境与项目组织",
+    "part": "研究设计与数据入口",
+    "tasks": [
+      "environment",
+      "reproducibility"
+    ],
+    "old_chapters": [
+      "02-environment-objects"
+    ],
+    "source_files": [
+      "book/chapters/02-environment-objects/正文.md",
+      "materials/markdown/workbuddy_sc00_2026/documents/sc-best-practices_ebook/01_Introduction/06_Interoperability.md",
+      "materials/markdown/workbuddy_sc00_2026/documents/课程素材/wolai导入/整理/00_预备课｜构建可复现分析环境：Agent 时代的 pixi 工作流.md",
+      "materials/raw/workbuddy_sc00_2026/sc-best-practices_ebook/01_Introduction/06_Interoperability.md",
+      "materials/raw/workbuddy_sc00_2026/课程素材/wolai导入/整理/00_预备课｜构建可复现分析环境：Agent 时代的 pixi 工作流.md"
+    ],
+    "method_ids": [
+      "environment",
+      "reproducibility"
+    ],
+    "core_case_ids": [],
+    "active_qmd": "book/chapters/03-reproducible-environments/index.qmd",
+    "active_body": "book/chapters/03-reproducible-environments/正文.md",
+    "course_anchor": "SC00/SP00 + WorkBuddy_SC00_2026",
+    "provenance_policy": "raw snapshot and derived full texts are local-only optional metadata; public prose is authored"
+  },
+  {
+    "id": "04",
+    "slug": "04-data-objects-interoperability",
+    "title": "表达对象、metadata 与 R/Python 互操作",
+    "part": "研究设计与数据入口",
+    "tasks": [
+      "object-io",
+      "load-data",
+      "interoperability"
+    ],
+    "old_chapters": [
+      "02-environment-objects"
+    ],
+    "source_files": [
+      "book/chapters/02-environment-objects/正文.md",
+      "materials/markdown/workbuddy_sc00_2026/documents/sc-best-practices_ebook/01_Introduction/04_Fundamental_data_structures_and_frameworks.md",
+      "materials/markdown/workbuddy_sc00_2026/documents/sc-best-practices_ebook/01_Introduction/06_Interoperability.md",
+      "materials/markdown/workbuddy_sc00_2026/documents/OSTA_Book/01_Background/08_Python_Interoperability.md",
+      "materials/raw/workbuddy_sc00_2026/sc-best-practices_ebook/01_Introduction/04_Fundamental_data_structures_and_frameworks.md",
+      "materials/raw/workbuddy_sc00_2026/sc-best-practices_ebook/01_Introduction/06_Interoperability.md",
+      "materials/raw/workbuddy_sc00_2026/OSTA_Book/01_Background/08_Python_Interoperability.md"
+    ],
+    "method_ids": [
+      "object-io",
+      "load-data",
+      "interoperability"
+    ],
+    "core_case_ids": [],
+    "active_qmd": "book/chapters/04-data-objects-interoperability/index.qmd",
+    "active_body": "book/chapters/04-data-objects-interoperability/正文.md",
+    "course_anchor": "SC00/SP00 + WorkBuddy_SC00_2026",
+    "provenance_policy": "raw snapshot and derived full texts are local-only optional metadata; public prose is authored"
+  },
+  {
+    "id": "05",
+    "slug": "05-cell-quality-control",
+    "title": "单细胞与单核 RNA 数据质量控制",
+    "part": "单细胞基础分析",
+    "tasks": [
+      "qc",
+      "doublet",
+      "ambient-rna"
+    ],
+    "old_chapters": [
+      "04-scrna-core-workflow"
+    ],
+    "source_files": [
+      "book/chapters/04-scrna-core-workflow/正文.md",
+      "materials/markdown/workbuddy_sc00_2026/documents/sc-best-practices_ebook/02_Preprocessing_and_visualization/01_Quality_Control.md",
+      "materials/raw/workbuddy_sc00_2026/sc-best-practices_ebook/02_Preprocessing_and_visualization/01_Quality_Control.md"
+    ],
+    "method_ids": [
+      "qc",
+      "doublet",
+      "ambient-rna"
+    ],
+    "core_case_ids": [
+      "scst-core-pbmc-r",
+      "scst-core-pbmc-python"
+    ],
+    "active_qmd": "book/chapters/05-cell-quality-control/index.qmd",
+    "active_body": "book/chapters/05-cell-quality-control/正文.md",
+    "course_anchor": "SC00/SP00 + WorkBuddy_SC00_2026",
+    "provenance_policy": "raw snapshot and derived full texts are local-only optional metadata; public prose is authored"
+  },
+  {
+    "id": "06",
+    "slug": "06-normalization-feature-selection",
+    "title": "归一化、变换与高变基因选择",
+    "part": "单细胞基础分析",
+    "tasks": [
+      "normalization",
+      "feature-selection"
+    ],
+    "old_chapters": [
+      "04-scrna-core-workflow"
+    ],
+    "source_files": [
+      "book/chapters/04-scrna-core-workflow/正文.md",
+      "materials/markdown/workbuddy_sc00_2026/documents/sc-best-practices_ebook/02_Preprocessing_and_visualization/02_Normalization.md",
+      "materials/markdown/workbuddy_sc00_2026/documents/sc-best-practices_ebook/02_Preprocessing_and_visualization/03_Feature_selection.md",
+      "materials/raw/workbuddy_sc00_2026/sc-best-practices_ebook/02_Preprocessing_and_visualization/02_Normalization.md",
+      "materials/raw/workbuddy_sc00_2026/sc-best-practices_ebook/02_Preprocessing_and_visualization/03_Feature_selection.md"
+    ],
+    "method_ids": [
+      "normalization",
+      "feature-selection"
+    ],
+    "core_case_ids": [
+      "scst-core-pbmc-r",
+      "scst-core-pbmc-python"
+    ],
+    "active_qmd": "book/chapters/06-normalization-feature-selection/index.qmd",
+    "active_body": "book/chapters/06-normalization-feature-selection/正文.md",
+    "course_anchor": "SC00/SP00 + WorkBuddy_SC00_2026",
+    "provenance_policy": "raw snapshot and derived full texts are local-only optional metadata; public prose is authored"
+  },
+  {
+    "id": "07",
+    "slug": "07-reduction-clustering",
+    "title": "降维、图构建与聚类",
+    "part": "单细胞基础分析",
+    "tasks": [
+      "dimensionality-reduction",
+      "clustering",
+      "visualization"
+    ],
+    "old_chapters": [
+      "04-scrna-core-workflow"
+    ],
+    "source_files": [
+      "book/chapters/04-scrna-core-workflow/正文.md",
+      "materials/markdown/workbuddy_sc00_2026/documents/sc-best-practices_ebook/02_Preprocessing_and_visualization/04_Dimensionality_Reduction.md",
+      "materials/markdown/workbuddy_sc00_2026/documents/sc-best-practices_ebook/03_Identifying_cellular_structure/01_Clustering.md",
+      "materials/raw/workbuddy_sc00_2026/sc-best-practices_ebook/02_Preprocessing_and_visualization/04_Dimensionality_Reduction.md",
+      "materials/raw/workbuddy_sc00_2026/sc-best-practices_ebook/03_Identifying_cellular_structure/01_Clustering.md"
+    ],
+    "method_ids": [
+      "dimensionality-reduction",
+      "clustering",
+      "visualization"
+    ],
+    "core_case_ids": [
+      "scst-core-pbmc-r",
+      "scst-core-pbmc-python"
+    ],
+    "active_qmd": "book/chapters/07-reduction-clustering/index.qmd",
+    "active_body": "book/chapters/07-reduction-clustering/正文.md",
+    "course_anchor": "SC00/SP00 + WorkBuddy_SC00_2026",
+    "provenance_policy": "raw snapshot and derived full texts are local-only optional metadata; public prose is authored"
+  },
+  {
+    "id": "08",
+    "slug": "08-cell-type-annotation",
+    "title": "细胞类型注释与标签复核",
+    "part": "单细胞基础分析",
+    "tasks": [
+      "annotation",
+      "reference-mapping"
+    ],
+    "old_chapters": [
+      "05-scanpy-anndata"
+    ],
+    "source_files": [
+      "book/chapters/05-scanpy-anndata/正文.md",
+      "materials/markdown/workbuddy_sc00_2026/documents/sc-best-practices_ebook/03_Identifying_cellular_structure/02_Annotation.md",
+      "materials/raw/workbuddy_sc00_2026/sc-best-practices_ebook/03_Identifying_cellular_structure/02_Annotation.md"
+    ],
+    "method_ids": [
+      "annotation",
+      "reference-mapping"
+    ],
+    "core_case_ids": [
+      "scst-core-pbmc-r",
+      "scst-core-pbmc-python"
+    ],
+    "active_qmd": "book/chapters/08-cell-type-annotation/index.qmd",
+    "active_body": "book/chapters/08-cell-type-annotation/正文.md",
+    "course_anchor": "SC00/SP00 + WorkBuddy_SC00_2026",
+    "provenance_policy": "raw snapshot and derived full texts are local-only optional metadata; public prose is authored"
+  },
+  {
+    "id": "09",
+    "slug": "09-sample-integration",
+    "title": "多样本与跨批次整合",
+    "part": "单细胞基础分析",
+    "tasks": [
+      "integration",
+      "batch-correction"
+    ],
+    "old_chapters": [
+      "05-scanpy-anndata"
+    ],
+    "source_files": [
+      "book/chapters/05-scanpy-anndata/正文.md",
+      "materials/markdown/workbuddy_sc00_2026/documents/sc-best-practices_ebook/03_Identifying_cellular_structure/03_Data_integration.md",
+      "materials/raw/workbuddy_sc00_2026/sc-best-practices_ebook/03_Identifying_cellular_structure/03_Data_integration.md"
+    ],
+    "method_ids": [
+      "integration",
+      "batch-correction"
+    ],
+    "core_case_ids": [],
+    "active_qmd": "book/chapters/09-sample-integration/index.qmd",
+    "active_body": "book/chapters/09-sample-integration/正文.md",
+    "course_anchor": "SC00/SP00 + WorkBuddy_SC00_2026",
+    "provenance_policy": "raw snapshot and derived full texts are local-only optional metadata; public prose is authored"
+  },
+  {
+    "id": "10",
+    "slug": "10-pseudobulk-differential-expression",
+    "title": "Pseudobulk 与样本层级差异表达",
+    "part": "条件比较与机制假设",
+    "tasks": [
+      "pseudobulk",
+      "differential",
+      "differential-expression"
+    ],
+    "old_chapters": [
+      "10-downstream-statistics"
+    ],
+    "source_files": [
+      "book/chapters/10-downstream-statistics/正文.md",
+      "materials/markdown/workbuddy_sc00_2026/documents/sc-best-practices_ebook/05_Dealing_with_conditions/01_Differential_gene_expression_analysis.md",
+      "materials/raw/workbuddy_sc00_2026/sc-best-practices_ebook/05_Dealing_with_conditions/01_Differential_gene_expression_analysis.md"
+    ],
+    "method_ids": [
+      "pseudobulk",
+      "differential",
+      "differential-expression"
+    ],
+    "core_case_ids": [
+      "scst-core-pseudobulk-r",
+      "scst-core-pseudobulk-python"
+    ],
+    "active_qmd": "book/chapters/10-pseudobulk-differential-expression/index.qmd",
+    "active_body": "book/chapters/10-pseudobulk-differential-expression/正文.md",
+    "course_anchor": "SC00/SP00 + WorkBuddy_SC00_2026",
+    "provenance_policy": "raw snapshot and derived full texts are local-only optional metadata; public prose is authored"
+  },
+  {
+    "id": "11",
+    "slug": "11-differential-abundance",
+    "title": "细胞组成与差异丰度",
+    "part": "条件比较与机制假设",
+    "tasks": [
+      "differential-abundance",
+      "composition"
+    ],
+    "old_chapters": [
+      "10-downstream-statistics"
+    ],
+    "source_files": [
+      "book/chapters/10-downstream-statistics/正文.md",
+      "materials/markdown/workbuddy_sc00_2026/documents/sc-best-practices_ebook/05_Dealing_with_conditions/02_Compositional_analysis.md",
+      "materials/raw/workbuddy_sc00_2026/sc-best-practices_ebook/05_Dealing_with_conditions/02_Compositional_analysis.md"
+    ],
+    "method_ids": [
+      "differential-abundance",
+      "composition"
+    ],
+    "core_case_ids": [],
+    "active_qmd": "book/chapters/11-differential-abundance/index.qmd",
+    "active_body": "book/chapters/11-differential-abundance/正文.md",
+    "course_anchor": "SC00/SP00 + WorkBuddy_SC00_2026",
+    "provenance_policy": "raw snapshot and derived full texts are local-only optional metadata; public prose is authored"
+  },
+  {
+    "id": "12",
+    "slug": "12-pathways-gene-programs",
+    "title": "通路、基因集评分与基因程序",
+    "part": "条件比较与机制假设",
+    "tasks": [
+      "gene-set-scoring",
+      "pathway",
+      "gene-program"
+    ],
+    "old_chapters": [
+      "06-seurat-bioconductor"
+    ],
+    "source_files": [
+      "book/chapters/06-seurat-bioconductor/正文.md",
+      "materials/markdown/workbuddy_sc00_2026/documents/sc-best-practices_ebook/05_Dealing_with_conditions/03_Gene_set_enrichment_and_pathway_analysis.md",
+      "materials/raw/workbuddy_sc00_2026/sc-best-practices_ebook/05_Dealing_with_conditions/03_Gene_set_enrichment_and_pathway_analysis.md"
+    ],
+    "method_ids": [
+      "gene-set-scoring",
+      "pathway",
+      "gene-program"
+    ],
+    "core_case_ids": [],
+    "active_qmd": "book/chapters/12-pathways-gene-programs/index.qmd",
+    "active_body": "book/chapters/12-pathways-gene-programs/正文.md",
+    "course_anchor": "SC00/SP00 + WorkBuddy_SC00_2026",
+    "provenance_policy": "raw snapshot and derived full texts are local-only optional metadata; public prose is authored"
+  },
+  {
+    "id": "13",
+    "slug": "13-grn-perturbation",
+    "title": "转录调控网络与扰动分析",
+    "part": "条件比较与机制假设",
+    "tasks": [
+      "grn-regulon",
+      "perturbation"
+    ],
+    "old_chapters": [
+      "06-seurat-bioconductor"
+    ],
+    "source_files": [
+      "book/chapters/06-seurat-bioconductor/正文.md",
+      "materials/markdown/workbuddy_sc00_2026/documents/sc-best-practices_ebook/06_Modeling_mechanisms/01_Gene_regulatory_networks.md",
+      "materials/markdown/workbuddy_sc00_2026/documents/sc-best-practices_ebook/05_Dealing_with_conditions/04_Perturbation_modeling.md",
+      "materials/raw/workbuddy_sc00_2026/sc-best-practices_ebook/06_Modeling_mechanisms/01_Gene_regulatory_networks.md",
+      "materials/raw/workbuddy_sc00_2026/sc-best-practices_ebook/05_Dealing_with_conditions/04_Perturbation_modeling.md"
+    ],
+    "method_ids": [
+      "grn-regulon",
+      "perturbation"
+    ],
+    "core_case_ids": [],
+    "active_qmd": "book/chapters/13-grn-perturbation/index.qmd",
+    "active_body": "book/chapters/13-grn-perturbation/正文.md",
+    "course_anchor": "SC00/SP00 + WorkBuddy_SC00_2026",
+    "provenance_policy": "raw snapshot and derived full texts are local-only optional metadata; public prose is authored"
+  },
+  {
+    "id": "14",
+    "slug": "14-trajectory-velocity-lineage",
+    "title": "轨迹、RNA velocity 与谱系证据",
+    "part": "条件比较与机制假设",
+    "tasks": [
+      "trajectory-velocity",
+      "trajectory",
+      "lineage"
+    ],
+    "old_chapters": [
+      "06-seurat-bioconductor"
+    ],
+    "source_files": [
+      "book/chapters/06-seurat-bioconductor/正文.md",
+      "materials/markdown/workbuddy_sc00_2026/documents/sc-best-practices_ebook/04_Inferring_trajectories/01_Pseudotemporal_ordering.md",
+      "materials/markdown/workbuddy_sc00_2026/documents/sc-best-practices_ebook/04_Inferring_trajectories/02_RNA_velocity.md",
+      "materials/markdown/workbuddy_sc00_2026/documents/sc-best-practices_ebook/04_Inferring_trajectories/03_Lineage_tracing.md",
+      "materials/raw/workbuddy_sc00_2026/sc-best-practices_ebook/04_Inferring_trajectories/01_Pseudotemporal_ordering.md",
+      "materials/raw/workbuddy_sc00_2026/sc-best-practices_ebook/04_Inferring_trajectories/02_RNA_velocity.md",
+      "materials/raw/workbuddy_sc00_2026/sc-best-practices_ebook/04_Inferring_trajectories/03_Lineage_tracing.md"
+    ],
+    "method_ids": [
+      "trajectory-velocity",
+      "trajectory",
+      "lineage"
+    ],
+    "core_case_ids": [],
+    "active_qmd": "book/chapters/14-trajectory-velocity-lineage/index.qmd",
+    "active_body": "book/chapters/14-trajectory-velocity-lineage/正文.md",
+    "course_anchor": "SC00/SP00 + WorkBuddy_SC00_2026",
+    "provenance_policy": "raw snapshot and derived full texts are local-only optional metadata; public prose is authored"
+  },
+  {
+    "id": "15",
+    "slug": "15-single-cell-communication",
+    "title": "单细胞配体受体通讯分析",
+    "part": "条件比较与机制假设",
+    "tasks": [
+      "communication",
+      "ligand-receptor"
+    ],
+    "old_chapters": [
+      "10-downstream-statistics"
+    ],
+    "source_files": [
+      "book/chapters/10-downstream-statistics/正文.md",
+      "materials/markdown/workbuddy_sc00_2026/documents/sc-best-practices_ebook/06_Modeling_mechanisms/02_Cell-cell_communication.md",
+      "materials/raw/workbuddy_sc00_2026/sc-best-practices_ebook/06_Modeling_mechanisms/02_Cell-cell_communication.md"
+    ],
+    "method_ids": [
+      "communication",
+      "ligand-receptor"
+    ],
+    "core_case_ids": [],
+    "active_qmd": "book/chapters/15-single-cell-communication/index.qmd",
+    "active_body": "book/chapters/15-single-cell-communication/正文.md",
+    "course_anchor": "SC00/SP00 + WorkBuddy_SC00_2026",
+    "provenance_policy": "raw snapshot and derived full texts are local-only optional metadata; public prose is authored"
+  },
+  {
+    "id": "16",
+    "slug": "16-spatial-platforms-inputs",
+    "title": "空间平台、观测单位与数据入口",
+    "part": "空间组学分析",
+    "tasks": [
+      "spatial",
+      "platform-selection",
+      "data-structure"
+    ],
+    "old_chapters": [
+      "07-visium-hd"
+    ],
+    "source_files": [
+      "book/chapters/07-visium-hd/正文.md",
+      "materials/markdown/workbuddy_sc00_2026/documents/OSTA_Book/01_Background/07_Example_Datasets.md",
+      "materials/markdown/workbuddy_sc00_2026/documents/OSTA_Book/02_Sequencing_based_Platforms/01_Introduction.md",
+      "materials/raw/workbuddy_sc00_2026/OSTA_Book/01_Background/07_Example_Datasets.md",
+      "materials/raw/workbuddy_sc00_2026/OSTA_Book/02_Sequencing_based_Platforms/01_Introduction.md"
+    ],
+    "method_ids": [
+      "spatial",
+      "platform-selection",
+      "data-structure"
+    ],
+    "core_case_ids": [
+      "scst-core-visium-r",
+      "scst-core-visium-python"
+    ],
+    "active_qmd": "book/chapters/16-spatial-platforms-inputs/index.qmd",
+    "active_body": "book/chapters/16-spatial-platforms-inputs/正文.md",
+    "course_anchor": "SC00/SP00 + WorkBuddy_SC00_2026",
+    "provenance_policy": "raw snapshot and derived full texts are local-only optional metadata; public prose is authored"
+  },
+  {
+    "id": "17",
+    "slug": "17-spatial-qc-geometry",
+    "title": "空间 QC、图像、坐标、分割与可视化",
+    "part": "空间组学分析",
+    "tasks": [
+      "spatial-qc",
+      "segmentation",
+      "image",
+      "spatial-visualization"
+    ],
+    "old_chapters": [
+      "08-xenium-cosmx-codex",
+      "07-visium-hd"
+    ],
+    "source_files": [
+      "book/chapters/08-xenium-cosmx-codex/正文.md",
+      "book/chapters/07-visium-hd/正文.md",
+      "materials/markdown/workbuddy_sc00_2026/documents/OSTA_Book/01_Background/08_Python_Interoperability.md",
+      "materials/markdown/workbuddy_sc00_2026/documents/OSTA_Book/03_Imaging_based_Platforms/02_Segmentation.md",
+      "materials/markdown/workbuddy_sc00_2026/documents/OSTA_Book/03_Imaging_based_Platforms/03_Quality_Control.md",
+      "materials/raw/workbuddy_sc00_2026/OSTA_Book/01_Background/08_Python_Interoperability.md",
+      "materials/raw/workbuddy_sc00_2026/OSTA_Book/03_Imaging_based_Platforms/02_Segmentation.md",
+      "materials/raw/workbuddy_sc00_2026/OSTA_Book/03_Imaging_based_Platforms/03_Quality_Control.md"
+    ],
+    "method_ids": [
+      "spatial-qc",
+      "segmentation",
+      "image",
+      "spatial-visualization"
+    ],
+    "core_case_ids": [
+      "scst-core-visium-r",
+      "scst-core-visium-python"
+    ],
+    "active_qmd": "book/chapters/17-spatial-qc-geometry/index.qmd",
+    "active_body": "book/chapters/17-spatial-qc-geometry/正文.md",
+    "course_anchor": "SC00/SP00 + WorkBuddy_SC00_2026",
+    "provenance_policy": "raw snapshot and derived full texts are local-only optional metadata; public prose is authored"
+  },
+  {
+    "id": "18",
+    "slug": "18-spatial-genes-domains",
+    "title": "空间变异基因与空间 domain",
+    "part": "空间组学分析",
+    "tasks": [
+      "spatial-variable-genes",
+      "spatial-domain"
+    ],
+    "old_chapters": [
+      "09-joint-single-cell-spatial"
+    ],
+    "source_files": [
+      "book/chapters/09-joint-single-cell-spatial/正文.md",
+      "materials/markdown/workbuddy_sc00_2026/documents/sc-best-practices_ebook/09_Spatial_omics/04_Spatially_variable_genes.md",
+      "materials/markdown/workbuddy_sc00_2026/documents/sc-best-practices_ebook/09_Spatial_omics/03_Spatial_domains.md",
+      "materials/markdown/workbuddy_sc00_2026/documents/OSTA_Book/04_Platform_Independent_Analyses/04_Feature_Selection_Testing.md",
+      "materials/raw/workbuddy_sc00_2026/sc-best-practices_ebook/09_Spatial_omics/04_Spatially_variable_genes.md",
+      "materials/raw/workbuddy_sc00_2026/sc-best-practices_ebook/09_Spatial_omics/03_Spatial_domains.md",
+      "materials/raw/workbuddy_sc00_2026/OSTA_Book/04_Platform_Independent_Analyses/04_Feature_Selection_Testing.md"
+    ],
+    "method_ids": [
+      "spatial-variable-genes",
+      "spatial-domain"
+    ],
+    "core_case_ids": [],
+    "active_qmd": "book/chapters/18-spatial-genes-domains/index.qmd",
+    "active_body": "book/chapters/18-spatial-genes-domains/正文.md",
+    "course_anchor": "SC00/SP00 + WorkBuddy_SC00_2026",
+    "provenance_policy": "raw snapshot and derived full texts are local-only optional metadata; public prose is authored"
+  },
+  {
+    "id": "19",
+    "slug": "19-spatial-neighborhood-niche",
+    "title": "空间邻域、niche 与共定位",
+    "part": "空间组学分析",
+    "tasks": [
+      "niche",
+      "neighborhood",
+      "colocalization"
+    ],
+    "old_chapters": [
+      "09-joint-single-cell-spatial"
+    ],
+    "source_files": [
+      "book/chapters/09-joint-single-cell-spatial/正文.md",
+      "materials/markdown/workbuddy_sc00_2026/documents/sc-best-practices_ebook/09_Spatial_omics/02_Neighborhood_analysis.md",
+      "materials/markdown/workbuddy_sc00_2026/documents/OSTA_Book/03_Imaging_based_Platforms/05_Neighborhood_Analysis.md",
+      "materials/raw/workbuddy_sc00_2026/sc-best-practices_ebook/09_Spatial_omics/02_Neighborhood_analysis.md",
+      "materials/raw/workbuddy_sc00_2026/OSTA_Book/03_Imaging_based_Platforms/05_Neighborhood_Analysis.md"
+    ],
+    "method_ids": [
+      "niche",
+      "neighborhood",
+      "colocalization"
+    ],
+    "core_case_ids": [],
+    "active_qmd": "book/chapters/19-spatial-neighborhood-niche/index.qmd",
+    "active_body": "book/chapters/19-spatial-neighborhood-niche/正文.md",
+    "course_anchor": "SC00/SP00 + WorkBuddy_SC00_2026",
+    "provenance_policy": "raw snapshot and derived full texts are local-only optional metadata; public prose is authored"
+  },
+  {
+    "id": "20",
+    "slug": "20-spatial-reference-deconvolution",
+    "title": "单细胞空间联合分析与解卷积",
+    "part": "空间组学分析",
+    "tasks": [
+      "deconvolution",
+      "label-transfer",
+      "joint-analysis"
+    ],
+    "old_chapters": [
+      "09-joint-single-cell-spatial"
+    ],
+    "source_files": [
+      "book/chapters/09-joint-single-cell-spatial/正文.md",
+      "materials/markdown/workbuddy_sc00_2026/documents/sc-best-practices_ebook/09_Spatial_omics/05_Spatial_deconvolution.md",
+      "materials/markdown/workbuddy_sc00_2026/documents/OSTA_Book/02_Sequencing_based_Platforms/05_Deconvolution.md",
+      "materials/raw/workbuddy_sc00_2026/sc-best-practices_ebook/09_Spatial_omics/05_Spatial_deconvolution.md",
+      "materials/raw/workbuddy_sc00_2026/OSTA_Book/02_Sequencing_based_Platforms/05_Deconvolution.md"
+    ],
+    "method_ids": [
+      "deconvolution",
+      "label-transfer",
+      "joint-analysis"
+    ],
+    "core_case_ids": [],
+    "active_qmd": "book/chapters/20-spatial-reference-deconvolution/index.qmd",
+    "active_body": "book/chapters/20-spatial-reference-deconvolution/正文.md",
+    "course_anchor": "SC00/SP00 + WorkBuddy_SC00_2026",
+    "provenance_policy": "raw snapshot and derived full texts are local-only optional metadata; public prose is authored"
+  },
+  {
+    "id": "21",
+    "slug": "21-spatial-statistics-communication",
+    "title": "空间样本层级统计与通讯",
+    "part": "空间组学分析",
+    "tasks": [
+      "spatial-statistics",
+      "spatial-communication"
+    ],
+    "old_chapters": [
+      "10-downstream-statistics"
+    ],
+    "source_files": [
+      "book/chapters/10-downstream-statistics/正文.md",
+      "materials/markdown/workbuddy_sc00_2026/documents/OSTA_Book/04_Platform_Independent_Analyses/06_Spatial_Statistics.md",
+      "materials/markdown/workbuddy_sc00_2026/documents/OSTA_Book/05_Multiple_Sample_Analyses/01_Differential_Spatial_Patterns.md",
+      "materials/markdown/workbuddy_sc00_2026/documents/OSTA_Book/05_Multiple_Sample_Analyses/02_Differential_Colocalization.md",
+      "materials/raw/workbuddy_sc00_2026/OSTA_Book/04_Platform_Independent_Analyses/06_Spatial_Statistics.md",
+      "materials/raw/workbuddy_sc00_2026/OSTA_Book/05_Multiple_Sample_Analyses/01_Differential_Spatial_Patterns.md",
+      "materials/raw/workbuddy_sc00_2026/OSTA_Book/05_Multiple_Sample_Analyses/02_Differential_Colocalization.md"
+    ],
+    "method_ids": [
+      "spatial-statistics",
+      "spatial-communication"
+    ],
+    "core_case_ids": [],
+    "active_qmd": "book/chapters/21-spatial-statistics-communication/index.qmd",
+    "active_body": "book/chapters/21-spatial-statistics-communication/正文.md",
+    "course_anchor": "SC00/SP00 + WorkBuddy_SC00_2026",
+    "provenance_policy": "raw snapshot and derived full texts are local-only optional metadata; public prose is authored"
+  },
+  {
+    "id": "22",
+    "slug": "22-multimodal-links",
+    "title": "多模态、CNV、ADT、ATAC 与免疫组库衔接",
+    "part": "完整案例与复用",
+    "tasks": [
+      "multimodal",
+      "cnv",
+      "adt",
+      "atac",
+      "immune-repertoire"
+    ],
+    "old_chapters": [
+      "01-introduction",
+      "02-environment-objects"
+    ],
+    "source_files": [
+      "book/chapters/01-introduction/正文.md",
+      "book/chapters/02-environment-objects/正文.md",
+      "materials/markdown/workbuddy_sc00_2026/documents/sc-best-practices_ebook/12_Multimodal_integration/01_Paired_integration.md",
+      "materials/markdown/workbuddy_sc00_2026/documents/sc-best-practices_ebook/08_Chromatin_Accessibility/02_Quality_Control.md",
+      "materials/markdown/workbuddy_sc00_2026/documents/sc-best-practices_ebook/10_Surface_protein/02_Normalization.md",
+      "materials/markdown/workbuddy_sc00_2026/documents/sc-best-practices_ebook/11_Adaptive_immune_receptor_repertoire/02_Clonotype_analysis.md",
+      "materials/raw/workbuddy_sc00_2026/sc-best-practices_ebook/12_Multimodal_integration/01_Paired_integration.md",
+      "materials/raw/workbuddy_sc00_2026/sc-best-practices_ebook/08_Chromatin_Accessibility/02_Quality_Control.md",
+      "materials/raw/workbuddy_sc00_2026/sc-best-practices_ebook/10_Surface_protein/02_Normalization.md",
+      "materials/raw/workbuddy_sc00_2026/sc-best-practices_ebook/11_Adaptive_immune_receptor_repertoire/02_Clonotype_analysis.md"
+    ],
+    "method_ids": [
+      "multimodal",
+      "cnv",
+      "adt",
+      "atac",
+      "immune-repertoire"
+    ],
+    "core_case_ids": [],
+    "active_qmd": "book/chapters/22-multimodal-links/index.qmd",
+    "active_body": "book/chapters/22-multimodal-links/正文.md",
+    "course_anchor": "SC00/SP00 + WorkBuddy_SC00_2026",
+    "provenance_policy": "raw snapshot and derived full texts are local-only optional metadata; public prose is authored"
+  },
+  {
+    "id": "23",
+    "slug": "23-multisample-case",
+    "title": "多样本单细胞研究案例",
+    "part": "完整案例与复用",
+    "tasks": [
+      "multisample-case",
+      "workflow",
+      "case-study"
+    ],
+    "old_chapters": [
+      "11-case-library"
+    ],
+    "source_files": [
+      "book/chapters/11-case-library/正文.md",
+      "materials/markdown/workbuddy_sc00_2026/documents/sc-best-practices_ebook/05_Dealing_with_conditions/01_Differential_gene_expression_analysis.md",
+      "materials/markdown/workbuddy_sc00_2026/documents/sc-best-practices_ebook/03_Identifying_cellular_structure/03_Data_integration.md",
+      "materials/raw/workbuddy_sc00_2026/sc-best-practices_ebook/05_Dealing_with_conditions/01_Differential_gene_expression_analysis.md",
+      "materials/raw/workbuddy_sc00_2026/sc-best-practices_ebook/03_Identifying_cellular_structure/03_Data_integration.md"
+    ],
+    "method_ids": [
+      "multisample-case",
+      "workflow",
+      "case-study"
+    ],
+    "core_case_ids": [
+      "scst-core-pbmc-r",
+      "scst-core-pbmc-python",
+      "scst-core-pseudobulk-r",
+      "scst-core-pseudobulk-python"
+    ],
+    "active_qmd": "book/chapters/23-multisample-case/index.qmd",
+    "active_body": "book/chapters/23-multisample-case/正文.md",
+    "course_anchor": "SC00/SP00 + WorkBuddy_SC00_2026",
+    "provenance_policy": "raw snapshot and derived full texts are local-only optional metadata; public prose is authored"
+  },
+  {
+    "id": "24",
+    "slug": "24-spatial-joint-case",
+    "title": "空间与单细胞联合研究案例",
+    "part": "完整案例与复用",
+    "tasks": [
+      "spatial-case",
+      "joint-case",
+      "case-study"
+    ],
+    "old_chapters": [
+      "11-case-library"
+    ],
+    "source_files": [
+      "book/chapters/11-case-library/正文.md",
+      "materials/markdown/workbuddy_sc00_2026/documents/OSTA_Book/01_Background/07_Example_Datasets.md",
+      "materials/markdown/workbuddy_sc00_2026/documents/OSTA_Book/06_Cross_Platform_Analyses/03_Workflow_Xenium_Visium.md",
+      "materials/markdown/workbuddy_sc00_2026/documents/sc-best-practices_ebook/09_Spatial_omics/05_Spatial_deconvolution.md",
+      "materials/raw/workbuddy_sc00_2026/OSTA_Book/01_Background/07_Example_Datasets.md",
+      "materials/raw/workbuddy_sc00_2026/OSTA_Book/06_Cross_Platform_Analyses/03_Workflow_Xenium_Visium.md",
+      "materials/raw/workbuddy_sc00_2026/sc-best-practices_ebook/09_Spatial_omics/05_Spatial_deconvolution.md"
+    ],
+    "method_ids": [
+      "spatial-case",
+      "joint-case",
+      "case-study"
+    ],
+    "core_case_ids": [
+      "scst-core-visium-r",
+      "scst-core-visium-python"
+    ],
+    "active_qmd": "book/chapters/24-spatial-joint-case/index.qmd",
+    "active_body": "book/chapters/24-spatial-joint-case/正文.md",
+    "course_anchor": "SC00/SP00 + WorkBuddy_SC00_2026",
+    "provenance_policy": "raw snapshot and derived full texts are local-only optional metadata; public prose is authored"
+  },
+  {
+    "id": "25",
+    "slug": "25-templates-skill-use",
+    "title": "代码模板、结果记录与分析 skill 使用",
+    "part": "完整案例与复用",
+    "tasks": [
+      "code-pattern",
+      "skill-routing",
+      "validation",
+      "code-promotion"
+    ],
+    "old_chapters": [
+      "12-code-patterns-templates",
+      "11-case-library"
+    ],
+    "source_files": [
+      "book/chapters/12-code-patterns-templates/正文.md",
+      "book/chapters/11-case-library/正文.md",
+      "materials/markdown/workbuddy_sc00_2026/documents/sc-best-practices_ebook/01_Introduction/06_Interoperability.md",
+      "materials/raw/workbuddy_sc00_2026/sc-best-practices_ebook/01_Introduction/06_Interoperability.md"
+    ],
+    "method_ids": [
+      "code-pattern",
+      "skill-routing",
+      "validation",
+      "code-promotion"
+    ],
+    "core_case_ids": [
+      "scst-core-pbmc-r",
+      "scst-core-pbmc-python",
+      "scst-core-pseudobulk-r",
+      "scst-core-pseudobulk-python",
+      "scst-core-visium-r",
+      "scst-core-visium-python"
+    ],
+    "active_qmd": "book/chapters/25-templates-skill-use/index.qmd",
+    "active_body": "book/chapters/25-templates-skill-use/正文.md",
+    "course_anchor": "SC00/SP00 + WorkBuddy_SC00_2026",
+    "provenance_policy": "raw snapshot and derived full texts are local-only optional metadata; public prose is authored"
+  }
+]

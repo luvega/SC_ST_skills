@@ -1,0 +1,38 @@
+id	front	back	tags	source
+training2025-method-001	SpatialExperiment 在 2025 培训资料中通常关联什么？	出现 130 次；回到 method map 查对应任务、数据类型和候选章节。	training-2025;method	materials/markdown/training_2025/extracted_info.json
+training2025-method-002	SingleCellExperiment 在 2025 培训资料中通常关联什么？	出现 124 次；回到 method map 查对应任务、数据类型和候选章节。	training-2025;method	materials/markdown/training_2025/extracted_info.json
+training2025-method-003	Seurat 在 2025 培训资料中通常关联什么？	出现 85 次；回到 method map 查对应任务、数据类型和候选章节。	training-2025;method	materials/markdown/training_2025/extracted_info.json
+training2025-method-004	Scanpy 在 2025 培训资料中通常关联什么？	出现 82 次；回到 method map 查对应任务、数据类型和候选章节。	training-2025;method	materials/markdown/training_2025/extracted_info.json
+training2025-method-005	10X HD 在 2025 培训资料中通常关联什么？	出现 81 次；回到 method map 查对应任务、数据类型和候选章节。	training-2025;method	materials/markdown/training_2025/extracted_info.json
+training2025-method-006	Visium 在 2025 培训资料中通常关联什么？	出现 63 次；回到 method map 查对应任务、数据类型和候选章节。	training-2025;method	materials/markdown/training_2025/extracted_info.json
+training2025-method-007	CellChat 在 2025 培训资料中通常关联什么？	出现 43 次；回到 method map 查对应任务、数据类型和候选章节。	training-2025;method	materials/markdown/training_2025/extracted_info.json
+training2025-method-008	CNV 在 2025 培训资料中通常关联什么？	出现 37 次；回到 method map 查对应任务、数据类型和候选章节。	training-2025;method	materials/markdown/training_2025/extracted_info.json
+training2025-method-009	CODEX 在 2025 培训资料中通常关联什么？	出现 34 次；回到 method map 查对应任务、数据类型和候选章节。	training-2025;method	materials/markdown/training_2025/extracted_info.json
+training2025-method-010	Xenium 在 2025 培训资料中通常关联什么？	出现 33 次；回到 method map 查对应任务、数据类型和候选章节。	training-2025;method	materials/markdown/training_2025/extracted_info.json
+training2025-method-011	NMF 在 2025 培训资料中通常关联什么？	出现 29 次；回到 method map 查对应任务、数据类型和候选章节。	training-2025;method	materials/markdown/training_2025/extracted_info.json
+training2025-method-012	cell2location 在 2025 培训资料中通常关联什么？	出现 25 次；回到 method map 查对应任务、数据类型和候选章节。	training-2025;method	materials/markdown/training_2025/extracted_info.json
+training2025-method-013	scVelo 在 2025 培训资料中通常关联什么？	出现 24 次；回到 method map 查对应任务、数据类型和候选章节。	training-2025;method	materials/markdown/training_2025/extracted_info.json
+training2025-method-014	AnnData 在 2025 培训资料中通常关联什么？	出现 22 次；回到 method map 查对应任务、数据类型和候选章节。	training-2025;method	materials/markdown/training_2025/extracted_info.json
+training2025-method-015	RCTD 在 2025 培训资料中通常关联什么？	出现 22 次；回到 method map 查对应任务、数据类型和候选章节。	training-2025;method	materials/markdown/training_2025/extracted_info.json
+training2025-method-016	CosMx 在 2025 培训资料中通常关联什么？	出现 20 次；回到 method map 查对应任务、数据类型和候选章节。	training-2025;method	materials/markdown/training_2025/extracted_info.json
+training2025-method-017	Hotspot 在 2025 培训资料中通常关联什么？	出现 17 次；回到 method map 查对应任务、数据类型和候选章节。	training-2025;method	materials/markdown/training_2025/extracted_info.json
+training2025-method-018	iStar 在 2025 培训资料中通常关联什么？	出现 14 次；回到 method map 查对应任务、数据类型和候选章节。	training-2025;method	materials/markdown/training_2025/extracted_info.json
+training2025-method-019	Cellpose 在 2025 培训资料中通常关联什么？	出现 12 次；回到 method map 查对应任务、数据类型和候选章节。	training-2025;method	materials/markdown/training_2025/extracted_info.json
+training2025-method-020	NicheNet 在 2025 培训资料中通常关联什么？	出现 12 次；回到 method map 查对应任务、数据类型和候选章节。	training-2025;method	materials/markdown/training_2025/extracted_info.json
+training2025-method-021	BANKSY 在 2025 培训资料中通常关联什么？	出现 10 次；回到 method map 查对应任务、数据类型和候选章节。	training-2025;method	materials/markdown/training_2025/extracted_info.json
+training2025-method-022	COMMOT 在 2025 培训资料中通常关联什么？	出现 6 次；回到 method map 查对应任务、数据类型和候选章节。	training-2025;method	materials/markdown/training_2025/extracted_info.json
+training2025-method-023	Spotiphy 在 2025 培训资料中通常关联什么？	出现 2 次；回到 method map 查对应任务、数据类型和候选章节。	training-2025;method	materials/markdown/training_2025/extracted_info.json
+training2025-task-024	visualization 模式进入可复用示例前需要什么验证？	出现 133 次；需要公开数据、环境记录、runner 和 smoke test，不能直接把培训代码视为已验证。	training-2025;task	materials/markdown/training_2025/extracted_info.json
+training2025-task-025	annotation 模式进入可复用示例前需要什么验证？	出现 131 次；需要公开数据、环境记录、runner 和 smoke test，不能直接把培训代码视为已验证。	training-2025;task	materials/markdown/training_2025/extracted_info.json
+training2025-task-026	clustering 模式进入可复用示例前需要什么验证？	出现 127 次；需要公开数据、环境记录、runner 和 smoke test，不能直接把培训代码视为已验证。	training-2025;task	materials/markdown/training_2025/extracted_info.json
+training2025-task-027	communication 模式进入可复用示例前需要什么验证？	出现 124 次；需要公开数据、环境记录、runner 和 smoke test，不能直接把培训代码视为已验证。	training-2025;task	materials/markdown/training_2025/extracted_info.json
+training2025-task-028	differential 模式进入可复用示例前需要什么验证？	出现 124 次；需要公开数据、环境记录、runner 和 smoke test，不能直接把培训代码视为已验证。	training-2025;task	materials/markdown/training_2025/extracted_info.json
+training2025-task-029	dimensionality-reduction 模式进入可复用示例前需要什么验证？	出现 116 次；需要公开数据、环境记录、runner 和 smoke test，不能直接把培训代码视为已验证。	training-2025;task	materials/markdown/training_2025/extracted_info.json
+training2025-task-030	normalization 模式进入可复用示例前需要什么验证？	出现 114 次；需要公开数据、环境记录、runner 和 smoke test，不能直接把培训代码视为已验证。	training-2025;task	materials/markdown/training_2025/extracted_info.json
+training2025-task-031	niche 模式进入可复用示例前需要什么验证？	出现 107 次；需要公开数据、环境记录、runner 和 smoke test，不能直接把培训代码视为已验证。	training-2025;task	materials/markdown/training_2025/extracted_info.json
+training2025-task-032	qc 模式进入可复用示例前需要什么验证？	出现 91 次；需要公开数据、环境记录、runner 和 smoke test，不能直接把培训代码视为已验证。	training-2025;task	materials/markdown/training_2025/extracted_info.json
+training2025-task-033	deconvolution 模式进入可复用示例前需要什么验证？	出现 74 次；需要公开数据、环境记录、runner 和 smoke test，不能直接把培训代码视为已验证。	training-2025;task	materials/markdown/training_2025/extracted_info.json
+training2025-task-034	feature-selection 模式进入可复用示例前需要什么验证？	出现 71 次；需要公开数据、环境记录、runner 和 smoke test，不能直接把培训代码视为已验证。	training-2025;task	materials/markdown/training_2025/extracted_info.json
+training2025-task-035	spatial-domain 模式进入可复用示例前需要什么验证？	出现 67 次；需要公开数据、环境记录、runner 和 smoke test，不能直接把培训代码视为已验证。	training-2025;task	materials/markdown/training_2025/extracted_info.json
+training2025-task-036	trajectory 模式进入可复用示例前需要什么验证？	出现 62 次；需要公开数据、环境记录、runner 和 smoke test，不能直接把培训代码视为已验证。	training-2025;task	materials/markdown/training_2025/extracted_info.json
+training2025-task-037	cnv 模式进入可复用示例前需要什么验证？	出现 37 次；需要公开数据、环境记录、runner 和 smoke test，不能直接把培训代码视为已验证。	training-2025;task	materials/markdown/training_2025/extracted_info.json

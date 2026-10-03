@@ -1,0 +1,244 @@
+---
+title: "归一化、变换与高变基因选择"
+date: "2026-10-03"
+chapters_role: "core-chapter"
+chapter_id: "06"
+status: "draft"
+tasks:
+  - "normalization"
+  - "feature-selection"
+method_ids:
+  - "normalization"
+  - "feature-selection"
+core_case_ids:
+  - "scst-core-pbmc-r"
+  - "scst-core-pbmc-python"
+source_files:
+  - "../../../book/chapters/04-scrna-core-workflow/正文.md"
+  - "../../../materials/markdown/workbuddy_sc00_2026/documents/sc-best-practices_ebook/02_Preprocessing_and_visualization/02_Normalization.md"
+  - "../../../materials/markdown/workbuddy_sc00_2026/documents/sc-best-practices_ebook/02_Preprocessing_and_visualization/03_Feature_selection.md"
+  - "../../../materials/raw/workbuddy_sc00_2026/sc-best-practices_ebook/02_Preprocessing_and_visualization/02_Normalization.md"
+  - "../../../materials/raw/workbuddy_sc00_2026/sc-best-practices_ebook/02_Preprocessing_and_visualization/03_Feature_selection.md"
+claims:
+  - claim: "正文为方法草稿；代码状态按片段和案例分别记录。"
+    evidence_status: "source-backed"
+relations:
+  - type: "applies_to"
+    target: "../../../materials/markdown/code_library/methods/normalization.md"
+    method_id: "normalization"
+  - type: "applies_to"
+    target: "../../../materials/markdown/code_library/methods/feature-selection.md"
+    method_id: "feature-selection"
+  - type: "derived_from"
+    target: "../04-scrna-core-workflow/正文.md"
+skill_provenance:
+  - skill_name: "academic-chinese-style"
+    source: "local"
+    source_path_or_url: "C:/Users/xsui/.codex/skills/academic-chinese-style/SKILL.md"
+    used_for: "prose"
+    date: "2026-10-03"
+    output_status: "draft"
+    evidence_boundary: "文风审查不验证代码或生物学结论。"
+  - skill_name: "no-ai-slop"
+    source: "local"
+    source_path_or_url: "C:/Users/xsui/.codex/skills/no-ai-slop/SKILL.md"
+    used_for: "prose"
+    date: "2026-10-03"
+    output_status: "draft"
+    evidence_boundary: "remove-ai-flavor/stop-slop 文件未找到；按书籍写作规则手动审查，不声称执行这些 skill。"
+  - skill_name: "personal-writing-style"
+    source: "local"
+    source_path_or_url: "C:/Users/xsui/.codex/skills/personal-writing-style/SKILL.md"
+    used_for: "prose"
+    date: "2026-10-03"
+    output_status: "draft"
+    evidence_boundary: "现有档案仅覆盖中文基金候选观察；未宣称拟合个人教学风格。"
+  - skill_name: "shuorenhua"
+    source: "local"
+    source_path_or_url: "C:/Users/xsui/.codex/skills/shuorenhua/SKILL.md"
+    used_for: "prose"
+    date: "2026-10-03"
+    output_status: "draft"
+    evidence_boundary: "技术文档场景的局部表达审校，保留事实、术语和解释边界。"
+  - skill_name: "sepia"
+    source: "local"
+    source_path_or_url: "C:/Users/xsui/.codex/skills/sepia/SKILL.md"
+    used_for: "prose"
+    date: "2026-10-03"
+    output_status: "draft"
+    evidence_boundary: "先记录缺陷再作 technical tutorial refactor；不验证代码或生物学结论。"
+execute:
+  eval: false
+---
+
+# 归一化、变换与高变基因选择 {.unnumbered .scst-body-title}
+
+归一化处理测序深度等技术差异，变换改变表达值的统计尺度，高变基因选择决定后续表示空间关注哪些变化。三项处理需要保留 raw counts，并为每个下游任务明确输入矩阵。
+
+## 本章分节大纲
+
+1. 归一化解决的问题与不能补足的信息。
+2. 高变基因选择及批次变量。
+3. 双语言基础步骤与对照。
+4. 选择后续分析的矩阵。
+
+## 课程来源
+
+SC00 与 SP00 课程提供任务情境和代码操作经验；WorkBuddy 2026 新课程提供补充问题、对象与方法材料。全文转录及译文只保留在本地来源层。本章结合下列英文方法材料编写中文叙述，包名、输入语义与验证边界分别核查。
+
+- `sc-best-practices_ebook/02_Preprocessing_and_visualization/02_Normalization.md`（来源档案路径；不在本书镜像全文）。
+- `sc-best-practices_ebook/02_Preprocessing_and_visualization/03_Feature_selection.md`（来源档案路径；不在本书镜像全文）。
+
+## 参考来源
+
+- [02_Normalization](https://www.sc-best-practices.org/preprocessing-visualization/normalization)。英文来源用于方法与输入约束，不代表本地运行。
+- [03_Feature_selection](https://www.sc-best-practices.org/preprocessing-visualization/feature-selection)。英文来源用于方法与输入约束，不代表本地运行。
+
+## 学习目标
+
+- 区分 counts、log-normalized data 和 residuals。
+- 按方法输入语义选择 HVG。
+- 记录多样本特征选择与下游矩阵用途。
+
+## 归一化解决的问题与不能补足的信息
+
+library-size normalization 通过每个细胞的总量调整计数尺度，随后 log1p 压缩高表达值范围。它计算快速、适合基础流程，但细胞类型间总 RNA 差异和大量基因同向变化可能影响分母。scran 从细胞池估计 size factor，再反卷积到单细胞；SCTransform/Pearson residual 路线通过模型刻画均值与技术变异。方法选择应结合 UMI/full-length、细胞数量和目标任务。
+
+不同路线的输出含义不同：log-normalized expression 是表达摘要，Pearson residual 是相对于模型预期的偏离，可以为负值。counts-based DE 与 scVI 等模型仍需原始 counts。不能把 residual、scaled data 或 corrected expression 当原始计数输入负二项模型。
+
+## 高变基因选择及批次变量
+
+HVG 的目标是保留用于降维的有信息变化，同时限制技术噪声。Seurat/Scanpy 的不同 flavor 使用不同均值方差模型，可能要求 counts 或 log-expression。先确认所选 flavor 的输入语义，再设置 n_top_genes、batch_key 和过滤条件。不要只为让两语言重合而改变方法默认含义。
+
+多样本数据可按 batch 计算变异再合并，避免高深度样本主导 HVG。线粒体、核糖体、细胞周期或应激基因是否排除，应按研究目标记录理由；这些基因可能携带技术或真实生物信号。HVG 子集用于表示空间时，完整基因矩阵应另存，防止下游通路和 marker 分析只剩 HVG。
+
+## 双语言基础步骤与对照
+
+两侧先从共享 counts 出发，保存 counts checksum/总和，再执行相同 library-size 目标和 log1p。导出 normalization record、HVG 表、表达层语义及所选特征数。R 的 NormalizeData 与 Python 的 normalize_total/log1p 可以用于基础对照；Seurat VST 与 Scanpy 不同 HVG flavor 的结果差异应按方法差异报告。
+
+检查零总量观测、空 gene set、Inf/NaN、重复名称及稀疏矩阵类型。图或表中的异常若来自空细胞或输入已经归一化，必须回到 counts 修复；不能再进行一次归一化以掩盖来源问题。
+
+## 选择后续分析的矩阵
+
+PCA/邻居图使用明确的 normalized/HVG 表示；marker 通常使用未校正表达的合适尺度；pseudobulk 从 counts 聚合；module score 要记录其背景基因与输入层。保留一张任务—矩阵映射表，可以防止对象中的 active assay 或 X 改变后下游函数读错层。
+
+## 既有方法稿的保留与衔接
+
+以下专题来自旧版长正文。历史节号保留用于追踪来源，当前阅读顺序以本章分节大纲为准。原稿中的示例输出属于来源输出；片段上的旧 validation_status 不因迁移或新核心测试而自动升级。
+
+### 原稿专题 4.4：Normalization、log transformation 与 feature selection
+
+QC filtering 之后，normalization 将不同细胞的 library size 或 size factor 差异转成可比较的表达表示。OSCA 的 R/Bioconductor 示例使用 `quickCluster()`、`computeSumFactors()` 和 `logNormCounts()`；Scanpy 示例常用 `sc.pp.normalize_total()` 和 `sc.pp.log1p()`。这些函数服务于表达矩阵的分析表示，不改变 raw counts 的来源地位。读者保留 raw counts，是为了后续 differential expression、pseudobulk 或其他统计步骤可以回到合适的计数层。
+
+feature selection 将高变基因或候选特征标记出来，帮助后续 PCA、neighbor graph、clustering 和 UMAP。R 示例中的 `modelGeneVarWithSpikes()`、`modelGeneVarByPoisson()` 和 Python 示例中的 `sc.pp.highly_variable_genes()` 都只产生分析候选集。HVG 数量、筛选方法和 batch-aware 设置会影响 embedding 和 clustering；本章只要求读者记录方法、参数和输出字段。章节不能把某个基因入选 HVG 写成该基因具有生物学驱动作用。
+
+normalization 与 feature selection 的顺序需要写清楚。读者应区分 filtering 后对象、normalized/log-transformed 表达层、HVG 标记和后续降维对象。若后续章节继续使用本章对象，章节之间应传递 object audit，单独传递代码不足以支撑复查。object audit 至少包括 input object class、raw counts location、QC fields、filtered cell count、normalization method、feature selection method 和 `validation_status`。
+
+normalization 策略也需要解释范围。OSCA 将 library size normalization、deconvolution size factors 和 spike-in normalization 区分为不同策略：library size 或 deconvolution 适合多数探索性聚类和标记基因流程；spike-in normalization 适合研究 total RNA content 差异需要保留的场景。原稿第4章（现第5–7章）不要求读者在示例中比较所有策略，但要求记录采用了哪一种、输出层在哪里、是否会影响后续 differential expression 或 pseudobulk 分析。
+
+HVG 的保存方式会影响后续复查。OSCA 提示可以把 HVG 选择写入对象的 row-level metadata 或 `rowSubset()`，不一定要直接把对象裁剪到 HVG 子集。教材建议优先保留全量基因对象，并记录 HVG 标记字段；只有在明确的降维或建图步骤中才使用 HVG 子集。这样做可以避免后续 marker 查询、gene-set scoring 或 differential expression 时找不到非 HVG 基因。
+
+R/Bioconductor 的 Zeisel 示例适合演示 `SingleCellExperiment` 对象中 raw counts、per-cell QC、size factor normalization 和 HVG 标记之间的关系。该示例来自 OSCA Zeisel mouse brain STRT-seq workflow，预期输出是对象字段和候选 HVG 列表，不是本地已生成结果。
+
+```r
+#| eval: false
+# source_path: materials/markdown/bioconductor_books/OSCA/code/osca.workflows-zeisel-mouse-brain-strt-seq/osca.workflows-zeisel-mouse-brain-strt-seq-chunk-001.R; materials/markdown/bioconductor_books/OSCA/code/osca.workflows-zeisel-mouse-brain-strt-seq/osca.workflows-zeisel-mouse-brain-strt-seq-chunk-004.R; materials/markdown/bioconductor_books/OSCA/code/osca.workflows-zeisel-mouse-brain-strt-seq/osca.workflows-zeisel-mouse-brain-strt-seq-chunk-009.R; materials/markdown/bioconductor_books/OSCA/code/osca.workflows-zeisel-mouse-brain-strt-seq/osca.workflows-zeisel-mouse-brain-strt-seq-chunk-013.R
+# language: R
+# framework: Bioconductor / SingleCellExperiment
+# data_source: scRNAseq::ZeiselBrainData()
+# input_object: SingleCellExperiment with raw counts, rowData(featureType), and ERCC spike-in metadata
+# expected_output: QC-filtered SingleCellExperiment with logcounts and top HVG identifiers
+# validation_status: smoke-planned
+library(scRNAseq)
+library(scater)
+library(scuttle)
+library(scran)
+
+sce.zeisel <- ZeiselBrainData()
+sce.zeisel <- aggregateAcrossFeatures(
+  sce.zeisel,
+  id = sub("_loc[0-9]+$", "", rownames(sce.zeisel))
+)
+
+stats <- perCellQCMetrics(
+  sce.zeisel,
+  subsets = list(Mt = rowData(sce.zeisel)$featureType == "mito")
+)
+qc <- quickPerCellQC(
+  stats,
+  percent_subsets = c("altexps_ERCC_percent", "subsets_Mt_percent")
+)
+qc.summary <- data.frame(
+  input_cells = nrow(stats),
+  discarded_cells = sum(qc$discard),
+  retained_cells = sum(!qc$discard),
+  validation_status = "smoke-planned"
+)
+sce.zeisel <- sce.zeisel[, !qc$discard]
+
+set.seed(1000)
+clusters <- quickCluster(sce.zeisel)
+sce.zeisel <- computeSumFactors(sce.zeisel, cluster = clusters)
+sce.zeisel <- logNormCounts(sce.zeisel)
+
+dec.zeisel <- modelGeneVarWithSpikes(sce.zeisel, "ERCC")
+top.hvgs <- getTopHVGs(dec.zeisel, prop = 0.1)
+```
+
+## 实例数据与代码
+
+### 输入约束明确的操作片段
+
+以下片段展示本章的一个审查或方法步骤。变量和输入文件必须来自真实前置步骤；完整流程需要继续核对来源、环境和产物。未独立运行的片段状态保持 `smoke-planned`。
+
+```python
+#| eval: false
+# source_path: book/chapters/06-normalization-feature-selection/index.qmd; materials/raw/workbuddy_sc00_2026/sc-best-practices_ebook/02_Preprocessing_and_visualization/02_Normalization.md
+# data_source: 真实输入或本章所述公开数据；不生成替代数据
+# input_object: adata：X 为 raw counts，obs['sample_id'] 为捕获样本
+# expected_output: counts 保留、log-normalized X、HVG 标志
+# validation_status: smoke-planned
+import scanpy as sc
+adata.layers["counts"] = adata.X.copy()
+sc.pp.normalize_total(adata, target_sum=1e4)
+sc.pp.log1p(adata)
+sc.pp.highly_variable_genes(adata, flavor="seurat", n_top_genes=2000,
+                          batch_key="sample_id")
+assert "counts" in adata.layers
+adata.var[["highly_variable"]].to_csv("hvg_flags.csv")
+# flavor='seurat_v3' 使用 counts，不能直接替换到同一输入位置。
+```
+
+### R/Python 核心运行入口
+
+2026-10-03 六项固定数据入口与三组跨语言契约通过独立环境本地运行；状态为 `smoke-tested-fixed-input`。实际检查见[公开验证记录](../../assets/code/core/validation_record.json)。这些入口只覆盖下表指定任务，未运行的专项保留原状态。
+
+| 语言 | case_id | 配套脚本 | 固定输入状态与范围 |
+|:---|:---|:---|:---|
+| R | `scst-core-pbmc-r` | [pbmc3k.R](../../assets/code/core/pbmc3k.R) | smoke-tested-fixed-input；PBMC 基础 post-count |
+| Python | `scst-core-pbmc-python` | [pbmc3k.py](../../assets/code/core/pbmc3k.py) | smoke-tested-fixed-input；PBMC 基础 post-count |
+
+实际输入/输出目录及版本见公开配套代码中的输入说明；本地 runner 记录位于 `outputs/core_validation/`。完成下载或存在部分图表不等于案例成功，需核对退出状态及 manifest 的 checks。
+
+PBMC 两语言从同一 2700×32738 counts 开始，按固定教程规则各保留 2638 细胞、13656 基因；R/Python 分别形成 9/7 个计算聚类。counts、QC 与保留 barcode 一致，cluster 编号和候选标签继续需要复核。R 的 95 个 scDblFinder flag 在两语言共享记录，不作为额外删除规则；ambient RNA 校正尚未验证。
+
+### 预期输出与检查
+
+- 本章片段预期：counts 保留、log-normalized X、HVG 标志。
+- 输出中保留 sample/barcode/gene ID 与参数来源，按输入单位检查 shape、覆盖和数据语义。
+- 方法专项记录假设、必要数据层、参数、失败和解释限制；基础案例的通过状态不继承到专项。
+
+## 结果解释边界
+
+归一化和特征选择支持可比较的表示，不证明批次效应已经消失；删除技术相关变量也可能删除目标生物变化。
+
+## 可晋级素材
+
+完成输入、方法与产物核对后，可将具体步骤整理为 code pattern 或 example。每项晋级需要自己的来源、适配条件、实际命令和验证记录；本章仅提供可审查的方法稿。
+
+任务方法卡（本地管理层路径）：
+
+- `normalization` → `materials/markdown/code_library/methods/normalization.md`。
+- `feature-selection` → `materials/markdown/code_library/methods/feature-selection.md`。
+
+章级 `relations` 连接方法卡；方法卡连接来源代码单元与案例。本地完整来源、转录和运行产物均通过这些管理记录追溯，不作为公开书籍下载链接。

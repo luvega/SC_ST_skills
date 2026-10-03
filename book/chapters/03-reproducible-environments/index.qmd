@@ -1,0 +1,263 @@
+---
+title: "R/Python 可复现环境与项目组织"
+date: "2026-10-03"
+chapters_role: "core-chapter"
+chapter_id: "03"
+status: "draft"
+tasks:
+  - "environment"
+  - "reproducibility"
+method_ids:
+  - "environment"
+  - "reproducibility"
+core_case_ids: []
+source_files:
+  - "../../../book/chapters/02-environment-objects/正文.md"
+  - "../../../materials/markdown/workbuddy_sc00_2026/documents/sc-best-practices_ebook/01_Introduction/06_Interoperability.md"
+  - "../../../materials/markdown/workbuddy_sc00_2026/documents/课程素材/wolai导入/整理/00_预备课｜构建可复现分析环境：Agent 时代的 pixi 工作流.md"
+  - "../../../materials/raw/workbuddy_sc00_2026/sc-best-practices_ebook/01_Introduction/06_Interoperability.md"
+  - "../../../materials/raw/workbuddy_sc00_2026/课程素材/wolai导入/整理/00_预备课｜构建可复现分析环境：Agent 时代的 pixi 工作流.md"
+claims:
+  - claim: "正文为方法草稿；代码状态按片段和案例分别记录。"
+    evidence_status: "source-backed"
+relations:
+  - type: "applies_to"
+    target: "../../../materials/markdown/code_library/methods/environment.md"
+    method_id: "environment"
+  - type: "applies_to"
+    target: "../../../materials/markdown/code_library/methods/reproducibility.md"
+    method_id: "reproducibility"
+  - type: "derived_from"
+    target: "../02-environment-objects/正文.md"
+skill_provenance:
+  - skill_name: "academic-chinese-style"
+    source: "local"
+    source_path_or_url: "C:/Users/xsui/.codex/skills/academic-chinese-style/SKILL.md"
+    used_for: "prose"
+    date: "2026-10-03"
+    output_status: "draft"
+    evidence_boundary: "文风审查不验证代码或生物学结论。"
+  - skill_name: "no-ai-slop"
+    source: "local"
+    source_path_or_url: "C:/Users/xsui/.codex/skills/no-ai-slop/SKILL.md"
+    used_for: "prose"
+    date: "2026-10-03"
+    output_status: "draft"
+    evidence_boundary: "remove-ai-flavor/stop-slop 文件未找到；按书籍写作规则手动审查，不声称执行这些 skill。"
+  - skill_name: "personal-writing-style"
+    source: "local"
+    source_path_or_url: "C:/Users/xsui/.codex/skills/personal-writing-style/SKILL.md"
+    used_for: "prose"
+    date: "2026-10-03"
+    output_status: "draft"
+    evidence_boundary: "现有档案仅覆盖中文基金候选观察；未宣称拟合个人教学风格。"
+  - skill_name: "shuorenhua"
+    source: "local"
+    source_path_or_url: "C:/Users/xsui/.codex/skills/shuorenhua/SKILL.md"
+    used_for: "prose"
+    date: "2026-10-03"
+    output_status: "draft"
+    evidence_boundary: "技术文档场景的局部表达审校，保留事实、术语和解释边界。"
+  - skill_name: "sepia"
+    source: "local"
+    source_path_or_url: "C:/Users/xsui/.codex/skills/sepia/SKILL.md"
+    used_for: "prose"
+    date: "2026-10-03"
+    output_status: "draft"
+    evidence_boundary: "先记录缺陷再作 technical tutorial refactor；不验证代码或生物学结论。"
+execute:
+  eval: false
+---
+
+# R/Python 可复现环境与项目组织 {.unnumbered .scst-body-title}
+
+可复现环境需要把依赖、版本、平台和执行入口放在同一项目记录中。R 与 Python 可以分别运行，再通过稳定文件格式交换对象；复杂的 R/Python 互操作应在基础入口跑通后加入。
+
+## 本章分节大纲
+
+1. 项目环境与语言分工。
+2. 锁定依赖、平台与随机性。
+3. 让运行入口与分析对象解耦。
+4. 核心案例的环境验收。
+
+## 课程来源
+
+SC00 与 SP00 课程提供任务情境和代码操作经验；WorkBuddy 2026 新课程提供补充问题、对象与方法材料。全文转录及译文只保留在本地来源层。本章结合下列英文方法材料编写中文叙述，包名、输入语义与验证边界分别核查。
+
+- `sc-best-practices_ebook/01_Introduction/06_Interoperability.md`（来源档案路径；不在本书镜像全文）。
+- `课程素材/wolai导入/整理/00_预备课｜构建可复现分析环境：Agent 时代的 pixi 工作流.md`（来源档案路径；不在本书镜像全文）。
+
+## 参考来源
+
+- [06_Interoperability](https://www.sc-best-practices.org/introduction/interoperability)。英文来源用于方法与输入约束，不代表本地运行。
+
+## 学习目标
+
+- 记录依赖锁定与本次实际版本。
+- 建立独立的 R/Python 运行入口。
+- 把失败定位到环境、数据或方法阶段。
+
+## 项目环境与语言分工
+
+本书以 Seurat 作为 R 基础教学入口，以 Scanpy/AnnData 作为 Python 基础入口；SingleCellExperiment、SpatialExperiment、edgeR、DESeq2 等用于对象和统计专项。选择语言时先看任务、对象和已验证素材，不要求每个算法都翻译成两种语言。对照案例中的两语言实现应共享底层 counts 和 metadata。
+
+## 锁定依赖、平台与随机性
+
+Python 的环境记录应包含 Python、Scanpy、AnnData、numpy、scipy、pandas 和图/聚类依赖；R 应记录 R、Bioconductor、Seurat 及实际统计包版本。锁文件描述可重建依赖，sessionInfo 和 package versions 描述本次实际运行。两者不能相互代替。
+
+pixi 课程中的 linux-64/osx-arm64 示例不能直接认定适用于当前 Windows。平台相关依赖、外部编译工具、GPU/CUDA 和 R/Python 桥接需要独立检查。UMAP、图聚类、神经网络和抽样步骤记录 seed、线程及设备；相同 seed 也不保证不同语言得到完全相同的坐标或 cluster ID。
+
+## 让运行入口与分析对象解耦
+
+把 input、metadata、output_dir 和参数作为入口，而不是在脚本中写死私人盘符。数据和输出留在本地 outputs，脚本、环境说明和小型参数文件保留在可追踪层。执行前检查文件存在、可写目录和关键包；执行失败应写出 blocker 和非零退出状态，而不是生成空结果表表示成功。
+
+第一次运行先验收数据读取和对象审计，再运行 QC 和统计。下载、环境、矩阵读取、模型拟合与结果写出是不同的失败阶段，应在日志中明确。图像渲染失败也不能掩盖已有表格，统计失败也不能通过只输出 UMAP 视为流程完成。
+
+## 核心案例的环境验收
+
+PBMC 基础、配对 pseudobulk、Visium 对象审计各自列出最小依赖。基础环境不应默认安装所有轨迹、GRN、空间解卷积和 GPU 包。验收时保存实际命令、版本、数据来源、输出文件和退出码；旧记录只说明当时的环境，不能直接推断新环境状态。
+
+## 既有方法稿的保留与衔接
+
+以下专题来自旧版长正文。历史节号保留用于追踪来源，当前阅读顺序以本章分节大纲为准。原稿中的示例输出属于来源输出；片段上的旧 validation_status 不因迁移或新核心测试而自动升级。
+
+### 原稿专题 2.1：可复现环境：记录依赖、锁文件和执行入口
+
+SC00 预备课把 `pixi` 放在单细胞课程入口。这个安排服务于一个具体问题：同一段 `scanpy` 或 `Seurat` 代码在不同包版本、不同平台和不同 kernel 下可能读入不同对象、触发不同参数路径，甚至生成不可比较的中间结果。环境记录不能只写“安装了 `scanpy`”或“运行了 `Seurat`”。读者需要看到项目声明、锁文件、任务入口和数据入口。
+
+SC00 的 `pbmc3k` 示例把这条链条写得很具体。课程先创建项目目录，再在 `pixi.toml` 中记录 channels、platforms 和 dependencies；随后通过 `pixi add` 写入 `scanpy`、`python-igraph`、`leidenalg` 和 `scikit-misc`，并生成 `pixi.lock`。`pixi.lock` 在课程中被解释为依赖版本的锁定文件，合作者拿到项目文件后可以按锁文件解析环境。本章引用该案例作为环境记录模板，不把这些命令写成本地执行证据。
+
+```bash
+#| eval: false
+#| source_path: materials/markdown/wolai_course/orKswgbfNbH4deAxcn43KW/pages/7mJtbLWcYsfQTqcPqa8iQc.md
+#| language: Bash
+#| framework: pixi
+#| data_source: Wolai SC00 pixi environment lesson
+#| input_object: empty project directory for a PBMC3K-style Scanpy teaching project
+#| expected_output: project directory containing pixi.toml and pixi.lock
+#| validation_status: source-backed
+pixi init pbmc3k
+cd pbmc3k
+
+# Add a second platform before solving the environment.
+# In the SC00 lesson this is edited in pixi.toml:
+# platforms = ["linux-64", "osx-arm64"]
+pixi add scanpy python-igraph leidenalg scikit-misc
+ls
+# pixi.lock  pixi.toml
+```
+
+该案例分别记录“脚本”和“项目”。`.py` 或 notebook 只记录代码顺序；`pixi.toml` 记录项目声明；`pixi.lock` 记录解析后的依赖；task alias 记录执行入口。读者检查一段来源代码时，应先确认这些层次是否存在。若只有 notebook 而没有环境记录，后续失败很难定位到依赖解析、数据下载、对象构建还是分析函数。
+
+SC00 随后把 Jupyter kernel 注册为项目入口。课程先加入 `jupyterlab` 和 `ipykernel`，再用 `pixi run python -m ipykernel install` 注册 kernel；也可以把 kernel 注册命令写成 `[tasks] kernel`，用 `pixi run kernel` 执行。这个写法避免了“环境已经安装，但 VSCode/Cursor/Jupyter 选择了另一个 Python”的常见错误。
+
+```toml
+#| eval: false
+#| source_path: materials/markdown/wolai_course/orKswgbfNbH4deAxcn43KW/pages/7mJtbLWcYsfQTqcPqa8iQc.md
+#| language: TOML
+#| framework: pixi
+#| data_source: Wolai SC00 pixi environment lesson
+#| input_object: pixi.toml for a single-cell teaching project
+#| expected_output: reusable task alias that registers a Jupyter kernel
+#| validation_status: source-backed
+[tasks]
+kernel = """
+python -m ipykernel install \
+  --user \
+  --name sc-project \
+  --display-name "Pixi (sc-project)"
+"""
+```
+
+```bash
+#| eval: false
+#| source_path: materials/markdown/wolai_course/orKswgbfNbH4deAxcn43KW/pages/7mJtbLWcYsfQTqcPqa8iQc.md
+#| language: Bash
+#| framework: pixi
+#| data_source: Wolai SC00 pixi environment lesson
+#| input_object: pixi project with jupyterlab and ipykernel dependencies
+#| expected_output: registered kernel visible to VSCode, Cursor, or Jupyter
+#| validation_status: source-backed
+pixi add jupyterlab ipykernel
+pixi run jupyter lab
+pixi run kernel
+```
+
+跨机器复现时，SC00 的最小动作是 `pixi install` 和 `pixi run kernel`。这两条命令只说明环境可以按项目文件重建；它们不说明 PBMC3K 数据已经下载，也不说明后续 QC 或 UMAP 结果已经生成。环境层的 `validation_status` 因此只能停在 `source-backed`，直到有人记录命令、退出状态、包版本摘要和最小对象输出。
+
+SC00 还给出 R/Seurat 变体。课程用 `pixi init pbmc3k-r` 创建项目，加入 `r-base=4.4.3`，再搜索并加入 `r-seurat=5.4.0`。这个例子说明，R 项目同样需要锁文件和入口，而不是把 `library(Seurat)` 当作复现记录。
+
+```bash
+#| eval: false
+#| source_path: materials/markdown/wolai_course/orKswgbfNbH4deAxcn43KW/pages/7mJtbLWcYsfQTqcPqa8iQc.md
+#| language: Bash
+#| framework: pixi/R/Seurat
+#| data_source: Wolai SC00 pixi environment lesson
+#| input_object: empty project directory for a Seurat teaching project
+#| expected_output: pixi project declaring r-base and r-seurat dependencies
+#| validation_status: source-backed
+pixi init pbmc3k-r
+cd pbmc3k-r
+
+# In the SC00 lesson this is edited in pixi.toml:
+# platforms = ["linux-64", "osx-arm64"]
+pixi add r-base=4.4.3
+pixi search r-seurat
+pixi add r-seurat=5.4.0
+```
+
+环境审计可以压缩成五个问题。第一，项目是否有声明文件和锁文件。第二，代码从哪个 task、kernel、script 或 notebook 进入。第三，数据入口是公开 helper、source-bundled dataset 还是本地路径。第四，代码读取的对象类型是什么。第五，是否存在 runner 或 smoke-test 输出。原稿第2章（现第3/4章）只要求读者建立这些记录；完整环境安装和结果复现留给后续 example 晋级。
+
+| 环境记录项 | 最小记录内容 | 审查问题 |
+|:---|:---|:---|
+| 声明文件 | `pixi.toml`、channels、platforms、dependencies、tasks | 代码预期在哪组包和平台上运行。 |
+| 锁文件 | `pixi.lock` 或等价 lockfile | 依赖版本是否可追踪，是否允许跨机器复现。 |
+| 执行入口 | task alias、kernel name、notebook/script 命令 | 读者如何进入同一环境运行代码。 |
+| 数据入口 | public dataset helper、source-bundled dataset、文件路径 | 数据是否可公开获取或按来源重建。 |
+| 验证证据 | command、exit status、输出摘要、失败日志 | 当前材料能否从 `source-backed` 或 `smoke-planned` 晋级。 |
+
+## 实例数据与代码
+
+### 输入约束明确的操作片段
+
+以下片段展示本章的一个审查或方法步骤。变量和输入文件必须来自真实前置步骤；完整流程需要继续核对来源、环境和产物。未独立运行的片段状态保持 `smoke-planned`。
+
+```r
+#| eval: false
+# source_path: book/chapters/03-reproducible-environments/index.qmd; materials/raw/workbuddy_sc00_2026/sc-best-practices_ebook/01_Introduction/06_Interoperability.md
+# data_source: 真实输入或本章所述公开数据；不生成替代数据
+# input_object: 已建立的 R 项目环境
+# expected_output: 实际 R/包版本记录
+# validation_status: smoke-planned
+dir.create("run_records", showWarnings = FALSE)
+writeLines(capture.output(sessionInfo()), "run_records/sessionInfo.txt")
+pkgs <- c("Seurat", "Matrix", "DESeq2")
+versions <- vapply(pkgs, function(p) {
+  if (requireNamespace(p, quietly = TRUE)) as.character(packageVersion(p))
+  else NA_character_
+}, character(1))
+write.csv(data.frame(package = pkgs, version = versions),
+          "run_records/package_versions.csv", row.names = FALSE)
+# 缺包如实记录；sessionInfo 不能代替依赖锁文件。
+```
+
+### 预期输出与检查
+
+- 本章片段预期：实际 R/包版本记录。
+- 输出中保留 sample/barcode/gene ID 与参数来源，按输入单位检查 shape、覆盖和数据语义。
+- 方法专项记录假设、必要数据层、参数、失败和解释限制；基础案例的通过状态不继承到专项。
+
+## 结果解释边界
+
+包安装成功不等于案例已跑通；案例已跑通不等于可在任意平台、任何数据或所有算法中复用。
+
+## 可晋级素材
+
+完成输入、方法与产物核对后，可将具体步骤整理为 code pattern 或 example。每项晋级需要自己的来源、适配条件、实际命令和验证记录；本章仅提供可审查的方法稿。
+
+任务方法卡（本地管理层路径）：
+
+- `environment` → `materials/markdown/code_library/methods/environment.md`。
+- `reproducibility` → `materials/markdown/code_library/methods/reproducibility.md`。
+
+章级 `relations` 连接方法卡；方法卡连接来源代码单元与案例。本地完整来源、转录和运行产物均通过这些管理记录追溯，不作为公开书籍下载链接。

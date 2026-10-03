@@ -1,0 +1,47 @@
+{
+  "figure_source_label": "local-run output",
+  "asset": "book/assets/figures/core-visium-spatial-qc.png",
+  "sha256": "ccaa6436e80435e6869ba42b4c60eac94d3c5e9692bf16846730b43786e395c3",
+  "bytes": 1012069,
+  "source": "outputs/core_validation/visium_python/spatial_qc.png",
+  "case_id": "scst-core-visium-python",
+  "validated_date": "2026-10-03",
+  "command_relative_to_repository_root": [
+    "outputs/core_validation/python/.venv/Scripts/python.exe",
+    "examples/core/visium.py",
+    "--input",
+    "outputs/core_validation/data/visium",
+    "--output",
+    "outputs/core_validation/visium_python"
+  ],
+  "environment": {
+    "python": "3.12.13",
+    "scanpy": "1.12.4",
+    "anndata": "0.13.2",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
+    "pandas": "3.0.6",
+    "pydeseq2": "0.5.4"
+  },
+  "parameters": {
+    "x": "pxl_col_in_fullres",
+    "y": "pxl_row_in_fullres",
+    "scale": 0.027815122,
+    "image_origin": "upper"
+  },
+  "code_sha256": "238a3b2d0e363bd7e656ea410655097f2f5ad90f0e99e1730beda093caf86608",
+  "helper_sha256": "3f370a9b7b6e086fca51e6099e287ad04200b3ddfe5862284428b09a29efc319",
+  "input_manifest_sha256": "28eb5b5b25c06bb884760f365387d41cc66cd02024c63373dd1b7529f1bdde4c",
+  "public_validation_record": "book/assets/code/core/validation_record.json",
+  "source_data": "OSTA.data Visium_HumanBreast_Janesick; GEO GSM7782699; OSF 5n4q3; Janesick et al. 2023",
+  "data_license": "Original OSF LICENSE.txt states 10x CC BY and attribution; no raw image directory mirrored",
+  "code_license": "SCST original adapted code; repository MIT boundary",
+  "prose_license": "Repository CC BY-NC 4.0 boundary",
+  "meaning": "Spot log10(total_counts+1) over low-resolution tissue image; input geometry/QC illustration",
+  "limitations": [
+    "One breast Visium section; no biological replication",
+    "No deconvolution, registration, spatial domain, neighborhood or communication inference validated",
+    "Does not validate Xenium, CosMx or Visium HD"
+  ],
+  "visual_review": "Reviewed displayed image on 2026-10-03; this review is not pathological validation"
+}

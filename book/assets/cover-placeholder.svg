@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1600" viewBox="0 0 1200 1600" role="img" aria-label="SCST book cover placeholder">
+  <rect width="1200" height="1600" fill="#f8fafc"/>
+  <rect x="96" y="96" width="1008" height="1408" fill="none" stroke="#334155" stroke-width="8"/>
+  <text x="120" y="360" font-family="Arial, sans-serif" font-size="112" font-weight="700" fill="#0f172a">SCST</text>
+  <text x="120" y="480" font-family="Arial, sans-serif" font-size="48" fill="#334155">Single-cell and spatial transcriptomics</text>
+  <text x="120" y="560" font-family="Arial, sans-serif" font-size="44" fill="#334155">code material handbook</text>
+  <circle cx="300" cy="920" r="52" fill="#38bdf8"/>
+  <circle cx="460" cy="840" r="40" fill="#22c55e"/>
+  <circle cx="610" cy="970" r="48" fill="#f59e0b"/>
+  <circle cx="780" cy="890" r="44" fill="#ef4444"/>
+  <line x1="300" y1="920" x2="460" y2="840" stroke="#64748b" stroke-width="8"/>
+  <line x1="460" y1="840" x2="610" y2="970" stroke="#64748b" stroke-width="8"/>
+  <line x1="610" y1="970" x2="780" y2="890" stroke="#64748b" stroke-width="8"/>
+</svg>

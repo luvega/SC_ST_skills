@@ -1,0 +1,21 @@
+---
+title: "# 案例页索引 {.unnumbered}"
+date: "2026-06-22"
+chapters_role: "case-index"
+source_files:
+  - "../../examples/_index.md"
+status: "draft"
+claims: []
+relations:
+  - type: "derived_from"
+    target: "../../examples/_index.md"
+---
+
+# 案例页索引 {.unnumbered .scst-body-title}
+
+本节只发布轻量案例说明和 validation status。大型数据、raw PDF、视频和运行输出不进入在线书籍。
+
+| Case | Current badge | Source family |
+|:---|:---|:---|
+| Bioconductor OSTA/OSCA seed workflows | `source-backed` / `pattern-seed` | OSTA/OSCA |
+| 2025 中文培训 seed cases | `source-backed` / `pattern-seed` | Training 2025 |

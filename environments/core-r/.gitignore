@@ -1,0 +1,6 @@
+renv/library/
+renv/staging/
+renv/cache/
+.Rprofile
+.Rhistory
+.RData

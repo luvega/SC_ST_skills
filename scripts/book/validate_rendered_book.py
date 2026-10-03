@@ -1,0 +1,130 @@
+"""Check rendered local pages, anchors, assets and maintained download hashes."""
+from __future__ import annotations
+
+import argparse
+import hashlib
+from html.parser import HTMLParser
+import json
+from pathlib import Path
+import re
+from urllib.parse import unquote, urlsplit
+import zipfile
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+class PageLinks(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.links = []
+        self.ids = set()
+        self.headings = []
+        self._heading = None
+
+    def handle_starttag(self, tag, attrs):
+        values = dict(attrs)
+        if tag in {"h1", "h2"}:
+            self._heading = {"level": int(tag[1]), "text": ""}
+        if values.get("id"):
+            self.ids.add(values["id"])
+        if tag == "a" and values.get("name"):
+            self.ids.add(values["name"])
+        for attribute in ("href", "src", "poster"):
+            if values.get(attribute):
+                self.links.append(values[attribute])
+
+    def handle_data(self, data):
+        if self._heading is not None:
+            self._heading["text"] += data
+
+    def handle_endtag(self, tag):
+        if self._heading is not None and tag == f"h{self._heading['level']}":
+            self._heading["text"] = " ".join(self._heading["text"].split())
+            self.headings.append(self._heading)
+            self._heading = None
+
+
+def inspect_render(render_root: Path) -> dict:
+    render_root = render_root.resolve()
+    pages = {}
+    for path in render_root.rglob("*.html"):
+        parser = PageLinks()
+        parser.feed(path.read_text(encoding="utf-8"))
+        pages[path.resolve()] = parser
+    failures = []
+    checked = 0
+    for path, parser in pages.items():
+        for link in parser.links:
+            parsed = urlsplit(link)
+            if parsed.scheme or parsed.netloc:
+                continue
+            target_path = unquote(parsed.path)
+            target = ((render_root / target_path.lstrip("/")) if target_path.startswith("/")
+                      else (path.parent / target_path) if target_path else path).resolve()
+            if target.is_dir():
+                target = target / "index.html"
+            checked += 1
+            if not target.is_relative_to(render_root):
+                failures.append({"page": str(path.relative_to(render_root)), "link": link, "error": "outside-render"})
+            elif not target.exists():
+                failures.append({"page": str(path.relative_to(render_root)), "link": link, "error": "missing-file"})
+            elif parsed.fragment and target in pages and unquote(parsed.fragment) not in pages[target].ids:
+                failures.append({"page": str(path.relative_to(render_root)), "link": link, "error": "missing-anchor"})
+    return {"pages": len(pages), "local_links_checked": checked, "failures": failures}
+
+
+def validate(render_root: Path = ROOT / "book/_book") -> dict:
+    result = inspect_render(render_root)
+    catalog = json.loads((ROOT / "references/scst_chapters.json").read_text(encoding="utf-8"))
+    chapters = catalog["chapters"] if isinstance(catalog, dict) else catalog
+    for chapter in chapters:
+        path = render_root / "chapters" / chapter["slug"] / "index.html"
+        if not path.is_file():
+            result["failures"].append({"page": str(path), "error": "missing-active-chapter"})
+        else:
+            page = PageLinks()
+            page.feed(path.read_text(encoding="utf-8"))
+            top = [heading["text"] for heading in page.headings if heading["level"] == 1]
+            expected = int(chapter["id"])
+            if len(top) != 1 or not re.match(rf"^{expected}\s", top[0]):
+                result["failures"].append({"page": str(path), "error": "chapter-title-number-or-duplication", "titles": top, "expected": expected})
+            for heading in page.headings:
+                match = re.match(r"^(\d+)\.\d+\s", heading["text"])
+                if heading["level"] == 2 and match and int(match[1]) != expected:
+                    result["failures"].append({"page": str(path), "error": "section-number-mismatch", "heading": heading["text"], "expected": expected})
+    definition = json.loads((ROOT / "examples/core/publication_manifest.json").read_text(encoding="utf-8"))
+    for item in definition["files"]:
+        value = item if isinstance(item, str) else item["path"]
+        source = ROOT / value
+        target = render_root / "assets/code/core" / source.name
+        if not target.is_file() or hashlib.sha256(target.read_bytes()).hexdigest() != hashlib.sha256(source.read_bytes()).hexdigest():
+            result["failures"].append({"page": str(target), "error": "download-hash-mismatch"})
+    bundle = render_root / "assets/code/core/core_scripts.zip"
+    if not bundle.is_file():
+        result["failures"].append({"page": str(bundle), "error": "missing-download-bundle"})
+    else:
+        with zipfile.ZipFile(bundle) as archive:
+            for item in definition["files"]:
+                source = ROOT / (item if isinstance(item, str) else item["path"])
+                if source.name not in archive.namelist() or hashlib.sha256(archive.read(source.name)).hexdigest() != hashlib.sha256(source.read_bytes()).hexdigest():
+                    result["failures"].append({"page": str(bundle), "error": "bundle-source-mismatch", "file": source.name})
+    result["active_chapters"] = len(chapters)
+    result["downloads_checked"] = len(definition["files"])
+    result["status"] = "passed" if not result["failures"] else "failed"
+    return result
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--render-root", type=Path, default=ROOT / "book/_book")
+    args = parser.parse_args()
+    result = validate(args.render_root)
+    output = ROOT / "outputs/maintenance/rendered_book"
+    output.mkdir(parents=True, exist_ok=True)
+    (output / "validation.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+    return 0 if result["status"] == "passed" else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

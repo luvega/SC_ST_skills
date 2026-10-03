@@ -1,0 +1,27 @@
+id	front	back	tags	source
+wolai-sp00-method-001	Stereo-seq 在 SP00 空间转录组课程中关联什么？	出现 46 次；回到 wolai_sp00_method_map.md 查看对应平台、任务和来源页面。	wolai-sp00;method	materials/markdown/wolai_sp00/wolai_pages.json
+wolai-sp00-method-002	Visium 在 SP00 空间转录组课程中关联什么？	出现 29 次；回到 wolai_sp00_method_map.md 查看对应平台、任务和来源页面。	wolai-sp00;method	materials/markdown/wolai_sp00/wolai_pages.json
+wolai-sp00-method-003	CosMx 在 SP00 空间转录组课程中关联什么？	出现 21 次；回到 wolai_sp00_method_map.md 查看对应平台、任务和来源页面。	wolai-sp00;method	materials/markdown/wolai_sp00/wolai_pages.json
+wolai-sp00-method-004	Xenium 在 SP00 空间转录组课程中关联什么？	出现 21 次；回到 wolai_sp00_method_map.md 查看对应平台、任务和来源页面。	wolai-sp00;method	materials/markdown/wolai_sp00/wolai_pages.json
+wolai-sp00-method-005	LR 在 SP00 空间转录组课程中关联什么？	出现 17 次；回到 wolai_sp00_method_map.md 查看对应平台、任务和来源页面。	wolai-sp00;method	materials/markdown/wolai_sp00/wolai_pages.json
+wolai-sp00-method-006	Seurat 在 SP00 空间转录组课程中关联什么？	出现 17 次；回到 wolai_sp00_method_map.md 查看对应平台、任务和来源页面。	wolai-sp00;method	materials/markdown/wolai_sp00/wolai_pages.json
+wolai-sp00-method-007	AnnData 在 SP00 空间转录组课程中关联什么？	出现 8 次；回到 wolai_sp00_method_map.md 查看对应平台、任务和来源页面。	wolai-sp00;method	materials/markdown/wolai_sp00/wolai_pages.json
+wolai-sp00-method-008	SpatialData 在 SP00 空间转录组课程中关联什么？	出现 5 次；回到 wolai_sp00_method_map.md 查看对应平台、任务和来源页面。	wolai-sp00;method	materials/markdown/wolai_sp00/wolai_pages.json
+wolai-sp00-method-009	Scanpy 在 SP00 空间转录组课程中关联什么？	出现 3 次；回到 wolai_sp00_method_map.md 查看对应平台、任务和来源页面。	wolai-sp00;method	materials/markdown/wolai_sp00/wolai_pages.json
+wolai-sp00-method-010	RCTD 在 SP00 空间转录组课程中关联什么？	出现 2 次；回到 wolai_sp00_method_map.md 查看对应平台、任务和来源页面。	wolai-sp00;method	materials/markdown/wolai_sp00/wolai_pages.json
+wolai-sp00-method-011	cell2location 在 SP00 空间转录组课程中关联什么？	出现 2 次；回到 wolai_sp00_method_map.md 查看对应平台、任务和来源页面。	wolai-sp00;method	materials/markdown/wolai_sp00/wolai_pages.json
+wolai-sp00-method-012	Semla 在 SP00 空间转录组课程中关联什么？	出现 1 次；回到 wolai_sp00_method_map.md 查看对应平台、任务和来源页面。	wolai-sp00;method	materials/markdown/wolai_sp00/wolai_pages.json
+wolai-sp00-method-013	Sopa 在 SP00 空间转录组课程中关联什么？	出现 1 次；回到 wolai_sp00_method_map.md 查看对应平台、任务和来源页面。	wolai-sp00;method	materials/markdown/wolai_sp00/wolai_pages.json
+wolai-sp00-method-014	SpatialExperiment 在 SP00 空间转录组课程中关联什么？	出现 1 次；回到 wolai_sp00_method_map.md 查看对应平台、任务和来源页面。	wolai-sp00;method	materials/markdown/wolai_sp00/wolai_pages.json
+wolai-sp00-method-015	Squidpy 在 SP00 空间转录组课程中关联什么？	出现 1 次；回到 wolai_sp00_method_map.md 查看对应平台、任务和来源页面。	wolai-sp00;method	materials/markdown/wolai_sp00/wolai_pages.json
+wolai-sp00-method-016	Visium HD 在 SP00 空间转录组课程中关联什么？	出现 1 次；回到 wolai_sp00_method_map.md 查看对应平台、任务和来源页面。	wolai-sp00;method	materials/markdown/wolai_sp00/wolai_pages.json
+wolai-sp00-task-017	platform-selection 进入可复用案例前需要什么证据？	出现 138 次；需要公开数据、环境、runner 和 smoke test，不能直接视为已验证。	wolai-sp00;task	materials/markdown/wolai_sp00/wolai_pages.json
+wolai-sp00-task-018	integration 进入可复用案例前需要什么证据？	出现 76 次；需要公开数据、环境、runner 和 smoke test，不能直接视为已验证。	wolai-sp00;task	materials/markdown/wolai_sp00/wolai_pages.json
+wolai-sp00-task-019	niche 进入可复用案例前需要什么证据？	出现 65 次；需要公开数据、环境、runner 和 smoke test，不能直接视为已验证。	wolai-sp00;task	materials/markdown/wolai_sp00/wolai_pages.json
+wolai-sp00-task-020	annotation 进入可复用案例前需要什么证据？	出现 45 次；需要公开数据、环境、runner 和 smoke test，不能直接视为已验证。	wolai-sp00;task	materials/markdown/wolai_sp00/wolai_pages.json
+wolai-sp00-task-021	visualization 进入可复用案例前需要什么证据？	出现 38 次；需要公开数据、环境、runner 和 smoke test，不能直接视为已验证。	wolai-sp00;task	materials/markdown/wolai_sp00/wolai_pages.json
+wolai-sp00-task-022	upstream 进入可复用案例前需要什么证据？	出现 34 次；需要公开数据、环境、runner 和 smoke test，不能直接视为已验证。	wolai-sp00;task	materials/markdown/wolai_sp00/wolai_pages.json
+wolai-sp00-task-023	data-structure 进入可复用案例前需要什么证据？	出现 25 次；需要公开数据、环境、runner 和 smoke test，不能直接视为已验证。	wolai-sp00;task	materials/markdown/wolai_sp00/wolai_pages.json
+wolai-sp00-task-024	communication 进入可复用案例前需要什么证据？	出现 21 次；需要公开数据、环境、runner 和 smoke test，不能直接视为已验证。	wolai-sp00;task	materials/markdown/wolai_sp00/wolai_pages.json
+wolai-sp00-task-025	qc 进入可复用案例前需要什么证据？	出现 18 次；需要公开数据、环境、runner 和 smoke test，不能直接视为已验证。	wolai-sp00;task	materials/markdown/wolai_sp00/wolai_pages.json
+wolai-sp00-task-026	data-resource 进入可复用案例前需要什么证据？	出现 7 次；需要公开数据、环境、runner 和 smoke test，不能直接视为已验证。	wolai-sp00;task	materials/markdown/wolai_sp00/wolai_pages.json

@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use SCST, please cite this repository."
+title: "SCST: Single-Cell and Spatial Transcriptomics Code Material Base"
+authors:
+  - name: "SCST contributors"
+version: "0.2.0"
+date-released: "2026-10-03"
+repository-code: "https://github.com/luvega/SC_ST_skills"
+url: "https://luvega.github.io/SC_ST_skills/"
+keywords:
+  - "single-cell RNA-seq"
+  - "spatial transcriptomics"
+  - "Scanpy"
+  - "Seurat"
+  - "Bioconductor"
+  - "LLM wiki"
+license: "LicenseRef-SCST-dual"

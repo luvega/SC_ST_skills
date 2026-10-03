@@ -1,0 +1,69 @@
+# Python/runtime noise
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+.quarto/
+
+# Local raw mirrors and heavy downloaded sources
+materials/raw/bioconductor_books/archives/*.tar.gz
+materials/raw/bioconductor_books/archives/*.tar.gz.part
+materials/raw/bioconductor_books/extracted/
+materials/raw/bioconductor_books/assets/
+
+# Local execution/cache outputs
+outputs/
+runtime_readiness/
+resource_readiness/
+book/_book/
+book/.quarto/
+book/.jupyter_cache/
+
+# Immutable SC00_2026 local provenance and isolated scientific runtimes
+materials/raw/workbuddy_sc00_2026/
+materials/markdown/workbuddy_sc00_2026/documents/
+materials/markdown/workbuddy_sc00_2026/code_blocks.jsonl
+materials/markdown/workbuddy_sc00_2026/output_blocks.jsonl
+materials/markdown/code_library/snippets/osca-workbuddy/
+materials/markdown/code_library/snippets/osta-workbuddy/
+materials/markdown/code_library/snippets/scbest-workbuddy/
+materials/markdown/code_library/snippets/course-workbuddy/
+materials/markdown/code_library/snippets/bioinform-registered/
+environments/core-python/.venv/
+environments/core-r/renv/library/
+environments/core-r/renv/staging/
+environments/core-r/.Rprofile.local
+book/assets/code/core/
+
+# Local-only training videos
+media/videos/
+
+# Local-only wolai/Baidu course payloads
+materials/raw/wolai_sp00/attachments/
+materials/raw/wolai_sp00/baidu/
+outputs/wolai_sp00/
+
+# Public repository boundary: complete sources and extraction payloads stay local
+/materials/raw/
+/materials/2025年单细胞空间培训/
+/materials/markdown/training_2025/mineru/
+/materials/markdown/bioconductor_books/OSCA/
+/materials/markdown/bioconductor_books/OSTA/
+/materials/markdown/bioconductor_books/code_snippets.jsonl
+/materials/markdown/wolai_sp00/pages/
+/materials/markdown/wolai_sp00/converted/
+/materials/markdown/wolai_sp00/wolai_pages.json
+/materials/markdown/wolai_course/
+/materials/markdown/code_library/snippets/
+# Full extraction indices contain unreviewed source excerpts; export metadata instead
+/materials/markdown/code_library/code_units.jsonl
+/materials/markdown/code_library/code_mentions.jsonl
+/materials/markdown/code_library/duplicate_groups.jsonl
+/materials/markdown/code_library/modules/
+/materials/markdown/workbuddy_sc00_2026/code_mentions.jsonl
+/materials/markdown/training_2025/extracted_info.json
+/materials/markdown/training_2025/mineru_runs.jsonl
+/materials/markdown/training_2025/mineru_retry_manifest.json
+*.partial

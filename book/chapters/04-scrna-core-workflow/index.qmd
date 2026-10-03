@@ -1,0 +1,240 @@
+---
+title: "SC00 课程一：QC 与预处理"
+date: "2026-07-07"
+chapters_role: "chapter"
+source_files:
+  - "../../../AGENTS.md"
+  - "../../AGENTS.md"
+  - "../../STYLE_GUIDE.md"
+  - "../../../scst/SKILL.md"
+  - "../../../scst/references/source-map.md"
+  - "../../../scst/references/workflow-routing.md"
+  - "../../../scst/references/entry-schema.md"
+  - "../../../scst/references/code-promotion.md"
+  - "../../../scst/references/validation.md"
+  - "../../../references/book_chapter_map.md"
+  - "../../../knowledge/sources/Wolai_revised_SC00_course.md"
+  - "../../../knowledge/methods/wolai_revised_course_method_map.md"
+  - "../../../knowledge/methods/bioinform_code_logic_text_enriched_map.md"
+  - "../../../knowledge/sources/OSCA.md"
+  - "../../../materials/markdown/bioconductor_books/workflow_case_catalog.md"
+  - "../../../patterns/scst_book_light_examples.md"
+  - "../../../examples/scst_book_light_example_registry.md"
+  - "../../../flashcards/scst_book_seed_cards.tsv"
+  - "../../../flashcards/wolai_course_seed_cards.tsv"
+status: "draft"
+claims: []
+relations:
+  - type: "derived_from"
+    target: "../../../knowledge/sources/Wolai_revised_SC00_course.md"
+  - type: "derived_from"
+    target: "../../../knowledge/sources/OSCA.md"
+  - type: "applies_to"
+    target: "../../../scst/references/workflow-routing.md"
+  - type: "applies_to"
+    target: "../../../scst/references/code-promotion.md"
+skill_provenance:
+  - skill_name: "academic-research-suite"
+    source: "local"
+    source_path_or_url: "C:/Users/xsui/.codex/skills/academic-research-suite/SKILL.md"
+    used_for: "prose"
+    date: "2026-07-07"
+    output_status: "draft"
+    evidence_boundary: "chapter drafting and section logic only; no citation, code, or analysis validation"
+  - skill_name: "academic-chinese-style"
+    source: "local"
+    source_path_or_url: "C:/Users/xsui/.codex/skills/academic-chinese-style/SKILL.md"
+    used_for: "prose"
+    date: "2026-07-07"
+    output_status: "draft"
+    evidence_boundary: "prose style only; no code or analysis validation"
+  - skill_name: "scientific-writing"
+    source: "local"
+    source_path_or_url: "C:/Users/xsui/.codex/skills/scientific-writing/SKILL.md"
+    used_for: "prose"
+    date: "2026-07-07"
+    output_status: "draft"
+    evidence_boundary: "section logic only; no citation or analysis validation"
+  - skill_name: "stop-slop"
+    source: "local"
+    source_path_or_url: "C:/Users/xsui/.codex/skills/stop-slop/SKILL.md"
+    used_for: "prose"
+    date: "2026-07-07"
+    output_status: "draft"
+    evidence_boundary: "AI-flavor cleanup only; no code or analysis validation"
+---
+
+# SC00 课程一：QC 与预处理
+
+本章对应 SC00 的 QC and Preprocessing。读者从 count matrix、`SingleCellExperiment`、`AnnData` 或 Seurat object 开始，先记录原始计数、样本信息和技术噪声，再决定对象能否进入 annotation、integration 和 downstream statistics。FASTQ 比对、barcode calling 和 count matrix 生成属于 FASTQ-to-count 行，本章只在需要解释输入边界时提及。
+
+## 本章分节大纲
+
+- count matrix / object 读取与 raw counts 保留。
+- per-cell QC metrics、阈值图和过滤记录。
+- doublet、ambient RNA、empty droplet 和性别相关指标的登记方式。
+- normalization、log transformation 与 feature selection。
+- QC 结果进入 annotation、integration 和 downstream statistics 前的解释边界。
+- QC snippet 到 reviewed pattern、smoke-tested example 或 runner-backed workflow 的晋级条件。
+
+## 课程来源
+
+SC00 课程一把单细胞质控定位为从原始矩阵到可信表达对象的过渡步骤。课程材料强调，QC 不能依赖一个通用 cutoff；读者需要结合数据来源、组织类型、测序平台和下游目标检查噪声来源。课程页列出的核心指标包括 `n_genes`、`n_UMIs`、`mito_frac`、`nuclear_frac`、`ambient_frac`、`doublet_score`、`chrY_frac`、`XIST` 和 `hbb_score`。这些字段分别服务于细胞/空滴判别、多细胞 barcode 判别、游离 RNA 污染记录、细胞状态评估和样本性别一致性检查。
+
+Seurat 与 Scanpy 命令自查表在当前 Markdown 派生层只保留标题，因此本章不把自查表写作可复制代码来源。它们只作为 SC00 对 `post-count-qc` 和 `visualization` 的课程解释锚点。可执行代码骨架来自 OSCA 提取片段、`patterns/scst_book_light_examples.md` 和 `examples/scst_book_light_example_registry.md`。
+
+## 参考来源
+
+OSCA 为本章提供 R/Bioconductor 参考层。`materials/markdown/bioconductor_books/workflow_case_catalog.md` 记录 OSCA basic 的 Quality Control、Normalization 和 Feature selection 章节，以及 Zeisel mouse brain STRT-seq workflow 中的 QC、normalization 和 HVG 片段。`knowledge/sources/OSCA.md` 明确要求把这些代码视为 reference code，直到本仓库记录 local smoke run 或 example-case manifest。
+
+SCST 的 `workflow-routing.md` 将本章归入 Row 2: post-count QC / annotation / UMAP。`code-promotion.md` 要求每段代码记录 source path、input object、输出对象和 validation status。OSTA 在本章中只作为空间课程的后续参照；空间坐标、spot/bin、segmented cell 和 image metadata 的 QC 留到 SP00 章节处理。
+
+## 学习目标
+
+- 识别本章输入对象属于 count matrix、`SingleCellExperiment`、`AnnData` 还是 Seurat object，并记录 raw counts 的保存位置。
+- 计算或登记 `n_genes`、`n_UMIs`、mitochondrial fraction、doublet score 和 ambient RNA 相关字段。
+- 根据分布图、样本来源和技术平台解释阈值，而不是直接复用固定 cutoff。
+- 区分 QC filtering、normalization、log transformation 和 feature selection 的输出对象。
+- 用 `source-backed`、`smoke-planned`、`smoke-tested` 或 `runner-backed` 标注代码状态，避免把课程示例写成本地验证结果。
+
+## 章节正文
+
+### Count matrix / object 读取与 raw counts 保留
+
+QC 与预处理的第一步不是筛细胞，而是确认输入对象是否保留了可追溯的 raw counts。对 `SingleCellExperiment`，读者需要检查 `assays(sce)` 中是否存在原始计数矩阵，并确认 `colData(sce)` 至少包含 sample、batch、donor 或其他样本层级字段。对 `AnnData`，读者需要区分 `adata.X`、`adata.layers`、`adata.raw` 和 `adata.obs` 的用途；若后续步骤会覆盖 `adata.X`，本章示例用 `adata.layers["counts"]` 保存原始计数副本。对 Seurat object，读者应确认 counts layer、sample metadata 和 assay 名称，避免在不同 assay 之间误读 QC 字段。
+
+对象读取阶段还要记录数据从哪里来。SC00 课程把本章定位为 post-count 分析，因此输入可以是 count matrix、`.h5ad`、`.rds`、Cell Ranger 输出后构建的对象，或课程登记的轻量示例数据。读者不应在本章把 FASTQ-to-count 参数写成 QC 结论；barcode calling、reference genome、chemistry 和 UMI 规则属于上游记录。第4章只接收上游对象，并检查该对象是否足以支持后续 annotation、integration 和 downstream statistics。
+
+### Per-cell QC metrics、阈值图与过滤记录
+
+per-cell QC metrics 将每个 barcode 或 cell 的技术状态转成可比较字段。`n_genes` 描述检测到的基因数，`n_UMIs` 描述每个 barcode 的总计数，mitochondrial fraction 记录线粒体基因占比。SC00 课程同时提示 nuclear fraction、ambient fraction、sex-linked markers 和 hemoglobin score 等字段，这些字段用于定位具体噪声来源，而不是为所有数据集提供统一阈值。
+
+阈值选择需要依赖分布和样本背景。一个 10x PBMC 数据集、一个脑组织 nuclei 数据集和一个高 RNA 含量的细胞系数据集，可能需要不同的 low-count、high-mitochondrial 或 high-gene thresholds。教材示例可以展示 `min_genes=200` 或 `min_cells=3` 这类常见参数，但章节正文必须把它们写作 smoke-planned skeleton 中的占位阈值。正式案例需要记录过滤前后细胞数、阈值依据、参数表和对象版本。
+
+过滤记录应保留可复查性。读者可以把每个 QC 判定写入 metadata 字段，例如 `discard`, `low_lib_size`, `high_mito`, `doublet_flag` 或 `ambient_flag`。这种做法比直接覆盖对象更利于复查，因为下游 reviewer 可以比较过滤前后对象、重画阈值图，并判断被移除细胞是否集中在某个 sample、batch 或 tissue source。
+
+### Doublet、ambient RNA、empty droplet 与性别相关指标
+
+doublet 和 ambient RNA 属于技术噪声登记，不应被写成自动可靠的生物标签。`doublet_score` 通常来自算法估计，课程材料以 pANN / DoubletFinder 一类思路作为解释锚点；ambient RNA 则需要原始矩阵、背景表达或 decontamination 工具的输入假设。读者在本章只能把这些字段标为待复查线索，除非 example registry 已经记录算法、参数、输入矩阵和 smoke-test 结果。
+
+empty droplet 判定依赖 barcode-level count distribution 和背景模型。若本章只接收已经过滤后的对象，读者应在 metadata 中记录上游是否已经执行 empty droplet 处理，而不是在 post-count 对象上补写上游结论。相同原则也适用于 nuclear fraction：如果课程或 source snippet 没有 exon/intron matrix、STARsolo、Velocyto 或 BAM 统计证据，本章只能把 nuclear fraction 写作可选字段。
+
+性别相关指标用于检查样本一致性。`chrY_frac` 和 `XIST` 可以提示样本标注、混样或性别相关表达差异需要复核，但这些字段不能替代临床或样本登记信息。`hbb_score` 可帮助识别血红蛋白相关表达信号；在免疫或血液样本中，它可能具有不同解释。教材正文应记录字段、阈值和处理动作，不把单一 QC 字段写成细胞身份或生物机制。
+
+### Normalization、log transformation 与 feature selection
+
+QC filtering 之后，normalization 将不同细胞的 library size 或 size factor 差异转成可比较的表达表示。OSCA 的 R/Bioconductor 示例使用 `quickCluster()`、`computeSumFactors()` 和 `logNormCounts()`；Scanpy 示例常用 `sc.pp.normalize_total()` 和 `sc.pp.log1p()`。这些函数服务于表达矩阵的分析表示，不改变 raw counts 的来源地位。读者在对象中保留 raw counts，是为了后续 differential expression、pseudobulk 或其他统计步骤可以回到合适的计数层。
+
+feature selection 将高变基因或候选特征标记出来，帮助后续 PCA、neighbor graph、clustering 和 UMAP。R 示例中的 `modelGeneVarWithSpikes()` 和 Python 示例中的 `sc.pp.highly_variable_genes()` 都只产生分析候选集。HVG 数量、筛选方法和 batch-aware 设置会影响 embedding 和 clustering；本章只要求读者记录方法、参数和输出字段。章节不能把某个基因入选 HVG 写成该基因具有生物学驱动作用。
+
+normalization 与 feature selection 的顺序需要写清楚。读者应区分 filtering 后对象、normalized/log-transformed 表达层、HVG 标记和后续降维对象。若后续章节继续使用本章对象，章节之间应传递 object audit，而不是只传递一段代码。object audit 至少包括 input object class、raw counts location、QC fields、filtered cell count、normalization method、feature selection method 和 `validation_status`。
+
+### QC 结果进入后续分析前的解释边界
+
+QC 结果提供对象进入后续分析的技术条件。它可以支持“该对象记录了低质量 barcode 过滤规则”“该对象保留 raw counts”“该对象包含 mitochondrial fraction 和 library size 字段”等方法性判断。它不能直接支持“某类细胞处于凋亡状态”“某个 batch 代表真实生物差异”或“某个 UMAP 区域对应特定机制”这类生物解释。读者需要在 annotation、integration 和 downstream statistics 中重新建立证据链。
+
+UMAP 和 clustering 在本章只作为后续步骤的入口。QC 后的对象如果进入 clustering，读者可以检查 sample mixing、library size distribution 和 marker consistency；这些检查提示对象是否适合继续分析，但不构成机制结论。若一个 cluster 具有高 mitochondrial fraction、低 detected genes 或异常 doublet score，教材应写作“需要复查该 cluster 的技术质量”，而不是把该 cluster 直接命名为生物亚群。
+
+本章的解释边界还包括来源边界。SC00 课程文本提供教学锚点，OSCA 提供 source-backed 参考代码，`patterns/` 和 `examples/` 记录候选晋级条目。只有 runner 命令、环境、输入数据、预期输出和 captured smoke-test result 同时存在时，章节才能写“本地 smoke test 显示”。在此之前，代码块只保留 `source-backed` 或 `smoke-planned`。
+
+### QC snippet 的晋级条件
+
+从 source snippet 到 reviewed pattern，需要补齐代码之外的条件。`zeisel-qc-bioc` 和 `pbmc-qc-scanpy` 这类候选 pattern 应说明语言、framework、input object、required metadata、core functions、output object 和 failure modes。pattern 可以复用 source-backed 代码，但不能声称本地可运行，除非 smoke test 已经记录。
+
+从 reviewed pattern 到 smoke-tested example，需要一个可重复入口。最小入口应包括环境说明、运行命令、数据获取方式、输出路径和失败时的 blocker 记录。对于第4章，`scst-book-pbmc-qc` 可以作为轻量案例的候选；它需要输出 QC summary table、parameter manifest、对象字段审查表和 validation manifest。若运行依赖网络下载或外部包版本，example registry 也应记录这些条件。
+
+runner-backed workflow 的要求更高。它需要脚本化入口、固定参数、测试或 smoke-test 日志、输出 manifest 和可复查的 validation status。教材正文不替代这个晋级过程。章节只能把可晋级素材列出来，并说明下一步需要哪些证据；真正的状态升级应发生在 `patterns/`、`examples/`、`flashcards/` 和维护报告中。
+
+## 实例数据与代码
+
+下列代码块是教学骨架。它们保留 source path、input object、expected output 和 validation status；在本仓库记录完整 runner 输出和通过的 smoke-test 结果前，只能标注为 `smoke-planned`。
+
+```r
+#| eval: false
+# source_path: materials/markdown/bioconductor_books/OSCA/code/osca.workflows-zeisel-mouse-brain-strt-seq/osca.workflows-zeisel-mouse-brain-strt-seq-chunk-001.R; materials/markdown/bioconductor_books/OSCA/code/osca.workflows-zeisel-mouse-brain-strt-seq/osca.workflows-zeisel-mouse-brain-strt-seq-chunk-004.R; materials/markdown/bioconductor_books/OSCA/code/osca.workflows-zeisel-mouse-brain-strt-seq/osca.workflows-zeisel-mouse-brain-strt-seq-chunk-009.R; materials/markdown/bioconductor_books/OSCA/code/osca.workflows-zeisel-mouse-brain-strt-seq/osca.workflows-zeisel-mouse-brain-strt-seq-chunk-013.R
+# language: R
+# framework: Bioconductor / SingleCellExperiment
+# data_source: scRNAseq::ZeiselBrainData()
+# input_object: SingleCellExperiment with raw counts, rowData(featureType), and ERCC spike-in metadata
+# expected_output: QC-filtered SingleCellExperiment with logcounts and top HVG identifiers
+# validation_status: smoke-planned
+library(scRNAseq)
+library(scater)
+library(scuttle)
+library(scran)
+
+sce.zeisel <- ZeiselBrainData()
+sce.zeisel <- aggregateAcrossFeatures(
+  sce.zeisel,
+  id = sub("_loc[0-9]+$", "", rownames(sce.zeisel))
+)
+
+stats <- perCellQCMetrics(
+  sce.zeisel,
+  subsets = list(Mt = rowData(sce.zeisel)$featureType == "mito")
+)
+qc <- quickPerCellQC(
+  stats,
+  percent_subsets = c("altexps_ERCC_percent", "subsets_Mt_percent")
+)
+sce.zeisel <- sce.zeisel[, !qc$discard]
+
+set.seed(1000)
+clusters <- quickCluster(sce.zeisel)
+sce.zeisel <- computeSumFactors(sce.zeisel, cluster = clusters)
+sce.zeisel <- logNormCounts(sce.zeisel)
+
+dec.zeisel <- modelGeneVarWithSpikes(sce.zeisel, "ERCC")
+top.hvgs <- getTopHVGs(dec.zeisel, prop = 0.1)
+head(top.hvgs)
+```
+
+```python
+#| eval: false
+# source_path: patterns/scst_book_light_examples.md; examples/scst_book_light_example_registry.md; references/book_chapter_map.md
+# language: Python
+# framework: Scanpy / AnnData
+# data_source: scanpy.datasets.pbmc3k()
+# input_object: AnnData with raw count matrix in adata.X
+# expected_output: AnnData with QC fields in adata.obs, raw counts in adata.layers["counts"], and HVG flags in adata.var
+# validation_status: smoke-planned
+import scanpy as sc
+
+adata = sc.datasets.pbmc3k()
+adata.var["mt"] = adata.var_names.str.startswith("MT-")
+sc.pp.calculate_qc_metrics(
+    adata,
+    qc_vars=["mt"],
+    percent_top=None,
+    log1p=False,
+    inplace=True,
+)
+
+adata.layers["counts"] = adata.X.copy()
+sc.pp.filter_cells(adata, min_genes=200)
+sc.pp.filter_genes(adata, min_cells=3)
+sc.pp.normalize_total(adata, target_sum=1e4)
+sc.pp.log1p(adata)
+sc.pp.highly_variable_genes(adata, n_top_genes=2000, flavor="seurat")
+
+adata.obs[["total_counts", "n_genes_by_counts", "pct_counts_mt"]].head()
+```
+
+这两个示例展示对象字段如何进入后续章节。R 示例使用 `SingleCellExperiment`、`perCellQCMetrics()`、`quickPerCellQC()`、`logNormCounts()` 和 `modelGeneVarWithSpikes()` 串联 QC、normalization 与 feature selection。Python 示例使用 `AnnData`、`sc.pp.calculate_qc_metrics()`、`sc.pp.normalize_total()`、`sc.pp.log1p()` 和 `sc.pp.highly_variable_genes()` 建立同一类审查记录。阈值 `min_genes=200`、`min_cells=3` 和 `n_top_genes=2000` 只用于 smoke-planned 示例；正式案例需要在参数表中记录样本来源、阈值依据和过滤前后细胞数。
+
+## 结果解释边界
+
+QC 指标首先描述技术质量和对象结构。高 mitochondrial fraction 可以提示细胞状态或样本处理问题，但不能直接证明细胞凋亡、应激或特定生物过程。`doublet_score`、`ambient_frac` 和 empty-droplet 相关判断需要算法、参数和原始矩阵来源共同支持；课程解释或 source snippet 不能替代本地 runner 记录。
+
+normalization 和 feature selection 只改变表达矩阵的分析表示。`logcounts`、HVG 标记和后续 PCA/UMAP 不构成生物结论。读者在 annotation、integration 或 downstream statistics 中引用本章输出时，应同时记录过滤规则、raw counts 保存位置、样本层级 metadata 和 `validation_status`。
+
+## 可晋级素材
+
+| Candidate | Current layer | Promotion target | Required evidence |
+|:---|:---|:---|:---|
+| `zeisel-qc-bioc` | `patterns/scst_book_light_examples.md` | reviewed pattern | source paths, package list, input `SingleCellExperiment`, output `colData`/`logcounts`, validation status |
+| `pbmc-qc-scanpy` | `patterns/scst_book_light_examples.md` | reviewed pattern | source paths, input `AnnData`, raw counts layer convention, QC field list |
+| `scst-book-pbmc-qc` | `examples/scst_book_light_example_registry.md` | smoke-tested example | runnable command, environment, QC summary table, parameter manifest, object audit, validation manifest, captured smoke-test result |
+| QC flashcards | `flashcards/scst_book_seed_cards.tsv` and `flashcards/wolai_course_seed_cards.tsv` | reviewed retrieval cards | source link, validation label, short boundary statement |
+
+本章后续可晋级的最小 runner 应先输出四类文件：QC summary table、parameter manifest、对象字段审查表和 validation manifest。只有这些文件、命令和 smoke-test 日志进入 example registry 后，章节才能把相应示例从 `smoke-planned` 升级为 `smoke-tested`。

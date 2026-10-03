@@ -1,0 +1,310 @@
+---
+title: "SC00 课程二至三：注释、整合与 AnnData"
+date: "2026-07-07"
+chapters_role: "chapter"
+source_files:
+  - "../../../AGENTS.md"
+  - "../../AGENTS.md"
+  - "../../STYLE_GUIDE.md"
+  - "../../../scst/SKILL.md"
+  - "../../../scst/references/source-map.md"
+  - "../../../scst/references/workflow-routing.md"
+  - "../../../scst/references/entry-schema.md"
+  - "../../../scst/references/code-promotion.md"
+  - "../../../scst/references/external-skill-routing.md"
+  - "../../../scst/references/validation.md"
+  - "../../outline.qmd"
+  - "../../../references/book_chapter_map.md"
+  - "../../../knowledge/sources/Wolai_revised_SC00_course.md"
+  - "../../../knowledge/methods/wolai_revised_course_method_map.md"
+  - "../../../knowledge/methods/wolai_sp00_method_map.md"
+  - "../../../knowledge/methods/scst_book_course_map.md"
+  - "../../../knowledge/sources/OSCA.md"
+  - "../../../knowledge/sources/OSTA.md"
+  - "../../../materials/markdown/wolai_course/orKswgbfNbH4deAxcn43KW/_index.md"
+  - "../../../materials/markdown/wolai_course/orKswgbfNbH4deAxcn43KW/pages/k6Lsua7fcVq7WFYejBvwnu.md"
+  - "../../../materials/markdown/wolai_course/orKswgbfNbH4deAxcn43KW/pages/gxecAuvUUbTydYmqTLf8yC.md"
+  - "../../../materials/markdown/wolai_course/orKswgbfNbH4deAxcn43KW/pages/apT7h7mjUNV9kQ9qxV9mY.md"
+  - "../../../materials/markdown/wolai_course/orKswgbfNbH4deAxcn43KW/pages/7XDsPbP7xZFR8NjuKxovB4.md"
+  - "../../../materials/markdown/bioconductor_books/workflow_case_catalog.md"
+  - "../../../materials/markdown/bioconductor_books/OSCA/pages/osca.basic-cell-type-annotation.md"
+  - "../../../materials/markdown/bioconductor_books/OSCA/pages/osca.multisample-integrating-datasets.md"
+  - "../../../materials/markdown/bioconductor_books/OSCA/pages/osca.multisample-correction-diagnostics.md"
+  - "../../../materials/markdown/bioconductor_books/OSCA/pages/osca.multisample-using-corrected-values.md"
+  - "../../../materials/markdown/bioconductor_books/OSTA/code/bkg-python-interoperability/bkg-python-interoperability-chunk-018.txt"
+  - "../../../materials/markdown/bioconductor_books/OSTA/code/bkg-python-interoperability/bkg-python-interoperability-chunk-022.py"
+  - "../../../patterns/bioinform_code_logic_patterns.md"
+  - "../../../patterns/bioinform_code_logic_text_enriched_patterns.md"
+  - "../../../patterns/scst_book_light_examples.md"
+  - "../../../examples/scst_book_light_example_registry.md"
+  - "../../../flashcards/scst_book_seed_cards.tsv"
+  - "../../../flashcards/wolai_course_seed_cards.tsv"
+  - "../../../flashcards/bioinform_code_logic_seed_cards.tsv"
+  - "../../../flashcards/bioconductor_osta_osca_seed_cards.tsv"
+status: "draft"
+claims: []
+relations:
+  - type: "derived_from"
+    target: "../../../knowledge/sources/Wolai_revised_SC00_course.md"
+  - type: "derived_from"
+    target: "../../../knowledge/sources/OSCA.md"
+  - type: "derived_from"
+    target: "../../../knowledge/sources/OSTA.md"
+  - type: "applies_to"
+    target: "../../../scst/references/workflow-routing.md"
+  - type: "applies_to"
+    target: "../../../scst/references/code-promotion.md"
+  - type: "needs_review"
+    target: "../../../examples/scst_book_light_example_registry.md"
+skill_provenance:
+  - skill_name: "academic-chinese-style"
+    source: "local"
+    source_path_or_url: "C:/Users/xsui/.codex/skills/academic-chinese-style/SKILL.md"
+    used_for: "prose"
+    date: "2026-07-07"
+    output_status: "draft"
+    evidence_boundary: "prose style only; no code or analysis validation"
+  - skill_name: "academic-research-suite"
+    source: "local"
+    source_path_or_url: "C:/Users/xsui/.codex/skills/academic-research-suite/SKILL.md"
+    used_for: "prose"
+    date: "2026-07-07"
+    output_status: "draft"
+    evidence_boundary: "chapter drafting workflow only; no code or analysis validation"
+  - skill_name: "scientific-writing"
+    source: "local"
+    source_path_or_url: "C:/Users/xsui/.codex/skills/scientific-writing/SKILL.md"
+    used_for: "prose"
+    date: "2026-07-07"
+    output_status: "draft"
+    evidence_boundary: "section logic only; no citation or analysis validation"
+  - skill_name: "stop-slop"
+    source: "local"
+    source_path_or_url: "C:/Users/xsui/.codex/skills/stop-slop/SKILL.md"
+    used_for: "prose"
+    date: "2026-07-07"
+    output_status: "draft"
+    evidence_boundary: "AI-flavor cleanup only; no code or analysis validation"
+  - skill_name: "remove-ai-flavor"
+    source: "local"
+    source_path_or_url: "C:/Users/xsui/.codex/skills/remove-ai-flavor/SKILL.md"
+    used_for: "prose"
+    date: "2026-07-07"
+    output_status: "draft"
+    evidence_boundary: "template-phrase cleanup only; no code or analysis validation"
+---
+
+# SC00 课程二至三：注释、整合与 AnnData
+
+本章承接 QC 与预处理，处理 Row 2 中最容易混淆的两项任务：细胞类型注释和跨样本整合。注释把 cluster、cell、reference label 和 marker evidence 连接起来；整合把多个样本放入可比较的 latent space。`AnnData` 在 Python 路线中承担对象容器角色，读者需要检查 `X`、`obs`、`var`、`obsm`、`layers` 和 `uns` 的字段位置，再判断代码片段是否满足 SCST 的来源、输入、输出和验证记录要求。
+
+## 本章分节大纲
+
+- reference mapping：记录 reference 来源、label 粒度、输入对象和输出 label。
+- marker fallback：在 reference 不匹配或 label 分辨率不足时，用 marker list 和 cluster marker 进行复核。
+- annotation confidence：把 `cell_type`、`annotation_method`、`annotation_confidence` 和 `review_status` 写入 metadata。
+- 多样本 integration：记录 `sample_id`、`batch`、`donor`、算法、embedding 名称和诊断指标。
+- AnnData layers / obs / var / obsm 规范：保留 raw counts，并区分 observation metadata、feature metadata、embedding 和方法记录。
+- annotation/integration 条目的 schema 与 `validation_status`：没有 runner 或 smoke-test 证据时，只能使用 `source-backed` 或 `smoke-planned`。
+
+## 课程来源
+
+SC00 课程二把细胞注释定位为语义匹配和检索任务。课程页强调两类路线：一类依赖已有 reference label，另一类依赖人工维护的 marker list。课程材料还提醒读者，参考数据与当前数据的组织、物种、平台和状态不匹配时，自动注释结果需要人工复核。课程二提到的“知识驱动标注”适合进入本章的 marker fallback 小节，但该课程文本不构成本地代码运行证据。
+
+SC00 课程三把 integration 的目标写成构建与批次无关的 latent space，用于稀有细胞群发现和跨样本比较。课程页列出 Harmony、Seurat-rPCA、bbknn、scVI 和 scANVI 等路线。本章不比较这些算法的性能，也不指定默认路线；读者先掌握 integration record 的最小字段：输入对象、批次变量、算法、参数、embedding、诊断指标和验证状态。
+
+SP00 方法图谱在空间课程中也出现 `AnnData`、`Scanpy`、`annotation` 和 `integration` 关键词。本章只把它们作为后续空间章节的衔接边界：空间对象还需要坐标、图像、segmentation 或 spot/bin metadata；这些字段不属于本章的 PBMC 示例结果。
+
+## 参考来源
+
+OSCA 的 Cell type annotation 章节提供 reference-based annotation、marker gene set annotation 和 cluster-marker 复核的参考层。`SingleR()` 示例展示了如何从 `SingleCellExperiment` 和 reference labels 生成 per-cell label，并通过 score heatmap 或 label-cluster table 检查歧义。OSCA multisample 章节提供 `multiBatchNorm()`、`fastMNN()`、`corrected` reduced dimension、`merge.info` 和 `lost.var` 等整合记录示例。OSCA 还明确区分 cell-based analysis 和 gene-based analysis：整合后的坐标适合聚类和可视化，基因层面的差异或 marker 结论仍应回到未校正表达或带 batch block 的统计模型。
+
+OSTA 的 Python interoperability 片段为 `AnnData` 字段提供对象层参考。该片段显示空间对象转成 `h5ad` 后可含有 `obs`、`var`、`uns` 和 `layers["counts"]`；另一个 Python 片段从 `ad.obsm["spatial"]` 和 `ad.layers["counts"]` 读取坐标与计数用于绘图。本章只借用这种字段审查方式，不能把 OSTA 的空间示例当成 PBMC 本地验证结果。
+
+`patterns/bioinform_code_logic_patterns.md` 将 `annotation-integration` 归入 Row 2，并记录其输入为 QC-passed object、reference labels 或 marker genes、batch/sample metadata，输出为 annotated object、integration embedding 和 marker table。`patterns/scst_book_light_examples.md` 与 `examples/scst_book_light_example_registry.md` 只登记 PBMC3K 和轻量示例的 `smoke-planned` 状态；章节代码不得把这些登记升级为 `smoke-tested`。
+
+## 学习目标
+
+- 判断 annotation 属于 reference mapping、marker fallback、manual review 还是多方法合并，并为每个 label 记录来源。
+- 在 `AnnData` 中区分 `obs` 的细胞级 metadata、`var` 的基因级 metadata、`obsm` 的 embedding、`layers` 的表达矩阵版本和 `uns` 的方法记录。
+- 为 integration 记录 `sample_id`、`batch`、`donor`、算法名、参数、embedding 名称、诊断指标和不确定性。
+- 区分整合坐标、annotation label、marker table 和 differential result，避免把 UMAP mixing 写成批次效应已被完全消除。
+- 使用 `source-backed` 或 `smoke-planned` 标记未运行示例，并说明晋级到 `smoke-tested` 需要的 runner、环境、命令和输出证据。
+
+## 分节正文
+
+### Reference mapping：从 reference 到可审查标签
+
+Reference mapping 的输入是已经完成质量控制的表达矩阵对象，以及带有细胞类型标签的 reference。教学中需要避免把这一过程讲成自动发现细胞类型。更准确的表述是：算法根据表达相似性、marker 一致性或监督模型输出候选标签，研究者再根据 reference 的来源、标签粒度、样本背景与当前数据的生物问题判断这些候选标签是否可用。SC00 课程材料强调，细胞注释仍然依赖专家知识；在本章中，这一点落实为两项记录要求：记录 reference 的来源与标签字段，保留算法分数、剪枝结果或人工复核状态，而不只保存一个最终的 `cell_type` 字符串。
+
+在 R/Bioconductor 路线中，`SingleR()` 是解释 reference mapping 的合适入口。它把待注释对象与带标签 reference 对齐，返回每个细胞或 cluster 的候选标签、分数矩阵和剪枝标签。讲解时应区分三个层次：`labels` 表示算法初始标签，`pruned.labels` 表示根据分数差异进行不确定性处理后的标签，人工复核字段说明研究者是否接受该标签。该层次划分有助于学生理解：reference mapping 的结果可以进入 `colData()` 或 `obs`，但不应替代后续 marker 检查、cluster 结构检查和样本来源检查。
+
+在 Python/Scanpy 路线中，reference mapping 可通过已有注释表、marker-derived score 或外部工具结果写入 `adata.obs`。无论工具来自何处，教学示例都应保持相同的对象契约：输入对象是 `AnnData`，细胞级输出写入 `adata.obs`，标签依据写入可追溯字段，分数矩阵或中间结果如需保存，应进入 `obsm`、`layers` 或外部表格并说明对应关系。这样处理后，`AnnData` 不只是计算容器，也成为注释证据的索引表。
+
+### Marker fallback：reference 不足时的知识驱动复核
+
+Reference 的覆盖范围常常小于研究数据的真实复杂度。参考数据可能缺少疾病状态、发育阶段、组织区域或测序平台差异，因此算法给出的相似标签并不总是适合直接采用。SC00 课程材料把 marker-list 方法视为知识驱动的注释路线，本章将其放在 reference mapping 的 fallback 与复核位置：当 reference 标签模糊、分数接近或 `pruned.labels` 为空时，使用 marker 集合、cluster marker 和已知生物学背景重新检查候选标签。
+
+Marker fallback 的教学重点不在于列出一长串 marker，而在于说明 marker 证据如何进入判断链。一个可审查的注释条目至少应包括 marker 来源、marker 是否在目标 cluster 中富集、是否与排他性 marker 冲突，以及该证据支持的是大类标签还是细分亚群标签。例如，T cell、B cell、monocyte 等大类标签通常可以由较稳定的 marker 组合支持；activated state、tissue-resident state 或 disease-associated state 往往需要结合样本背景、差异表达和空间位置，不能仅凭单个 marker 命名。
+
+课程材料对仅依赖大语言模型给出标签保持谨慎。本章沿用这一边界：LLM 或搜索工具可以辅助定位 marker 文献、整理候选名称和提示冲突证据，但不作为 `cell_type` 字段的唯一来源。若示例中展示 AI 辅助 marker 检索，应把结果标注为 `source-backed` 的教学素材；只有在本地 runner 或人工审核记录存在时，才可晋级为可复用注释规则。
+
+### Annotation confidence：把不确定性写入 metadata
+
+细胞注释的结果应包含不确定性，而不是把不确定性留在正文说明中。对 `AnnData` 而言，建议把最终标签写入 `adata.obs["cell_type"]`，把注释方法写入 `adata.obs["annotation_method"]`，把置信等级或复核状态写入 `adata.obs["annotation_confidence"]` 与 `adata.obs["review_status"]`。如果使用 reference mapping，还应记录 `reference_id`、`reference_label_field` 和 `label_resolution`；如果使用 marker fallback，则记录 `marker_source` 和关键 marker 证据摘要。对 `SingleCellExperiment` 或 `Seurat` 对象，也应在 `colData()` 或 metadata 中保存同类字段。
+
+置信度字段不宜被解释为真实概率，除非方法本身明确定义了校准概率并且本地分析已验证其适用性。教材示例可采用分级表达，例如 `high`、`moderate`、`needs_review`，并说明等级来自 reference 分数差异、marker 一致性和人工复核的组合判断。这样的写法比单独给出一个预测分数更适合教学，因为它提示学生把算法输出、来源限制和人工判断放在同一张证据表中审查。
+
+Annotation confidence 还承担工作流衔接功能。进入多样本 integration 之前，初步注释可以帮助判断批次效应是否与细胞组成混杂；integration 之后，注释标签又可用于检查 batch mixing 是否以牺牲生物差异为代价。若某一类细胞只出现在单个样本或单个批次中，正文应把它作为解释边界，而不是把整合后的近邻混合直接解释为该细胞状态的生物连续性。
+
+### 多样本 integration：从批次变量到 latent space
+
+多样本 integration 的目标是构建更适合联合聚类、可视化和细胞类型比较的低维表示。SC00 课程材料把该任务描述为获得 batch-independent latent space，并同时要求识别批次变量、判断批次效应和控制校正强度。本章据此采用较窄的教学定义：integration 改变的是用于近邻图、UMAP 或聚类的表示空间，不等同于生成可直接用于所有基因层面统计检验的“无批次表达矩阵”。
+
+在对象层面，integration 前应先明确批次字段，例如 `sample_id`、`donor_id`、`library_id`、`chemistry`、`site` 或 `condition`。这些字段需要保存在 `obs` 或等价的细胞 metadata 中，因为后续诊断依赖它们。integration 方法的输入通常还需要统一 feature 空间、保存原始 counts、记录归一化和高变基因选择策略。若示例只展示函数调用而没有真实数据运行，应标注为 `source-backed` 或 `smoke-planned`，不能把预期图形、分群变化或混合效果写成已经验证的结果。
+
+OSCA 材料中关于 `fastMNN` 的讨论适合用于解释整合输出边界。`fastMNN` 或相关函数可以产生 corrected representation、合并信息和方差损失指标，这些对象适合用于细胞级近邻、聚类和可视化诊断；但基因层面的差异表达、marker 统计和条件效应估计仍应优先回到未校正表达或采用显式建模批次的统计设计。该边界同样适用于 Scanpy 生态中的多种整合工具：整合后的 embedding 是分析视角，不是自动消除所有技术偏差的证明。
+
+### AnnData layers / obs / var / obsm：对象字段契约
+
+`AnnData` 的教学价值在于把矩阵、细胞 metadata、基因 metadata 和低维表示组织在一个对象中。`adata.X` 通常保存当前分析矩阵，可能是归一化或变换后的表达；`adata.layers["counts"]` 可用于保存原始计数或其他并行矩阵；`adata.obs` 保存细胞级变量，如样本、批次、注释标签和 QC 指标；`adata.var` 保存基因级信息，如 gene symbol、feature type 和高变基因标记；`adata.obsm` 保存多维坐标或 embedding，如 `X_pca`、`X_umap`、`spatial` 或 integration latent space；`adata.uns` 保存颜色、参数和非表格结果。
+
+本章将这些字段作为代码示例的最小契约。若示例要绘制 UMAP，必须说明坐标来自 `obsm` 中哪一个键；若示例要按细胞类型上色，必须说明标签来自 `obs` 哪一列；若示例要比较 marker 表达，必须说明读取的是 `X`、`raw` 还是某个 `layers`。空间转录组示例还需要说明 `obsm["spatial"]` 与组织坐标、spot/cell metadata 的关系。这样写可以减少对象字段混用造成的解释错误，尤其是在 R/Python 互转、Seurat/SCE/AnnData 并行教学时。
+
+对象字段契约还决定了结果能否复查。一个只含 UMAP 图片而没有 `obs` 批次字段、`var` feature 注释和 `layers` counts 的示例，不适合晋级为 runner-backed 工作流。相反，即使示例尚未运行，只要清楚写明输入对象、关键字段、预期输出和验证状态，也可以作为 `source-backed` 教学条目进入章节正文。
+
+### Annotation/integration 条目的 schema 与 validation_status
+
+SCST 的代码晋级规则要求把 source snippet、pattern seed、reviewed pattern、runnable example 和 runner-backed workflow 分开管理。第5章采用同一规则组织 annotation 与 integration 条目：每个代码块都需要标注 `source_path`、`data_source`、`input_object`、`expected_output` 和 `validation_status`。这些字段不是装饰性元数据，而是判断示例能否复用的最小证据。
+
+`source-backed` 表示代码或方法来自课程、OSCA/OSTA 或已登记的 pattern/example，但本章没有提供本地 runner 证据；`smoke-planned` 表示示例具有明确的输入和预期输出，适合后续用小数据运行最小检查；`runner-backed` 只能在 runner、日志或测试结果已经存在时使用。由于本章当前没有新增本地运行输出，正文和代码块只采用 `source-backed` 或 `smoke-planned`。同理，示例代码、图示说明、预测分数和文献结论都不能写成本地验证结果。
+
+这一 schema 也约束了正文措辞。对 annotation，应写“该字段用于记录候选标签或复核状态”，而不是写“该方法证明细胞类型正确”；对 integration，应写“该 embedding 可用于联合可视化和邻域分析”，而不是写“批次效应已经消除”。学生据此可以区分对象结构、算法输出、教学预期和验证证据四个层级。
+
+## 实例数据与代码
+
+下列代码块服务于字段审查和代码晋级训练。它们没有本地 runner 或 smoke-test 输出，因此只作为 `source-backed` 或 `smoke-planned` 章节素材。
+
+```python
+#| eval: false
+# source_path: patterns/bioinform_code_logic_patterns.md; patterns/scst_book_light_examples.md; examples/scst_book_light_example_registry.md; references/book_chapter_map.md
+# language: Python
+# framework: Scanpy / AnnData
+# data_source: scanpy.datasets.pbmc3k()
+# input_object: AnnData with raw count matrix in adata.X
+# expected_output: AnnData with raw counts in layers["counts"], clustering fields in obs, marker table in uns, and annotation/integration audit records
+# validation_status: smoke-planned
+import scanpy as sc
+
+adata = sc.datasets.pbmc3k()
+adata.layers["counts"] = adata.X.copy()
+adata.obs["sample_id"] = "pbmc3k"
+adata.obs["batch"] = "pbmc3k_demo"
+
+sc.pp.filter_cells(adata, min_genes=200)
+sc.pp.filter_genes(adata, min_cells=3)
+sc.pp.normalize_total(adata, target_sum=1e4)
+sc.pp.log1p(adata)
+sc.pp.highly_variable_genes(adata, n_top_genes=2000, flavor="seurat")
+sc.tl.pca(adata)
+sc.pp.neighbors(adata)
+sc.tl.leiden(adata, key_added="leiden")
+sc.tl.umap(adata)
+sc.tl.rank_genes_groups(adata, groupby="leiden", method="wilcoxon")
+
+adata.obs["cell_type"] = "unassigned"
+adata.obs["annotation_method"] = "marker_fallback_planned"
+adata.obs["annotation_confidence"] = "needs_review"
+adata.uns["annotation_record"] = {
+    "reference_source": None,
+    "marker_source": "user-curated marker list required",
+    "review_status": "smoke-planned",
+}
+adata.uns["integration_record"] = {
+    "batch_key": "batch",
+    "method": "not_run",
+    "embedding": "X_umap",
+    "diagnostic": "sample mixing and marker preservation need review",
+}
+```
+
+这个 Python 骨架只说明 `AnnData` 字段应放在哪里。`adata.obs["cell_type"]` 仍是待复核标签，`adata.uns["integration_record"]` 也只是一条 planned record。读者不能从该示例推出 PBMC3K 的真实细胞类型组成，也不能把 `X_umap` 当成整合后 embedding。
+
+```r
+#| eval: false
+# source_path: materials/markdown/bioconductor_books/OSCA/code/osca.basic-cell-type-annotation/osca.basic-cell-type-annotation-chunk-006.R; materials/markdown/bioconductor_books/OSCA/code/osca.basic-cell-type-annotation/osca.basic-cell-type-annotation-chunk-009.R
+# language: R
+# framework: Bioconductor / SingleR / SingleCellExperiment
+# data_source: OSCA PBMC annotation example with BlueprintEncode reference
+# input_object: sce.pbmc SingleCellExperiment and ref SummarizedExperiment with ref$label.main
+# expected_output: pred DataFrame with labels and pruned.labels, plus a label-cluster audit table
+# validation_status: source-backed
+library(SingleR)
+library(SingleCellExperiment)
+
+pred <- SingleR(
+  test = sce.pbmc,
+  ref = ref,
+  labels = ref$label.main
+)
+sce.pbmc$reference_label <- pred$pruned.labels
+
+annotation_audit <- table(
+  Assigned = pred$pruned.labels,
+  Cluster = colLabels(sce.pbmc)
+)
+annotation_audit
+```
+
+该 R 片段来自 OSCA reference code。它说明 reference mapping 需要同时保存 predicted label 和 cluster-label agreement。若要把它晋级为本书的 smoke-tested example，需要在本仓库登记 `sce.pbmc`、`ref` 的构建命令、包版本、预期表格和 captured smoke-test output。
+
+```r
+#| eval: false
+# source_path: materials/markdown/bioconductor_books/OSCA/code/osca.multisample-integrating-datasets/osca.multisample-integrating-datasets-chunk-040.R; materials/markdown/bioconductor_books/OSCA/code/osca.multisample-correction-diagnostics/osca.multisample-correction-diagnostics-chunk-023.txt; materials/markdown/bioconductor_books/OSCA/code/osca.multisample-integrating-datasets/osca.multisample-integrating-datasets-chunk-030.txt
+# language: R
+# framework: Bioconductor / batchelor / SingleCellExperiment
+# data_source: OSCA multisample integration reference example
+# input_object: uncorrected SingleCellExperiment with colData batch and chosen.hvgs
+# expected_output: SingleCellExperiment with reducedDim "corrected" and merge.info/lost.var diagnostics
+# validation_status: source-backed
+library(batchelor)
+library(BiocSingular)
+
+set.seed(10000)
+single.correct <- fastMNN(
+  uncorrected,
+  batch = uncorrected$batch,
+  subset.row = chosen.hvgs,
+  BSPARAM = RandomParam()
+)
+
+integration_record <- list(
+  batch_key = "batch",
+  method = "fastMNN",
+  embedding = "corrected",
+  diagnostic = metadata(single.correct)$merge.info$lost.var
+)
+integration_record
+```
+
+该整合片段只提供记录模板。`lost.var` 可作为诊断线索，但不能单独说明 batch effect 已被清除。正式分析还需要检查整合前后 sample mixing、细胞类型 marker 保留、rare population 是否丢失，以及未校正表达上是否能复现关键 marker 或 differential signal。
+
+## 结果解释边界
+
+annotation label 是审查结论，不是原始观测。Reference mapping 依赖 reference 的组织来源、label 粒度和原作者注释质量；marker fallback 依赖 marker list 的来源、物种映射和表达阈值。`annotation_confidence` 应记录歧义，而不是把分数最高的 label 自动写成事实。若 cluster 内部包含多个 reference labels，读者应检查该 cluster 是否过粗、reference 是否缺失相关状态，或样本中存在连续状态。
+
+integration embedding 是分析表示。UMAP 上不同样本混合得更好，只能提示 batch 相关结构减少；它不能说明所有技术偏差已消除，也不能说明真实生物差异得到保留。OSCA 的 multisample 章节还提示，校正表达值不适合直接用于 gene-level quantitative comparison。读者在 marker detection、pseudobulk 或 differential abundance 中应记录 statistical unit、batch block、donor/sample 层级和未校正表达来源。
+
+AnnData 字段也有解释边界。`layers["counts"]` 应保留原始计数或可追溯计数矩阵；`obs` 中的 `cell_type`、`batch`、`sample_id` 和 `annotation_confidence` 是下游统计的输入，不是验证结果；`obsm["X_umap"]` 是可视化坐标；`uns` 中的 marker table、ranked genes 或 integration record 是方法记录。字段存在不等于字段可信，字段可信需要来源、参数和验证记录。
+
+## 可晋级素材
+
+| Candidate | Current layer | Promotion target | Required evidence |
+|:---|:---|:---|:---|
+| `annotation-integration` pattern seed | `patterns/bioinform_code_logic_patterns.md` | reviewed pattern | input `AnnData`/`SingleCellExperiment`, reference or marker source, output label fields, uncertainty fields, validation status |
+| AnnData annotation audit | this chapter and `patterns/scst_book_light_examples.md` | reviewed pattern | `obs`/`var`/`obsm`/`layers`/`uns` field checklist and example object printout |
+| OSCA `SingleR` reference snippet | `materials/markdown/bioconductor_books/OSCA/code/osca.basic-cell-type-annotation/` | smoke-planned example | object construction, reference download, package versions, expected label table, smoke-test log |
+| OSCA `fastMNN` integration snippet | `materials/markdown/bioconductor_books/OSCA/code/osca.multisample-integrating-datasets/` | smoke-planned example | multi-sample input manifest, chosen HVG list, batch key, expected `corrected` reducedDim, diagnostic output |
+| annotation/integration flashcards | `flashcards/wolai_course_seed_cards.tsv`, `flashcards/bioinform_code_logic_seed_cards.tsv`, `flashcards/bioconductor_osta_osca_seed_cards.tsv` | reviewed retrieval cards | source link, route label, one-line evidence boundary |
+
+第5章后续晋级的最小 runner 应输出四类文件：object field audit table、annotation audit table、integration diagnostic table 和 parameter manifest。只有这些文件、命令、环境记录和 smoke-test 日志进入 example registry 后，章节才能把相应示例从 `source-backed` 或 `smoke-planned` 升级为 `smoke-tested`。

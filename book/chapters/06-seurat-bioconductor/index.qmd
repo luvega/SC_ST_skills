@@ -1,0 +1,86 @@
+---
+title: "SC00 课程四至七：gene programs、GRN 与轨迹"
+date: "2026-06-22"
+chapters_role: "chapter"
+source_files:
+  - "../../knowledge/sources/Wolai_revised_SC00_course.md"
+  - "../../knowledge/methods/wolai_revised_course_method_map.md"
+  - "../../knowledge/methods/bioinform_code_logic_method_map.md"
+  - "../../knowledge/sources/OSCA.md"
+status: "draft"
+claims: []
+relations:
+  - type: "derived_from"
+    target: "../../knowledge/sources/Wolai_revised_SC00_course.md"
+  - type: "derived_from"
+    target: "../../knowledge/sources/OSCA.md"
+---
+
+# SC00 课程四至七：gene programs、GRN 与轨迹
+
+本章把 SC00 后半部分整理成三类下游任务：gene-set scoring、GRN/regulon inference 和 trajectory/velocity。Seurat 更适合教学演示，Bioconductor 和 Python 工具提供更细的对象约束。
+
+## 本章分节大纲
+
+- gene-set scoring。
+- pathway/program 建模。
+- GRN / regulon activity。
+- trajectory / velocity。
+- 机制解释边界。
+
+## 课程来源
+
+SC00 课程四覆盖 GRN Inference，课程五覆盖 Pathways to Programs，课程六覆盖 Communication，课程七覆盖 Trajectory and Lineage。本章只处理单细胞侧 gene programs、GRN 和 trajectory，communication 放到空间解释章节。
+
+## 参考来源
+
+OSCA 的 cell-type annotation、feature selection、marker detection 和 multisample materials 可作为 R/Bioconductor 参考。`bioinform_code_logic_method_map.md` 提供 `grn-regulon`、`gene-set-scoring` 和 `trajectory-velocity` 的本地代码来源线索。
+
+## 学习目标
+
+- 区分 marker、signature、program 和 regulon。
+- 把 trajectory/velocity 结果写成细胞状态排序假设，而不是发育因果证明。
+- 为 gene-set scoring 记录 gene set 来源、版本和过滤规则。
+
+## 实例数据与代码
+
+```r
+#| eval: false
+# validation_status: smoke-planned
+# data_source: scRNAseq::ZeiselBrainData()
+# expected_output: module score stored in colData(sce)
+library(scRNAseq)
+library(scuttle)
+
+sce <- ZeiselBrainData()
+sce <- logNormCounts(sce)
+gene_set <- rownames(sce)[1:20]
+score <- colMeans(logcounts(sce)[gene_set, , drop = FALSE])
+sce$example_program_score <- score
+summary(sce$example_program_score)
+```
+
+```python
+#| eval: false
+# validation_status: smoke-planned
+# data_source: scanpy.datasets.pbmc3k()
+# expected_output: score in adata.obs["example_program"]
+import scanpy as sc
+
+adata = sc.datasets.pbmc3k()
+sc.pp.normalize_total(adata)
+sc.pp.log1p(adata)
+genes = adata.var_names[:20].tolist()
+sc.tl.score_genes(adata, gene_list=genes, score_name="example_program")
+adata.obs["example_program"].describe()
+```
+
+## 结果解释边界
+
+Signature score 表示给定 gene set 在对象中的相对表达模式。GRN、trajectory 和 velocity 结果需要额外验证，不能写成转录因子直接调控或谱系决定结论。
+
+## 可晋级素材
+
+- `patterns/`：signature scoring、regulon activity table、trajectory metadata。
+- `examples/`：Zeisel 或 PBMC 小数据程序评分。
+- `flashcards/`：marker、signature、program、regulon、pseudotime 和 velocity 的 claim boundary。
