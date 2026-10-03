@@ -1,0 +1,35 @@
+{
+  "asset": "book/assets/figures/ch17/breast-spatial-qc.png",
+  "sha256": "b8b0558eec7706c0cc271abe786d72bcd111439a3ecc46dd36aa6bd06332655e",
+  "figure_source_label": "local-run output",
+  "generator": "scripts/book/build_calibration_figures.py",
+  "code_sha256": "0d60da2470d4d46785cda23e98066a2f668f1c587d93d8d43d6ea71ffac1c0ab",
+  "command": [
+    "outputs/core_validation/python/.venv/Scripts/python.exe",
+    "scripts/book/build_calibration_figures.py"
+  ],
+  "environment": {
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.3",
+    "pandas": "3.0.6",
+    "scipy": "1.18.1"
+  },
+  "inputs": [
+    {
+      "path": "outputs/teaching_rewrite/ch17/python/metadata.csv",
+      "sha256": "bd07b4cc71f049a92afed903074a75d122d5e2f5d54d7190687dac0a9c89f304"
+    },
+    {
+      "path": "outputs/teaching_rewrite/ch17/python/coordinates.csv",
+      "sha256": "37e9f01e56fff1de173181d46752c74c442fe067641fec13173f3778b3207708"
+    },
+    {
+      "path": "outputs/teaching_rewrite/ch17/python/scalefactors.json",
+      "sha256": "bebd0cb4a90f699f00b62c13082f9ea01668b6daee1b6030dbb49b9ba43d38ea"
+    }
+  ],
+  "toy_parameters": null,
+  "meaning": "Counts/coordinate plots without original microscopy image; no pathology annotation inferred",
+  "human_teaching_review": "pending",
+  "third_party_microscopy_pixels": false
+}

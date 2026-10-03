@@ -40,4 +40,4 @@ R还检查scran正因子、原始counts保留、SCT残差有限；Python还检�
 
 ## 结果范围
 
-通过状态仅适用于当前脚本、固定输入和参数。没有执行批次比较、DE、聚类优劣或生物学正确性的验证。来源专题Zeisel、Richard、416B、Segerstolpe、CellBench、scry和seurat_v3未运行。教学充分性与专业人工审阅待反馈。
+通过状态仅适用于当前脚本、固定输入和参数。没有执行批次比较、DE、聚类优劣或生物学正确性的验证。来源专题Zeisel、Richard、416B、Segerstolpe、CellBench、scry和seurat_v3未运行。用户已认可讲解标准；专业人工审阅与SCT收敛限制仍保留。

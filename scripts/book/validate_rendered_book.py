@@ -73,6 +73,37 @@ def inspect_render(render_root: Path) -> dict:
     return {"pages": len(pages), "local_links_checked": checked, "failures": failures}
 
 
+def inspect_selected_downloads(render_root, chapter, selected):
+    """Check maintained bytes and ZIP contents, including the small run record."""
+    destination = render_root / f"assets/code/ch{chapter}"
+    issues = []
+    for item in selected["files"]:
+        source = ROOT / item["source"]
+        target = destination / item["target_name"]
+        if (not target.is_file() or hashlib.sha256(target.read_bytes()).hexdigest()
+                != hashlib.sha256(source.read_bytes()).hexdigest()):
+            issues.append({"page": str(target), "error": f"chapter{chapter}-download-hash-mismatch"})
+    bundle = destination / f"ch{chapter}_scripts.zip"
+    if not bundle.is_file():
+        issues.append({"page": str(bundle), "error": f"missing-chapter{chapter}-bundle"})
+    else:
+        with zipfile.ZipFile(bundle) as archive:
+            for item in selected["files"]:
+                source = ROOT / item["source"]
+                if (item["target_name"] not in archive.namelist()
+                    or hashlib.sha256(archive.read(item["target_name"])).hexdigest()
+                        != hashlib.sha256(source.read_bytes()).hexdigest()):
+                    issues.append({"page": str(bundle), "error": f"chapter{chapter}-bundle-source-mismatch",
+                                   "file": item["target_name"]})
+            record = destination / "validation-record.json"
+            maintained_record = ROOT / f"book/assets/code/ch{chapter}/validation-record.json"
+            if (not record.is_file() or record.read_bytes() != maintained_record.read_bytes()
+                or "validation-record.json" not in archive.namelist()
+                or archive.read("validation-record.json") != maintained_record.read_bytes()):
+                issues.append({"page": str(bundle), "error": f"chapter{chapter}-run-record-mismatch"})
+    return issues
+
+
 def validate(render_root: Path = ROOT / "book/_book") -> dict:
     result = inspect_render(render_root)
     catalog = json.loads((ROOT / "references/scst_chapters.json").read_text(encoding="utf-8"))
@@ -110,28 +141,12 @@ def validate(render_root: Path = ROOT / "book/_book") -> dict:
                     result["failures"].append({"page": str(bundle), "error": "bundle-source-mismatch", "file": source.name})
     result["active_chapters"] = len(chapters)
     result["downloads_checked"] = len(definition["files"])
-    chapter06_manifest = ROOT / "examples/chapter06/publication_manifest.json"
-    if chapter06_manifest.is_file():
-        selected = json.loads(chapter06_manifest.read_text(encoding="utf-8"))
-        destination = render_root / "assets/code/ch06"
-        for item in selected["files"]:
-            source = ROOT / item["source"]
-            target = destination / item["target_name"]
-            if (not target.is_file() or hashlib.sha256(target.read_bytes()).hexdigest()
-                    != hashlib.sha256(source.read_bytes()).hexdigest()):
-                result["failures"].append({"page": str(target), "error": "chapter06-download-hash-mismatch"})
-        bundle = destination / "ch06_scripts.zip"
-        if not bundle.is_file():
-            result["failures"].append({"page": str(bundle), "error": "missing-chapter06-bundle"})
-        else:
-            with zipfile.ZipFile(bundle) as archive:
-                for item in selected["files"]:
-                    source = ROOT / item["source"]
-                    if (item["target_name"] not in archive.namelist()
-                        or hashlib.sha256(archive.read(item["target_name"])).hexdigest()
-                            != hashlib.sha256(source.read_bytes()).hexdigest()):
-                        result["failures"].append({"page": str(bundle), "error": "chapter06-bundle-source-mismatch", "file": item["target_name"]})
-        result["chapter06_downloads_checked"] = len(selected["files"])
+    for chapter in ["06", "10", "17"]:
+        manifest = ROOT / f"examples/chapter{chapter}/publication_manifest.json"
+        if manifest.is_file():
+            selected = json.loads(manifest.read_text(encoding="utf-8"))
+            result["failures"].extend(inspect_selected_downloads(render_root, chapter, selected))
+            result[f"chapter{chapter}_downloads_checked"] = len(selected["files"])
     result["status"] = "passed" if not result["failures"] else "failed"
     return result
 

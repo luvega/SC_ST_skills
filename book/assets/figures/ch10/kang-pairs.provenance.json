@@ -1,0 +1,35 @@
+{
+  "asset": "book/assets/figures/ch10/kang-pairs.png",
+  "sha256": "1d3aedcc72575fd6f8cc1edcc4294df3e14c0b02e8815f917d2e2a4372c905be",
+  "figure_source_label": "local-run output",
+  "generator": "scripts/book/build_calibration_figures.py",
+  "code_sha256": "0d60da2470d4d46785cda23e98066a2f668f1c587d93d8d43d6ea71ffac1c0ab",
+  "command": [
+    "outputs/core_validation/python/.venv/Scripts/python.exe",
+    "scripts/book/build_calibration_figures.py"
+  ],
+  "environment": {
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.3",
+    "pandas": "3.0.6",
+    "scipy": "1.18.1"
+  },
+  "inputs": [
+    {
+      "path": "outputs/teaching_rewrite/ch10/r/design.csv",
+      "sha256": "880f30b03f94f6eea4440571b6fc208122d4ba751944f688feb222f663ff35e4"
+    },
+    {
+      "path": "outputs/teaching_rewrite/ch10/r/size_factors.csv",
+      "sha256": "3b79a1bda63e8284d043d89b74013ae00fc785ebe65e006f2e7f844e4a05399d"
+    },
+    {
+      "path": "outputs/teaching_rewrite/ch10/r/normalized_counts.csv",
+      "sha256": "f4a578cae576e288cad7406fe326a0f4571a42cb6f54c69b7c4a0ab2700be2c6"
+    }
+  ],
+  "toy_parameters": null,
+  "meaning": "ISG15 display normalization removes library scale but not donor effect",
+  "human_teaching_review": "pending",
+  "third_party_microscopy_pixels": false
+}

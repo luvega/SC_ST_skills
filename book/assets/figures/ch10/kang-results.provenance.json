@@ -1,0 +1,31 @@
+{
+  "asset": "book/assets/figures/ch10/kang-results.png",
+  "sha256": "1d0a349a88534a9f0c20cd49d1f78513c3107d141150b9dc49986aadc87988f7",
+  "figure_source_label": "local-run output",
+  "generator": "scripts/book/build_calibration_figures.py",
+  "code_sha256": "0d60da2470d4d46785cda23e98066a2f668f1c587d93d8d43d6ea71ffac1c0ab",
+  "command": [
+    "outputs/core_validation/python/.venv/Scripts/python.exe",
+    "scripts/book/build_calibration_figures.py"
+  ],
+  "environment": {
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.3",
+    "pandas": "3.0.6",
+    "scipy": "1.18.1"
+  },
+  "inputs": [
+    {
+      "path": "outputs/teaching_rewrite/ch10/r/differential_expression.csv",
+      "sha256": "03b522a40ad174c8c79fc9d635e49ab61920ff32d07d321ab6a1aa9eab17045c"
+    },
+    {
+      "path": "outputs/teaching_rewrite/ch10/python/differential_expression.csv",
+      "sha256": "47082d137013b242f4d203cee6f71e42c9df7ccf077bfc590fd461115f1a0cc4"
+    }
+  ],
+  "toy_parameters": null,
+  "meaning": "padj<.05 color only; no clinical threshold or effect shrinkage",
+  "human_teaching_review": "pending",
+  "third_party_microscopy_pixels": false
+}

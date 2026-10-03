@@ -1,0 +1,31 @@
+{
+  "asset": "book/assets/figures/ch10/kang-design.png",
+  "sha256": "396813479bbaca8e9d82514a072e55d0b77d0cabe54d2a50a77f4ea875c5f49f",
+  "figure_source_label": "local-run output",
+  "generator": "scripts/book/build_calibration_figures.py",
+  "code_sha256": "0d60da2470d4d46785cda23e98066a2f668f1c587d93d8d43d6ea71ffac1c0ab",
+  "command": [
+    "outputs/core_validation/python/.venv/Scripts/python.exe",
+    "scripts/book/build_calibration_figures.py"
+  ],
+  "environment": {
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.3",
+    "pandas": "3.0.6",
+    "scipy": "1.18.1"
+  },
+  "inputs": [
+    {
+      "path": "outputs/teaching_rewrite/ch10/r/design.csv",
+      "sha256": "880f30b03f94f6eea4440571b6fc208122d4ba751944f688feb222f663ff35e4"
+    },
+    {
+      "path": "outputs/teaching_rewrite/ch10/r/model_matrix.csv",
+      "sha256": "425314e4c0609aee82d4359d589988d4e356b5c37190c54d5b93f30087b651de"
+    }
+  ],
+  "toy_parameters": null,
+  "meaning": "Cells count paired coverage; binary reference-coded design, not gene expression",
+  "human_teaching_review": "pending",
+  "third_party_microscopy_pixels": false
+}

@@ -200,7 +200,8 @@
     "teaching_case_ids": [
       "scst-ch06-normalization-r",
       "scst-ch06-normalization-python"
-    ]
+    ],
+    "teaching_standard_feedback": "user accepted: 很好，按照这种标准继续; 2026-10-03; scientific limits unchanged"
   },
   {
     "id": "07",
@@ -309,7 +310,8 @@
     "source_files": [
       "book/chapters/10-downstream-statistics/正文.md",
       "materials/markdown/workbuddy_sc00_2026/documents/sc-best-practices_ebook/05_Dealing_with_conditions/01_Differential_gene_expression_analysis.md",
-      "materials/raw/workbuddy_sc00_2026/sc-best-practices_ebook/05_Dealing_with_conditions/01_Differential_gene_expression_analysis.md"
+      "materials/raw/workbuddy_sc00_2026/sc-best-practices_ebook/05_Dealing_with_conditions/01_Differential_gene_expression_analysis.md",
+      "materials/markdown/workbuddy_sc00_2026/documents/OSCA_Book/markdown/OSCA.multisample/04-multi-sample-comparisons.md"
     ],
     "method_ids": [
       "pseudobulk",
@@ -323,7 +325,16 @@
     "active_qmd": "book/chapters/10-pseudobulk-differential-expression/index.qmd",
     "active_body": "book/chapters/10-pseudobulk-differential-expression/正文.md",
     "course_anchor": "SC00/SP00 + WorkBuddy_SC00_2026",
-    "provenance_policy": "raw snapshot and derived full texts are local-only optional metadata; public prose is authored"
+    "provenance_policy": "raw snapshot and derived full texts are local-only optional metadata; public prose is authored",
+    "teaching_coverage": "references/teaching_coverage/ch10.jsonl",
+    "teaching_examples": [
+      "examples/chapter10/README.md",
+      "examples/chapter10/validation.md"
+    ],
+    "teaching_case_ids": [
+      "scst-ch10-pseudobulk-r",
+      "scst-ch10-pseudobulk-python"
+    ]
   },
   {
     "id": "11",
@@ -527,7 +538,8 @@
       "materials/markdown/workbuddy_sc00_2026/documents/OSTA_Book/03_Imaging_based_Platforms/03_Quality_Control.md",
       "materials/raw/workbuddy_sc00_2026/OSTA_Book/01_Background/08_Python_Interoperability.md",
       "materials/raw/workbuddy_sc00_2026/OSTA_Book/03_Imaging_based_Platforms/02_Segmentation.md",
-      "materials/raw/workbuddy_sc00_2026/OSTA_Book/03_Imaging_based_Platforms/03_Quality_Control.md"
+      "materials/raw/workbuddy_sc00_2026/OSTA_Book/03_Imaging_based_Platforms/03_Quality_Control.md",
+      "materials/markdown/workbuddy_sc00_2026/documents/OSTA_Book/02_Sequencing_based_Platforms/03_Quality_Control.md"
     ],
     "method_ids": [
       "spatial-qc",
@@ -542,7 +554,16 @@
     "active_qmd": "book/chapters/17-spatial-qc-geometry/index.qmd",
     "active_body": "book/chapters/17-spatial-qc-geometry/正文.md",
     "course_anchor": "SC00/SP00 + WorkBuddy_SC00_2026",
-    "provenance_policy": "raw snapshot and derived full texts are local-only optional metadata; public prose is authored"
+    "provenance_policy": "raw snapshot and derived full texts are local-only optional metadata; public prose is authored",
+    "teaching_coverage": "references/teaching_coverage/ch17.jsonl",
+    "teaching_examples": [
+      "examples/chapter17/README.md",
+      "examples/chapter17/validation.md"
+    ],
+    "teaching_case_ids": [
+      "scst-ch17-visium-r",
+      "scst-ch17-visium-python"
+    ]
   },
   {
     "id": "18",

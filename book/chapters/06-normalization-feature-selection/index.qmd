@@ -78,6 +78,9 @@ execute:
   eval: false
 teaching_review_status: "pending-user-sample-review"
 teaching_coverage: "../../../references/teaching_coverage/ch06.jsonl"
+teaching_standard_feedback: "很好，按照这种标准继续"
+teaching_standard_accepted_at: "2026-10-03"
+teaching_standard_scope: "用户认可讲解标准；不改变SCT收敛未确认等运行限制"
 ---
 
 # 归一化、变换与高变基因选择 {.unnumbered .scst-body-title}

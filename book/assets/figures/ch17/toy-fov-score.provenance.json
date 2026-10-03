@@ -1,0 +1,40 @@
+{
+  "asset": "book/assets/figures/ch17/toy-fov-score.png",
+  "sha256": "696f653b7e793368c08d8752e7ae8f81379299c27b33bb220c52cbf7fcf1caf8",
+  "figure_source_label": "source-backed schematic",
+  "generator": "scripts/book/build_calibration_figures.py",
+  "code_sha256": "0d60da2470d4d46785cda23e98066a2f668f1c587d93d8d43d6ea71ffac1c0ab",
+  "command": [
+    "outputs/core_validation/python/.venv/Scripts/python.exe",
+    "scripts/book/build_calibration_figures.py"
+  ],
+  "environment": {
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.3",
+    "pandas": "3.0.6",
+    "scipy": "1.18.1"
+  },
+  "inputs": [],
+  "toy_parameters": {
+    "fov_width": 100,
+    "border_cells": [
+      95,
+      105
+    ],
+    "quality_scores": [
+      0.1,
+      0.2,
+      0.4,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.8,
+      0.9,
+      0.95
+    ]
+  },
+  "meaning": "Explicit illustrative score direction; not fitted SpaceTrooper output",
+  "human_teaching_review": "pending",
+  "third_party_microscopy_pixels": false
+}

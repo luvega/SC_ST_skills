@@ -26,8 +26,11 @@ source_files:
   - "../../../materials/raw/workbuddy_sc00_2026/OSTA_Book/01_Background/08_Python_Interoperability.md"
   - "../../../materials/raw/workbuddy_sc00_2026/OSTA_Book/03_Imaging_based_Platforms/02_Segmentation.md"
   - "../../../materials/raw/workbuddy_sc00_2026/OSTA_Book/03_Imaging_based_Platforms/03_Quality_Control.md"
+  - "../../../references/teaching_coverage/ch17.jsonl"
+  - "../../../examples/chapter17/README.md"
+  - "../../../materials/markdown/workbuddy_sc00_2026/documents/OSTA_Book/02_Sequencing_based_Platforms/03_Quality_Control.md"
 claims:
-  - claim: "正文为方法草稿；代码状态按片段和案例分别记录。"
+  - claim: "正文补齐背景、计算、双语言操作、读图与练习；固定案例已实测，来源专项保持未运行。"
     evidence_status: "source-backed"
 relations:
   - type: "applies_to"
@@ -84,460 +87,798 @@ skill_provenance:
     evidence_boundary: "先记录缺陷再作 technical tutorial refactor；不验证代码或生物学结论。"
 execute:
   eval: false
+teaching_revision: "expanded-tutorial-v2-20261003"
+teaching_review: "pending-user-content-review"
+teaching_case_ids:
+  - "scst-ch17-visium-r"
+  - "scst-ch17-visium-python"
 ---
 
-# 空间 QC、图像、坐标、分割与可视化 {.unnumbered .scst-body-title}
+# 空间QC、图像、坐标、分割与可视化 {.unnumbered .scst-body-title}
 
-空间 QC 同时检查表达质量与几何信息。坐标、图像、组织掩膜和分割共同决定邻居关系；任何一项发生错位都会把技术问题传入 domain、niche、共定位和通讯结果。
+空间图上出现一圈低计数点，可能是组织边缘只覆盖了少量细胞，也可能是图像与坐标没有对齐。两类问题在散点图中都很醒目，处理却不同：前者要结合组织学和研究问题决定是否保留，后者要先修复几何对应，否则后面的邻域、domain和通讯都会使用错误的位置。
+
+空间QC因此要同时回答两个问题：每个观测的表达读数是否可用；这些读数是否放在了正确的位置。本章用同一乳腺Visium切片完成R和Python路线，把counts、barcode、坐标、图像与缩放因子逐一连接。随后扩展到Xenium、CosMx及相邻蛋白成像平台，解释分割、控制探针、细胞形态和FOV边界怎样改变分析输入。
 
 ## 本章分节大纲
 
-1. 表达质量需要组织位置作参照。
-2. 坐标、单位与图像缩放。
-3. 分割与分子归属的专项检查。
-4. 空间图的可复核输出。
+1. spot、bin、分割细胞和分子的观测单位。
+2. 输入文件怎样连接成一个空间对象。
+3. 坐标、单位、方向、缩放和变换的演算。
+4. Visium两语言完整读取与空间QC操作。
+5. 真实分布、位置图、全局/局部QC与组织异质性。
+6. 分割、分子归属、控制探针与空间混合。
+7. Xenium/CosMx来源案例、FOV接边及综合评分。
+8. 排错、数值练习、读图和参考答案。
 
 ## 课程来源
 
-SC00 与 SP00 课程提供任务情境和代码操作经验；WorkBuddy 2026 新课程提供补充问题、对象与方法材料。全文转录及译文只保留在本地来源层。本章结合下列英文方法材料编写中文叙述，包名、输入语义与验证边界分别核查。
+SP00课程将平台、可视化、QC、annotation、niche和communication连接为研究任务；本章恢复进入下游前需要的数据与观察步骤。OSTA的测序型QC、成像型QC、segmentation、导入与Python互操作章节提供方法背景和对象例子。课程转录辅助定位操作经验，专业陈述回到原书及对应版本官方资料核对。
 
-- `OSTA_Book/01_Background/08_Python_Interoperability.md`（来源档案路径；不在本书镜像全文）。
-- `OSTA_Book/03_Imaging_based_Platforms/02_Segmentation.md`（来源档案路径；不在本书镜像全文）。
-- `OSTA_Book/03_Imaging_based_Platforms/03_Quality_Control.md`（来源档案路径；不在本书镜像全文）。
+逐知识点素材台账保存在`references/teaching_coverage/ch17.jsonl`。原书与译文、OSTA新旧镜像、旧教材和课程笔记保持来源关系；完整图像镜像、原始转录及成像数据包不随书分发。必要输入与步骤进入正文，源码中的缓存清理、导航和运行输出分别记录去向。
 
 ## 参考来源
 
-- [08_Python_Interoperability](https://bioconductor.org/books/release/OSTA/pages/bkg-python-interoperability.html)。英文来源用于方法与输入约束，不代表本地运行。
-- [02_Segmentation](https://bioconductor.org/books/release/OSTA/pages/img-segmentation.html)。英文来源用于方法与输入约束，不代表本地运行。
-- [03_Quality_Control](https://bioconductor.org/books/release/OSTA/pages/img-quality-control.html)。英文来源用于方法与输入约束，不代表本地运行。
+- [OSTA测序型空间QC](https://lmweber.org/OSTA/pages/seq-quality-control.html)：本地1.3.1版本，组织异质性、全局和局部QC、hangnail与细胞数专题。
+- [OSTA成像型空间QC](https://lmweber.org/OSTA/pages/img-quality-control.html)及[分割](https://lmweber.org/OSTA/pages/img-segmentation.html)：Xenium/CosMx输入、形态学、控制信号和边界问题。
+- [Space Ranger 2.1空间输出说明](https://www.10xgenomics.com/support/cn/software/space-ranger/2.1/analysis/outputs/spatial-outputs)：对应常规Visium坐标列与图像缩放字段；HD/segmented outputs需核对自己的版本。
+- [SpatialExperiment](https://bioconductor.org/packages/SpatialExperiment)与[AnnData](https://anndata.readthedocs.io/en/stable/)：表达、metadata、空间坐标及图像容器。
+- [SpaceTrooper发布版手册](https://bioc-release.r-universe.dev/SpaceTrooper/doc/manual.html)与[上游代码](https://github.com/drighelli/SpaceTrooper)：阈值参数、评分方向和版本差异。
+- 乳腺固定输入由OSTA.data的`Visium_HumanBreast_Janesick`来源取得；实验背景见[Janesick等2023](https://doi.org/10.1038/s41467-023-43458-x)。本章只运行该来源的一片Visium基础输入，不把原论文的联合分析结果当作本次复现。
 
 ## 学习目标
 
-- 结合位置与平台指标设置 QC。
-- 审计坐标单位、方向和缩放。
-- 区分 spot 基础验收与成像分割专项。
+- 根据平台与文件判断每行/列是什么观测，分清矩阵、分子表和细胞边界。
+- 按barcode连接counts与坐标，用数值演算图像缩放并检查方向、范围和单位。
+- 在一种语言中独立完成读取、QC、图像保存、空间图与对象输出。
+- 解释真实QC图的轴、点和颜色，区分异常候选、组织差异和排除决定。
+- 用示意分子说明分割如何改变矩阵，解释控制探针、FOV接边和评分的限制。
 
-## 表达质量需要组织位置作参照
+## 先明确每个点是什么 {#sec-ch17-units}
 
-输入为 counts、spot/cell metadata、sample/FOV、coordinates、images 和 masks/polygons。检查总 counts、检测特征、线粒体或平台负探针指标，并将其画回组织位置。边缘、坏死区、空白区和高细胞密度区域可能有不同分布；不能用全片一个阈值删去所有低 RNA 区而不检查组织学。
+### 测量与汇总的层级
 
-图像平台的 negative controls、分子 quality score 和细胞面积属于平台专项；RNA 线粒体比例不能替代它们。先列 QC flag，再按预定规则排除，保存排除前后对象和位置图。靶向 panel 的 n_genes 随 panel 而变化，无法照搬 PBMC 阈值。
+**Spot**是实验阵列中的捕获位置；常规Visium一个spot可能覆盖零、一个或多个细胞，其计数是该位置的混合读数。**Bin**是把细粒度测量按网格位置汇总的区域，例如方格；bin不是天然的细胞边界。**分割细胞**由算法画出的边界定义，再把分子或图像信号汇总到其中。**分子**在成像型RNA数据中常是一条解码后的空间记录，有gene身份、坐标和质量等字段；它还没有自动成为一个独立细胞。
 
-## 坐标、单位与图像缩放
+点画得很小，不会改变观测单位。一个Visium spot不能因图中的点很清楚就被称为单细胞；一个分割细胞也不能因对象类名包含“single cell”就忽略边界误差。计数矩阵的列名、平台说明和汇总步骤共同决定解释单位。
 
-array_row/array_col、full-resolution pixel 坐标与物理微米坐标不能混用。距离邻居图需要物理尺度；Visium lattice graph 可以依据阵列相邻关系。保存 coordinate_system、units、origin、axis direction 和 transformations。将图像缩放后绘图时，坐标应按对应 scale factor 变换，而不是反复调比例直到图看似合理。
+| 数据层 | 一行或一列代表什么 | 常见字段 | 能支持的初步检查 |
+|:---|:---|:---|:---|
+| 常规Visium矩阵 | 一个spot | barcode、in_tissue、array行列、像素坐标 | 捕获覆盖、counts和组织位置 |
+| HD/bin矩阵 | 一个指定尺寸bin | bin ID、网格位置、尺寸 | 分辨率、低量和汇总规则 |
+| Xenium/CosMx细胞矩阵 | 一个分割细胞 | cell ID、centroid、FOV、area | 表达及几何质量 |
+| 分子表 | 一个解码记录 | feature、x/y/z、quality、cell assignment | 非特异信号、分子归属和局部分布 |
+| 图像/边界 | 像素或几何区域 | stain/channel、mask/polygon、坐标系 | 组织覆盖和分割依据 |
 
-随机选择组织边缘、明显腔隙和高密度区域检查 overlay，核对 x/y 与 row/col 的对应及是否翻转。跨切片 registration 需要变换与误差记录，不能因为两张图配准就认为相同 barcode 对应同一细胞。
+本章先完成常规Visium输入契约。Xenium/CosMx专题另外解释细胞与分子层级，没有用Visium成功读入来宣称成像分割得到验证。CODEX/IMC主要测蛋白通道强度，其原始强度不能当作RNA UMI计数塞进同一种模型。
 
-## 分割与分子归属的专项检查
+### 乳腺案例的实验读数
 
-Segmentation 输入可以是核/膜通道、molecule coordinates 与已有 mask。检查细胞面积分布、核是否位于边界内、相邻细胞分离、未分配分子比例及不同 segmentation 参数的稳定性。过度分割、融合细胞与背景归属会改变 counts、cell labels 和邻域组成。
+固定来源是Janesick乳腺Visium/CytAssist相关导出，一片组织有4992个矩阵spots、18085个features，总计115297808个计数。该FFPE/探针式输入的表达读数与活细胞全转录组捕获的实验过程不同；QC指标可以计算，解释要结合探针集合和组织。下面的`MT-`比例是这些features中线粒体相关探针计数的比例，不能机械套用PBMC的5%规则。
 
-成像分割可以作为独立专项路线保留原 mask、算法版本及质检。基础 Visium spot 案例没有 cell segmentation 真值，不能通过它宣称分割方法完成验证。缺少所需通道或 polygon 时，允许用 spot/cell-feature 表继续描述，但应标明几何支持有限。
+单切片有很多spot，但没有因此增加独立患者数。边缘spot、腔隙、脂肪/基质和密集区域可能有不同RNA读数；先保留位置和组织信息，避免把低计数直接写成细胞死亡或实验失败。组织类型和区域标签需来自独立病理或有说明的注释，本章没有为这片数据建立新的病理真值。
 
-## 空间图的可复核输出
+## Counts、坐标、图像怎样对应 {#sec-ch17-input}
 
-输出 coordinates.csv、barcode 对照、组织 QC 图、掩膜/图像来源及 QC rules。R/Python 的同源对照以 matrix 和 coordinates 一致为先，绘图主题与图像朝向允许经记录转换；不能只比较图片像不像。稀疏化、过滤及排序后再次按 barcode 连接 coordinates。
+### 四类文件各负责一件事
 
-常见失败包括空 spatial 字段、坐标单位误解、低分辨率图像与 fullres 坐标直接叠加、过滤后坐标未同步和不同 FOV 混连邻居。发现几何错误时先重建对象/邻居图，再重算所有依赖空间的结果。
+本例的`outs/filtered_feature_bc_matrix.h5`提供gene×spot counts及IDs。`spatial/tissue_positions.csv`按barcode保存阵列行列、组织标记及full-resolution图像坐标。`tissue_lowres_image.png`是低分辨率图像；`scalefactors_json.json`记录从原始像素坐标到对应图像的比例等字段。
 
-## 既有方法稿的保留与衔接
+表达矩阵没有把位置藏在UMAP中；图像也没有代替barcode表。读入时先按matrix barcode连接坐标，再选择对应图像与scale。某个数据版本可能用无表头的`tissue_positions_list.csv`、压缩文件或Parquet；应按实际导出版本读取列名，不盲目用本例的`header`设置。
 
-以下专题来自旧版长正文。历史节号保留用于追踪来源，当前阅读顺序以本章分节大纲为准。原稿中的示例输出属于来源输出；片段上的旧 validation_status 不因迁移或新核心测试而自动升级。
-
-### 原稿专题 8.1：入口定位：成像平台先审计对象，再解释图像
-
-SP00 课程材料把空间转录组的核心任务放在平台选择、数据结构、可视化、QC、niche、annotation 和 communication。方法图谱中 `visualization`、`qc`、`annotation`、`communication`、`CosMx` 和 `Xenium` 都是高频关键词。原稿第8章（现第17章）据此聚焦成像型平台的 cell-level table、molecule table、segmentation boundary、morphology/protein features 和 spatial coordinates 审计，与 Visium spot 级对象的检查分别说明。
-
-OSTA 的 imaging chapters 为本章提供了主线。`img-quality-control.md` 使用 Xenium 和 CosMx 展示成像型 spatial QC；`img-workflow-xenium.md` 和 `img-workflow-cosmx.md` 展示平台工作流；`img-segmentation.md` 说明 segmentation 如何影响 molecule-to-cell assignment；`img-neighborhood-analysis.md` 和 `img-cell-cell-communication.md` 则进入原稿第9章（现第18–20章）和原稿第10章（现第10/11/15/21章）的下游统计。原稿第8章（现第17章）只保留进入下游前必须检查的字段和图形，不提前解释细胞互作或空间生态位。
-
-成像型空间数据的基本审计可以压缩为六个问题：对象的观测单位是什么；表达矩阵来自哪个平台导出文件；坐标列是否对应同一图像或 FOV；segmentation boundary 是否保留；morphology 或 protein feature 是否与 cell metadata 对齐；QC 图只能支持哪一类观察性描述。回答这些问题后，才可依据验证记录决定代码是否进入后续 pattern 或 example 晋级。
-
-| 审计层 | 需要记录的字段 | 不应直接推出的结论 |
+| 位置列 | 含义 | 本例用途 |
 |:---|:---|:---|
-| 平台导出 | count matrix、molecule table、cell metadata、boundary files | 文件存在不说明 molecule assignment 可靠。 |
-| 对象容器 | `SpatialExperiment`、`SingleCellExperiment`、`SpatialFeatureExperiment`、`AnnData` | class 名称不替代观测单位和坐标单位。 |
-| QC 指标 | counts、detected features、negative probe ratio、area、signal density、FOV border distance | QC 低值不自动对应特定细胞状态。 |
-| 可视化 | centroid plot、FOV map、feature spatial plot、QC score plot | 图像外观只能支持覆盖范围、异常区域和检查假设。 |
-| 下游入口 | neighborhood、co-localization、communication | 需要统计单位、null model、数据库版本和样本层级。 |
+| `in_tissue` | 上游组织覆盖判定 | 保留标记并结合图像复核，不当作低质量真值 |
+| `array_row`, `array_col` | 捕获阵列位置 | 阵列邻接与平台布局；不是图像像素 |
+| `pxl_row_in_fullres` | 原始图像的行像素位置 | y轴 |
+| `pxl_col_in_fullres` | 原始图像的列像素位置 | x轴 |
+| `tissue_lowres_scalef` | fullres→lowres比例 | 两个坐标同乘一个比例 |
+| `spot_diameter_fullres` | fullres中的spot直径估计 | 计算对应图像上的绘图直径 |
 
-### 原稿专题 8.2：平台文件结构：把 count matrix、molecule 和 boundary 分开
+### 为什么按ID连接而不是按行贴上去
 
-Xenium 和 CosMx 的平台导出文件结构不同。Xenium Ranger 输出中，`cell_feature_matrix` 给出 gene-by-cell count matrix，`transcripts.parquet` 保存 molecule locations，`cell_boundaries.parquet` 与 `nucleus_boundaries.parquet` 保存不同 segmentation boundary。CosMx flat export 则把 expression matrix、FOV 位置、cell metadata、polygons 和 molecule table 拆成多个 CSV 文件。读者在正文或案例中引用这些平台时，应说明对象字段来自哪一类文件。
+示意矩阵列顺序为b3、b1、b2，而坐标表顺序为b1、b2、b3。两者都有三行/列，直接把第一坐标给第一spot会把b1的位置贴给b3。数据看起来仍然像一张有点的图，数值也可能全部有限，但真实表达位置已交换。
 
-```text
-#| eval: false
-#| source_path: materials/markdown/bioconductor_books/OSTA/pages/bkg-importing-data.md
-#| language: Text
-#| framework: OSTA/Xenium/CosMx platform export
-#| data_source: OSTA source-backed platform file tree
-#| input_object: Xenium Ranger output bundle and CosMx flat-file export
-#| expected_output: file-level audit surface for count matrix, molecule locations and segmentation boundaries
-#| validation_status: source-backed
-Xenium
-  └── outs
-    ├── cells.parquet
-    ├── cell_feature_matrix.h5
-    ├── cell_feature_matrix
-    │   ├── barcodes.tsv
-    │   ├── features.tsv
-    │   └── matrix.mtx
-    ├── transcripts.parquet
-    ├── cell_boundaries.parquet
-    ├── nucleus_boundaries.parquet
-    └── experiment.xenium
+正确连接后，坐标表重排为b3、b1、b2，再检查顺序与矩阵相同。过滤矩阵后也要用保留的barcode重新切片所有空间字段。R的SpatialExperiment和Python的AnnData可以同步切片已正确存入的字段；如果坐标存在另一个普通表格中，它不会因过滤表达对象自动改变。
 
-CosMx
-  ├── exprMat_file.csv
-  ├── fov_positions_file.csv
-  ├── metadata_file.csv
-  ├── polygons.csv
-  └── tx_file.csv
-```
+### 两种对象里字段放在哪里
 
-这个文件树决定了原稿第8章（现第17章）的解释边界。`matrix.mtx` 或 `exprMat_file.csv` 是分割后得到的 cell-level count matrix，不等于原始 molecule 分布；`transcripts.parquet` 或 `tx_file.csv` 能支持 molecule-level 审计，但只有在坐标、feature identity 和 segmentation 信息同时可追踪时，才可以进入 molecule-to-cell assignment 的讨论。`cell_boundaries.parquet`、`nucleus_boundaries.parquet` 或 `polygons.csv` 是 segmentation 证据，不是细胞类型注释。
+| 内容 | R SpatialExperiment | Python AnnData |
+|:---|:---|:---|
+| 原始counts | `assay(spe,"counts")`：gene×spot | `adata.X`及`layers["counts"]`：spot×gene |
+| 基因ID/symbol | `rowData(spe)` | `adata.var`，var_names用gene ID |
+| spot metadata | `colData(spe)` | `adata.obs` |
+| 原始空间坐标 | `spatialCoords(spe)` | `adata.obsm["spatial"]` |
+| 图像及比例 | `imgData(spe)`与相关metadata | `adata.uns["spatial"][library_id]` |
 
-CODEX 和 IMC 在本章中作为相邻的 multiplex imaging 或 spatial proteomics 平台处理。它们常以多通道 protein intensity、segmented cell table、image/FOV metadata 和 cell phenotype label 进入分析。当前本地可嵌入的 OSTA 代码例子以 Xenium 与 CosMx 更充分，因此 CODEX/IMC 在本章只用于说明 protein feature 和 imaging boundary，不作为主要运行案例。
+保留gene ID与symbol两列。重复symbol可能是合法输入，不要为去重而把不同基因计数合并。坐标矩阵每行必须对应一个spot；`spatial`字段存在仅证明有这一项，不能证明它的单位、方向和barcode正确。
 
-| 平台 | 主要观测单位 | 常见 feature 类型 | 本章使用方式 |
-|:---|:---|:---|:---|
-| `Xenium` | segmented cell, molecule | RNA targets, negative probes, control codewords, morphology fields | 主案例；对象审计与 RNA QC。 |
-| `CosMx` | segmented cell, molecule, FOV | RNA targets, negative probes, system controls, IF/protein markers, polygons | 主案例；FOV、morphology 和 QC score。 |
-| `CODEX` | segmented cell, image/FOV | antibody-derived protein intensity, cell phenotype, morphology | 相邻平台边界；不写成本章 runnable case。 |
-| `IMC` | segmented cell, image/FOV | metal-tagged protein channels, cell phenotype, spatial location | 相邻平台边界；作为 protein imaging 语境。 |
+## 坐标缩放与几何信息的手算 {#sec-ch17-geometry}
 
-### 原稿专题 8.3：Xenium 与 CosMx 对象审计：先看 slot，再谈 QC
+### 从fullres到lowres
 
-OSTA 的 Xenium QC 示例从 `STexampleData::Janesick_breastCancer_Xenium_rep1()` 读入 `SpatialExperiment`。来源页面显示该对象有 `counts` assay、`rowData` 中的 `ID`、`Symbol`、`Type`，以及 cell-level `colData` 字段，如 `cell_id`、`transcript_counts` 和 `nucleus_area`。空间坐标列为 `x_centroid` 和 `y_centroid`。本章引用该对象，是为了演示成像型 spatial object 的最小审计入口，不代表本仓库已经下载或运行该数据。
+以**教学示意**为例，原图宽3000、高2400像素，一个spot中心在$x=2000,y=1000$，lowres比例为0.1。新图宽300、高240，坐标为
+
+$$
+x_\mathrm{low}=s x_\mathrm{full}=0.1\times2000=200,\quad
+y_\mathrm{low}=s y_\mathrm{full}=0.1\times1000=100.
+$$
+
+$s$为同一图像的缩放比例；full/low分别指原始和低分辨率坐标。比例不是微米/像素转换，也不是阵列行列到像素的通用转换。若只把图像缩小、坐标仍用2000和1000，点会落到显示范围之外。若交换x/y，点在(100,200)，仍可能落在图内，所以“在范围内”不能发现所有几何错误。
+
+![source-backed schematic：构造的坐标缩放与x/y交换示意。](../../assets/figures/ch17/toy-coordinate-transform.png){#fig-ch17-transform}
+
+每幅图横轴为列像素x，纵轴为行像素y，原点左上、y向下。橙点代表同一个示意spot。中图是正确缩放；右图是交换坐标后的错误位置。图中网格用于理解坐标，不是组织或真实阵列。
+
+本次真实输入的`tissue_lowres_scalef=0.027815122`，lowres图像宽543、高600。若取构造的fullres坐标(10000,12000)，代入本例比例得(278.15122,333.781464)像素；这一坐标只是数值练习，不能声称对应某个真实barcode。spot直径127.835808 fullres像素，换到lowres约3.556像素。
+
+### 图像原点、轴方向与重复缩放
+
+常见图像数组的第一维是行、高度，第二维是列、宽度；绘图x对应列、y对应行。Matplotlib的`imshow()`通常用上方为原点，基础R散点图通常让y向上。R叠加图像时要明确使用`ylim=c(height,0)`等设置，与像素坐标一致。
+
+如果可视化函数自动应用scalefactor，输入就应是原始fullres坐标；提前乘一次再交给它，会再次缩放。手动`imshow()`加`scatter()`则需要自己把fullres变到显示图像单位。本章采用明确的手动叠加：对象保存fullres坐标，绘图副本乘lowres比例，不把副本覆盖回原坐标。
+
+检查时选组织边缘、明显空洞和高密度区等可辨位置，核对点、组织掩膜与图像。如果只凭全片大致形状，转置、翻转或局部平移可能被忽略。当前数值检查证明位置在图像范围内；组织边缘是否准确还需要图像人工复核。
+
+### 从像素到物理距离
+
+若显微镜或平台记录每fullres像素对应$a$微米，则物理坐标为$x_\mu=a x_\mathrm{full}$，距离为
+
+$$
+d_\mu=a\sqrt{(x_1-x_2)^2+(y_1-y_2)^2}.
+$$
+
+示意$a=0.5\ \mu\mathrm m/\mathrm{px}$，两点相距20原始像素，则为10微米。若先缩到0.1，显示距离只剩2像素；此时每lowres像素对应5微米，仍得到10微米。不能把2显示像素直接写成2微米。
+
+常规Visium有平台几何参照，但把spot直径用于估算物理pixel size也要核对slide类型、分析版本和registration。不同平台、不同图像不能复用本例参数。用于近邻距离时保存物理单位和转换依据；只需要阵列一圈邻接时，可利用对应平台格点关系，不将array_row/col当欧氏微米。
+
+### 深读：缩放之外的变换
+
+裁剪会移动原点，旋转/翻转会改变方向，registration还可能加入平移、仿射或非线性变换。二维仿射可写为
+
+$$
+\begin{bmatrix}x'\\y'\\1\end{bmatrix}=
+\begin{bmatrix}a_{11}&a_{12}&t_x\\a_{21}&a_{22}&t_y\\0&0&1\end{bmatrix}
+\begin{bmatrix}x\\y\\1\end{bmatrix}.
+$$
+
+左边是目标坐标，右边为源坐标；$a_{11}\ldots a_{22}$表示线性变换，$t_x,t_y$为平移。纯比例缩放就是对角项为$s$、其余为0。示意把x减100、y减50再缩小0.1，会得到$x'=0.1x-10,y'=0.1y-5$；先缩再随意减100会得到另一位置。
+
+跨切片配准需要保存源/目标图像、变换方向、单位、参数和误差。两张切片相邻或配准后图形接近，不代表相同barcode是同一个细胞。切片厚度、组织变形与z方向变化仍然存在。本章固定Visium测试没有验证registration。
+
+## 实例数据与代码 {#sec-ch17-code}
+
+### 文件与运行入口
+
+配套[运行说明](../../assets/code/ch17/README.md)、[完整代码包](../../assets/code/ch17/ch17_scripts.zip)与[实测记录](../../assets/code/ch17/validation-record.md)保存输入版本、hash、环境、命令和输出。两语言使用同一`Visium_HumanBreast_Janesick/outs`目录。大图像、对象和counts留在本地。
+
+本章计数、坐标图与手算示意为自行绘制，另外复用已经核对来源的固定Visium基础overlay。来源目录的LICENSE.txt声明10x数据按CC BY使用，图像出处与输入hash保存在该资产的provenance记录中。两条教学脚本新生成的完整overlay与对象仍保留本地，完整来源图像目录不随书镜像。
+
+### R路线：读取H5并按barcode取坐标
+
+先读取原始计数；用gene ID作为矩阵行名，另外读取symbol供线粒体等features识别。坐标表用barcode作行名，再按矩阵列顺序选择。
 
 ```r
 #| eval: false
-#| source_path: materials/markdown/bioconductor_books/OSTA/pages/img-quality-control.md
-#| language: R
-#| framework: Bioconductor/SpatialExperiment/STexampleData
-#| data_source: STexampleData::Janesick_breastCancer_Xenium_rep1()
-#| input_object: source-backed Xenium SpatialExperiment object
-#| expected_output: Xenium object with counts assay, cell metadata and centroid coordinates
-#| validation_status: source-backed
+# source_path: examples/chapter17/visium.R
+# data_source: fixed OSTA.data Visium_HumanBreast_Janesick files
+# input_object: H5 matrix, positions CSV and scalefactors JSON
+# expected_output: raw gene-by-spot counts and barcode-aligned fullres coordinates
+# validation_status: smoke-tested-fixed-input
+library(Seurat)
 library(SpatialExperiment)
-library(STexampleData)
-
-xen <- Janesick_breastCancer_Xenium_rep1()
-
-# Required by OSTA visualization examples.
-xen$in_tissue <- TRUE
-xen$sample_id <- "Xenium"
-
-list(
-  object_class = class(xen),
-  assays = assayNames(xen),
-  cell_metadata = names(colData(xen)),
-  spatial_coordinates = spatialCoordsNames(xen),
-  image_metadata = colnames(imgData(xen))
-)
+library(Matrix)
+library(jsonlite)
+input_dir <- "outputs/core_validation/data/visium"
+output_dir <- "outputs/teaching_rewrite/ch17/manual_r"
+dir.create(output_dir, recursive=TRUE, showWarnings=FALSE)
+folder <- file.path(input_dir, "Visium_HumanBreast_Janesick/outs")
+counts <- Read10X_h5(file.path(folder, "filtered_feature_bc_matrix.h5"),
+                    use.names=FALSE, unique.features=FALSE)
+symbols <- rownames(Read10X_h5(file.path(folder, "filtered_feature_bc_matrix.h5"),
+                              use.names=TRUE, unique.features=FALSE))
+positions <- read.csv(file.path(folder, "spatial/tissue_positions.csv"), row.names=1)
+positions <- positions[colnames(counts), , drop=FALSE]
+factors <- fromJSON(file.path(folder, "spatial/scalefactors_json.json"))
+coords <- as.matrix(positions[, c("pxl_col_in_fullres", "pxl_row_in_fullres")])
+stopifnot(identical(rownames(positions), colnames(counts)),
+          !anyDuplicated(colnames(counts)), !anyDuplicated(rownames(counts)),
+          all(is.finite(coords)), all(counts@x>=0),
+          all(counts@x==round(counts@x)))
 ```
 
-```text
-#| eval: false
-#| source_path: materials/markdown/bioconductor_books/OSTA/pages/img-quality-control.md
-#| language: Text
-#| framework: Bioconductor/SpatialExperiment/STexampleData
-#| data_source: OSTA source-page console summary for Janesick_breastCancer_Xenium_rep1()
-#| input_object: Xenium SpatialExperiment printed in OSTA source page
-#| expected_output: source-page object summary for object-field audit
-#| validation_status: source-backed
-## class: SpatialExperiment
-## dim: 313 167780
-## assays(1): counts
-## rowData names(3): ID Symbol Type
-## colData names(8): cell_id transcript_counts ... nucleus_area sample_id
-## spatialCoords names(2): x_centroid y_centroid
-## imgData names(0):
-```
+R如果索引到缺失barcode，有时会产生NA行而不是立即报错，因此顺序、ID和有限坐标检查都需要。不同模态的H5可能返回多个feature类型的列表，届时先按类型选择RNA矩阵，不能假定`Read10X_h5()`永远返回一个矩阵。本例H5的形状为18085×4992。
 
-CosMx 的对象审计更能体现 FOV 与 segmentation metadata 的重要性。OSTA 使用 `OSTA.data_load()` 取得 `CosMx1k_MouseBrain2`，再用 `readCosmxSXE()` 读入 `SpatialExperiment`，并通过 `updateCosmxSPE()` 与 `readAndAddPolygonsToSPE()` 为 `SpaceTrooper` 和可视化补齐字段。来源对象摘要显示 metadata 中包含 `fov_positions`、`fov_dim`、`polygons` 和 `technology`；`altExpNames` 中有 `NegPrb`；空间坐标列为 `CenterX_global_px` 与 `CenterY_global_px`。
+### R路线：构造对象并保留图像
+
+把counts、基因表、spot表与空间坐标放入同一个SpatialExperiment，再把低分辨率图像及其比例登记进去。图像并不作为一个“基因”混入assay。
 
 ```r
 #| eval: false
-#| source_path: materials/markdown/bioconductor_books/OSTA/pages/img-quality-control.md; materials/markdown/bioconductor_books/OSTA/pages/img-workflow-cosmx.md
-#| language: R
-#| framework: Bioconductor/SpatialExperiment/SpatialExperimentIO/SpaceTrooper
-#| data_source: OSTA.data CosMx1k_MouseBrain2 source example
-#| input_object: CosMx flat-file export unpacked from OSTA.data bundle
-#| expected_output: CosMx SpatialExperiment with counts, NegPrb altExp, FOV metadata, polygons and global centroid coordinates
-#| validation_status: source-backed
-library(OSTA.data)
-library(SpatialExperiment)
-library(SpatialExperimentIO)
-library(SpaceTrooper)
-
-id <- "CosMx1k_MouseBrain2"
-pa <- OSTA.data_load(id, mol = FALSE)
-dir.create(td <- tempfile())
-unzip(pa, exdir = td)
-
-cos <- readCosmxSXE(td, addTx = FALSE)
-cos <- updateCosmxSPE(cos, td, sampleName = "CosMx")
-cos <- readAndAddPolygonsToSPE(cos)
-cos$in_tissue <- TRUE
-
-list(
-  object_class = class(cos),
-  metadata = names(metadata(cos)),
-  assays = assayNames(cos),
-  alternative_experiments = altExpNames(cos),
-  cell_metadata = names(colData(cos)),
-  spatial_coordinates = spatialCoordsNames(cos),
-  image_metadata = colnames(imgData(cos))
-)
+# source_path: examples/chapter17/visium.R
+# data_source: fixed breast Visium matrix and spatial files
+# input_object: counts, symbols, positions, coords and factors
+# expected_output: SpatialExperiment storing raw counts, image and scale
+# validation_status: smoke-tested-fixed-input
+spe <- SpatialExperiment(
+  assays=list(counts=counts),
+  rowData=S4Vectors::DataFrame(gene_id=rownames(counts), symbol=symbols),
+  colData=S4Vectors::DataFrame(positions,
+                              sample_id="Visium_HumanBreast_Janesick"),
+  spatialCoords=coords)
+spe <- addImg(spe, imageSource=file.path(folder, "spatial/tissue_lowres_image.png"),
+              sample_id="Visium_HumanBreast_Janesick", image_id="lowres",
+              scaleFactor=factors$tissue_lowres_scalef, load=TRUE)
+metadata(spe)$scalefactors <- factors
+stopifnot(nrow(imgData(spe))==1, nrow(spatialCoords(spe))==ncol(spe))
 ```
 
-```text
-#| eval: false
-#| source_path: materials/markdown/bioconductor_books/OSTA/pages/img-quality-control.md
-#| language: Text
-#| framework: Bioconductor/SpatialExperiment/SpatialExperimentIO/SpaceTrooper
-#| data_source: OSTA source-page console summary for CosMx1k_MouseBrain2
-#| input_object: CosMx SpatialExperiment printed in OSTA source page
-#| expected_output: source-page object summary for FOV, polygon and altExp audit
-#| validation_status: source-backed
-## class: SpatialExperiment
-## dim: 950 48556
-## metadata(4): fov_positions fov_dim polygons technology
-## assays(1): counts
-## colData names(22): fov cellID ... polygons in_tissue
-## altExpNames(1): NegPrb
-## spatialCoords names(2): CenterX_global_px CenterY_global_px
-## imgData names(1): sample_id
-```
+`sample_id`连接图像与spot所属样本。多切片时，每个样本应有自己的library/image ID与比例，不能给所有spot同一个来源字符串而混用图像。`load=TRUE`将图像载入对象，存成RDS后能恢复；只保存一个失效的文件路径不能满足可复用。
 
-两个对象摘要的教学重点不同。Xenium 示例强调 cell centroid、cell/nucleus area 和 panel targets；CosMx 示例强调 FOV、polygons、negative probes 和 image metadata。若后续分析需要比较多个 FOV、识别边界效应或使用 protein/IF marker，CosMx 对象中的 `metadata` 和 `colData` 字段就必须保留。若后续分析只保留 count matrix，而丢失 molecule locations、boundary 或 FOV 信息，原稿第8章（现第17章）应把该材料停在候选状态。
+### R路线：计算基础QC指标
 
-### 原稿专题 8.4：Spatial QC：RNA counts、negative probes 和 morphology 要分层记录
-
-成像型 spatial QC 不能简单套用 scRNA-seq 的 mitochondrial percentage。Xenium 和 CosMx 多数情况下使用固定或目标化 panel，并不等于全转录组采样；部分平台还提供 negative probes、blank codewords、system controls、IF markers、cell area、eccentricity 或 signal density。QC 因此至少包含三层：RNA target 层、control/negative 层、morphology 或 FOV 层。
-
-OSTA 对 Xenium 使用 `quickRnaQc.se()` 计算标准 cell-level QC 指标。这个函数适合形成原稿第8章（现第17章）的最小代码骨架：输入是 `SpatialExperiment`，输出是写回 `colData` 的 `sum`、`detected` 或 `keep` 等字段。这里的 `keep` 只能表示按来源工作流生成的 QC flag；没有本地 runner 证据时，正文不能写成“本章已经过滤低质量细胞”。
+总计数、检测features和线粒体相关feature比例先作为描述量。保留一个“需要人工检查”的标记，不在这里套PBMC硬阈值。
 
 ```r
 #| eval: false
-#| source_path: materials/markdown/bioconductor_books/OSTA/pages/img-quality-control.md; materials/markdown/bioconductor_books/OSTA/pages/img-workflow-xenium.md
-#| language: R
-#| framework: Bioconductor/scrapper/SpatialExperiment
-#| data_source: OSTA Xenium source workflow
-#| input_object: Xenium SpatialExperiment with counts assay and cell centroids
-#| expected_output: cell-level RNA QC fields added to colData, such as sum, detected and keep
-#| validation_status: source-backed
-library(scrapper)
-
-xen <- quickRnaQc.se(xen, subsets = list())
-
-xen_qc_audit <- data.frame(
-  cell_id = colnames(xen),
-  total_counts = xen$sum,
-  detected_features = xen$detected,
-  keep = xen$keep
-)
-head(xen_qc_audit)
+# source_path: examples/chapter17/visium.R
+# data_source: fixed breast Visium raw counts
+# input_object: SpatialExperiment and symbol vector aligned to assay rows
+# expected_output: per-spot QC metrics without automatic exclusion
+# validation_status: smoke-tested-fixed-input
+spe$total_counts <- colSums(counts)
+spe$n_genes_by_counts <- colSums(counts>0)
+mt <- grepl("^MT-", symbols)
+spe$pct_counts_mt <- 100*colSums(counts[mt, , drop=FALSE])/spe$total_counts
+spe$QC_review_required <- TRUE
+stopifnot(all(spe$total_counts>0), all(is.finite(spe$pct_counts_mt)))
+write.csv(as.data.frame(colData(spe)), file.path(output_dir, "metadata.csv"))
+write.csv(positions, file.path(output_dir, "coordinates.csv"))
+saveRDS(spe, file.path(output_dir, "visium.rds"))
 ```
 
-CosMx 的 QC 需要额外记录 negative probes、FOV 结构和 morphology。OSTA 示例使用 `spatialPerCellQC()` 计算 imaging-based ST 指标，随后用 `computeSpatialOutlier()`、`computeQCScore()` 和 `computeQCScoreFlags()` 生成综合 QC score 与低分 flag。这个流程可以作为本章的 `source-backed` 案例，但任何 threshold 都应被写成来源工作流的示例设置，不应被推广为通用过滤规则。
+`counts>0`检出至少一个计数，检测数不等于总量。`^MT-`表示symbol开头的MT-；其他物种、feature注释或panel需要另行核对。若某spot总量为0，比例没有定义，应保留为不可计算状态并复核，不能静默置零。本例所有矩阵spots总量非零。
+
+### R路线：在正确像素位置叠加图像
+
+手动绘图使用坐标副本乘lowres比例，基础R坐标轴设置y向下。R下载脚本把图保存在本地，并保留图像和比例；下面显示其几何步骤。
 
 ```r
 #| eval: false
-#| source_path: materials/markdown/bioconductor_books/OSTA/pages/img-quality-control.md; materials/markdown/bioconductor_books/OSTA/pages/img-workflow-cosmx.md
-#| language: R
-#| framework: Bioconductor/SpaceTrooper/SpatialExperiment
-#| data_source: OSTA CosMx source workflow
-#| input_object: CosMx SpatialExperiment with NegPrb altExp, polygons, FOV metadata and centroid coordinates
-#| expected_output: imaging-specific QC fields, spatial outlier fences, QC_score and low_qcscore flag in colData
-#| validation_status: source-backed
-library(SpaceTrooper)
-
-cos <- spatialPerCellQC(cos, use_altexps = "NegPrb")
-cos <- computeSpatialOutlier(cos, computeBy = "total", method = "mc")
-cos <- computeSpatialOutlier(cos, computeBy = "Area_um", method = "mc")
-cos <- computeQCScore(cos)
-cos <- computeQCScoreFlags(cos, qsThreshold = 0.5)
-
-qc_fields <- c(
-  "sum", "detected", "altexps_NegPrb_percent",
-  "total", "target_sum", "control_sum",
-  "ctrl_total_ratio", "Area_um", "SignalDensity",
-  "log2AspectRatio", "dist_border", "QC_score", "low_qcscore"
-)
-
-intersect(qc_fields, names(colData(cos)))
+# source_path: examples/chapter17/visium.R
+# data_source: fixed breast lowres image and corresponding fullres coordinates
+# input_object: coords, factors and spe QC metrics
+# expected_output: local microscopy overlay with correct pixel axes
+# validation_status: smoke-tested-fixed-input
+image <- png::readPNG(file.path(folder, "spatial/tissue_lowres_image.png"))
+xy <- coords*factors$tissue_lowres_scalef
+stopifnot(all(xy>=0), max(xy[,1])<dim(image)[2],
+          max(xy[,2])<dim(image)[1])
+png(file.path(output_dir, "spatial_qc.png"), width=1000, height=900)
+plot(NA, xlim=c(0, dim(image)[2]), ylim=c(dim(image)[1],0),
+      asp=1, xlab="lowres x / px", ylab="lowres y / px")
+rasterImage(image, 0, dim(image)[1], dim(image)[2], 0)
+palette <- hcl.colors(100, "viridis")
+colors <- palette[cut(log10(spe$total_counts+1), 100, labels=FALSE)]
+points(xy[,1], xy[,2], pch=16, cex=0.55, col=adjustcolor(colors, alpha.f=0.7))
+dev.off()
 ```
 
-这些 QC 字段应按来源和解释层级分开。`sum`、`detected` 或 `total` 说明每个 cell 的读数和 feature 覆盖；`altexps_NegPrb_percent` 或 `ctrl_total_ratio` 提示非目标信号比例；`Area_um`、`SignalDensity` 和 `log2AspectRatio` 反映分割后 cell geometry 与 signal density；`dist_border` 反映 FOV 或组织边界位置。这些字段共同支持“该区域或该批细胞需要进一步检查”的判断，但不能直接支持细胞类型、功能状态或机制结论。
+`asp=1`使两个像素方向长度相同，避免组织被拉扁。点的`cex`是绘图标记大小，不直接等于spot真实直径；展示精确覆盖时应按转换后的spot直径与图像坐标绘制圆形几何。颜色是log10(counts+1)，不是对counts输入进行归一化后重新计算原始总量。
 
-| QC 层 | 示例字段 | 合理用途 | 解释边界 |
-|:---|:---|:---|:---|
-| RNA target | `sum`, `detected`, `total`, `target_sum` | 检查读数覆盖和 feature 检出。 | 不能单独说明细胞活性或状态。 |
-| control/negative | `altexps_NegPrb_percent`, `ctrl_total_ratio` | 检查非特异信号或 control burden。 | 需要结合平台和 panel 设计。 |
-| morphology | `Area_um`, `SignalDensity`, `log2AspectRatio` | 检查 segmentation 后 cell size 与形状。 | 异常形态不等于生物学亚群。 |
-| spatial/FOV | `dist_border`, `fov`, `CenterX_global_px`, `CenterY_global_px` | 检查边界效应、FOV 分布和坐标范围。 | 不能替代空间统计模型。 |
-| combined score | `QC_score`, `low_qcscore` | 形成审查优先级或过滤候选。 | 阈值必须记录来源和参数。 |
+### Python路线：从同一H5重新读入
 
-### 原稿专题 8.5：FOV、坐标与组织区域：可视化先服务于质量检查
-
-成像平台的可视化先用于检查对象与坐标。Xenium 和 CosMx 的 centroid plot 可以检查细胞覆盖范围、坐标方向、空洞区域和局部异常。CosMx 还需要特别记录 FOV，因为部分 CosMx workflow 将每个 FOV 独立处理，而不是默认拼接成一张完整图像。若 FOV 坐标或 boundary 信息丢失，后续 neighborhood 或 co-localization 结果会缺少空间单位。
-
-```r
-#| eval: false
-#| source_path: materials/markdown/bioconductor_books/OSTA/pages/img-quality-control.md; materials/markdown/bioconductor_books/OSTA/pages/img-workflow-cosmx.md
-#| language: R
-#| framework: Bioconductor/ggspavis/SpaceTrooper/SpatialExperiment
-#| data_source: OSTA Xenium and CosMx visualization source examples
-#| input_object: Xenium or CosMx SpatialExperiment with centroid coordinates and sample_id/FOV metadata
-#| expected_output: centroid-level spatial plots for coordinate, FOV and QC-score review
-#| validation_status: source-backed
-library(ggspavis)
-library(SpaceTrooper)
-
-plotCoords(xen, point_size = 0, y_reverse = FALSE)
-plotCentroids(cos)
-plotCellsFovs(cos)
-plotCentroids(cos, colourBy = "QC_score")
-plotCentroids(cos, colourBy = "low_qcscore")
-```
-
-这些图只能回答“坐标和对象是否合理”这一类问题。例如，读者可以观察高 `QC_score` 或 `low_qcscore` cell 是否集中在 FOV 边缘、组织空洞或局部区域；也可以检查 `plotCellsFovs()` 是否提示 FOV 排布不连续或边界区域需要单独处理。但这些图不能证明某个细胞群在空间上互作，也不能从颜色梯度直接推出 ligand-receptor communication。
-
-`scanpy.datasets.visium_sge()` 在本章中作为 `smoke-planned` 对照，不是成像平台主案例。它保留 spot-level spatial plotting 的最小入口，帮助读者区分 spot-based spatial plot 与 cell centroid plot 的不同观测单位。该代码只计划检查 `AnnData` 的 `obsm["spatial"]` 和 `uns["spatial"]` 是否能支持基本绘图，不承担 Xenium/CosMx segmentation 审计。
+Python不依赖前面的R对象。Scanpy读取后X为spot×gene，symbol保留在var列，var_names换成gene ID。按obs_names重排坐标，随后合并spot metadata。
 
 ```python
 #| eval: false
-#| source_path: references/book_chapter_map.md; patterns/scst_book_light_examples.md; examples/scst_book_light_example_registry.md
-#| language: Python
-#| framework: Scanpy/AnnData
-#| data_source: scanpy.datasets.visium_sge()
-#| input_object: AnnData returned by Scanpy Visium dataset helper
-#| expected_output: object audit and basic spatial plot call for spot-level visual QC
-#| validation_status: smoke-planned
-import scanpy as sc
-
-adata = sc.datasets.visium_sge(sample_id="V1_Mouse_Brain_Sagittal_Posterior")
-
-spatial_audit = {
-    "object_class": type(adata).__name__,
-    "shape": adata.shape,
-    "obs_columns": list(adata.obs.columns),
-    "var_columns": list(adata.var.columns),
-    "spatial_obsm_present": "spatial" in adata.obsm,
-    "spatial_uns_present": "spatial" in adata.uns,
-}
-
-sc.pl.spatial(adata, color=None, spot_size=1.3)
-spatial_audit
-```
-
-Spot-level Visium 图和 cell-level Xenium/CosMx 图的解释单位不同。Visium 的点通常代表 spot 或 bin；Xenium/CosMx 的点通常代表 segmented cell centroid。若正文把两者都写成“空间点”，后续读者可能误用同一套 distance、neighborhood 或 abundance 解释。本章要求每个图都记录平台、观测单位、坐标列和 feature 类型。
-
-### 原稿专题 8.6：Segmentation、morphology 与 protein features：矩阵来自边界选择
-
-成像型 ST 的 count matrix 通常来自 molecule-to-cell assignment。OSTA 的 segmentation 章节说明，标准流程依赖 microscopy stains 估计 nucleus 或 cell membrane boundary，再把 molecule locations 或连续荧光强度汇总到 observation。`Cellpose` 属于 image-based segmentation；`Baysor` 可以结合 transcript locations、DAPI 或参考表达信息；`proseg` 使用 probabilistic framework 从 nuclei 和 transcript 分布推断 cell morphology。Xenium commercial segmentation 则以 DAPI、cell-surface marker、18S rRNA 或固定距离扩展形成 cell boundary。
-
-分割后的 cell-level matrix 包含 boundary 假设。若细胞边界改变，同一批 molecule 的归属可能改变；若仅保留 count matrix，读者无法检查 `cell_boundaries.parquet`、`nucleus_boundaries.parquet` 或 `polygons.csv` 对结果的影响。原稿第8章（现第17章）应把 segmentation 作为输入契约，而不是把分割后矩阵当作无需审计的真实细胞状态。
-
-```r
-#| eval: false
-#| source_path: materials/markdown/bioconductor_books/OSTA/pages/img-segmentation.md; materials/markdown/bioconductor_books/OSTA/pages/img-quality-control.md
-#| language: R
-#| framework: Bioconductor/SpatialExperiment/SpaceTrooper
-#| data_source: OSTA segmentation and imaging QC source chapters
-#| input_object: SpatialExperiment containing cell metadata, polygons, centroid coordinates and optional protein or IF intensity fields
-#| expected_output: segmentation-aware metadata checklist for morphology and protein/IF features
-#| validation_status: source-backed
-segmentation_audit_fields <- list(
-  boundary_sources = c("cell_boundaries", "nucleus_boundaries", "polygons"),
-  coordinate_fields = c("x_centroid", "y_centroid", "CenterX_global_px", "CenterY_global_px"),
-  morphology_fields = c("cell_area", "nucleus_area", "Area_um", "log2AspectRatio"),
-  signal_fields = c("SignalDensity", "ctrl_total_ratio", "altexps_NegPrb_percent"),
-  fov_fields = c("fov", "dist_border", "dist_border_x", "dist_border_y"),
-  protein_or_if_fields = grep("^Mean", names(colData(cos)), value = TRUE)
-)
-
-segmentation_audit_fields
-```
-
-Morphology 和 protein features 也需要分层解释。`Area_um`、`cell_area` 或 `nucleus_area` 是 segmentation 之后的几何特征；`SignalDensity` 是 transcript count 与面积的组合指标；CosMx 中以 `Mean` 开头的 IF intensity 字段可以反映染色通道或 protein marker 的空间分布。CODEX 和 IMC 则通常以多通道 antibody-derived protein intensity 和 segmented cell table 进入分析。它们与 Xenium/CosMx 的共同点是都依赖图像、segmentation 和 cell-level feature table；差异在于 feature 主要是 protein channels，而非 RNA targets。
-
-OSTA 对 spatial bleeding 的讨论提醒读者，即使二维边界看起来合理，组织切片仍然来自三维结构，邻近细胞之间可能出现 molecule admixture。分割误差还可能影响 differential expression，因为看似属于某个 cell type 的差异基因可能来自邻近微环境的混合信号。正文中应使用“提示”“可能反映”“需要结合 segmentation 和统计设计复核”等表述，避免写成“某基因在该细胞类型中被证明上调”。
-
-### 原稿专题 8.7：可视化结果的解释边界：从观察到统计需要中间层
-
-空间可视化可以支持三类判断。第一，结构判断：对象是否包含坐标、FOV、boundary、image metadata 和 feature table。第二，质量判断：低 counts、高 negative probe ratio、异常 morphology 或 FOV border effect 是否集中在特定区域。第三，假设生成：某个 feature 或 label 的空间分布是否值得进入 neighborhood、co-localization 或 communication 分析。三类判断都属于观察性层级，不能直接替代统计模型。
-
-原稿第9章（现第18–20章）会处理 niche、domain、label transfer、RCTD 和 cell2location；原稿第10章（现第10/11/15/21章）会处理 ligand-receptor database、communication score 和 downstream statistics。原稿第8章（现第17章）只在可视化后记录“下一步需要什么”。例如，若 `plotCentroids(cos, colourBy = "QC_score")` 显示低质量细胞集中在某些 FOV，下一步是检查 FOV、boundary、negative probes 和过滤参数，而不是直接比较细胞类型丰度。若某个 protein marker 或 gene target 在空间上形成区域性信号，下一步是定义统计单位、比较设计和 null model。
-
-| 可视化现象 | 可以写入正文的判断 | 需要进入后续章节的条件 |
-|:---|:---|:---|
-| 细胞或 spot 在组织边缘稀疏 | 可能提示组织覆盖、FOV 边界或坐标范围需要审计。 | 若要比较区域差异，需要 ROI 定义和样本层级。 |
-| `QC_score` 或 `low_qcscore` 局部集中 | 支持把该区域列入 QC 复核。 | 若要过滤，需要阈值来源、参数和保留/剔除影响评估。 |
-| 某 gene/protein 空间富集 | 支持形成候选空间模式。 | 若要声明差异，需要模型、样本单位和多重检验。 |
-| 细胞类型 label 相邻 | 支持生成 neighborhood 或 co-localization 假设。 | 需要空间图、距离阈值、null model 或 mixed model。 |
-| LR pair score 较高 | 支持记录 communication candidate。 | 需要数据库版本、sender/receiver 定义、表达覆盖和统计检验。 |
-
-本章正文应避免三类过度表述。第一，不把 co-localization 写成细胞互作。第二，不把 ligand-receptor score 写成信号传导已经发生。第三，不把 segmentation 后的 per-cell expression 直接写成真实细胞内表达，尤其是在存在 spatial bleeding、边界不清或 FOV 断裂时。合适的写法是“该图提示需要复核”“该分布支持进入后续统计检验”“该结果仍需结合 segmentation 和样本层级验证”。
-
-## 实例数据与代码
-
-### 输入约束明确的操作片段
-
-以下片段展示本章的一个审查或方法步骤。变量和输入文件必须来自真实前置步骤；完整流程需要继续核对来源、环境和产物。未独立运行的片段状态保持 `smoke-planned`。
-
-```python
-#| eval: false
-# source_path: book/chapters/17-spatial-qc-geometry/index.qmd; materials/raw/workbuddy_sc00_2026/OSTA_Book/01_Background/08_Python_Interoperability.md
-# data_source: 真实输入或本章所述公开数据；不生成替代数据
-# input_object: adata：同源 Visium，obsm['spatial'] 与 uns['spatial'] 已载入
-# expected_output: 坐标对照表与结构断言
-# validation_status: smoke-planned
+# source_path: examples/chapter17/visium.py
+# data_source: fixed OSTA.data breast Visium files
+# input_object: H5 count matrix and tissue_positions.csv
+# expected_output: AnnData with ID-aligned spot metadata and fullres xy
+# validation_status: smoke-tested-fixed-input
+from pathlib import Path
+import json
 import numpy as np
 import pandas as pd
-xy = np.asarray(adata.obsm["spatial"])
-assert xy.shape == (adata.n_obs, 2)
-assert np.isfinite(xy).all()
-assert "spatial" in adata.uns
-pd.DataFrame(xy, index=adata.obs_names, columns=["x", "y"]).to_csv(
-    "coordinates.csv")
-# 仍需检查单位、axis、图像尺寸及缩放；数值有限不是几何正确。
+from PIL import Image
+import scanpy as sc
+import matplotlib.pyplot as plt
+input_dir = Path("outputs/core_validation/data/visium")
+output_dir = Path("outputs/teaching_rewrite/ch17/manual_python")
+output_dir.mkdir(parents=True, exist_ok=True)
+folder = input_dir/"Visium_HumanBreast_Janesick/outs"
+a = sc.read_10x_h5(folder/"filtered_feature_bc_matrix.h5")
+a.var["symbol"] = a.var_names
+a.var_names = a.var.gene_ids.astype(str)
+assert a.obs_names.is_unique and a.var_names.is_unique
+assert (a.X.data>=0).all() and np.array_equal(a.X.data, np.round(a.X.data))
+positions = pd.read_csv(folder/"spatial/tissue_positions.csv", index_col=0)
+positions = positions.loc[a.obs_names]
+a.obs = a.obs.join(positions)
+a.obs["sample_id"] = "Visium_HumanBreast_Janesick"
+a.obsm["spatial"] = positions[["pxl_col_in_fullres", "pxl_row_in_fullres"]].to_numpy()
+a.layers["counts"] = a.X.copy()
 ```
 
-### R/Python 核心运行入口
+`loc`缺少barcode时会报错，应检查文件与barcode后缀，不能先去掉“-1”等后缀再盲目连接。`layers["counts"]`保留未变换矩阵；本章不开展归一化或聚类，因此X也仍是原始计数。后续章如果改变X，不要丢掉这一层。
 
-2026-10-03 六项固定数据入口与三组跨语言契约通过独立环境本地运行；状态为 `smoke-tested-fixed-input`。实际检查见[公开验证记录](../../assets/code/core/validation_record.json)。这些入口只覆盖下表指定任务，未运行的专项保留原状态。
+### Python路线：图像、scalefactors与QC
 
-| 语言 | case_id | 配套脚本 | 固定输入状态与范围 |
-|:---|:---|:---|:---|
-| R | `scst-core-visium-r` | [visium.R](../../assets/code/core/visium.R) | smoke-tested-fixed-input；Visium 读取、空间 QC 与坐标 |
-| Python | `scst-core-visium-python` | [visium.py](../../assets/code/core/visium.py) | smoke-tested-fixed-input；Visium 读取、空间 QC 与坐标 |
+`uns["spatial"]`按library ID保存图像与比例，`obsm["spatial"]`保持原始坐标。先计算QC、导出表，再保存完整对象。
 
-实际输入/输出目录及版本见公开配套代码中的输入说明；本地 runner 记录位于 `outputs/core_validation/`。完成下载或存在部分图表不等于案例成功，需核对退出状态及 manifest 的 checks。
+```python
+#| eval: false
+# source_path: examples/chapter17/visium.py
+# data_source: fixed breast lowres image, scale JSON and raw counts
+# input_object: AnnData from preceding Python step
+# expected_output: spatial image metadata, per-spot QC and saved h5ad
+# validation_status: smoke-tested-fixed-input
+factors = json.loads((folder/"spatial/scalefactors_json.json").read_text())
+image = np.asarray(Image.open(folder/"spatial/tissue_lowres_image.png"))
+a.uns["spatial"] = {"Visium_HumanBreast_Janesick": {
+    "images": {"lowres": image}, "scalefactors": factors,
+    "metadata": {"source": "OSTA.data OSF 5n4q3"}}}
+a.var["mt"] = a.var.symbol.str.startswith("MT-")
+sc.pp.calculate_qc_metrics(a, qc_vars=["mt"], percent_top=None,
+                            log1p=False, inplace=True)
+a.obs["QC_review_required"] = True
+a.obs.to_csv(output_dir/"metadata.csv", index_label="spot_id")
+positions.to_csv(output_dir/"coordinates.csv", index_label="spot_id")
+a.write_h5ad(output_dir/"visium.h5ad", compression="gzip")
+```
 
-Visium 同源两语言为4992 spots×18085 genes，总115297808 UMIs；spot IDs、逐元素 counts、坐标一致，图像与 scalefactors 保留，scale comparison 容限为1e-12。单片基础测试未验证 SVG/domain、niche、解卷积、registration 或通讯。
+`percent_top=None`不额外计算top-N features指标，`log1p=False`不在这一步额外产生对数QC列，也不对表达矩阵进行log变换。QC函数把结果写入obs/var，它没有自动删spot。文件中保存的sample ID、image来源、scalefactor和坐标系仍要一起记录。
 
-### 预期输出与检查
+### Python路线：手动图像叠加与范围检查
 
-- 本章片段预期：坐标对照表与结构断言。
-- 输出中保留 sample/barcode/gene ID 与参数来源，按输入单位检查 shape、覆盖和数据语义。
-- 方法专项记录假设、必要数据层、参数、失败和解释限制；基础案例的通过状态不继承到专项。
+先把fullres坐标转换为lowres。图像数组宽在`shape[1]`、高在`shape[0]`；横纵轴范围按同一个图像设置。
 
-## 结果解释边界
+```python
+#| eval: false
+# source_path: examples/chapter17/visium.py
+# data_source: fixed breast lowres image and matched fullres coordinates
+# input_object: a, image and factors from preceding Python steps
+# expected_output: local spatial QC overlay with explicit pixel origin
+# validation_status: smoke-tested-fixed-input
+xy = a.obsm["spatial"]*factors["tissue_lowres_scalef"]
+assert np.isfinite(xy).all() and (xy>=0).all()
+assert xy[:,0].max()<image.shape[1] and xy[:,1].max()<image.shape[0]
+fig, ax = plt.subplots(figsize=(6,6))
+ax.imshow(image, origin="upper")
+scatter = ax.scatter(xy[:,0], xy[:,1], c=np.log10(a.obs.total_counts+1),
+                    s=3, alpha=0.65, cmap="viridis")
+fig.colorbar(scatter, ax=ax, label="log10(total counts + 1)")
+ax.set(xlabel="lowres x / px", ylabel="lowres y / px")
+fig.tight_layout()
+fig.savefig(output_dir/"spatial_qc.png", dpi=180)
+plt.close(fig)
+```
 
-QC 图及 overlay 支持输入检查；它们不能单独证明分割准确、组织类型正确或空间关联具有因果意义。
+点的`s=3`是Matplotlib标记面积（points平方），没有表示3微米或3像素直径。两语言绘图主题、透明度可以不同，但counts、barcode、坐标、图像及比例应先一致。比较截图的相似程度不能代替数值与ID核对。
 
-## 可晋级素材
+## 怎样读真实QC图 {#sec-ch17-qc}
 
-完成输入、方法与产物核对后，可将具体步骤整理为 code pattern 或 example。每项晋级需要自己的来源、适配条件、实际命令和验证记录；本章仅提供可审查的方法稿。
+### 先看分布，再把异常候选放回组织
 
-任务方法卡（本地管理层路径）：
+每个spot的**总计数**是该列所有feature计数的和，**检出基因数**是计数大于0的features数量。前者同时受覆盖细胞数、RNA量、探针效率和测量深度影响；后者还受探针集合与检测限影响。两者通常相关，但不是同一个指标：某个spot可以由少数高表达targets贡献很多计数，检出数仍然较低。
 
-- `spatial-qc` → `materials/markdown/code_library/methods/spatial-qc.md`。
-- `segmentation` → `materials/markdown/code_library/methods/segmentation.md`。
-- `image` → `materials/markdown/code_library/methods/image.md`。
-- `spatial-visualization` → `materials/markdown/code_library/methods/spatial-visualization.md`。
+本例总计数最低39，中位数13532，最高161801；检出features中位数5712，最高13394。如此大的范围值得查看空间分布，并不能仅凭跨度宣布样本坏了。低计数点可能在组织边缘；高计数点可能覆盖更多细胞，也可能存在异常聚集或输入问题。判断需要位置、组织图像与输入契约。
 
-章级 `relations` 连接方法卡；方法卡连接来源代码单元与案例。本地完整来源、转录和运行产物均通过这些管理记录追溯，不作为公开书籍下载链接。
+![local-run output：固定乳腺Visium输入的三种QC指标分布，虚线标示中位数。](../../assets/figures/ch17/breast-qc-distributions.png){#fig-ch17-distributions}
+
+三幅图横轴依次为`log10(total counts+1)`、检出features数和`MT-`计数百分比，纵轴为spot数量。柱子汇总多少个spot落入一个范围；虚线只是样本中位数，没有充当过滤阈值。左图使用对数压缩跨度，横轴4约代表一万个计数；不能把轴上的4解释成4个UMI。右图中位数约3.699%，最大约14.033%，其分母为本例全部表达features的计数。
+
+直方图告诉我们“有多少”，不能告诉我们“在哪里”。同样数量的低计数点，若均匀散布、集中在某个FOV，或沿组织边界成一圈，待查原因会不同。接着把三项指标分别映射回相同坐标。
+
+![local-run output：同一4992个spot的计数、检出features和MT-related比例位置图。](../../assets/figures/ch17/breast-spatial-qc.png){#fig-ch17-spatial}
+
+横轴、纵轴都是lowres像素，y向下。每个点是一个spot，三幅图使用相同ID与位置；颜色分别编码总计数的对数、检出features和MT-related比例。色条是各指标的数值刻度，不是细胞类型。计数图与检出图局部模式相近，是可预期的关系；若某区域高计数而低检出，可检查少数targets是否主导信号。MT-related比例局部升高需结合探针与组织解释，不能仅凭颜色断言细胞正在凋亡。
+
+上面三幅图只显示位置与数值。下面复用原固定基础运行的组织overlay：背景来自10x/Janesick乳腺切片，叠加点来自与本章相同的counts和坐标输入；其来源与CC BY说明保持在已有资产记录中。
+
+![local-run output：同源乳腺Visium的组织背景与spot计数叠加。图像来源10x Genomics/Janesick等2023，经OSTA.data取得；组织背景按来源CC BY说明使用。](../../assets/figures/core-visium-spatial-qc.png){#fig-ch17-overlay}
+
+背景显示组织形态，彩色点为spots，颜色编码`log10(total counts+1)`。先看组织轮廓内外与可辨空洞是否对应；点全部落在范围内后仍需要这一步。背景染色颜色没有表示RNA计数，点的色条才是表达QC量。这里不为图中的区域新增病理标签，也没有用overlay验证配准精度。
+
+完整教学脚本在本地另存overlay，复核时可并排查看组织边缘、空洞和形态。彩图的颜色差异若来自自动变化的色条，也不能当作两片组织有相同绝对差异。跨样本比较要固定单位、变换、色阶和QC定义。
+
+### 全局阈值为什么可能误伤一个区域
+
+**全局QC**用整片或一个样本的参考分布标记极端值。举例，先取每个spot的`log1p(total counts)`，记中位数为$m$；每个值与$m$的绝对距离的中位数是MAD。MAD即median absolute deviation，它对少量极端值比标准差更不敏感。常用尺度估计为$1.4826\times\mathrm{MAD}$；这个系数来自近似正态分布下与标准差的对照，不保证空间QC本身正态。
+
+若构造的$m=9$、MAD=0.2，取3倍该尺度，下界为$9-3\times1.4826\times0.2=8.11044$。在`log1p`轴上低于它的spot约对应计数低于$\exp(8.11044)-1\approx3328$。这里每个数都是**手算示意**；没有把3328用于本片过滤。R的`mad()`默认已乘1.4826，若再乘一次会重复换算。MAD为0时，该规则不能提供合理的离散尺度，需要检查大量相同值、指标和替代规则。
+
+空间组织不是均匀培养的细胞。一个正常但RNA较少的区域可能整体低于全片中位数。全局低计数阈值会集中标记这片区域；若不看图就删除，后续domain和组成结果可能失去真实结构。反过来，局部高背景区域整体计数偏高，也可能在全片阈值下显得正常。
+
+### 局部QC增加了什么信息
+
+**局部QC**把一个spot与空间邻居比较。这样可以发现处在高计数区域中的一个明显低点，而不必把整个低计数解剖区域标记为坏。它仍依赖邻域如何定义：六角阵列的一圈常有6个近邻，方格的边/角邻接、半径和k近邻是不同规则。组织空洞、分割边界或两个尚未拼接的FOV可能使“最近的点”并不是合理组织邻居。
+
+下图用已实测数据另外做一项**探索性教学演示**。全局规则只标记计数最低5%的spots；局部规则取lowres欧氏距离最近的6个其他spots，比较
+
+$$
+\Delta_i=\log(1+L_i)-\operatorname{median}_{j\in N_i}\{\log(1+L_j)\},
+$$
+
+其中$L_i$为spot $i$的总计数，$N_i$为其6个邻居，`median`取中位数。本例标记$\Delta_i<-\log2$：`count+1`的尺度上低于邻域典型值的一半。它不是原始counts严格二分，也不是SpotSweeper算法的复现。参数为教学比较而设定，没有独立病理标签来估计灵敏度或特异度。
+
+![local-run output：全局最低5%与6近邻对数差的探索性标记，没有自动删除spot。](../../assets/figures/ch17/breast-qc-review.png){#fig-ch17-review}
+
+左、中图的橙点分别为全局250个与局部77个候选，灰点为未被该规则标记的spot。右图颜色为$\Delta_i$，负值表示比邻居计数低，正值表示更高。两个名单不同，是因为参照群体不同；不是其中一个名单天然正确。查看局部候选时检查它是否孤立、是否跨越组织空洞连接了邻居，或是否处在真实区域交界。
+
+如果把k增大，参照会覆盖更宽区域，既可能稳定局部中位数，也可能跨越不同解剖结构。把阈值从$-\log2$改为$-\log3$要求更大的负差，通常标记更少，但具体数量要重新计算。上述演示保持4992个spots全部在对象中，仅另存`qc_review_demo.csv`与参数；没有覆盖基础测试的counts或自动过滤对象。
+
+OSTA的SpotSweeper专题采用平台邻接与局部异常检测，示例比较六角阵列第三圈36个邻居和方格相应邻域48个邻居，不能把本章k=6名单冠以该方法的名称。使用它时先核对`localOutliers`的指标变换、邻域和当前版本帮助，再把异常标签放回组织图。来源代码中的计数、检出数与mitochondrial proportion也不必使用相同变换。
+
+### 来源专题：DLPFC、hangnail与每spot细胞数
+
+OSTA测序型QC以`STexampleData::Visium_humanDLPFC()`的一名供体背外侧前额叶皮层切片说明组织异质性。皮层层次可能有不同细胞密度与RNA读数，来源在阈值后重看空间图，检查是否删除明显的生物学区域。这一案例回答“全局阈值会不会沿解剖结构偏移”，与本章乳腺探针式输入的组织和测量背景不同，阈值不能直接移植。
+
+来源还有**hangnail artifact**专题：某些组织制备损伤区可能呈现多尺度QC指标变异过低。它关注一片区域内部的变化程度，和单spot计数过低不是同一问题。正常、较均匀的组织也可能低变异，因此需结合组织学、多个指标、邻域尺度和已知示例。源码的`findArtifacts`、邻域级数以及hex/square设置属于该专题的方法参数；本次没有在乳腺输入运行hangnail识别，也没有生成损伤真值。
+
+如果另有细胞/细胞核分割，可以比较每spot覆盖的细胞数与检出features。更多细胞通常提供更多读数，但细胞数极高而检出很低的组合值得检查分割是否过碎、计数是否对应正确和局部捕获是否异常。OSTA示例图使用10作为细胞数参考线；这是该例的诊断设置，不是所有组织“超过10就坏”的准则。
+
+零细胞spot仍有RNA可能来自边界判定、细胞核未被检测、背景或外溢，不能只凭这一项宣布污染。一个细胞核的spot也未必是一个完整且独立的单细胞。记录分割图像、边界、细胞数计算和QC标记后再决定后续是否适合以spot或细胞解释。
+
+## 分割怎样改变表达矩阵 {#sec-ch17-segmentation}
+
+### 从分子坐标到一列细胞计数
+
+成像型RNA平台先在组织中检测和解码targets，得到分子位置；分割算法再估计细胞边界，把位置汇总到细胞。对于gene $g$与细胞区域$B_c$，简化的二维计数可以写为
+
+$$
+C_{gc}=\sum_m\mathbf 1(g_m=g)\,\mathbf 1((x_m,y_m)\in B_c).
+$$
+
+$m$遍历已保留的分子记录，$g_m$是该分子的gene身份，$(x_m,y_m)$是位置，$\mathbf 1$在条件成立时为1，否则为0。边界决定第二个条件，所以它参与定义矩阵。实际平台还可能使用质量过滤、概率归属、z坐标或特殊边界规则，不能用这条简式替代其完整算法。
+
+![source-backed schematic：6个构造分子与两种边界，边界移动改变归属。](../../assets/figures/ch17/toy-segmentation.png){#fig-ch17-segmentation}
+
+横、纵轴为构造的位置单位，点是同一批6个分子，蓝色表示归到左侧、橙色表示归到右侧；矩形实线为构造的细胞边界。左图边界在x=5，左右各3个分子；右图在x=7.5，左侧得到5个、右侧1个。全图分子总数仍为6，细胞级矩阵却改变了。此图没有拟合Cellpose或Baysor，也没有模拟真实细胞形态；目的仅是演示汇总依赖边界。
+
+若每个分子都有gene身份，变化还会影响各gene比例。一段邻居的高表达分子被纳入，可能使某个cell label看起来表达了邻居marker。只保留matrix时无法重查这个判断，因此原始分子表、cell boundary、nucleus boundary、分割版本和参数应在本地保留。
+
+### 欠分割、过分割与切片的三维背景
+
+**欠分割**把多个细胞并成一个区域，常见表现是异常大的面积、混合marker或多个核；**过分割**把一个细胞切成多个小区域，可能形成低计数碎片和相邻同类小对象。正常细胞本来就有大小与形态差异，上述表现都是候选线索，要在图像与分子分布中复核。
+
+组织切片有厚度。二维投影中看似位于某个边界内的分子，可能来自z方向重叠的邻近细胞；解码误差、边界估计和真实胞外/邻近信号还会增加混合。OSTA称相关问题为**spatial bleeding**或molecule admixture。它可能影响注释、差异分析和通讯候选，却不能根据“出现邻居marker”单项就断定混合发生。
+
+一种实用复核是并排看细胞核、细胞/膜图像、边界和少量特异targets。检查大边界是否包含多个核、某gene是否沿边界集中，以及去掉边界附近分子后主要结论是否稳定。这样的敏感性分析需要原始分子数据与可复现规则；当前Visium基础运行没有这些成像型输入，不能宣称完成了分割敏感性验证。
+
+### 方法输入不同，比较也要对齐
+
+| 方法或路线 | 主要输入与边界依据 | 选择前需要确认 |
+|:---|:---|:---|
+| 图像型分割，如Cellpose | 可用图像通道与形态 | 图像是否反映核/整细胞；训练模型、尺度和组织是否适配 |
+| 分子辅助分割，如Baysor | transcript位置，可结合已有边界/其他先验 | 分子覆盖、背景、初始边界及算法配置 |
+| proseg等概率归属/边界路线 | 核信息、分子位置及模型约束 | 输入坐标/z维度、先验和归属不确定性 |
+| 平台商业流程 | 该版本支持的DAPI、膜/胞质等通道与扩展规则 | 具体试剂与软件版本；是否只是从核向外扩展 |
+| SSAM等不依赖细胞边界的路线 | 空间分子密度或表达场 | 结果的单位是位置/区域，不自动等于分割细胞 |
+
+Xenium的商业分割输入会随实验和软件版本改变。不能因为手册描述了膜marker或18S rRNA，就假定自己的文件都使用了这些通道。固定距离核扩展也没有自动恢复真实细胞膜。比较算法时应固定原始分子、目标集与坐标，另外比较边界、归属比例、未分配分子及下游稳定性；仅比较保留细胞数量不能确定优劣。
+
+OSTA还列出cellAdmix、SPLIT、FastReseg、segger等混合/重新分配的延伸入口。它们各有输入与假设，需按来源核对具体问题。本章提供进入这些专题的理由，没有把方法名字集合写成一个已运行的统一修正流程。
+
+### CODEX/IMC的共同点和区别
+
+CODEX及IMC也可按分割细胞汇总多通道抗体信号。边界、核数、面积、通道背景和FOV等几何检查仍然相关，但feature主要是蛋白强度，不是RNA分子计数。强度可能来自均值、积分或其他汇总，受抗体、染色、曝光/检测与背景扣除影响。
+
+这些数据需要检查阴性/背景通道、染色批次、通道串扰与饱和、面积和细胞边界；并说明使用了哪种强度汇总。RNA的`MT-`比例、负二项计数模型或`normalize_total`不能仅因表格形状相似就原样套用。后续多模态连接见第22章，测量层级与证据限制仍应保留。
+
+## 成像平台的输入与多指标检查 {#sec-ch17-imaging}
+
+### 来源案例：Xenium乳腺与CosMx小鼠脑
+
+OSTA成像型QC案例分别使用Xenium乳腺313-target数据和CosMx 1k小鼠脑数据，主要演示细胞metadata、控制信号、形态及FOV。它们不等于本章的Visium乳腺对象。即使两个来源都称“乳腺”，cell IDs、观测单位、目标集和运行产物也不能混用。
+
+旧教材保留的Xenium字段包括`cell_id`、`transcript_counts`、`nucleus_area`以及`x_centroid/y_centroid`。成像文件可能有`cells.parquet`、`cell_feature_matrix.h5`或矩阵目录、`transcripts.parquet`、`cell_boundaries.parquet`和`nucleus_boundaries.parquet`；可用文件需以自己导出版本为准。矩阵是已经汇总的表达，cells表是形态与汇总信息，transcripts表才能检查具体分子归属。
+
+CosMx输入常以expression matrix、cell metadata、FOV positions、polygons和可选transcripts表分开提供。对象中需要明确RNA targets、negative probes和system controls，避免把后两类当作待注释基因。OSTA用`readCosmxSXE`导入并将控制信号存入`altExp`，再用SpaceTrooper整理geometry与metadata。
+
+下面保留来源路线，用于查阅完整前置关系；它没有加入本次已运行的Visium验证。先建立包含STexampleData、OSTA.data、SpatialExperimentIO和对应SpaceTrooper版本的环境，再检查下载大小与官方帮助。返回对象的features、细胞数和metadata以实际版本为准。
+
+```r
+#| eval: false
+# source_path: materials/markdown/workbuddy_sc00_2026/documents/OSTA_Book/03_Imaging_based_Platforms/03_Quality_Control.md
+# data_source: OSTA Xenium breast example, separate from the fixed Visium input
+# input_object: STexampleData package and downloadable source-bundled data
+# expected_output: Xenium SpatialExperiment with cell-level counts and metadata
+# validation_status: source-backed-not-run
+xen <- STexampleData::Janesick_breastCancer_Xenium_rep1()
+xen$in_tissue <- TRUE
+xen$sample_id <- "Xenium"
+dim(xen)
+names(SummarizedExperiment::colData(xen))
+SpatialExperiment::spatialCoords(xen)[1:3, , drop=FALSE]
+```
+
+这里把`in_tissue`设为TRUE是来源示例的对象准备，不是重新运行组织覆盖算法。旧镜像记录的313×167780维度是该来源当时对象的结果，不能把它当作所有Xenium文件的预期大小。对象有坐标而没有导入image时，仍可画centroid；它不能自动恢复显微图像overlay。
+
+```r
+#| eval: false
+# source_path: materials/markdown/workbuddy_sc00_2026/documents/OSTA_Book/03_Imaging_based_Platforms/03_Quality_Control.md
+# data_source: OSTA.data CosMx1k_MouseBrain2 source bundle
+# input_object: downloaded archive and installed source-compatible reader packages
+# expected_output: CosMx SpatialExperiment with controls, FOV metadata and polygons
+# validation_status: source-backed-not-run
+archive <- OSTA.data::OSTA.data_load("CosMx1k_MouseBrain2", mol=FALSE)
+cosmx_dir <- tempfile("cosmx_source_")
+dir.create(cosmx_dir)
+unzip(archive, exdir=cosmx_dir)
+cos <- SpatialExperimentIO::readCosmxSXE(cosmx_dir, addTx=FALSE)
+cos <- SpaceTrooper::updateCosmxSPE(cos, cosmx_dir, sampleName="CosMx")
+cos <- SpaceTrooper::readAndAddPolygonsToSPE(cos)
+cos$in_tissue <- TRUE
+names(SummarizedExperiment::colData(cos))
+SingleCellExperiment::altExpNames(cos)
+```
+
+`mol=FALSE`与`addTx=FALSE`说明这一步没有加载完整分子表，适合先看细胞级QC；随后若要重查molecule-to-cell assignment，需要另外取得分子输入。polygons文件也不是表达矩阵，读取后应检查每个cell ID/FOV对应、坐标单位与闭合边界。来源新旧版本的函数和metadata名称可能不同，不能用`tryCatch`跳过失败后继续宣称几何完整。
+
+### RNA、面积和形态为什么一起看
+
+对每个细胞，先看总targets、检出targets和控制信号，再看面积、长宽比、核/细胞关系及位置。来源的`SignalDensity`表示单位面积的转录本数。如果两个构造细胞都是100个targets，面积分别为20与100平方微米，密度为5与1个/平方微米；相同计数有不同空间背景。面积本身依赖分割，密度异常既可能来自读数，也可能来自边界估计。
+
+`Area_um`在来源变量中表示面积量，应核对导入与帮助的单位，面积使用平方微米，不能与距离的微米混写。若原始边界是像素，pixel size为$a$微米/像素，则面积转换为$A_\mu=a^2A_\mathrm{px}$，距离转换只乘$a$。示意$a=0.5$、面积100像素平方，结果是25平方微米，不是50。
+
+长宽比可简化为$w/h$，取`log2`后圆/方形附近为0，横向更长为正，纵向更长为负。$w/h=4$与$1/4$分别得到2和−2；关注伸长程度时可取绝对值，关注方向时不能丢掉符号。神经突起等正常形态也可能细长，需结合边界与位置，不把长宽比单项用作真值。
+
+CosMx某些metadata中以`Mean`开头的字段来自IF通道平均强度，可以辅助检查核/膜染色和分割。具体通道及汇总需查原始说明。RNA低但染色清晰和RNA低且染色异常的区域，后续复核方向不同；IF强度也不自动是经过可比校准的蛋白表达量。
+
+### 控制探针的分子和分母
+
+**Negative probes**用于估计不应特异命中目标的背景；**system controls**检查平台解码/读出等环节，具体含义按实验设计。两者不可简单合并成一类“坏基因”。控制信号在低RNA细胞中比例可能高，即使绝对控制counts并不高，所以要同时看绝对数与比例。
+
+例如，一个构造细胞有900个RNA target计数和100个negative probe计数。控制/targets比值为$100/900=0.1111$；控制/两者合计比例为$100/(900+100)=0.10$。两种定义都能计算，但数值与解释不同。名为`ctrl_total_ratio`的字段要查本版本源码/帮助中的“total”具体包含哪些类别；不要仅凭名称猜分母。`altexps_NegPrb_percent`等字段是否把主实验与控制计数合计作为分母，也要查计算函数，不能仅凭类似名称直接等同。
+
+分母为0时，比例应标明未定义并保留原因；随意加入1会改变低量细胞的排序。用于作图的伪计数与方法规定的计算要分开记录。不同panel有不同RNA targets、negative probes数目与设计，跨panel比较控制比例还要核对探针数量、质量过滤和计数口径。
+
+来源操作在前一步`cos`上增加成像指标。此片段保持来源状态，没有假定当前Visium对象有`NegPrb`。
+
+```r
+#| eval: false
+# source_path: materials/markdown/workbuddy_sc00_2026/documents/OSTA_Book/03_Imaging_based_Platforms/03_Quality_Control.md
+# data_source: preceding source-backed CosMx object with NegPrb alternative experiment
+# input_object: cos with FOV/polygons and version-compatible control metadata
+# expected_output: RNA/control, morphology and border-related metadata columns
+# validation_status: source-backed-not-run
+stopifnot("NegPrb" %in% SingleCellExperiment::altExpNames(cos))
+before <- names(SummarizedExperiment::colData(cos))
+cos <- SpaceTrooper::spatialPerCellQC(cos, use_altexps="NegPrb")
+setdiff(names(SummarizedExperiment::colData(cos)), before)
+```
+
+字段缺失时，先检查是否读错panel、是否未加载边界/FOV或reader版本不匹配。填一列0来使函数运行会把“未测量”冒充“背景为零”，综合评分也会随之失真。
+
+## FOV接边、局部异常和综合评分 {#sec-ch17-fov-score}
+
+### 局部坐标怎样成为全片坐标
+
+**FOV**是一次成像的视野，field of view。大组织可能由许多FOV拼接。每个FOV有自己的原点；在未加入位置偏移前，不同视野的(5,50)不是全片同一位置。还要检查导出是否已提供global坐标：重复加offset会再次移动细胞。
+
+![source-backed schematic：构造的FOV拼接与两类阈值示意；评分未拟合真实数据。](../../assets/figures/ch17/toy-fov-score.png){#fig-ch17-fov-score}
+
+左图两个视野各宽100个构造单位，第二个原点向右移100。第一FOV在x=95的细胞与第二FOV局部x=5的细胞，其global x分别为95和105，真实二维示意距离为10；若直接比较局部95和5，会误算成90。橙色点表示接边附近的两个细胞，绿色点提供远离边界的参照；蓝色矩形表示FOV范围，橙色虚线标示接边，图形没有表示真实CosMx切片。
+
+一般情形可能还需旋转或registration，不能永远只加偏移。保留FOV位置、尺寸、坐标变换、cell ID及来源；如果cell ID在FOV内部重复，可用sample×FOV×cell ID建立唯一键。不同FOV间潜在重复检测需要分子/边界/配准核对，不能仅因centroids很近就合并细胞。
+
+### 为什么接边需要专门检查
+
+边界附近的细胞可能被裁切，RNA、面积和形状会变化；某些平台/导出流程还保留可见接缝。OSTA的CosMx来源案例专门查看FOV border，但这不等于所有版本、所有平台都产生相同接边伪影。先检查本次导出是否拼接、是否保留重复覆盖区和细胞归属规则。
+
+对宽$W$、高$H$的矩形FOV，局部centroid $(x,y)$到最近边界的简化距离为
+
+$$
+d_\mathrm{border}=\min(x,W-x,y,H-y).
+$$
+
+若$W=H=100$且centroid=(95,50)，距离为5个FOV坐标单位。一个面积$A$的细胞可以用等面积圆半径$r=\sqrt{A/\pi}$作诊断参照。示意$A=100$平方微米，则$r\approx5.64$微米；只有把border距离也转为微米后才能比较$d<r$。真实细胞不是圆，该条件提示边界复核，没有证明一定被截断。
+
+检查每个FOV的计数、控制信号、面积和被标记率。如果异常沿视野直线接缝重复，而不是沿组织解剖结构，技术原因更值得调查。局部近邻计算也需决定能否跨FOV：拼接正确且组织连续时可以；尚未配准、有缺口或独立坐标时不能盲目相连。删除全部边缘细胞会损失真实组织结构，并可能改变niche/组成结果，需要保存原因和保留前后图。
+
+### 一个分数如何汇总多个指标
+
+综合QC分数把几个相关指标归纳到一个数，便于排列候选。它不会独立产生分割真值。OSTA本地1.3.1使用旧版SpaceTrooper的`computeQCScore`，输出`QC_score`，该来源中分数越高代表越接近模型定义的较好质量。
+
+其思路是用RNA密度、面积、控制比例、形状和特定border项构建带ridge正则的logistic模型。Logistic变换把线性组合$\eta$映射为$p=1/(1+e^{-\eta})$。例如$\eta=0$得到0.5，$\eta=\log3$得到0.75。Ridge惩罚系数过大能使模型更保守，但会改变拟合与分数；训练参考、参数和版本都要保留。
+
+来源的R公式使用`(... )^2`加入主项及两两交互，含义是例如“控制比例的影响可随面积不同而改变”，不是对每个指标平方再相加。border相关形状项在靠近指定边界范围时才生效；50这类数字也必须解释所用坐标单位和版本。单一低计数、形状或分数仍需放回图像，模型训练标签/规则本身也可能混入组织差异。
+
+### 0.5阈值不必是第50百分位
+
+来源代码注释把`qsThreshold=0.5`称为percentile，发布版函数帮助则把`useQSQuantiles=FALSE`作为默认：这时0.5是**绝对分数**。只有显式启用quantiles，0.5才指该数据分数的中位数。两种规则可能删除不同数量，必须把这个冲突讲明。[发布版函数手册](https://bioc-release.r-universe.dev/SpaceTrooper/doc/manual.html)
+
+右图的构造分数为0.1、0.2、0.4、0.55、0.6、0.65、0.7、0.8、0.9、0.95，明确按“越高越好”解释。横轴是十个构造细胞序号，纵轴为分数；绝对0.5虚线标记前三个，样本中位数0.625虚线标记前五个。该图没有运行SpaceTrooper拟合，不能拿来报告此平台真实过滤率。
+
+下面只保留旧API的两种阈值写法，输入须来自**该旧版已完成QC和评分的对象**。函数可用性和分数方向要先核对，不能在任意版本上直接执行。
+
+```r
+#| eval: false
+# source_path: OSTA imaging QC source plus SpaceTrooper release function manual
+# data_source: previously loaded CosMx data; distinct absolute and quantile rules
+# input_object: cos with source-compatible QC columns and legacy SpaceTrooper API
+# expected_output: two explicitly different legacy low_qcscore flag sets
+# validation_status: source-backed-version-sensitive-not-run
+stopifnot(all(c("computeQCScore", "computeQCScoreFlags") %in%
+                getNamespaceExports("SpaceTrooper")))
+scored <- SpaceTrooper::computeQCScore(cos)
+absolute <- SpaceTrooper::computeQCScoreFlags(scored,
+    qsThreshold=0.5, useQSQuantiles=FALSE)
+relative <- SpaceTrooper::computeQCScoreFlags(scored,
+    qsThreshold=0.5, useQSQuantiles=TRUE)
+```
+
+2026-10-03核对的上游devel README已使用`computeQScore`、`QScore`及高分标记接口，旧函数保留为deprecated兼容入口。这与本地来源旧分数命名/方向有差异，迁移时必须核对安装版本、函数帮助及flag逻辑，不能只把列名替换后沿用“小于0.5为差”的条件。本章没有运行两版评分，不给它们作数值等价保证。[SpaceTrooper上游说明](https://github.com/drighelli/SpaceTrooper)
+
+### 保存标记，再评估过滤影响
+
+先生成每个观测的QC表：sample/spot/cell ID、原始指标、坐标/FOV、每项flag、所用参数和排除理由。缺失指标保留缺失及原因，不用0补齐。再查看各flag的空间位置、交集、被标记区域和每个样本保留数。
+
+如果采用过滤，生成新的对象或版本，并保存保留ID清单、过滤前后分布、空间图和区域/细胞类型数量。与第10章相接时，再检查每个供体×条件×细胞类型是否仍有足够观测。样本级缺失和一小群cell缺失影响不同，不能在最终图表只留下一个总过滤百分比。
+
+本例R/Python均保留全部4992个spots，表达、位置、图像、scalefactors和QC记录一致。原始counts逐元素最大差为0，坐标一致，图像hash相同，比例核对容限为$10^{-12}$。这些检查覆盖读取与基础几何契约；global/local教学flags没有变成自动删除决定。专业判断与后续空间模型各有自己的验收。
+
+## 常见问题怎样定位 {#sec-ch17-troubleshooting}
+
+| 现象 | 首先检查什么 | 修复或处理依据 |
+|:---|:---|:---|
+| 点全部落在图像外 | fullres/lowres坐标与对应scale | 按同一图像只转换一次，不随意缩放到“看起来合适” |
+| 点在图内但组织方向错误 | x/y、原点、翻转与图像版本 | 核对可辨组织结构与元数据，保存显式变换 |
+| 图像整体有固定偏移 | 裁剪原点与registration | 找到源/目标坐标变换；单纯乘scale不能修复平移 |
+| 表有同样行数，表达位置却可疑 | barcode连接顺序和唯一性 | 按ID重排，并对已过滤对象重新核对 |
+| 显示距离被写成微米 | full/lowres scale与physical pixel size | 保存两种换算；面积乘pixel size平方 |
+| 一个正常解剖区域大量低计数 | 全局参考、组织异质性与目标集 | 查看局部QC及组织图，做敏感性比较 |
+| 局部flags沿空洞或未拼接FOV集中 | k近邻是否跨越不合理边界 | 改用有说明的空间图、mask或分FOV邻域 |
+| 控制比例大但控制绝对数不大 | 分母接近0、panel与altExp定义 | 同时报告绝对数/分母；不盲目补1 |
+| 密度或长宽比极端 | 面积、边界、多个核及真实形态 | 回看图像与分子归属，记录候选原因 |
+| 用新版本后QC_score过滤方向反了 | API、列名、score方向和flag定义 | 按安装版本重新审阅，保留旧输出与版本 |
+| 对象有coords却没有组织图 | 导入是否包含image与相应scale | centroid图可以存在；overlay需补齐真实图像 |
+| 过滤后niche或组成改变很大 | 区域/FOV/样本保留数与过滤规则 | 展示前后影响，把结论限定在可比较输入 |
+
+## 练习与参考答案 {#sec-ch17-exercises}
+
+### 练习1：你数的是什么 {#ex-ch17-01}
+
+常规Visium一个点有8个检测到的细胞核、12000个计数。能把它当作一个拥有12000个RNA分子的单细胞吗？
+
+<details>
+<summary>答案、理由与常见错误</summary>
+
+不能。点是spot，计数为区域汇总；核数也不是完整细胞与已捕获RNA的无误对应。探针式读数与分子/转录本定量还有实验定义。可写该spot覆盖多个核且有12000个计数，再按平台说明解释。常见错误是根据绘图点或矩阵列，把观测单位直接改称cell。
+
+</details>
+
+### 练习2：按barcode连接 {#ex-ch17-02}
+
+矩阵列为b3、b1、b2；位置表b1=(10,20)、b2=(30,40)、b3=(50,60)。连接后的前三行坐标应怎样排列？
+
+<details>
+<summary>答案、理由与常见错误</summary>
+
+应为(50,60)、(10,20)、(30,40)，索引依次b3、b1、b2。数量相同不能保证对应。连接后检查barcode完全一致且顺序相同；缺失、重复与来自另一library的记录先解释再继续。
+
+</details>
+
+### 练习3：缩放与交换轴 {#ex-ch17-03}
+
+构造fullres点(2000,1000)，比例0.1。正确lowres位置是什么？若交换x/y，点仍落在300×240图像中，范围检查能否发现？
+
+<details>
+<summary>答案、理由与常见错误</summary>
+
+正确位置(200,100)。交换后(100,200)仍在图内，范围检查不能发现。需核对坐标列语义、方向和可辨结构。常见错误是把“finite且在图内”提升为registration准确。
+
+</details>
+
+### 练习4：真实比例的演算 {#ex-ch17-04}
+
+本片比例0.027815122，把构造坐标(10000,12000)及直径127.835808 fullres像素变为lowres单位。为什么不能再把转换后坐标传给自动scale函数？
+
+<details>
+<summary>答案、理由与常见错误</summary>
+
+位置为(278.15122,333.781464)，直径约3.556像素。自动函数若再次乘scale，位置会重复缩小。原对象保存fullres，手动绘图使用转换副本；该构造坐标没有真实barcode身份。
+
+</details>
+
+### 练习5：面积与距离 {#ex-ch17-05}
+
+pixel size为0.5微米/像素，一个区域面积100像素平方，两点距离20像素。换算后的面积与距离分别是多少？
+
+<details>
+<summary>答案、理由与常见错误</summary>
+
+面积$100\times0.5^2=25$平方微米；距离$20\times0.5=10$微米。面积与距离的维度不同，不能都乘0.5。缩略图比例与physical pixel size又是两项不同记录。
+
+</details>
+
+### 练习6：改变局部参数 {#ex-ch17-06}
+
+把局部演示阈值从$-\log2$改为$-\log3$，预计flags怎样变化？把k从6变为36是否一定改进质量识别？
+
+<details>
+<summary>答案、理由与常见错误</summary>
+
+同一$\Delta$下，新阈值更负，flag集合会相同或减少；具体数目需运行。k增大改变参照区域，可能稳健，也可能跨组织结构或空洞，不能保证更好。应保存参数和空间图，再结合独立复核，不以flag数量少作为质量更高的证据。
+
+</details>
+
+### 练习7：手算边界归属 {#ex-ch17-07}
+
+图中6个分子的x为2、3、4、6、7、8。边界从5移到7.5，左右计数与总数如何变化？这能说明哪个边界更准确吗？
+
+<details>
+<summary>答案、理由与常见错误</summary>
+
+左右由3/3变为5/1，总数仍为6。它说明矩阵依赖边界，不能说明哪个边界准确；还需图像、核/膜与算法依据。即使总counts守恒，cell-level表达也可能变化。
+
+</details>
+
+### 练习8：控制比例的分母 {#ex-ch17-08}
+
+900个RNA targets和100个negative probes，计算控制/targets比值与控制/合计比例。一个没有读取控制探针的细胞，能把控制比例填0吗？
+
+<details>
+<summary>答案、理由与常见错误</summary>
+
+前者0.1111，后者0.10。没有读取控制信号属于未测量/缺失，不能证明为0。填0会让QC模型认为背景最低，改变排序。保存缺失原因并补读正确输入；跨panel还要检查探针设计。
+
+</details>
+
+### 练习9：FOV拼接 {#ex-ch17-09}
+
+第二FOV原点向右移100，两个细胞的local x为95与5，y都为50。global距离是多少？如何发现重复加offset？
+
+<details>
+<summary>答案、理由与常见错误</summary>
+
+global x为95与105，距离10个相同坐标单位。核对输入是否已叫global、FOV位置与拼接后范围；重复加offset会把第二点移到205。不能靠随意把图画得更宽来解决。
+
+</details>
+
+### 练习10：border与半径 {#ex-ch17-10}
+
+100×100的FOV中centroid=(95,50)，面积100平方微米。若FOV坐标单位就是微米，是否满足$d_\mathrm{border}<\sqrt{A/\pi}$？能否因此自动删细胞？
+
+<details>
+<summary>答案、理由与常见错误</summary>
+
+距最近边界5微米，等面积圆半径约5.64微米，满足。它提示边界复核，不能证明截断；真实形态不是圆。若FOV是像素单位，先转换才能比较，且不应自动删除全部边缘结构。
+
+</details>
+
+### 练习11：绝对阈值与百分位 {#ex-ch17-11}
+
+用图中十个“越高越好”的分数，绝对0.5与第50百分位各标记多少个低分？新版字段若改用高分为异常，能只改列名吗？
+
+<details>
+<summary>答案、理由与常见错误</summary>
+
+绝对阈值标记3个；中位数0.625标记5个。名称变化之外还要核对分数含义、比较方向、帮助与flag输出，不能只改列名。该图为构造示意，没有验证两个软件版本的数值关系。
+
+</details>
+
+### 练习12：从图到研究结论 {#ex-ch17-12}
+
+一个区域有较高控制比例，邻接两类cell label，且候选配体和受体均可见。当前图分别支持哪些判断，还缺哪些步骤？
+
+<details>
+<summary>答案、理由与常见错误</summary>
+
+控制比例提示QC复核，要检查分母、panel、边界和FOV；label邻接支持形成空间邻域假设；表达共现支持记录通讯候选。还缺质量处理、样本设计、空间图/null model、数据库与表达覆盖，必要时需独立实验。图像共现不能直接写成信号传导已经发生。
+
+</details>
+
+## 结果解释边界 {#sec-ch17-boundaries}
+
+固定输入实测证明两语言能在当前环境中读取同一counts、按barcode连接位置、保存图像与比例、计算基础QC并输出对象/overlay。示意图解释变换与边界如何影响数据，探索性flags说明不同参考规则的行为。三类证据各有范围，不能混为一个已经通过的空间分析流程。
+
+本章没有验证Xenium/CosMx分割、FOV配准、控制探针评分、SpotSweeper、hangnail检测或CODEX/IMC分析。坐标有限和counts一致也没有证明病理区域正确。后续SVG/domain、niche、deconvolution与通讯需各自保留统计单位、方法假设和验证记录。
+
+## 可晋级素材 {#sec-ch17-promotion}
+
+已运行教学入口为`scst-ch17-visium-r`与`scst-ch17-visium-python`，连接同一章、脚本、输入hash和验证记录；既有`scst-core-visium-r/python`保持ID与历史记录。`spatial-qc`、`image`、`segmentation`和`spatial-visualization`方法卡保留原代码候选，并连接本章新增的解释与教学入口。
+
+公共下载只提供精选、自行整理的代码与小型记录，维护源与下载hash核对；原始来源、镜像、完整分子、对象和本地overlay继续保留本地。来源专题未运行的状态不继承基础Visium成功。将新方法晋级为可执行模板时，还需自己的数据条件、依赖、实际命令、诊断和解释限制。

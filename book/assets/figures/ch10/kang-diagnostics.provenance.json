@@ -1,0 +1,35 @@
+{
+  "asset": "book/assets/figures/ch10/kang-diagnostics.png",
+  "sha256": "638a08046a2251912ef4d7452b3dfd97d3124db20b0935273a46c5cb1b4dca49",
+  "figure_source_label": "local-run output",
+  "generator": "scripts/book/build_calibration_figures.py",
+  "code_sha256": "0d60da2470d4d46785cda23e98066a2f668f1c587d93d8d43d6ea71ffac1c0ab",
+  "command": [
+    "outputs/core_validation/python/.venv/Scripts/python.exe",
+    "scripts/book/build_calibration_figures.py"
+  ],
+  "environment": {
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.3",
+    "pandas": "3.0.6",
+    "scipy": "1.18.1"
+  },
+  "inputs": [
+    {
+      "path": "outputs/teaching_rewrite/ch10/r/gene_diagnostics.csv",
+      "sha256": "cad5641e422675186c309f8f046830eecf8b3461c90573901e912db079ed749d"
+    },
+    {
+      "path": "outputs/teaching_rewrite/ch10/r/differential_expression.csv",
+      "sha256": "03b522a40ad174c8c79fc9d635e49ab61920ff32d07d321ab6a1aa9eab17045c"
+    },
+    {
+      "path": "outputs/teaching_rewrite/ch10/python/differential_expression.csv",
+      "sha256": "47082d137013b242f4d203cee6f71e42c9df7ccf077bfc590fd461115f1a0cc4"
+    }
+  ],
+  "toy_parameters": null,
+  "meaning": "Dispersion regularization and cross-language coefficients; agreement is not biological truth",
+  "human_teaching_review": "pending",
+  "third_party_microscopy_pixels": false
+}

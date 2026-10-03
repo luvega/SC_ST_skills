@@ -19,8 +19,11 @@ source_files:
   - "../../../book/chapters/10-downstream-statistics/正文.md"
   - "../../../materials/markdown/workbuddy_sc00_2026/documents/sc-best-practices_ebook/05_Dealing_with_conditions/01_Differential_gene_expression_analysis.md"
   - "../../../materials/raw/workbuddy_sc00_2026/sc-best-practices_ebook/05_Dealing_with_conditions/01_Differential_gene_expression_analysis.md"
+  - "../../../references/teaching_coverage/ch10.jsonl"
+  - "../../../examples/chapter10/README.md"
+  - "../../../materials/markdown/workbuddy_sc00_2026/documents/OSCA_Book/markdown/OSCA.multisample/04-multi-sample-comparisons.md"
 claims:
-  - claim: "正文为方法草稿；代码状态按片段和案例分别记录。"
+  - claim: "正文补齐背景、计算、双语言操作、读图与练习；固定案例已实测，来源专项保持未运行。"
     evidence_status: "source-backed"
 relations:
   - type: "applies_to"
@@ -72,196 +75,738 @@ skill_provenance:
     evidence_boundary: "先记录缺陷再作 technical tutorial refactor；不验证代码或生物学结论。"
 execute:
   eval: false
+teaching_revision: "expanded-tutorial-v2-20261003"
+teaching_review: "pending-user-content-review"
+teaching_case_ids:
+  - "scst-ch10-pseudobulk-r"
+  - "scst-ch10-pseudobulk-python"
 ---
 
-# Pseudobulk 与样本层级差异表达 {.unnumbered .scst-body-title}
+# Pseudobulk与样本层级差异表达 {.unnumbered .scst-body-title}
 
-Pseudobulk 以供体或样本为重复，在每个 cell type 内加总原始 counts，再使用适合样本层级计数的模型检验条件差异。聚合方式、配对关系和 contrast 必须在结果表之前确定。
+八位供体的血液细胞各分成两份，一份保留为对照，一份接受刺激。测序后，每位供体得到几百到几千个单细胞。现在要回答的是：刺激是否使CD14+单核细胞的某些基因表达发生改变？这与“哪个基因能区分单核细胞和T细胞”不同。前者比较条件，后者帮助识别细胞类型；两者需要的统计单位也不同。
+
+同一供体的细胞共享遗传背景、生活史、采样和处理过程。获得更多细胞，可以更清楚地描述这位供体，却没有增加供体人数。Pseudobulk先在每个供体、每个条件、每种细胞类型内把原始计数求和，再以供体条件样本开展分析。本章从一个可手算的小例子开始，随后用Kang数据保留全部八个供体的配对，分别完成R和Python路线。
 
 ## 本章分节大纲
 
-1. 聚合单位与 count 守恒。
-2. 配对 Kang 案例与模型设计。
-3. R 与 Python 统计入口。
-4. 输出检查与结论写法。
+1. 实验问题、细胞类型与统计单位。
+2. 同供体相关性、伪重复及手算聚合。
+3. 配对设计、模型符号、设计矩阵和秩。
+4. 样本归一化、离散度、检验、过滤与FDR。
+5. 独立完整的R与Python操作。
+6. 配对图、火山图、表达量—效应图和结果表。
+7. OSCA多样本来源专题、排错与练习答案。
 
 ## 课程来源
 
-SC00 与 SP00 课程提供任务情境和代码操作经验；WorkBuddy 2026 新课程提供补充问题、对象与方法材料。全文转录及译文只保留在本地来源层。本章结合下列英文方法材料编写中文叙述，包名、输入语义与验证边界分别核查。
+SC00课程中的差异、比较和多重检验问题提供研究情境；OSCA.multisample和Single-cell best practices提供聚合、样本诊断和统计路线。原始转录、精修稿、译文与AI摘要分别保留来源身份。课程里关于“多次检验容易出现偶然命中”的提问在这里展开为FDR演算；口播中的简略理由和工具选择不直接充当统计依据。
 
-- `sc-best-practices_ebook/05_Dealing_with_conditions/01_Differential_gene_expression_analysis.md`（来源档案路径；不在本书镜像全文）。
+逐知识点的本地素材台账为`references/teaching_coverage/ch10.jsonl`，记录原书位置、正文锚点、图表、代码、练习和处理理由。全书素材池中的相关章节继续保留，不以引用一个书名表示已经吸收全部细节。
 
 ## 参考来源
 
-- [01_Differential_gene_expression_analysis](https://www.sc-best-practices.org/conditions/differential-gene-expression)。英文来源用于方法与输入约束，不代表本地运行。
+- [Single-cell best practices：条件间差异表达](https://www.sc-best-practices.org/conditions/differential-gene-expression)：本地2026-09-08版本；Kang输入、聚合与Python路线。
+- [OSCA.multisample：DE analyses between conditions](https://bioconductor.org/books/release/OSCA.multisample/multi-sample-comparisons.html)：本地1.22.0版本；嵌合胚胎、样本诊断、edgeR和多标签比较。
+- [DESeq2官方教程](https://bioconductor.org/packages/release/bioc/vignettes/DESeq2/inst/doc/DESeq2.html)：原始计数、设计、结果列、离群值和收缩；本章实测版本1.52.0。
+- [PyDESeq2官方教程](https://pydeseq2.readthedocs.io/en/stable/auto_examples/plot_minimal_pydeseq2_pipeline.html)：当前接口与结果提取。以实际环境记录为准。
+- Kang等的实验背景见[@kang2018multiplexed]。伪重复与方法比较可继续阅读[Squair等2021](https://doi.org/10.1038/s41467-021-25960-2)、[Zimmerman等2021](https://doi.org/10.1038/s41467-021-21038-1)和[Murphy与Skene2022](https://doi.org/10.1038/s41467-022-35519-4)。它们的比较条件不同，不应合并成某个工具在所有研究中都最优的结论。
 
 ## 学习目标
 
-- 按样本和 cell type 求和 raw counts。
-- 审核配对设计、过滤和 contrast。
-- 比较两语言聚合一致性并复核 DE 输出。
+- 分清细胞、供体、条件和实验样本，并说明何时出现伪重复。
+- 演算原始counts聚合，检查计数守恒、ID顺序和缺失组合。
+- 解释配对模型的每一项，以及16×9设计矩阵、秩9和剩余7个维度的含义。
+- 完成一种语言的完整路线，理解样本size factor、离散度、log2FC、标准误、P值和padj。
+- 根据配对图和结果表发现异常，写出限定于当前细胞类型及实验设计的结论。
 
-## 聚合单位与 count 守恒
+## 研究问题与Kang实验背景 {#sec-ch10-question}
 
-输入包括 raw counts、sample_id、donor_id/replicate、condition/label 和 cell_type。按 donor×condition 定义一个实验 sample，再在每个 cell type 内求和。平均 normalized expression 或把单个细胞当重复不等同于 counts pseudobulk。QC、标签和最少细胞规则应事先记录。
+### 条件差异与细胞类型marker回答不同问题
 
-聚合表一列/行对应一个 sample-cell_type 组合，metadata 与 count matrix 的顺序严格匹配。检查每组细胞数、总 counts、缺失组合、整数与非负值以及所有聚合计数是否与纳入细胞的总量一致。两语言共同输入时，聚合矩阵应在同一 gene/sample order 下精确一致。
+假设某基因在单核细胞中比T细胞高，它可以帮助解释一个聚类的身份。如果该基因在stim单核细胞中比ctrl单核细胞高，我们还需要判断这是否在不同供体中形成稳定的条件差异。把所有stim细胞与所有ctrl细胞直接作Wilcoxon检验，检验样本数会变成细胞数；该结果没有自动处理同供体细胞的相关性。
 
-## 配对 Kang 案例与模型设计
+本章选择已经提供的CD14+ Monocytes标签。标签在不同条件下是否可靠、是否存在被刺激改变的细分状态，属于进入统计前要检查的前提。若标签受条件驱动而改变，某组聚合出来的细胞可能与另一组并非同一群体。可以结合第8、9章复核共同标签，再做本章分析。使用整合坐标定义标签后，计数仍回到原始RNA counts。
 
-来源 Kang 对象含 8 个供体在 ctrl/stim 两条件的测量，共 16 个供体条件样本，不能描述为 16 个独立病人或疾病/健康比较 [@kang2018multiplexed]。核心验收可以只分析 CD14+ Monocytes，保留所有可用供体的配对关系。样本层级的模型可写为 ~ replicate + label，contrast 为 stim 相对于 ctrl。
+### 八供体、两条件及配对关系
 
-新版英文教学来源展示了 ~ label 并提到 PCA 中 replicate 不突出。教材采用配对结构的审核规则：实验配对关系不由 PCA 相关性决定，不能因为主成分未突出就删掉 donor。拟合前确认 pair coverage、design rank 和 residual degrees of freedom；缺配对时报告真实纳入方式，不通过补零制造生物重复。
+本地Kang教学对象来自八位供体，每位供体有ctrl和stim两个条件；来源描述stim为6小时IFN-β处理。这是同供体的条件配对。它不能表述为八个健康人加八个患病人，也不能把16个供体条件样本写成16个独立病人。
 
-## R 与 Python 统计入口
+实验中的“配对”表示两份样本来自同一供体；不是同一个细胞被测了两次。单细胞RNA测序通常消耗细胞，ctrl与stim中的细胞各自提供一份测量。配对模型利用供体身份控制供体间的基线差异，再估计共同条件效应。
 
-R 可使用 DESeq2、edgeR 或 limma-voom；Python 可使用 PyDESeq2，聚合可由 decoupler 或显式稀疏矩阵分组完成。R/Python 对照先固定 counts、metadata、gene filtering、reference level 和 design，再检查 log fold change 方向、结果列、有限数值和多重检验标记。不同包的离散度估计、默认过滤和收缩不同，不能要求所有 P 值完全一致。
+本例只分析CD14+单核细胞，保留5696个满足检测基因数不少于200的细胞。这个筛选复现固定教学案例，不替代完整的双细胞、污染、样本质量或标签审计。进入你自己的研究时，先从第5章保存的QC对象开始，并记录纳入规则。
 
-低表达过滤按 cell type 进行。保存纳入样本数、设计矩阵、library-size/normalization 摘要、效应量、统计量、P value、adjusted P value 与拟合失败原因。logFC shrinkage 和多重检验选择应显式记录，不在绘图时悄然改变统计结果。
+## 为什么更多细胞不能代替更多供体 {#sec-ch10-replication}
 
-## 输出检查与结论写法
+### 同供体细胞为何相关
 
-火山图服务于已有结果表；先检查 contrast、样本异常、全部零基因、离群值和 NA padj。报告效应大小和不确定性，说明结论对应的 cell type、样本范围和刺激条件。只在一个 donor 或没有足够残差自由度的 label 中观察到变化，可以报告描述性表达模式，但不作群体层面的可靠检验。
+示意地写成“某个细胞的表达=供体基线+条件影响+该细胞自身波动”。来自供体A的所有细胞共享A的基线，因此它们不是像从不同供体各抽一个细胞那样独立。若A恰好具有较高基线，又为stim贡献了更多细胞，混合细胞检验可能把供体构成差异当成条件影响。
 
-保存 design.csv、pseudobulk count matrix、DE table、参数与 validation manifest。一个基础模型成功拟合并不验证该 cell type 标签真实，也不证明上调基因是直接作用靶点。
+**伪重复（pseudoreplication）**是把相关的测量当成独立重复进行推断。问题不在于细胞不能提供信息，而在于检验的独立性假设与实验层级不一致。对一个供体随机拆出十个“伪样本”，可以检查计算或采样稳定性，却仍然只有一个供体；不能借此推断人群的条件效应。
 
-## 既有方法稿的保留与衔接
+### 深读：一个相关性示意公式
 
-以下专题来自旧版长正文。历史节号保留用于追踪来源，当前阅读顺序以本章分节大纲为准。原稿中的示例输出属于来源输出；片段上的旧 validation_status 不因迁移或新核心测试而自动升级。
+若每位供体有相同的$m$个细胞，单个细胞的方差为$\sigma^2$，同供体任意两个细胞的相关系数为$\rho$，供体平均值的方差为
 
-### 原稿专题 10.3：Pseudobulk DE：把细胞分辨率转成样本层级推断
+$$
+\operatorname{Var}(\bar y)=\frac{\sigma^2}{m}\{1+(m-1)\rho\}.
+$$
 
-Pseudobulk DE 的核心是把同一 sample 和同一 label 下的细胞 counts 加总，形成 sample-label 组合。OSCA multisample 章节使用 chimeric mouse embryo 数据演示这一点：先在整合坐标中获得共同 label，再用 raw counts 按 `celltype.mapped` 和 `sample` 聚合。来源示例把 19,426 个 cell 组织成 186 个 pseudobulk columns；之后每个 label 可以单独进入 edgeR 或 limma-voom 统计模型。
+$\bar y$是这位供体的细胞平均值；$\rho$衡量同供体细胞共同变化的程度。推导从平均值方差开始：$m$个自身方差加上$m(m-1)$个协方差，再除以$m^2$。只有$\rho=0$时，才回到独立测量的$\sigma^2/m$。
+
+令$m=100$、$\rho=0.1$，括号中的放大因子为$1+99\times0.1=10.9$。忽略相关性会把均值的不确定性估得过小。若用$m/10.9\approx9.17$作直观“有效信息量”，也只能解释这个简化、等相关示意，不能据此宣布100个细胞等于9.17位供体。实际RNA计数不服从这份简化连续模型，研究仍需按真实供体层级设计。
+
+### 主方案与可改变选择的条件
+
+在有足够供体重复、每个目标细胞类型有可用细胞的条件比较中，本章用原始计数求和的pseudobulk作主路线。它的聚合单位明确，能接入成熟的样本层级计数模型。
+
+细胞层级混合模型可以显式加入供体随机效应，也可以研究细胞间分布变化；它需要另行确定分布、随机效应结构、拟合诊断和计算资源。细胞层级模型中加入一个“供体”字段，并不等于所有相关性已经处理。少供体时，随机效应估计同样困难。当前两种语言示例验证的是求和pseudobulk，不继承到MAST、glmmTMB或其他混合模型。
+
+## 从八个示意细胞到四个样本 {#sec-ch10-aggregation}
+
+下面的计数是教学构造，**不是Kang实验结果**。两个供体A、B各有ctrl/stim，每个供体条件组合有两个同类细胞。
+
+| 细胞 | 供体 | 条件 | gene1 | gene2 |
+|:---|:---|:---|---:|---:|
+| A-c1 | A | ctrl | 1 | 9 |
+| A-c2 | A | ctrl | 3 | 7 |
+| A-s1 | A | stim | 4 | 6 |
+| A-s2 | A | stim | 6 | 4 |
+| B-c1 | B | ctrl | 2 | 8 |
+| B-c2 | B | ctrl | 4 | 6 |
+| B-s1 | B | stim | 5 | 5 |
+| B-s2 | B | stim | 7 | 3 |
+
+A_ctrl的gene1为$1+3=4$，gene2为$9+7=16$。其他组按相同方式求和：
+
+| 基因 | A_ctrl | A_stim | B_ctrl | B_stim |
+|:---|---:|---:|---:|---:|
+| gene1 | 4 | 10 | 6 | 12 |
+| gene2 | 16 | 10 | 14 | 8 |
+| 总量 | 20 | 20 | 20 | 20 |
+| 聚合细胞数 | 2 | 2 | 2 | 2 |
+
+聚合后四个样本共有80个计数，与八个细胞的总计数相同。gene1总计数为32，gene2为48；每个基因也守恒。若一个细胞被分入两个组，总量会变大；若metadata连接漏掉细胞，总量会变小。检查总量与分组覆盖，可以发现这类错误。
+
+![source-backed schematic：教学构造的原始细胞计数与供体条件求和；颜色表示两个示意基因。](../../assets/figures/ch10/toy-pseudobulk.png){#fig-ch10-toy}
+
+左图横轴为八个细胞，纵轴为原始计数；蓝色和橙色分别是gene1、gene2。右图横轴为四个供体条件样本，纵轴为求和计数。堆叠高度全部为20来自刻意设置的示意数据，真实实验通常不相等。gene1在stim的条段较高是一项构造的表达变化，不能对这张图作真实生物学检验。
+
+### 为什么要求原始counts求和
+
+第6章中，每个细胞都可以按自身总量缩放到10000，再取log1p。把这些归一化值相加，会把细胞自己的缩放因子和伪计数带进样本；它不再是实验产生的整数计数总量。$\log(1+a)+\log(1+b)$也不等于$\log(1+a+b)$。
+
+本章把原始RNA计数求和，交给样本层级模型重新估计样本尺度和计数变异。不要输入Seurat integrated assay、SCT残差、AnnData的log-normalized X或批次校正值。整数检验是必要的数值检查，但不是来源证明；把连续值四舍五入并不能变回原始counts。
+
+### 聚合前要检查哪些metadata
+
+**Metadata**是描述行或列的表格。本章的细胞metadata每行对应一个cell ID，并提供供体、条件和细胞类型。计数矩阵与表格必须是同一批细胞、同一顺序。不能因为两者行数一样，就直接按行相加。
+
+同一供体在不同条件下是不同实验样本，因此聚合键为供体×条件×细胞类型。只按供体求和会把ctrl与stim混在一起；只按条件求和会把八位供体压成两个样本，丢掉重复。不同批次可能还有技术重复：如果它们确实来自同一供体同一条件的同一生物材料，如何合并要根据实验记录判断，不能单凭名字相似决定。
+
+本例聚合后记录每组$n_\mathrm{cells}$和总counts。细胞数影响profile的采样稳定性，计数总量影响测量精度。最少10个细胞、最少1000个UMI是这份固定案例的审核条件，不是所有组织的通用门槛。更多细胞的样本也不自动拥有更多独立生物重复。
+
+## 配对设计、缺失组合与矩阵 {#sec-ch10-design}
+
+### 先看八个完整配对
+
+本次纳入的供体是patient_101、1015、1016、1039、107、1244、1256、1488。它们在数据里作为字符串保留，避免自动转成数字后改变ID。每位供体ctrl和stim各一列，合计16个样本。聚合后各组合细胞数从126到859不等。
+
+![local-run output：Kang实际细胞数和配对设计矩阵。](../../assets/figures/ch10/kang-design.png){#fig-ch10-design}
+
+左图横轴是供体，蓝条为ctrl、橙条为stim，纵轴是纳入的CD14+细胞数。观察的是覆盖和平衡，不要求两条等高。若某供体只有一条，先查样本是否没有测、QC后没有这类细胞、标签没有对齐，还是聚合代码漏组。本例八对均保留，没有补零制造样本。
+
+右图每行是一个供体条件样本，每列是一项模型编码，深色为1、浅色为0。第一列截距全为1；其后七列标记除参照供体以外的供体；最后一列在stim样本为1、ctrl为0。这张图不是表达热图，颜色不表示某基因高低。
+
+### 把模型公式读成中文
+
+R/Python都使用`~ replicate + label`。`replicate`保存供体身份，`label`保存ctrl/stim。模型可以写为
+
+$$
+Y_{gj}\sim\mathrm{NB}(\mu_{gj},\alpha_g),\qquad
+\log\mu_{gj}=\log s_j+\beta_{g0}+\sum_{d=2}^{8}\gamma_{gd}I(d_j=d)+\beta_{gS}I(c_j=\mathrm{stim}).
+$$
+
+$g$是基因，$j$是供体条件样本；$Y_{gj}$为原始求和计数，$\mu_{gj}$为模型预计的平均计数。$s_j$是样本size factor，作为已估计的尺度进入模型。$\beta_{g0}$为参照供体ctrl的对数基线；$\gamma_{gd}$为其他供体相对参照供体的基线差；$\beta_{gS}$为共同刺激效应。$I(\cdot)$是指示函数：条件成立为1，否则为0。$\alpha_g$描述比Poisson额外的变异，下一节展开。
+
+同供体stim与ctrl的预计对数表达相减，供体基线项抵消，留下条件效应及两个样本的尺度差。模型不要求每个人变化完全相同，但这里只估计一个共同条件系数；若研究问题是不同供体或分层人群的反应差异，需要额外设计和重复。
+
+公式使用自然对数。结果表的`log2FoldChange`是$\beta_{gS}/\log 2$。log2FC为1表示尺度校正后的模型倍数为2，为-1表示1/2；不是增加或减少一个UMI。
+
+### 用两个供体理解编码与秩
+
+简化为A、B两供体，模型只有截距、B指示和stim指示：
+
+| 样本 | 截距 | 供体B | stim |
+|:---|---:|---:|---:|
+| A_ctrl | 1 | 0 | 0 |
+| A_stim | 1 | 0 | 1 |
+| B_ctrl | 1 | 1 | 0 |
+| B_stim | 1 | 1 | 1 |
+
+这三列提供三种可独立区分的方向，矩阵秩为3。四行减去秩，剩余1个维度用于区分拟合之外的变化。八供体时是截距1列+其他供体7列+stim1列，共9列；16行、秩9、剩余$16-9=7$个维度。
+
+**满秩（full rank）**表示没有某列可由其他列线性组合得到。若再添加16个样本各自的虚拟变量，刺激列可由stim样本列相加得到，模型不能独立估计每个样本项和刺激项。若把供体A放在ctrl批次、供体B放在stim批次，且每个供体只测一个条件，供体与条件也可能完全混杂，分析不能用拟合技巧恢复缺少的实验信息。
+
+这里的7是设计矩阵的残差维数。DESeq2默认Wald检验使用标准正态近似，**不是拿7自由度的t分布检验每个系数**。计数GLM的离散度估计又会跨基因借用信息，不能把普通最小二乘的所有公式直接搬过来。
+
+### 缺一份样本时怎么办
+
+缺失stim样本与“测了stim但该基因计数为0”不同。后者是观测，前者没有该样本。不要新增一列全零来补齐。若少一份样本，可以根据真实可用样本拟合不平衡配对设计，但需要重新检查秩、供体与条件覆盖，并说明条件效应主要由哪些完整配对提供。若一个细胞类型只在单一条件存在，细胞组成问题与该群内部表达问题也要分别处理。
+
+全零基因在真实存在的样本中可以出现。对于某种细胞类型完全没有细胞的供体条件组合，零值不能表示“这一类细胞表达量为0”。先在第11章处理是否缺失/丰度变化，再决定本章纳入哪些可测profile。
+
+### 来源分歧：为什么不能凭PCA删供体
+
+本地Python最佳实践来源在PCA中未见明显的replicate关联，随后示范`~ label`，并有把ctrl/stim称作control/disease patients的简写。本章核对实验配对后采用`~ replicate + label`，将ctrl/stim解释为同供体条件样本。PCA展示的是较大的变异方向，不能证明供体效应不存在，也不能撤销实验配对。
+
+同一来源讨论中把批次校正与样本内相关性处理放在相近位置。本章保留两者的区别：整合可以帮助共同标注，样本层级统计仍需处理真实供体结构。来源差异、采用理由及正文位置进入素材台账。
+
+## 样本归一化与计数变异 {#sec-ch10-model}
+
+### 细胞数不相同为何仍可求和
+
+两个样本可能分别聚合200和400个同类细胞。后者往往总量更大；假设大部分基因的相对表达构成可比，可以用样本size factor校正尺度。本章不会先强行把细胞数下采样成一样，也不会把`n_cells`默认当offset。那样会改变问题或丢弃计数。若细胞数与细胞状态、RNA总量或亚群构成关联，仍需在解释和敏感性分析中检查。
+
+DESeq2常用median-of-ratios：对每个可用基因先取跨样本几何均值，再计算该基因在每个样本中的计数与几何均值之比；每个样本以多个基因比值的中位数获得尺度。它与第6章“每个细胞统一target sum=10000”有联系，但不是同一个算法。
+
+演算一个**示意**：两个样本的三个稳定基因为(10,20)、(20,40)、(30,60)。第一基因几何均值$\sqrt{10\times20}=14.142$；两样本比值为0.707和1.414。其他两基因也给出同样的比值，样本因子约为0.707、1.414。将计数除以因子，第一基因两样本均约14.142。这里的绝对尺度来自因子定标，相对尺度为两倍。
+
+若大多数基因单向改变，或一小部分极高表达基因支配构成，这类相对归一化假设需要复核。实验若具有可信外源参照或预定控制基因，可采用相应策略并单独验证。没有参照时，不把DESeq2的相对差异解释为每个细胞绝对RNA分子数变化。
+
+### 均值与离散度为何都要估计
+
+负二项模型允许
+
+$$
+\operatorname{Var}(Y_{gj})=\mu_{gj}+\alpha_g\mu_{gj}^{2}.
+$$
+
+Poisson的方差等于均值。负二项增加$\alpha_g\mu^2$，表示超过简单计数采样的变异。示意$\mu=100,\alpha=0.1$时，方差为$100+0.1\times10000=1100$，标准差约33.17；按Poisson会得到标准差10。如果把供体间变异压到过小，条件检验会显得过于精确。
+
+只有16个样本时，每个基因单独估离散度可能不稳定。DESeq2先估逐基因离散度，再拟合随表达量变化的趋势，并借用跨基因信息稳定估计。离群高离散度基因有相应处理，不是所有基因都被强行压到同一条曲线。基因自身估计、趋势和最终估计需要保留，以便诊断。
+
+## 从模型到结果表 {#sec-ch10-testing}
+
+### 拟合步骤与Wald检验
+
+本例以`DESeq()`或`dds.deseq2()`依次完成样本尺度、离散度、均值—离散度趋势、最终离散度及系数拟合。`results()`/`DeseqStats`对指定contrast计算结果。contrast是明确的比较方向，本例始终是stim相对于ctrl。
+
+Wald统计量为“估计的效应除以标准误”。若示意log2FC=1、标准误0.25，则统计量为4。标准误表示当前数据与模型下估计有多不确定；它不同于单个细胞表达值的标准差。默认检验的原假设是该条件系数为0。零附近的小P值表示数据与这份零效应模型不相容，不能独立证明机制、直接靶点或治疗有效。
+
+### 低表达过滤与独立过滤
+
+很多基因在每个样本中只有0或1个计数，难以稳定估计条件差异。本例在16个pseudobulk中保留“至少8个样本计数不少于10”的基因；从15706个基因进入3765个拟合基因。它是一份事先固定的教学规则，允许某些主要在stim表达的基因进入，不要求两条件每个样本都非零。
+
+不要先只留第6章的HVG，再把检验范围当成整个转录组。HVG按细胞变异选择，与条件DE问题不同。`filterByExpr()`等按设计与表达量过滤的办法可作有依据的替代，但两语言对照时先使用同一保留集合。
+
+DESeq2结果阶段还可依据平均表达量进行独立过滤，目的是提高给定FDR下的检出能力。预过滤、结果阶段独立过滤、Cook's离群值处理是不同步骤，均需记录。不能把绘图时删掉低表达基因当作正式统计流程的一部分。
+
+### 多重检验：为何有padj
+
+若在完全无差异的**示意**下检验1000个基因，每个都以0.05门槛筛选，期望会出现约50个偶然的小P值。FDR关注最终声明的差异基因集合中，错误发现比例的期望；FDR=0.05不表示每个入选基因都有恰好5%的错误概率，也不保证每次结果都只有5%错误。
+
+Benjamini–Hochberg校正先对$m$个可检验P值排序，用$p_{(i)}m/i$构造调整量，再从后向前取累计最小值，维持单调性，并截断在1以内。示意四个P值为0.001、0.01、0.04、0.2，初算为0.004、0.02、0.05333、0.2，已单调；在0.05下前两个入选。不是简单把每个P值都乘以4后称为BH。
+
+当每个细胞类型分别产生一张表时，需要说明padj是在每张表内部还是在所有细胞类型×基因组合内校正。对多个细胞类型各自筛选后再合并，错误控制范围不能默认为全局。更复杂的层级检验应单独制定，不在本章暗中改变。
+
+### 结果列、NA与效应收缩
+
+| 列 | 在本例中怎样读 | 常见误读 |
+|:---|:---|:---|
+| `baseMean` | 全部纳入样本经size factor校正的计数平均 | 单个细胞的平均表达、ctrl均值 |
+| `log2FoldChange` | stim/ctrl的模型条件系数，log2尺度 | 原始均值直接相除、百分比 |
+| `lfcSE` | 当前系数的标准误 | 基因在所有细胞中的标准差 |
+| `stat` | Wald统计量 | 效应大小或细胞相关性 |
+| `pvalue` | 当前原假设检验的未调整P值 | 机制为假的概率 |
+| `padj` | 当前检验集合及过滤设置下的多重校正值 | 每个基因都相同的错误率 |
+
+全零基因、Cook's离群值或独立过滤可能产生不同位置的NA。P值存在但padj缺失，常需要查独立过滤；两者均缺失时先查全零或离群值处理。当前固定案例预过滤后的3765个基因没有这些列的NA，这不代表其他研究不会遇到。不要把NA填成0，那会把无法可靠检验的基因画成最显著。
+
+低计数基因的log2FC可能很不稳定。`lfcShrink()`可以借助适当先验稳定展示与排序；要报告所用算法、系数和版本。未收缩的检验结果与收缩后的效应并非同一列。本章实际图用未收缩效应，没有安装或运行额外收缩方法，不声称已验证apeglm/ashr。
+
+## 实例数据与代码 {#sec-ch10-code}
+
+### 固定输入及两路线共用规则
+
+完整脚本与辅助文件见[运行说明](../../assets/code/ch10/README.md)和[代码包](../../assets/code/ch10/ch10_scripts.zip)。下载后将同语言的`common`辅助文件与主脚本放在同一目录，并显式指定输入、输出路径。本章的短段按顺序在一个新会话中运行；另一语言用自己的会话。
+
+输入目录含`counts.mtx`（gene×cell）、`genes.csv`（gene ID与symbol）和`cell_metadata.csv`（cell ID、replicate、label、cell_type）。它们由同一固定Kang来源对象导出，数据入口和文件SHA256见[本次实测记录](../../assets/code/ch10/validation-record.md)。不要从另一个对象单独抽metadata来搭配矩阵。
+
+共同规则为CD14+ Monocytes、每细胞检测基因数≥200、每个组合≥10细胞及≥1000计数、基因≥10计数在≥8样本、八对完整覆盖、设计`~ replicate + label`、contrast=`stim/ctrl`、alpha=0.05。两语言差异比较只在这些条件一致后进行。
+
+### R路线：读取并对齐原始细胞
+
+先确定项目环境与输入路径，再读取计数及表格。R矩阵的行为基因、列为细胞。把gene ID与cell ID放进dimnames，后面所有连接才有明确依据。
 
 ```r
 #| eval: false
-#| source_path: materials/markdown/bioconductor_books/OSCA/pages/osca.multisample-multi-sample-comparisons.md
-#| language: R
-#| framework: Bioconductor/scuttle/edgeR/SingleCellExperiment
-#| data_source: OSCA WT chimera multisample source example
-#| input_object: merged SingleCellExperiment with raw counts, celltype.mapped and sample metadata
-#| expected_output: pseudobulk SingleCellExperiment with one column per cell type and sample combination
-#| validation_status: source-backed
-library(scuttle)
-
-summed <- aggregateAcrossCells(
-  merged,
-  id = colData(merged)[, c("celltype.mapped", "sample")]
-)
-
-label <- "Mesenchyme"
-current <- summed[, label == summed$celltype.mapped]
-```
-
-聚合以后，统计单位变为 sample-label profile。OSCA 来源代码随后把某个 label 的 pseudobulk counts 转为 `edgeR::DGEList`，过滤细胞数过少的 sample-label 组合，过滤低表达基因，计算 normalization factors，并用包含 batch 或 paired design 的 design matrix 进行模型拟合。
-
-```r
-#| eval: false
-#| source_path: materials/markdown/bioconductor_books/OSCA/pages/osca.multisample-multi-sample-comparisons.md
-#| language: R
-#| framework: edgeR pseudobulk differential expression
-#| data_source: OSCA WT chimera multisample source example
-#| input_object: pseudobulk counts for one cell label with sample-level metadata
-#| expected_output: edgeR object and design ready for sample-level differential expression
-#| validation_status: source-backed
-library(edgeR)
-
-y <- DGEList(counts(current), samples = colData(current))
-
-discarded <- current$ncells < 10
-y <- y[, !discarded]
-
-keep <- filterByExpr(y, group = current$tomato)
-y <- y[keep, ]
-y <- calcNormFactors(y)
-
-design <- model.matrix(~ factor(pool) + tomato, y$samples)
-```
-
-这个例子说明 pseudobulk DE 的三个边界。第一，label 必须在不同 sample 或 condition 中有足够细胞，否则 profile 不稳定。第二，design matrix 要反映 batch、paired sample、donor 或 patient 等实验结构。第三，聚合必须使用 raw counts；用整合后的 corrected values 做 DE 会把真实条件差异和 batch correction 混在一起。OSCA differential abundance 章节也强调，corrected values 可用于共同聚类和 label 定义，但 DE 本身应回到未校正 counts 的 sample-level profile。
-
-本书的轻量示例可以生成 pseudobulk-ready grouping table，暂不直接运行 DE。下面的 Zeisel 示例来自在线教材轻量实例登记，当前没有本地 smoke-test 通过记录，因此只能标为 `smoke-planned`。
-
-```r
-#| eval: false
-#| source_path: references/book_chapter_map.md; examples/scst_book_light_example_registry.md
-#| language: R
-#| framework: Bioconductor/scRNAseq/SingleCellExperiment
-#| data_source: scRNAseq::ZeiselBrainData()
-#| input_object: SingleCellExperiment returned by scRNAseq
-#| expected_output: grouping table for later pseudobulk planning
-#| validation_status: smoke-planned
-library(scRNAseq)
-
-sce <- ZeiselBrainData()
-design_table <- data.frame(
-  cell = colnames(sce),
-  sample = sce$sample_name,
-  label = sce$level1class
-)
-
-head(design_table)
-```
-
-这个 smoke-planned 例子的目标是检查 `sample` 和 `label` 是否足以形成 sample-label 组合，暂不报告 DE。若 `sample_name` 缺失或所有细胞来自一个样本，示例不能晋级为 pseudobulk DE，只能作为对象审计或 marker 教学材料。
-
-## 实例数据与代码
-
-### 输入约束明确的操作片段
-
-以下片段展示本章的一个审查或方法步骤。变量和输入文件必须来自真实前置步骤；完整流程需要继续核对来源、环境和产物。未独立运行的片段状态保持 `smoke-planned`。
-
-```r
-#| eval: false
-# source_path: book/chapters/10-pseudobulk-differential-expression/index.qmd; materials/raw/workbuddy_sc00_2026/sc-best-practices_ebook/05_Dealing_with_conditions/01_Differential_gene_expression_analysis.md
-# data_source: 真实输入或本章所述公开数据；不生成替代数据
-# input_object: pb_counts：gene×sample 原始聚合 counts；design：行名匹配 sample
-# expected_output: 配对 ~replicate+label DESeq2 结果
-# validation_status: smoke-planned
+# source_path: examples/chapter10/kang_pseudobulk.R
+# data_source: fixed Kang exported counts and metadata
+# input_object: counts.mtx + genes.csv + cell_metadata.csv
+# expected_output: ID-aligned gene-by-cell counts and cell metadata
+# validation_status: smoke-tested-fixed-input
+library(Matrix)
 library(DESeq2)
-stopifnot(identical(colnames(pb_counts), rownames(design)))
-design$replicate <- factor(design$replicate)
-design$label <- relevel(factor(design$label), ref = "ctrl")
-mm <- model.matrix(~ replicate + label, data = design)
-stopifnot(qr(mm)$rank == ncol(mm))
-dds <- DESeqDataSetFromMatrix(pb_counts, design, ~ replicate + label)
-dds <- DESeq(dds)
-res <- results(dds, contrast = c("label", "stim", "ctrl"))
-write.csv(as.data.frame(res), "paired_pseudobulk_de.csv")
-# ctrl/stim 按来源实际 levels 核对；勿以细胞层级拟合替代聚合。
+input_dir <- "outputs/core_validation/data/kang"
+output_dir <- "outputs/teaching_rewrite/ch10/manual_r"
+dir.create(output_dir, recursive=TRUE, showWarnings=FALSE)
+meta <- read.csv(file.path(input_dir, "cell_metadata.csv"),
+                 row.names=1, colClasses=c(replicate="character"))
+genes <- read.csv(file.path(input_dir, "genes.csv"))
+counts <- as(readMM(file.path(input_dir, "counts.mtx")), "CsparseMatrix")
+rownames(counts) <- genes$gene_id
+colnames(counts) <- rownames(meta)
+stopifnot(ncol(counts)==nrow(meta), !anyDuplicated(colnames(counts)),
+          all(counts@x >= 0), all(counts@x == round(counts@x)))
 ```
 
-### R/Python 核心运行入口
+这份导出文件约定矩阵列顺序与metadata行顺序相同，runner记录三份文件的hash。给矩阵赋列名本身不能证明它们来自同一导出过程；换成自己的文件时，要以原始barcode表核对顺序。`counts@x`只访问稀疏矩阵保存的非零元素，避免为检查整数而展开巨大稠密矩阵。
 
-2026-10-03 六项固定数据入口与三组跨语言契约通过独立环境本地运行；状态为 `smoke-tested-fixed-input`。实际检查见[公开验证记录](../../assets/code/core/validation_record.json)。这些入口只覆盖下表指定任务，未运行的专项保留原状态。
+### R路线：筛选、求和并检查配对
 
-| 语言 | case_id | 配套脚本 | 固定输入状态与范围 |
-|:---|:---|:---|:---|
-| R | `scst-core-pseudobulk-r` | [kang_pseudobulk.R](../../assets/code/core/kang_pseudobulk.R) | smoke-tested-fixed-input；Kang 配对 pseudobulk |
-| Python | `scst-core-pseudobulk-python` | [kang_pseudobulk.py](../../assets/code/core/kang_pseudobulk.py) | smoke-tested-fixed-input；Kang 配对 pseudobulk |
+检测基因数用`counts > 0`统计，不是总UMI数。筛选后同时改变矩阵列和metadata行。每个供体条件组合一列，按组把细胞的计数加到聚合矩阵。
 
-实际输入/输出目录及版本见公开配套代码中的输入说明；本地 runner 记录位于 `outputs/core_validation/`。完成下载或存在部分图表不等于案例成功，需核对退出状态及 manifest 的 checks。
+```r
+#| eval: false
+# source_path: examples/chapter10/kang_pseudobulk.R
+# data_source: fixed Kang, CD14+ Monocytes
+# input_object: counts and meta from the preceding R step
+# expected_output: aggregate gene-by-sample counts and paired design table
+# validation_status: smoke-tested-fixed-input
+selected <- meta$cell_type=="CD14+ Monocytes" & colSums(counts>0)>=200
+meta <- meta[selected, , drop=FALSE]
+counts <- counts[, selected, drop=FALSE]
+design <- unique(meta[, c("replicate", "label", "cell_type")])
+design <- design[order(design$replicate, design$label), ]
+design$sample_id <- paste(design$replicate, design$label, sep="_")
+rownames(design) <- design$sample_id
+aggregate <- matrix(0L, nrow(counts), nrow(design),
+                    dimnames=list(rownames(counts), rownames(design)))
+design$n_cells <- 0L
+for (i in seq_len(nrow(design))) {
+  select <- meta$replicate==design$replicate[i] &
+            meta$label==design$label[i] & meta$cell_type==design$cell_type[i]
+  aggregate[, i] <- rowSums(counts[, select, drop=FALSE])
+  design$n_cells[i] <- sum(select)
+}
+stopifnot(nrow(design)==16, length(unique(design$replicate))==8,
+          all(table(design$replicate, design$label)==1),
+          all(design$n_cells>=10), all(colSums(aggregate)>=1000),
+          sum(aggregate)==sum(counts))
+```
 
-Kang 两语言均纳入 5696 个 CD14+ Monocytes，保留全部 8 供体两条件配对，聚合为 16 样本；原 15706 基因聚合矩阵逐元素一致，总 13052326 UMIs，过滤后 3765 基因使用 `~replicate+label`。本次 log2FC Pearson=0.99996821、绝对差中位数=0.00146037；不要求所有 P 值或显著列表相同。
+`drop=FALSE`保证只剩一行或一列时仍是矩阵/表格。`design$n_cells`给出每组细胞数；`table()`在聚合后的设计表中检查每位供体每个条件恰好出现一次。原始细胞表中相同供体条件当然出现许多次，不应拿它做“必须等于1”的检查。
 
-### 预期输出与检查
+`aggregate`在本例很小：15706基因×16样本，使用稠密矩阵方便统计建模。原始细胞矩阵继续稀疏保存。大型多细胞类型聚合可以用分组矩阵乘法或`aggregateAcrossCells()`提高效率，逻辑仍需满足相同分组与守恒条件。
 
-- 本章片段预期：配对 ~replicate+label DESeq2 结果。
-- 输出中保留 sample/barcode/gene ID 与参数来源，按输入单位检查 shape、覆盖和数据语义。
-- 方法专项记录假设、必要数据层、参数、失败和解释限制；基础案例的通过状态不继承到专项。
+### R路线：固定设计、过滤并拟合
+
+把ctrl设为参照，把供体作为因子。先检查模型矩阵，再拟合；基因过滤只改变行，不改变样本列或设计行。
+
+```r
+#| eval: false
+# source_path: examples/chapter10/kang_pseudobulk.R
+# data_source: fixed Kang, all eight paired donors
+# input_object: aggregate and design from the preceding R step
+# expected_output: DESeqDataSet and stim-vs-ctrl results
+# validation_status: smoke-tested-fixed-input
+keep <- rowSums(aggregate>=10)>=8
+design$replicate <- factor(design$replicate)
+design$label <- factor(design$label, levels=c("ctrl", "stim"))
+model <- model.matrix(~replicate+label, data=design)
+stopifnot(qr(model)$rank==9, nrow(model)==16,
+          identical(colnames(aggregate), rownames(design)))
+dds <- DESeqDataSetFromMatrix(aggregate[keep, , drop=FALSE],
+                             colData=design, design=~replicate+label)
+dds <- DESeq(dds, quiet=TRUE, parallel=FALSE)
+result <- results(dds, contrast=c("label", "stim", "ctrl"), alpha=0.05)
+table_de <- as.data.frame(result)
+```
+
+`~`引出模型，`+`把供体和条件作为加性项；不是把这两列数值相加。`qr(model)$rank`用数值分解检查秩。`DESeqDataSet`存入原始聚合counts、样本设计和拟合量，不能只保留最后的P值表。
+
+`alpha=0.05`为结果阶段的目标FDR设置，可能影响独立过滤。把绘图虚线从0.05改为0.01不等于按0.01重新审查结果阶段设置。`quiet=TRUE`减少进度文字，拟合警告仍要保留。
+
+### R路线：输出模型、计数与诊断
+
+模型拟合成功后，保存结果列、设计矩阵、size factors与规范化计数。后者用于配对图和诊断，不能重新作为DESeq2原始输入。
+
+```r
+#| eval: false
+# source_path: examples/chapter10/kang_pseudobulk.R
+# data_source: fixed Kang fitted DESeq2 object
+# input_object: dds, design, model and table_de from previous R steps
+# expected_output: reproducible result tables and saved DESeqDataSet
+# validation_status: smoke-tested-fixed-input
+write.csv(table_de, file.path(output_dir, "differential_expression.csv"))
+write.csv(design, file.path(output_dir, "design.csv"))
+write.csv(model, file.path(output_dir, "model_matrix.csv"))
+write.csv(data.frame(size_factor=sizeFactors(dds)),
+          file.path(output_dir, "size_factors.csv"))
+write.csv(counts(dds, normalized=TRUE),
+          file.path(output_dir, "normalized_counts.csv"))
+write.csv(as.data.frame(mcols(dds)),
+          file.path(output_dir, "gene_diagnostics.csv"))
+saveRDS(dds, file.path(output_dir, "pseudobulk_dds.rds"))
+```
+
+下载脚本还保存全部15706基因的原始聚合矩阵、基因/样本ID、实际命令、sessionInfo和检查记录；没有用过滤后的3765基因替代原始聚合存档。`gene_diagnostics.csv`中的`betaConv`反映对应系数拟合是否收敛；本次拟合基因均为TRUE。它不能证明标签、供体独立性或模型假设都正确。
+
+### Python路线：重新读取同一输入
+
+Python独立路线从同一三份文件开始。AnnData和PyDESeq2习惯使用样本/细胞为行、基因为列，所以读取gene×cell Matrix Market后转置。R与Python比较时必须记住这个方向差异。
+
+```python
+#| eval: false
+# source_path: examples/chapter10/kang_pseudobulk.py
+# data_source: fixed Kang exported counts and metadata
+# input_object: counts.mtx + genes.csv + cell_metadata.csv
+# expected_output: cell-by-gene sparse matrix and aligned metadata
+# validation_status: smoke-tested-fixed-input
+from pathlib import Path
+import numpy as np
+import pandas as pd
+from scipy.io import mmread
+from scipy.sparse import csr_matrix
+from pydeseq2.dds import DeseqDataSet
+from pydeseq2.ds import DeseqStats
+input_dir = Path("outputs/core_validation/data/kang")
+output_dir = Path("outputs/teaching_rewrite/ch10/manual_python")
+output_dir.mkdir(parents=True, exist_ok=True)
+meta = pd.read_csv(input_dir/"cell_metadata.csv", index_col=0,
+                   dtype={"replicate": str})
+genes = pd.read_csv(input_dir/"genes.csv")
+matrix = csr_matrix(mmread(input_dir/"counts.mtx").T)
+assert matrix.shape == (len(meta), len(genes))
+assert meta.index.is_unique and genes.gene_id.is_unique
+assert (matrix.data >= 0).all()
+assert np.array_equal(matrix.data, np.round(matrix.data))
+select = (meta.cell_type=="CD14+ Monocytes") & \
+         (np.asarray((matrix>0).sum(axis=1)).ravel()>=200)
+meta = meta.loc[select].copy()
+matrix = matrix[select.to_numpy()]
+```
+
+`axis=1`沿基因方向求和，得到每个细胞的检测基因数。`ravel()`把求和结果变为一维向量，才能与metadata布尔条件逐细胞匹配。`loc`按表格标签/布尔选择行，稀疏矩阵用同一个布尔数组切片。来源文件的导出顺序与hash仍是ID对齐的前提。
+
+### Python路线：显式分组求和
+
+下面用一个函数完成求和。函数的输入为细胞矩阵与metadata，返回样本×基因的整数矩阵和样本表。先按供体、条件排序，保证两语言的样本顺序可核对。
+
+```python
+#| eval: false
+# source_path: examples/chapter10/kang_pseudobulk.py
+# data_source: fixed Kang CD14+ Monocytes
+# input_object: selected cell-by-gene matrix and meta
+# expected_output: sample-by-gene counts and paired design table
+# validation_status: smoke-tested-fixed-input
+def aggregate_counts(matrix, meta):
+    design = meta[["replicate", "label", "cell_type"]].drop_duplicates()
+    design = design.sort_values(["replicate", "label"])
+    design["sample_id"] = design.replicate + "_" + design.label
+    rows, cell_numbers = [], []
+    for row in design.itertuples():
+        selected = (meta.replicate==row.replicate) & \
+                   (meta.label==row.label) & (meta.cell_type==row.cell_type)
+        rows.append(np.asarray(matrix[selected.to_numpy()].sum(axis=0)).ravel())
+        cell_numbers.append(int(selected.sum()))
+    design["n_cells"] = cell_numbers
+    return np.vstack(rows).astype("int64"), design.set_index("sample_id")
+counts, design = aggregate_counts(matrix, meta)
+assert design.shape[0]==16 and design.replicate.nunique()==8
+assert design.groupby("replicate").label.apply(set).eq({"ctrl", "stim"}).all()
+assert (design.n_cells>=10).all() and (counts.sum(axis=1)>=1000).all()
+assert counts.sum()==matrix.sum()
+```
+
+每次循环选一个供体条件组合，对该组细胞按`axis=0`求和，留下各基因计数。`vstack()`把16行组合成矩阵；`astype("int64")`只在已经证明原始数据为整数后选择存储类型，不是靠取整“修复”输入。
+
+不必在Python初学阶段立即改成复杂并行函数。先理解每一行的分组意义和总量守恒，再根据矩阵规模更换实现。若使用decoupler，需核对该版本的`sample_col`、`groups_col`、counts层、默认过滤和mode；不同版本接口不由本例自动验证。
+
+### Python路线：配对模型与输出
+
+将保留基因计数放进DataFrame：行名为sample ID，列名为gene ID。设计表按相同行序提供给PyDESeq2。结果显式指定stim相对于ctrl。
+
+```python
+#| eval: false
+# source_path: examples/chapter10/kang_pseudobulk.py
+# data_source: fixed Kang, all eight paired donors
+# input_object: counts and design from preceding Python steps
+# expected_output: fitted paired PyDESeq2 result and diagnostic tables
+# validation_status: smoke-tested-fixed-input
+keep = (counts>=10).sum(axis=0)>=8
+y = pd.DataFrame(counts[:, keep], index=design.index,
+                  columns=genes.gene_id[keep])
+metadata = design[["replicate", "label"]].copy()
+dds = DeseqDataSet(counts=y, metadata=metadata,
+                    design="~ replicate + label", refit_cooks=True, n_cpus=2)
+dds.deseq2()
+stats = DeseqStats(dds, contrast=["label", "stim", "ctrl"],
+                    alpha=0.05, n_cpus=2)
+stats.summary()
+result = stats.results_df
+model = pd.DataFrame(dds.obsm["design_matrix"], index=design.index)
+assert model.shape==(16, 9) and np.linalg.matrix_rank(model)==9
+result.to_csv(output_dir/"differential_expression.csv", index_label="gene_id")
+design.to_csv(output_dir/"design.csv")
+model.to_csv(output_dir/"model_matrix.csv")
+pd.DataFrame({"size_factor": dds.obs["size_factors"]},
+              index=design.index).to_csv(output_dir/"size_factors.csv")
+pd.DataFrame(dds.layers["normed_counts"].T, index=y.columns,
+              columns=design.index).to_csv(output_dir/"normalized_counts.csv")
+dds.var.to_csv(output_dir/"gene_diagnostics.csv")
+```
+
+`refit_cooks=True`允许按PyDESeq2实现处理符合条件的Cook's异常计数；不能据此假定它与R所有默认完全相同。`n_cpus=2`是计算资源设置，不增加统计重复。`design_matrix`保存实际展开的模型编码；两语言列名可以不同，先核对编码空间、秩、样本顺序和contrast。
+
+下载脚本另保存原始pseudobulk AnnData对象和完整矩阵。该h5ad保存的是聚合counts与样本metadata，不包含一个可完全恢复PyDESeq2拟合过程的序列化统计对象。要复算必须保留输入、参数、版本和结果诊断。本次`_LFC_converged`检查没有FALSE，但内部字段属于当前版本，后续升级要重新核对。
+
+## 怎样读本次真实图表 {#sec-ch10-figures}
+
+### 样本尺度与供体配对图
+
+![local-run output：Kang的细胞数—size factor关系及ISG15八供体配对。](../../assets/figures/ch10/kang-pairs.png){#fig-ch10-pairs}
+
+左图每个点是一个供体条件样本，横轴为纳入细胞数，纵轴为DESeq2 size factor；蓝色ctrl、橙色stim。两者有关系是合理的，因为更多细胞通常贡献更多计数；但size factor还取决于表达构成和采样深度。若一个细胞数相近的样本尺度格外低，可查总counts、检测基因、样本处理和标签，而不是直接删除。
+
+右图横轴为ctrl/stim，纵轴是ISG15的`log2(normalized counts+1)`，每条线连接同一供体。这个基因用作来源实验背景相关的读图例子，不是先根据图的好看程度选择的证据。八条线上升支持检查该刺激响应，但图不提供调整后的检验结果，也不证明它是直接靶点。
+
+图中normalized counts校正样本尺度，没有把供体项从表达值里扣掉。因此两位供体ctrl的高度仍可以不同。直观看到的每条线变化与模型共同效应不要求完全相等；差异很大的单供体线应结合原始计数、size factor、Cook's值和样本质量调查。
+
+本次R结果中ISG15的baseMean约19468.86，log2FC约7.6594、标准误约0.3907、Wald统计量约19.6058、padj约$2.16\times10^{-83}$。Python log2FC约7.6607，标准误约0.4183、padj约$6.68\times10^{-73}$。这些是固定输入的实际结果。极小的P值仍受模型与样本设计限制，不能从数字小直接跳到临床有效性。
+
+### 火山图和MA式图
+
+![local-run output：两语言火山图及R表达量—效应图。](../../assets/figures/ch10/kang-results.png){#fig-ch10-results}
+
+前两图横轴为stim/ctrl的未收缩log2FC，纵轴为$-\log_{10}(padj)$。每个点是一个拟合基因；橙色为padj<0.05，灰色为其余。横虚线在$-\log_{10}(0.05)\approx1.301$，纵线在效应0。右侧表示stim较高，左侧表示ctrl较高。纵轴越高，表示当前检验集合下的padj越小，**不表示效应越大**。
+
+绘图只对可用有限值作图，并对极小的padj设置$10^{-300}$数值下限，避免对0取对数。它不会改动原始结果CSV；若出现NA，要另列数量和原因，不能把遗漏点当作无差异。本次这份预过滤结果没有NA，所以全部3765个基因均进入图。
+
+第三图横轴为`log10(baseMean+1)`，纵轴为log2FC。它把表达量与效应同时显示，帮助判断低表达区域是否有格外大的、不稳定的效应。它是MA式读图，横轴明确使用log10变换，不沿用别处的坐标含义。低表达端的散布、极端log2FC和单样本主导的基因都值得复核；“形状像教材图”不是拟合充分的证明。
+
+### 离散度和两语言对照
+
+![local-run output：R离散度诊断与两语言log2FC对照。](../../assets/figures/ch10/kang-diagnostics.png){#fig-ch10-diagnostics}
+
+左图横轴是baseMean，纵轴是离散度，两个轴都用对数尺度。灰色为逐基因离散度估计，蓝色为最终估计。同一个基因有两个估计位置；颜色不是两种细胞类型。跨基因借用信息通常会使部分噪声很大的估计更稳定，但离群高离散度基因需要单独处理。图中偏离趋势的点可以作为诊断入口，不靠一条理想曲线判断全部模型合格。
+
+右图每点为同一基因，横轴R log2FC、纵轴Python log2FC；橙虚线为两者相等。若点整体沿反对角线，首先检查contrast方向；若大面积偏离，先核对聚合矩阵、gene/sample顺序、过滤、设计和参考条件。只有这些一致后才解释算法和实现差异。
+
+本次两语言聚合总量为13052326，15706×16原始聚合矩阵逐元素差为0；3765个拟合基因相同。log2FC Pearson相关约0.999968，绝对差中位数约0.001460；padj<0.05时R为2353基因、Python为2421基因。相关系数是数值比较，没有衡量“哪种语言更正确”。离散度、标准误、Cook's处理、过滤实现及数值优化的差异可以改变边界附近的名单，研究应报告各自版本与设置。
+
+## OSCA来源专题：嵌合小鼠与多标签分析 {#sec-ch10-osca}
+
+### 为什么这个案例要独立展开
+
+Kang的问题是同一供体受到刺激后的表达变化。OSCA.multisample使用嵌合小鼠胚胎，比较注入细胞与背景细胞，并利用pool配对；来源先整合多样本得到共同`celltype.mapped`标签，再回到原始counts。其物种、实验操作、标签和配对单位都不同，不能把Kang的ctrl/stim字段原样套到胚胎数据。
+
+来源的19,426个细胞按sample与label聚合为186列pseudobulk，其中不同细胞类型可用的样本覆盖并不完全一样。`merged`需来自来源前序读取、QC和共同标签流程，下面片段不是从空会话开始的完整案例；尚未在本地复跑。
+
+```r
+#| eval: false
+# source_path: materials/markdown/workbuddy_sc00_2026/documents/OSCA_Book/markdown/OSCA.multisample/04-multi-sample-comparisons.md
+# data_source: OSCA WT chimera multisample source case
+# input_object: source workflow merged SCE with raw counts, sample and celltype.mapped
+# expected_output: one pseudobulk per sample-cell type and Mesenchyme subset
+# validation_status: source-backed-not-locally-run
+library(scuttle)
+summed <- aggregateAcrossCells(
+  merged, id=colData(merged)[, c("celltype.mapped", "sample")])
+current <- summed[, summed$celltype.mapped=="Mesenchyme"]
+```
+
+这里的`id`提供两个分组字段。新对象每列对应一个组合，`ncells`记录该组合细胞数。Mesenchyme只是来源选作演示的标签，不是应优先分析的通用细胞类型。聚合后用于PCA的校正坐标不进入DE矩阵。
+
+### edgeR路线与来源适配点
+
+先去掉细胞数不足的profile，再根据保留样本建模并过滤基因。本章修正旧稿片段的对齐隐患：去掉某些样本后，不再用未切片的`current$tomato`作为group；设计与分组均从`y$samples`取得。
+
+```r
+#| eval: false
+# source_path: book/chapters/10-downstream-statistics/正文.md; OSCA.multisample multi-sample-comparisons
+# data_source: OSCA Mesenchyme paired pool case
+# input_object: current SCE from the preceding source-case step
+# expected_output: filtered edgeR object and full-rank pool-plus-tomato design
+# validation_status: source-adaptation-not-locally-run
+library(edgeR)
+y <- DGEList(counts(current), samples=as.data.frame(colData(current)))
+y <- y[, y$samples$ncells>=10]
+design_osca <- model.matrix(~factor(pool)+tomato, data=y$samples)
+stopifnot(qr(design_osca)$rank==ncol(design_osca))
+keep_osca <- filterByExpr(y, design=design_osca)
+y <- y[keep_osca, , keep.lib.sizes=FALSE]
+y <- calcNormFactors(y)
+```
+
+`filterByExpr()`根据表达量和设计决定保留基因；`calcNormFactors()`使用TMM一类相对构成校正。edgeR的`norm.factors`不等于这里的DESeq2 size factor，也不等于样本总量。edgeR的有效尺度要结合library size理解，不能仅比较两个包输出的一列因子。
+
+来源后续进行负二项GLM及准似然检验。它还检查每个样本的MD图：横轴表达量、纵轴相对参考的表达差，低表达端更宽的散布可以出现；若全图整体偏移或低表达端形成异常离散带，需查归一化、细胞数、测序深度和表达构成。Quasi-likelihood路线与本章DESeq2 Wald路线使用不同不确定性处理，不能把同一个P值表标签互换。
+
+### 多细胞类型与交互效应
+
+逐标签分析必须每次重新检查可用样本、低计数过滤和设计秩。来源用`pseudoBulkDGE()`批量处理，某些标签可能因覆盖不足而失败；失败名单是报告的一部分，不能只展示成功的细胞类型。
+
+“单核细胞显著，T细胞不显著”不等于两类细胞的刺激效应彼此显著不同。若问题是效应在细胞类型间是否不同，需要比较条件×细胞类型的交互效应，并处理同一样本贡献多个细胞类型的相关结构。交互项表示一类相对于另一类的条件变化差，不是简单把两张padj表相减。
+
+来源还讨论跨标签共有变化、方向和细胞类型之间的比较，以及环境RNA可能造成共同信号。若一个基因在很多群体都“上调”，既可能有共同响应，也可能涉及污染或标签混合；通路解释需继续复核，而不是把共有名单自动称为普遍机制。
+
+### Zeisel分组入口保留为什么有限
+
+旧稿的`scRNAseq::ZeiselBrainData()`、`sample_name`和`level1class`提供对象审计/分组表入口。它没有在本轮下载复跑，不能从三列分组字段直接宣布已有配对条件比较。先核对该数据版本的实际列、每组样本数、条件和实验重复；只有标签、没有条件设计时，它仍可服务于marker或分组学习。保留入口与适用条件，比把它包装成已经运行的DE案例更有用。
+
+## 常见错误与逐步排查 {#sec-ch10-troubleshooting}
+
+| 现象 | 先查什么 | 怎样处理 |
+|:---|:---|:---|
+| 输入不是整数 | 原始RNA counts层、上游来源、是否取过对数 | 重取可追溯原始计数；不靠四舍五入 |
+| 两语言聚合总量不同 | 细胞筛选、group键、ID顺序、重复归属 | 先对照纳入cell ID和design，暂停比较P值 |
+| 只有两个pseudobulk | 是否只按condition聚合 | 恢复供体×条件×类型分组 |
+| 模型not full rank | 完全混杂、重复虚拟变量、空因子水平 | 检查列依赖与实验设计；删除空水平不创造信息 |
+| 某供体少一条件 | 未测、QC后缺细胞还是连接遗漏 | 报告真实缺失；不补全零样本 |
+| 所有基因全零/极低 | 行列方向、目标标签、counts层 | 从输入和筛选表回查 |
+| padj为NA | 全零、Cook's、独立过滤和alpha | 分原因记录，NA不填0 |
+| log2FC方向反了 | contrast、参考level、绘图标签 | 显式stim/ctrl，重新导出相应结果 |
+| 一个样本主导配对图 | 原始counts、size factor、Cook's、标签、样本QC | 留下诊断与敏感性比较，避免按结果删样本 |
+| 拟合不收敛 | 稀疏低量、秩、极端计数、版本日志 | 调查对应基因与模型，保留失败状态 |
+| cell type A显著、B不显著 | 效应量、标准误、样本覆盖 | 不推断两类型效应不同；另设计交互检验 |
+| 细胞数很不平衡 | 每组采样、亚群构成、相对归一化假设 | 报告数量，针对问题做敏感性分析 |
+
+本次R仅记录S4Vectors构建于R 4.6.1的提示，当前为4.6.0；Python及收集器有SciPy稀疏返回类型的弃用提示。它们没有使本次数值契约失败，但后续环境升级需要复跑。没有把“脚本退出0”单独作为所有统计诊断通过的依据。
+
+## 练习与参考答案 {#sec-ch10-exercises}
+
+以下手算、读图和改参数题使用本章的示意矩阵或真实结果。重跑练习请用新输出目录，不覆盖固定验收记录。
+
+### 练习1：谁提供独立重复 {#ex-ch10-01}
+
+两位供体各测1000个细胞，与八位供体各测100个细胞，哪种设计更能支持供体人群层面的条件推断？细胞数增加解决了什么问题？
+
+<details><summary>参考答案与常见错误</summary>
+
+供体重复的数量分别是2和8。后者提供更多供体层级信息；前者可能更精细地描述两个人的细胞群。还需要核对条件配对、细胞类型覆盖和实验质量，不能只据总细胞数选设计。常见错误是把2000个细胞当成2000个独立病人。
+
+</details>
+
+### 练习2：手算聚合与守恒 {#ex-ch10-02}
+
+计算示意B_stim的两个基因计数和全体gene1总量。若A-c2被重复分入两个组，会影响哪种检查？
+
+<details><summary>参考答案与常见错误</summary>
+
+B_stim=(5+7,5+3)=(12,8)。gene1总量4+10+6+12=32。重复分组会增加总计数和对应基因计数，守恒检查不通过。只看每个组是整数发现不了重复归属。
+
+</details>
+
+### 练习3：为什么不能加logcounts {#ex-ch10-03}
+
+用两个计数1、3比较先log1p再相加与先求和再log1p。哪一个能作为DESeq2原始计数？
+
+<details><summary>参考答案与常见错误</summary>
+
+前者ln2+ln4=ln8≈2.0794；后者ln5≈1.6094。两者都不是原始求和计数4。DESeq2输入为4，显示图可在另一个阶段变换。常见错误是把“来源于原始counts的变换”当成仍是原始counts。
+
+</details>
+
+### 练习4：设计矩阵与自由度 {#ex-ch10-04}
+
+八位供体都有ctrl/stim，含截距的加性模型有几列、几行和多少残差维数？Wald检验是否默认使用这个自由度的t分布？
+
+<details><summary>参考答案与常见错误</summary>
+
+16行、1+7+1=9列，满秩时残差维数7。默认Wald使用正态近似，并不使用t7。常见错误是加上八个供体虚拟列再保留截距，造成冗余。
+
+</details>
+
+### 练习5：缺样本与零基因 {#ex-ch10-05}
+
+patient_107没有stim样本，与其stim样本中ISG15计数为0有什么区别？能否补一列零来配对？
+
+<details><summary>参考答案与常见错误</summary>
+
+前者没有测量，后者是在真实样本中的观测零。不能补零制造样本；按真实覆盖检查模型、说明纳入规则。把缺失组合补零会人为构造强烈下调并错误增加观测。
+
+</details>
+
+### 练习6：归一化因子 {#ex-ch10-06}
+
+示意稳定基因在两个样本为10、20，size factors为0.707、1.414。校正后的数值约多少？这证明两样本每细胞RNA总量相同吗？
+
+<details><summary>参考答案与常见错误</summary>
+
+10/0.707≈14.14，20/1.414≈14.14。它只是相对尺度校正，没有绝对分子或每细胞RNA参照。常见错误是把normalized counts当作相同细胞数下的绝对RNA。
+
+</details>
+
+### 练习7：效应与标准误 {#ex-ch10-07}
+
+log2FC=1、lfcSE=0.25时统计量为多少？另一个基因log2FC=0.2、lfcSE=0.02，哪一个效应更大、哪一个统计量更大？
+
+<details><summary>参考答案与常见错误</summary>
+
+统计量分别4和10。第一基因效应更大（两倍相对1.149倍），第二基因估计相对更精确。P值小不等于效应大；两者均不能直接给出机制或临床意义。
+
+</details>
+
+### 练习8：BH演算与NA {#ex-ch10-08}
+
+四个P值0.001、0.01、0.04、0.2的BH调整值是什么？若某结果padj为NA，能否改成0再画图？
+
+<details><summary>参考答案与常见错误</summary>
+
+调整值0.004、0.02、约0.05333、0.2；前两个小于0.05。NA不能改为0，应查过滤、全零或Cook's处理并单列。常见错误是忽略累计最小步骤，或将NA当成“无限显著”。
+
+</details>
+
+### 练习9：读火山图与配对图 {#ex-ch10-09}
+
+火山图右上角表示什么？若只有一位供体的ISG15线大幅上升，应怎样继续？
+
+<details><summary>参考答案与常见错误</summary>
+
+右上角表示stim/ctrl效应为正且padj小。单供体大变化需查原始计数、尺度、Cook's、细胞标签和样本质量，并核对其他供体；不能仅按这条线称为群体响应。配对图没有替代正式模型。
+
+</details>
+
+### 练习10：改变筛选参数 {#ex-ch10-10}
+
+将“≥10计数在≥8样本”改成“≥10计数在≥4样本”，预测对拟合基因数、低表达不确定性和padj集合的影响，再用新目录重跑。
+
+<details><summary>参考答案与常见错误</summary>
+
+保留集合只会扩大或相同；新基因往往更稀疏，检验集合与多重校正也会变化，不能保证显著数增加。检查保留基因、拟合失败、标准误、独立过滤和结果范围。这是待读者执行的练习，教材没有把其结果虚列为实测通过。
+
+</details>
+
+### 练习11：两语言差异 {#ex-ch10-11}
+
+当前R/Python显著数为2353/2421，能据此判断Python更灵敏或R更准确吗？第一步应比较什么？
+
+<details><summary>参考答案与常见错误</summary>
+
+不能。先固定输入、聚合、ID、过滤、模型和contrast，再比较标准误、离散度、Cook's及结果设置。当前计数与设计一致、log2FC接近，但没有生物学真值来评价准确性。
+
+</details>
+
+### 练习12：细胞类型特异效应 {#ex-ch10-12}
+
+基因在单核细胞padj=0.01、T细胞padj=0.3，是否已经证明刺激只作用于单核细胞？
+
+<details><summary>参考答案与常见错误</summary>
+
+没有。两种检验精度、覆盖或效应都可能不同；显著与不显著的差别本身不是效应差的显著性。需明确定义条件×细胞类型比较，处理共享供体结构并检验交互。也不能把表达差异直接解释为刺激的直接分子靶点。
+
+</details>
 
 ## 结果解释边界
 
-Pseudobulk 结果支持给定设计下的样本层级表达差异；单供体 PBMC、单切片 spots 或细胞随机拆分不能提供独立条件重复。
+合适的结果写法是：“在八位供体配对的CD14+单核细胞中，以原始计数按供体条件求和并使用含供体项的模型，观察到stim相对于ctrl的表达差异；效应、标准误与FDR结果见表。”同时报告纳入规则、细胞数、基因过滤、模型、软件版本和结果缺失情况。
+
+本例验证聚合、设计、固定输入拟合与数值输出，没有验证所有细胞类型标签、其他组织、非配对病人比较、细胞组成、药物疗效或直接因果机制。更多细胞不能补足供体重复；批次整合不能修复条件与供体的完全混杂。
 
 ## 可晋级素材
 
-完成输入、方法与产物核对后，可将具体步骤整理为 code pattern 或 example。每项晋级需要自己的来源、适配条件、实际命令和验证记录；本章仅提供可审查的方法稿。
+原有`scst-core-pseudobulk-r/python`与代码ID保持。本章新增`scst-ch10-pseudobulk-r/python`对应详细教学脚本及自己的运行记录。方法卡`pseudobulk`、`differential`和`differential-expression`连接正文、素材台账与本次示例；OSCA、Zeisel、多类型交互和效应收缩仍保留各自未本地验证状态。
 
-任务方法卡（本地管理层路径）：
-
-- `pseudobulk` → `materials/markdown/code_library/methods/pseudobulk.md`。
-- `differential` → `materials/markdown/code_library/methods/differential.md`。
-- `differential-expression` → `materials/markdown/code_library/methods/differential-expression.md`。
-
-章级 `relations` 连接方法卡；方法卡连接来源代码单元与案例。本地完整来源、转录和运行产物均通过这些管理记录追溯，不作为公开书籍下载链接。
+所有图的生成代码、输入hash、参数与实际命令保存在`book/assets/figures/ch10/manifest.json`及本地运行目录。手算图明确标为示意；真实图不等于生物学验证。教学充分性需要读者实际理解和反馈，不能用字数或测试数替代。

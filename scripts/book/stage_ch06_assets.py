@@ -42,7 +42,7 @@ def stage():
         "commands": [{**c, "command": [arg.replace(str(ROOT), "<repository>").replace(
             ROOT.as_posix(), "<repository>") for arg in c["command"]]} for c in commands],
         "data_and_objects": "local only; not distributed",
-        "teaching_review": "pending user sample review"}
+        "teaching_review": "user accepted teaching standard 2026-10-03; scientific review and SCT convergence limits remain"}
     compact["python_runtime"] = json.loads((RUN / "python_runtime.json").read_text(encoding="utf-8"))
     validation = [
         "---", "title: 第6章固定PBMC实测记录", "created: 2026-10-03", "type: example-case",
@@ -72,7 +72,7 @@ def stage():
         "SciPy读取出现稀疏矩阵默认返回类型的DeprecationWarning，但读取与数值检查通过。",
         "", "## 结果范围", "", "通过状态仅适用于当前脚本、固定输入和参数。"
         "没有执行批次比较、DE、聚类优劣或生物学正确性的验证。来源专题Zeisel、Richard、416B、"
-        "Segerstolpe、CellBench、scry和seurat_v3未运行。教学充分性与专业人工审阅待反馈。",
+        "Segerstolpe、CellBench、scry和seurat_v3未运行。用户已认可讲解标准；专业人工审阅与SCT收敛限制仍保留。",
         ""]
     (SOURCE / "validation.md").write_text("\n".join(validation), encoding="utf-8")
     TARGET.mkdir(parents=True, exist_ok=True)

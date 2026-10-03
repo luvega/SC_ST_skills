@@ -9,3 +9,7 @@
 | [scst_book_light_example_registry.md](scst_book_light_example_registry.md) | example-case | SCST 在线教材轻量实例登记，当前默认 smoke-planned 或 source-backed。 | `references/book_chapter_map.md` | local |
 | [wolai_sp00_case_catalog.md](wolai_sp00_case_catalog.md) | example-case | wolai SP00 空间转录组课程候选案例目录，未声明本地跑通。 | `materials/markdown/wolai_sp00/wolai_pages.json` | wolai |
 | [code_materials_teaching_index.md](code_materials_teaching_index.md) | example-case | 按任务模块组织的教材代码素材目录。 | `materials/markdown/code_library/code_units.jsonl` | generated |
+
+| [chapter10/README.md](chapter10/README.md) | example-case | 第10章8供体Kang配对两语言连续路线与实际差异。 | chapter10 | Kang / DESeq2 / PyDESeq2 |
+| [chapter17/README.md](chapter17/README.md) | example-case | 第17章同源Visium对象、图像、坐标与基础QC两语言实测。 | chapter17 | OSTA / SpatialExperiment / AnnData |
+| [scst_teaching_case_registry.md](scst_teaching_case_registry.md) | example-case | 详细样章新case ID、固定输入范围与未运行专项。 | chapter10 / chapter17 | local run |

@@ -1,0 +1,35 @@
+{
+  "asset": "book/assets/figures/ch17/breast-qc-review.png",
+  "sha256": "09f4e6f4e028d7137f39acc842043b6b4f353d56c6c1288b537a3956adf97cd5",
+  "figure_source_label": "local-run output",
+  "generator": "scripts/book/build_calibration_figures.py",
+  "code_sha256": "0d60da2470d4d46785cda23e98066a2f668f1c587d93d8d43d6ea71ffac1c0ab",
+  "command": [
+    "outputs/core_validation/python/.venv/Scripts/python.exe",
+    "scripts/book/build_calibration_figures.py"
+  ],
+  "environment": {
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.3",
+    "pandas": "3.0.6",
+    "scipy": "1.18.1"
+  },
+  "inputs": [
+    {
+      "path": "outputs/teaching_rewrite/ch17/python/metadata.csv",
+      "sha256": "bd07b4cc71f049a92afed903074a75d122d5e2f5d54d7190687dac0a9c89f304"
+    },
+    {
+      "path": "outputs/teaching_rewrite/ch17/python/coordinates.csv",
+      "sha256": "37e9f01e56fff1de173181d46752c74c442fe067641fec13173f3778b3207708"
+    },
+    {
+      "path": "outputs/teaching_rewrite/ch17/qc_review_demo.csv",
+      "sha256": "5e304670f9bf6c57215ed56a0ef3fff70a86e47f00549298a8a409ff7e455926"
+    }
+  ],
+  "toy_parameters": null,
+  "meaning": "Explicit exploratory flag demonstration; k6, log1p difference<−ln2; not SpotSweeper nor automatic exclusion",
+  "human_teaching_review": "pending",
+  "third_party_microscopy_pixels": false
+}

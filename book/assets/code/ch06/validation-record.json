@@ -182,7 +182,7 @@
     }
   ],
   "data_and_objects": "local only; not distributed",
-  "teaching_review": "pending user sample review",
+  "teaching_review": "user accepted teaching standard 2026-10-03; scientific review and SCT convergence limits remain",
   "python_runtime": {
     "python": "3.12.13 (main, May 10 2026, 19:35:37) [MSC v.1944 64 bit (AMD64)]",
     "pandas": "3.0.6",

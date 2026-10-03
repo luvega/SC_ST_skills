@@ -1,0 +1,32 @@
+{
+  "asset": "book/assets/figures/ch17/toy-coordinate-transform.png",
+  "sha256": "5bf1172e6859ce781594e48993815a3b8ebdb7e35a692809f7532169e2af2cc9",
+  "figure_source_label": "source-backed schematic",
+  "generator": "scripts/book/build_calibration_figures.py",
+  "code_sha256": "0d60da2470d4d46785cda23e98066a2f668f1c587d93d8d43d6ea71ffac1c0ab",
+  "command": [
+    "outputs/core_validation/python/.venv/Scripts/python.exe",
+    "scripts/book/build_calibration_figures.py"
+  ],
+  "environment": {
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.3",
+    "pandas": "3.0.6",
+    "scipy": "1.18.1"
+  },
+  "inputs": [],
+  "toy_parameters": {
+    "xy_fullres": [
+      2000,
+      1000
+    ],
+    "scale": 0.1,
+    "axis_swapped_example": [
+      100,
+      200
+    ]
+  },
+  "meaning": "Invented numbers; image origin top left",
+  "human_teaching_review": "pending",
+  "third_party_microscopy_pixels": false
+}

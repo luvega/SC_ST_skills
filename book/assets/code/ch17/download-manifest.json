@@ -1,0 +1,36 @@
+{
+  "chapter_id": "17",
+  "scope": "selected original teaching downloads",
+  "files": [
+    {
+      "source": "examples/chapter17/visium.R",
+      "target_name": "visium.R",
+      "sha256": "2871adbbee74d25c488d9e4064a18fa484287b34fd7cfca5e5085c1605a39dce"
+    },
+    {
+      "source": "examples/chapter17/visium.py",
+      "target_name": "visium.py",
+      "sha256": "9e5a81e678357f7f0c5603cbb98a160e7fdf6032fa3affe3f2fc5daf055d258b"
+    },
+    {
+      "source": "examples/chapter17/common.R",
+      "target_name": "common.R",
+      "sha256": "2e48a16796053deb5f7a2c80612332b5d8e3d3da3b6054a6f864af94fe5e9836"
+    },
+    {
+      "source": "examples/chapter17/common.py",
+      "target_name": "common.py",
+      "sha256": "86c3d282675b99b48825fed649d74e51de3dbbe6cf5920c8ace29e1d9a1e7661"
+    },
+    {
+      "source": "examples/chapter17/README.md",
+      "target_name": "README.md",
+      "sha256": "de1efa8a72cd762b6a5d9dfae71de0aaac92baafb13a171276aeca2e12c9c340"
+    },
+    {
+      "source": "examples/chapter17/validation.md",
+      "target_name": "validation-record.md",
+      "sha256": "584736fe4ac82ab1c141ff19fac1a0fa6668eda39cdfd44a9fca279c02b17d9d"
+    }
+  ]
+}
