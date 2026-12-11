@@ -1,0 +1,105 @@
+{
+  "asset": "book/assets/figures/ch17/visium-hd-tiles.png",
+  "sha256": "5c63708dd81e52334ef79870aee7a4a80a3aea39b7b064275f3af576d3875b6e",
+  "figure_source_label": "local-run output",
+  "generator": "scripts/book/build_visium_hd_tiles_figure.py",
+  "code_sha256": "198a804866ffdddbfaf2c1a532abe24beb1f9ff94aa5cc522deae5aa9c81e0f3",
+  "command": [
+    "python",
+    "scripts/book/build_visium_hd_tiles_figure.py"
+  ],
+  "environment": {
+    "python": "3.12.13",
+    "matplotlib": "3.11.2",
+    "font": "Microsoft YaHei"
+  },
+  "inputs": [
+    {
+      "path": "outputs/maintenance/scst_spatial_python_20261211/visium_hd/tissue_hires_image.png",
+      "sha256": "0cd5b436349d773ab4de01dd721992682140ee48de31419b8579f048ff306131"
+    },
+    {
+      "path": "outputs/maintenance/visium_hd_chain/outs/binned_outputs/square_002um/spatial/scalefactors_json.json",
+      "sha256": "24a53fd26516883613923d27d6a160ed28548da12844772dd7da565bff5ceebb"
+    },
+    {
+      "path": "outputs/maintenance/visium_hd_tiles/tile_spec.json",
+      "sha256": "fb99e47b20922235c31285f3936d072ac457bd1c2a2fa5d7b3fbd0a758366ec2"
+    },
+    {
+      "path": "outputs/maintenance/visium_hd_tiles/run-final/radius_summary.tsv",
+      "sha256": "45288472c9f08505f444a27dc0fc016a0cd8682691f8f74b388e227ae6e88e6a"
+    },
+    {
+      "path": "outputs/maintenance/visium_hd_tiles/run-final/edge_transitions.tsv",
+      "sha256": "761904ba2698bcc8c8ea6a0224c36fd397a303afb853b151b3dd41f07e5da89d"
+    },
+    {
+      "path": "outputs/maintenance/visium_hd_tiles/run-final/summary.json",
+      "sha256": "27d5a85c6c9e0527f046769fe3093ae60bb79f3e9f660f36835eaaac0b8156c6"
+    }
+  ],
+  "source_urls": [
+    "https://www.10xgenomics.com/support/software/space-ranger/4.0/resources/visium-hd-example-data",
+    "https://www.10xgenomics.com/support/software/space-ranger/4.0/analysis/outputs/segmented-outputs",
+    "https://creativecommons.org/licenses/by/4.0/"
+  ],
+  "source_archive_sha256": "38be766fc4fa077f083b74d9a6746ab6db985838dbbba3006b5a36c51a3c5a50",
+  "microscopy_credit": "10x Genomics, Visium HD 3′ Tiny Mouse Brain, Space Ranger 4.0.1, CC BY 4.0; cropped and annotated.",
+  "third_party_microscopy_pixels": true,
+  "tiles": [
+    {
+      "id": "A",
+      "core_xyxy": [
+        1080,
+        4610,
+        1336,
+        4866
+      ],
+      "context_xyxy": [
+        1048,
+        4578,
+        1368,
+        4898
+      ]
+    },
+    {
+      "id": "B",
+      "core_xyxy": [
+        1670,
+        4580,
+        1926,
+        4836
+      ],
+      "context_xyxy": [
+        1638,
+        4548,
+        1958,
+        4868
+      ]
+    },
+    {
+      "id": "C",
+      "core_xyxy": [
+        650,
+        4810,
+        906,
+        5066
+      ],
+      "context_xyxy": [
+        618,
+        4778,
+        938,
+        5098
+      ]
+    }
+  ],
+  "radii_um": [
+    0,
+    2,
+    4,
+    8
+  ],
+  "edge_band_um": 8,
+  "figure_scope": "Same in-tissue 2 µm bin universe per tile. Edge bars show binary membership changes; hatch adds label changes in same-mask comparison. Space Ranger is a reference."
+}

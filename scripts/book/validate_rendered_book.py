@@ -149,14 +149,17 @@ def validate(render_root: Path = ROOT / "book/_book") -> dict:
             result[f"chapter{chapter}_downloads_checked"] = len(selected["files"])
     source = ROOT / "examples/spatial"
     target = render_root / "assets/code/ch17"
-    for name in ("visium_hd_nuclei.py", "visium_hd_bin_to_cell.py", "visium-hd-chain-guide.md"):
+    for name in ("visium_hd_nuclei.py", "visium_hd_bin_to_cell.py", "visium-hd-chain-guide.md",
+                 "visium_hd_tile_sensitivity.py", "visium-hd-tiles-guide.md", "visium-hd-tiles.json"):
         if not (target / name).is_file() or (target / name).read_bytes() != (source / name).read_bytes():
             result["failures"].append({"page": str(target / name), "error": "visium-hd-download-mismatch"})
     records = json.loads((source / "validation-record.json").read_text(encoding="utf-8"))["cases"]
-    expected = next(row for row in records if row["case_id"] == "scst-spatial-visium-hd-bin-to-cell-python")
-    record_path = target / "visium-hd-chain-record.json"
-    if not record_path.is_file() or json.loads(record_path.read_bytes()) != expected:
-        result["failures"].append({"page": str(record_path), "error": "visium-hd-record-mismatch"})
+    for name, case in (("visium-hd-chain-record.json", "bin-to-cell"),
+                       ("visium-hd-tiles-record.json", "tile-sensitivity")):
+        expected = next(row for row in records if row["case_id"] == f"scst-spatial-visium-hd-{case}-python")
+        record_path = target / name
+        if not record_path.is_file() or json.loads(record_path.read_bytes()) != expected:
+            result["failures"].append({"page": str(record_path), "error": "visium-hd-record-mismatch"})
     result["status"] = "passed" if not result["failures"] else "failed"
     return result
 

@@ -1064,6 +1064,79 @@
         "https://www.10xgenomics.com/support/software/space-ranger/4.0/algorithms-overview/image-processing#cell-segmentation"
       ],
       "execution": "fixed-input-smoke"
+    },
+    {
+      "source": "visium-hd-official-check",
+      "lines": [
+        81,
+        81
+      ],
+      "point": "同片多图块与共同输入",
+      "question": "三个组织位置怎么选，比较分母是什么？",
+      "anchor": "sec-ch17-hd-tiles",
+      "action": "正文展开",
+      "reason": "采用同一开发切片的固定图块和公开 Space Ranger 输出，另记录本地推断与核对范围。",
+      "figures": [
+        "fig-ch17-hd-tiles"
+      ],
+      "exercises": [],
+      "code_ids": [
+        "scst-spatial-visium-hd-tile-sensitivity-python"
+      ],
+      "verification_urls": [
+        "https://www.10xgenomics.com/support/software/space-ranger/4.0/resources/visium-hd-example-data"
+      ],
+      "execution": "fixed-input-smoke"
+    },
+    {
+      "source": "visium-hd-official-check",
+      "lines": [
+        82,
+        82
+      ],
+      "point": "图像上下文与裁切边缘",
+      "question": "同一掩膜前后裁怎样与重新推断区分？",
+      "anchor": "sec-ch17-hd-halo",
+      "action": "正文展开",
+      "reason": "采用同一开发切片的固定图块和公开 Space Ranger 输出，另记录本地推断与核对范围。",
+      "figures": [
+        "fig-ch17-hd-tiles"
+      ],
+      "exercises": [
+        "ex-ch17-14"
+      ],
+      "code_ids": [
+        "scst-spatial-visium-hd-tile-sensitivity-python"
+      ],
+      "verification_urls": [
+        "https://www.10xgenomics.com/support/software/space-ranger/4.0/algorithms-overview/image-processing#cell-segmentation"
+      ],
+      "execution": "fixed-input-smoke"
+    },
+    {
+      "source": "visium-hd-official-check",
+      "lines": [
+        83,
+        83
+      ],
+      "point": "半径变化、官方参照与守恒",
+      "question": "怎么查 UMI 去向和逐基因守恒？",
+      "anchor": "sec-ch17-hd-tiles-results",
+      "action": "正文展开",
+      "reason": "采用同一开发切片的固定图块和公开 Space Ranger 输出，另记录本地推断与核对范围。",
+      "figures": [
+        "fig-ch17-hd-tiles"
+      ],
+      "exercises": [
+        "ex-ch17-14"
+      ],
+      "code_ids": [
+        "scst-spatial-visium-hd-tile-sensitivity-python"
+      ],
+      "verification_urls": [
+        "https://www.10xgenomics.com/support/software/space-ranger/4.0/analysis/outputs/segmented-outputs"
+      ],
+      "execution": "fixed-input-smoke"
     }
   ]
 }

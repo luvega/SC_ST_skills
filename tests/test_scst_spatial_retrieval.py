@@ -58,3 +58,9 @@ def test_public_spatial_queries_use_documented_platform_cases(tmp_path):
     assert result["resolved"]["task"] == "bin-to-cell"
     assert [item["unit_id"] for item in result["candidates"]] == ["scst-spatial-visium-hd-bin-to-cell-python"]
     assert result["candidates"][0]["evidence_status"] == "historical-only"
+
+    result = query("Visium HD 多图块核扩张距离", "--language", "python")
+    assert result["resolved"]["task"] == "nucleus-expansion-sensitivity"
+    case, = result["candidates"]
+    assert case["unit_id"] == "scst-spatial-visium-hd-tile-sensitivity-python"
+    assert case["evidence_status"] == "historical-only"

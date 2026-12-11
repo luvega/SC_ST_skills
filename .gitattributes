@@ -17,3 +17,4 @@ book/assets/code/ch10/* -text
 book/assets/code/ch17/* -text
 scripts/book/build_calibration_figures.py -text
 scripts/book/build_visium_hd_chain_figure.py -text
+scripts/book/build_visium_hd_tiles_figure.py -text

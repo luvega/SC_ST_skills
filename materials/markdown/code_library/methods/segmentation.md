@@ -69,3 +69,5 @@ relations:
 [Visium HD Python 示例](../../../../examples/spatial/README.md)展示如何核查已有细胞分割的边界 ID 和过滤矩阵。需要从图像生成分割时按示例页的上游路线准备图像与环境。
 
 [固定图块的 bin 归属与稀疏计数](../../../../examples/spatial/visium-hd-chain-guide.md)保留 StarDist 的核内与 2 µm 扩张两种结果，并用同一块区域和官方映射作对照。
+
+[多图块扩张敏感性实测](../../../../examples/spatial/visium-hd-tiles-guide.md)比较同一切片的三个核心框及其缓冲区。通过固定掩膜的两种裁切顺序，检查哪些边缘 bin 新分配或更换近邻标签。
