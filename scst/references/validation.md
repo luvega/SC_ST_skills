@@ -80,9 +80,9 @@ python -m pytest -q
 
 ## 检索与方案验收
 
-修改检索或方案接口后，运行 `python -m pytest -q`。检查中英文请求中的 R/Python QC、配对 pseudobulk、Visium/Visium HD、成像平台、缺失 metadata 和未支持任务。打开返回的来源/代码路径，核对语言、平台与原始出处。
+修改检索或方案接口后，运行 `python -m pytest -q`。在干净公开副本运行 `python -m pytest -q tests/test_cross_project_retrieval.py tests/test_create_analysis_plan.py tests/test_public_code_index.py tests/test_scst_routing.py tests/test_scst_teaching_retrieval.py tests/test_scst_design_cli.py`。核对平台与语言、缺失设计、六个教学案例 ID，以及公开候选缺失时的来源链接。
 
-方案辅助脚本保留旧方案、拒绝写入当前项目之外、记录缺失 donor/condition，并保持 `analysis_executed: false`。交付前读取候选的完整上下文，按实际研究问题完善初稿；检索分数和格式检查不能代替方法判断。
+方案辅助脚本保留旧方案，限制写入当前项目，并保持 `analysis_executed: false`。用目标类型和指定对比检查完整配对、非配对、缺组、样本冲突和批次混杂。核对本地文件时用 `--verify-files`，再用缺失文件、内容变更和失败检查验证状态是否正确变化。
 
 全局 skill 检查要从无关项目目录解析联接并定位真实中心库。中心索引不可访问时，报告路径问题，不创建替代库。
 

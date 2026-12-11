@@ -2,17 +2,21 @@
 
 中心库脚本：`scripts/query_code_library.py`。它读取 JSONL 索引，返回代码候选与匹配依据。无需安装 Scanpy、Seurat 或数据库服务。
 
-完整本地索引优先；公开克隆使用 `public_code_units.jsonl`。公开索引保留代码身份、来源、版本与任务事实，不分发第三方源码和正文上下文，实际代码候选限于随仓库提供的精选脚本。输出的 `index_scope` 区分 `complete-local` 与 `public-metadata`。公开实测摘要不能代替当前机器的输入及运行证据；缺少这些文件时 `validation-evidence-stale` 保持未确认状态。
+完整本地索引优先。公开克隆使用 `public_code_units.jsonl`，代码候选来自随仓库提供的精选脚本。没有匹配脚本时，`source_hints` 提供可查阅的来源，`gap_reason` 说明缺口。输出的 `index_scope` 区分 `complete-local` 与 `public-metadata`。第 6、10、17 章的教学路线来自[教学案例清单](../../examples/scst_teaching_cases.json)，在两种索引模式均可按 ID 查找。
 
 ```text
 python <真实中心库>/scripts/query_code_library.py --query "供体配对 pseudobulk" --language R --task pseudobulk --limit 5 --json
+python <真实中心库>/scripts/query_code_library.py --query scst-ch06-normalization-r --json
+python <真实中心库>/scripts/query_code_library.py --query scst-core-pseudobulk-r --verify-files --json
 ```
 
-可用过滤：`--task`、`--language R|python|shell`、`--platform`。任务标签以索引 `tasks` 为准，常见为 `qc`、`annotation`、`integration`、`pseudobulk`、`differential`、`trajectory`、`grn`、`communication`、`niche`、`deconvolution`、`spatial-domain`。显式过滤保持严格；无匹配时不能悄悄换语言或平台。
+可用过滤为 `--task`、`--language R|python|shell`、`--platform`。显式参数优先。自然语言中的已识别任务和平台也用于筛选，`resolved` 显示实际采用的筛选范围。Visium 和 Visium HD 各有自己的范围。请求涉及多个平台时，逐个核对输入和脚本适用条件。精确案例 ID 仍受显式筛选约束。
 
 返回候选包括 `unit_id`、绝对 `source_path` / `local_code_path`、`source_version`、`source_origins`、`tasks`、`language`、`framework`、`input_object`、`platform`、`dependencies`、`chapter_ids`、`validation_status`、`source_available`、`code_available` 和 `match_reason`。原来的相对路径另行保留，便于维护。
 
-中文任务词、英文函数和多任务标签共同参与匹配。代码输出、口播提及和重复译文不会作为独立可执行候选。拿到候选后，仍需检查来源上下文、对象类型与依赖；函数调用片段可能只覆盖流程中的一步。
+中文任务词、英文函数和多任务标签共同参与匹配。`candidate_scope: source-reference` 表示来源参考，需要核对上下文和依赖。`candidate_scope: fixed-input-reference` 表示固定教材输入的参考脚本，需要核对新项目是否适用。
+
+`historical_validation_status` 记录已有实测。`evidence_status: historical-only` 表示已匹配历史记录和维护脚本，当前没有独立核对的本地运行清单。`manifests-matched` 表示脚本与清单匹配且输入输出文件存在，文件内容哈希待检查。`--verify-files` 的 `files-verified` 表示已核对清单所列输入和输出哈希。缺失、变化或失败的证据带有具体原因。`validation_method_reviews` 保留单项方法限制，例如第 6 章 R 的 SCTransform 收敛未确认。
 
 统计检索必须继续检查样本层级、raw counts、contrast 与配对/批次；空间检索必须检查 spot/bin/cell、坐标、图像比例、segmentation 与切片身份。源码文件不可访问时说明可追溯性限制。
 

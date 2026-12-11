@@ -65,7 +65,7 @@ GitHub Pages 配置位于 `.github/workflows/publish-book.yml`。该工作流渲
 
 公开仓库提供25章教材、方法卡、来源登记和精选原创脚本。`public_code_units.jsonl` 保留5,007条代码的身份、来源版本、任务及对象信息，不包含第三方代码预览或正文上下文。完整索引、源代码抽取和课程全文留在维护者本地；克隆公开仓库不能取得这些来源内容。
 
-检索优先读取本机完整索引；只有公开文件时，使用公开元数据索引，并仅返回实际随仓库提供的6个核心脚本。输出注明 `index_scope: public-metadata`。公开的 `examples/core/validation_record.json` 是维护者固定数据实测摘要；新机器没有本地输入和运行记录时，候选标为 `validation-evidence-stale`，须按实际数据重新核对，不能声称已在新机器验证。
+检索优先读取本机完整索引。只有公开文件时，输出注明 `index_scope: public-metadata`。公开副本提供六个核心脚本和第 6、10、17 章的六条教学路线。遇到代码缺口时，查看 `source_hints` 给出的官方或原始来源。固定输入案例显示历史实测状态及本机证据检查结果。用 `--verify-files` 核对本机输入与输出的哈希。用法见 [SCST 检索接口](scst/references/retrieval.md)。
 
 维护者更新完整索引后，运行 `python scripts/maintenance/export_public_code_index.py`，再用 `--check` 确认公开元数据与本地来源事实一致。方法卡中的本机源码路径用于本地追溯；公开读者使用教材中的随书脚本或官方来源入口。
 

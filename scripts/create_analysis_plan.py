@@ -2,32 +2,35 @@
 from __future__ import annotations
 
 import argparse
+from collections import defaultdict
 import csv
 from datetime import datetime
-import importlib.util
 import json
 from pathlib import Path
 import re
+import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from scripts.query_code_library import search_library
+from scripts.scst_routing import resolve_request
+
 ALIASES = {
     "donor": ("donor", "donor_id", "patient", "patient_id", "replicate", "subject", "individual"),
     "condition": ("condition", "group", "treatment", "label", "status"),
     "sample": ("sample", "sample_id", "orig.ident", "library_id"),
     "cell_type": ("cell_type", "celltype", "annotation", "cell_type_annotation"),
+    "batch": ("batch", "batch_id", "sequencing_batch", "processing_batch"),
 }
-TASKS = {
-    "differential": ("pseudobulk", "差异", "differential", "deseq", "处理组", "对照组"),
-    "qc": ("qc", "质控", "双细胞", "doublet", "ambient"),
-    "annotation": ("注释", "annotation", "marker"),
-    "integration": ("整合", "integration", "批次", "batch"),
-    "trajectory": ("轨迹", "velocity", "pseudotime", "谱系"),
-    "grn": ("grn", "regulon", "调控", "scenic"),
-    "communication": ("通讯", "通信", "communication", "cellchat", "ligand"),
-    "niche": ("niche", "邻域", "neighborhood"),
-    "deconvolution": ("解卷积", "反卷积", "deconvolution", "cell2location", "rctd"),
-    "spatial-domain": ("domain", "空间域", "空间变异"),
+DESIGN_FIELDS = {
+    "donor": "供体/独立生物样本标识",
+    "condition": "条件与 contrast 定义",
+    "sample": "样本 ID",
+    "cell_type": "目标细胞类型字段",
 }
+METADATA_ROW_LIMIT = 50000
 
 def inspect_metadata(path: Path, overrides: dict[str, str | None] | None = None) -> dict:
     """Inspect bounded metadata, not an expression matrix or an R object."""
@@ -36,7 +39,9 @@ def inspect_metadata(path: Path, overrides: dict[str, str | None] | None = None)
     with path.open(encoding="utf-8-sig", newline="") as handle:
         reader = csv.DictReader(handle, delimiter="\t" if path.suffix.lower() in {".tsv", ".txt"} else ",")
         columns = reader.fieldnames or []
-        lookup = {column.lower(): column for column in columns}
+        lookup = {column.strip().casefold(): column for column in columns}
+        if len(lookup) != len(columns):
+            raise ValueError(f"Metadata has duplicate column names: {path}")
         resolved = {}
         for key, aliases in ALIASES.items():
             explicit = (overrides or {}).get(key)
@@ -44,25 +49,27 @@ def inspect_metadata(path: Path, overrides: dict[str, str | None] | None = None)
                 raise ValueError(f"Metadata column does not exist: {explicit}")
             resolved[key] = explicit or next((lookup[name] for name in aliases if name in lookup), None)
         observed = {key: set() for key in resolved}
-        paired = {}
-        count, truncated = 0, False
+        donor_conditions = defaultdict(set)
+        observations = []
+        truncated = False
         for row in reader:
-            if count >= 50000:
+            if len(observations) >= METADATA_ROW_LIMIT:
                 truncated = True
                 break
-            count += 1
-            for key, column in resolved.items():
-                value = (row.get(column, "") or "").strip() if column else ""
+            observation = {key: (row.get(column) or "").strip() if column else ""
+                           for key, column in resolved.items()}
+            observations.append(observation)
+            for key, value in observation.items():
                 if value:
                     observed[key].add(value)
-            donor, condition = resolved["donor"], resolved["condition"]
-            if donor and condition and row.get(donor) and row.get(condition):
-                paired.setdefault(row[donor], set()).add(row[condition])
+            if observation["donor"] and observation["condition"]:
+                donor_conditions[observation["donor"]].add(observation["condition"])
     return {
         "path": str(path.resolve()), "columns": columns, "resolved_columns": resolved,
         "observed_unique": {key: len(values) for key, values in observed.items()},
-        "conditions": sorted(observed["condition"]), "inspected_rows": count, "truncated": truncated,
-        "repeated_donor_conditions": bool(paired) and any(len(values) > 1 for values in paired.values()),
+        "conditions": sorted(observed["condition"]), "inspected_rows": len(observations), "truncated": truncated,
+        "repeated_donor_conditions": any(len(conditions) > 1 for conditions in donor_conditions.values()),
+        "observations": observations,
     }
 
 def discover_context(project: Path, inputs: list[str], metadata: str | None, overrides: dict | None = None) -> dict:
@@ -72,7 +79,9 @@ def discover_context(project: Path, inputs: list[str], metadata: str | None, ove
         path = Path(value)
         if not path.is_absolute():
             path = project / path
-        descriptions.append({"path": str(path.resolve()), "exists": path.is_file(), "extension": path.suffix.lower(), "contents_inspected": False})
+        kind = "directory" if path.is_dir() else "file" if path.is_file() else "missing"
+        descriptions.append({"path": str(path.resolve()), "exists": kind != "missing",
+                             "kind": kind, "extension": path.suffix.lower(), "contents_inspected": False})
     candidates = []
     if metadata:
         selected = Path(metadata)
@@ -83,40 +92,140 @@ def discover_context(project: Path, inputs: list[str], metadata: str | None, ove
         for directory in (project, project / "data", project / "metadata"):
             if directory.is_dir():
                 candidates.extend(path for path in directory.iterdir() if path.is_file() and path.suffix.lower() in {".csv", ".tsv"} and any(word in path.stem.lower() for word in ("metadata", "sample", "design")))
-    tables = [inspect_metadata(path, overrides) for path in sorted(set(candidates))[:4]]
-    return {"project": str(project), "inputs": descriptions, "metadata_tables": tables}
+    tables, skipped = [], []
+    for path in sorted(set(candidates))[:4]:
+        try:
+            tables.append(inspect_metadata(path, overrides))
+        except (OSError, ValueError, csv.Error) as error:
+            if metadata:
+                raise ValueError(f"{path}: {error}") from error
+            skipped.append({"path": str(path), "reason": str(error)})
+    return {"project": str(project), "inputs": descriptions,
+            "metadata_tables": tables, "metadata_skipped": skipped}
 
-def unresolved_items(goal: str, task: str | None, context: dict) -> list[str]:
+
+def assess_design(context: dict, target: str | None, contrast: tuple[str, str] | None) -> dict:
+    design = {"status": "unknown", "coverage": None, "issues": []}
+    issues = design["issues"]
+    tables = context["metadata_tables"]
+    eligible = [table for table in tables if all(table["resolved_columns"].get(key) for key in DESIGN_FIELDS)]
+    if len(eligible) == 1:
+        table = eligible[0]
+    elif not eligible and len(tables) == 1:
+        table = tables[0]
+    else:
+        table = None
+    if table is None:
+        issues.append("指定一张按样本或细胞记录的 metadata（--metadata）。自动发现的表格不会合并。")
+    mapping = table["resolved_columns"] if table is not None else {}
+    for key, label in DESIGN_FIELDS.items():
+        if not mapping.get(key):
+            issues.append(f"缺少{label}，确认单表内字段及其含义。")
+    if not target:
+        issues.append("指定本次目标细胞类型（--target-cell-type）。")
+    if contrast is None:
+        issues.append("指定条件对比的参考组与比较组（--contrast REF TEST）。")
+    if table is None or not eligible:
+        if table is not None and table["repeated_donor_conditions"]:
+            issues.append("审核配对关系，包括同一供体、样本 ID 与条件的对应。")
+        return design
+    if target is None or contrast is None:
+        if not table["observations"]:
+            design["status"] = "blocked"
+            issues.append("样本表没有数据行。")
+        elif len(table["conditions"]) < 2 and not table["truncated"]:
+            design["status"] = "blocked"
+            issues.append("样本表的有效条件少于两个，无法比较。")
+        return design
+
+    sample_assignments = defaultdict(set)
+    sample_batches = defaultdict(set)
+    donors_by_condition = {value: set() for value in contrast}
+    samples_by_condition = {value: set() for value in contrast}
+    batches_by_condition = {value: set() for value in contrast}
+    missing_fields = False
+    for row in table["observations"]:
+        donor, condition, sample, cell_type, batch = (row[key] for key in (*DESIGN_FIELDS, "batch"))
+        if sample and donor and condition:
+            sample_assignments[sample].add((donor, condition))
+            if batch:
+                sample_batches[sample].add(batch)
+        possible_target = cell_type in ("", target) and (not condition or condition in contrast)
+        if possible_target and not all((donor, condition, sample, cell_type)):
+            missing_fields = True
+        if cell_type == target and condition in contrast and donor and sample:
+            donors_by_condition[condition].add(donor)
+            samples_by_condition[condition].add(sample)
+            batches_by_condition[condition].add(batch)
+
+    reference, test = contrast
+    complete_pairs = len(donors_by_condition[reference] & donors_by_condition[test])
+    donor_counts = {key: len(values) for key, values in donors_by_condition.items()}
+    design["coverage"] = {
+        "target_cell_type": target, "reference": reference, "test": test,
+        "donors_by_condition": donor_counts,
+        "samples_by_condition": {key: len(values) for key, values in samples_by_condition.items()},
+        "complete_pairs": complete_pairs,
+        "truncated": table["truncated"],
+        "metadata_path": table["path"],
+    }
+    if (any(len(values) > 1 for values in sample_assignments.values())
+            or any(len(values) > 1 for values in sample_batches.values())):
+        design["status"] = "blocked"
+        issues.append("样本 ID 对应多个供体、条件或批次，先核对样本表。")
+    elif missing_fields:
+        issues.append("对比范围内有缺失的供体、条件、样本 ID 或细胞类型值，覆盖统计待复核。")
+    elif table["truncated"]:
+        issues.append("表格截断，完整配对和缺组状态待复核。")
+    elif not table["observations"]:
+        design["status"] = "blocked"
+        issues.append("样本表没有数据行。")
+    elif not all(donor_counts.values()):
+        design["status"] = "blocked"
+        issues.append("目标细胞类型在对比条件中缺失，先核对缺组原因。")
+    elif mapping["batch"] and any("" in values for values in batches_by_condition.values()):
+        issues.append("对比范围内有空缺批次值，混杂状态待核实。")
+    elif mapping["batch"] and batches_by_condition[reference].isdisjoint(batches_by_condition[test]):
+        design["status"] = "blocked"
+        issues.append("条件与批次完全混杂，不能估计控制批次后的条件效应。")
+    elif complete_pairs == 0:
+        if min(donor_counts.values()) < 2:
+            design["status"] = "blocked"
+            issues.append("至少一组只有一位供体，缺少该组的独立生物重复。")
+        else:
+            design["status"] = "unpaired"
+    elif all(count == complete_pairs for count in donor_counts.values()):
+        if complete_pairs < 2:
+            design["status"] = "blocked"
+            issues.append("只有一对供体，缺少独立配对重复。")
+        else:
+            design["status"] = "paired"
+    else:
+        design["status"] = "partial-pairing"
+        if complete_pairs < 2:
+            issues.append("仅观察到一对完整配对，完整配对子集缺少独立配对重复。")
+    return design
+
+
+def unresolved_items(goal: str, task: str | None, context: dict, *, request=None, design=None) -> list[str]:
+    request = request or resolve_request(goal, task)
     items = ["确认物种、组织、参考基因组与研究终点；确认原始 counts 所在 assay/layer，保留原始计数。"]
     for item in context["inputs"]:
         if not item["exists"]:
-            items.append(f"输入文件尚不存在：{item['path']}")
+            items.append(f"输入路径尚不存在：{item['path']}")
     if not context["inputs"]:
         items.append("尚未指定表达对象/矩阵；补充实际输入路径和对象类型。")
-    tables = context["metadata_tables"]
-    stats = task == "differential" or any(term in goal.lower() for term in TASKS["differential"])
-    if stats:
-        if not any(table["resolved_columns"]["donor"] for table in tables):
-            items.append("缺少供体/独立生物样本标识，不能把细胞作为条件比较的独立重复。")
-        if not any(table["resolved_columns"]["condition"] for table in tables):
-            items.append("缺少条件与 contrast 定义，暂不确定差异分析模型。")
-        if not any(table["resolved_columns"]["cell_type"] for table in tables):
-            items.append("缺少目标细胞类型字段，需确定 pseudobulk 分组。")
-        items.append("审核配对、批次、混杂和设计矩阵可识别性；列名自动匹配仅为候选，须检查其实际含义。")
-    if "空间" in goal or any(term in goal.lower() for term in ("spatial", "visium", "xenium", "cosmx", "codex", "niche")):
+    if request.comparison:
+        design = design or assess_design(context, None, None)
+        items.extend(design["issues"])
+        items.append("核实供体、样本层级、配对与批次的实验含义，并检查设计矩阵的秩及 contrast 可识别性。")
+    if request.spatial:
         items.append("确认 spot/bin/cell 的观测单位、坐标方向/单位、图像比例、分割状态与切片/供体标识。")
-    if any(table["truncated"] for table in tables):
+    if request.velocity:
+        items.append("核对 spliced 和 unspliced 计数层是否存在，并确认基因与细胞 ID 对齐，再规划 RNA velocity。")
+    if any(table["truncated"] for table in context["metadata_tables"]):
         items.append("metadata 仅检查了前 50,000 行，观察到的数量不代表完整数据规模。")
     return items
-
-def query_candidates(goal: str, task: str | None, language: str | None, platform: str | None, limit: int) -> list[dict]:
-    script = ROOT / "scripts/query_code_library.py"
-    spec = importlib.util.spec_from_file_location("scst_query", script)
-    if not spec or not spec.loader:
-        raise RuntimeError("Central SCST query interface is unavailable")
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module.query_library(goal, task=task, language=language, platform=platform, limit=limit, root=ROOT)
 
 def cell(value: object) -> str:
     return str(value).replace("|", "\\|").replace("\n", " ")
@@ -126,31 +235,100 @@ def absolute_code_path(candidate: dict) -> str:
     path = Path(value)
     return str(path if path.is_absolute() else (ROOT / path).resolve())
 
-def render_plan(goal: str, context: dict, candidates: list[dict], task: str | None, language: str | None, platform: str | None) -> str:
-    missing = unresolved_items(goal, task, context)
-    lines = [f"# 分析方案：{goal}", "", f"日期：{datetime.now():%Y-%m-%d}。状态：draft；方案尚未执行。", "", "## 研究目标与输入", "", goal, "", f"项目：`{context['project']}`。偏好语言：{language or '按任务选择'}。平台：{platform or '待确认'}。", ""]
-    if (not (ROOT / "materials/markdown/code_library/code_units.jsonl").is_file()
-            and (ROOT / "materials/markdown/code_library/public_code_units.jsonl").is_file()):
-        lines += ["此项目使用公开元数据索引，只能获取随仓库提供的精选脚本。完整来源上下文与本地运行记录未随仓库分发；未命中不表示该研究任务没有可用方法。", ""]
+DESIGN_ROUTE = {
+    "unknown": "先补齐实验设计，再选择条件比较路线。",
+    "blocked": "当前设计资料不足以开展该条件比较，先处理未决项。",
+    "paired": "核实同一供体的配对关系及每对的可用样本，再评估供体阻断路线。",
+    "unpaired": "按独立供体核实分组和各组重复，评估非配对条件模型与批次调整。",
+    "partial-pairing": "存在不完整配对。先核实缺组原因、可用的独立配对数和保留规则，再评估可用设计。",
+}
+
+
+def render_plan(goal: str, context: dict, candidates: list[dict], task: str | None, language: str | None,
+                platform: str | None, *, request=None, design=None, retrieval=None) -> str:
+    request = request or resolve_request(goal, task, platform)
+    if request.comparison and design is None:
+        design = assess_design(context, None, None)
+    missing = unresolved_items(goal, task, context, request=request, design=design)
+    platform_label = request.platform or "待确认"
+    if len(request.platforms) > 1:
+        platform_label = "待确认（提到 " + "、".join(request.platforms) + "）"
+    lines = [f"# 分析方案：{goal}", "", f"日期：{datetime.now():%Y-%m-%d}。状态：draft；方案尚未执行。",
+             "", "## 研究目标与输入", "", goal, "",
+             f"项目：{context['project']}。偏好语言：{language or '按任务选择'}。"
+             f"任务：{request.task or '待确认'}。平台：{platform_label}。", ""]
+    retrieval = retrieval or {}
+    if retrieval.get("index_scope") == "public-metadata":
+        lines += ["使用公开元数据索引和随仓库提供的精选脚本。完整来源上下文及本地运行记录保留在维护仓库。", ""]
     for item in context["inputs"]:
-        lines.append(f"- 输入：`{item['path']}`；存在：{item['exists']}；仅检查路径，未读取表达矩阵。")
+        kind = {"directory": "目录存在，内部结构待核对", "file": "文件存在", "missing": "路径尚不存在"}
+        lines.append(f"- 输入：<{item['path']}>。{kind[item['kind']]}。仅检查路径，未读取文件内容。")
     for table in context["metadata_tables"]:
         lines.append(f"- metadata：`{table['path']}`；检查 {table['inspected_rows']} 行；候选字段：{json.dumps(table['resolved_columns'], ensure_ascii=False)}。")
-        if table["repeated_donor_conditions"]:
-            lines.append("- metadata 中观察到供体跨条件重复；审核配对关系后考虑供体阻断模型，不能直接按独立样本处理。")
-    lines += ["", "## 主路线与条件性备选", "", "1. 检查原始计数、对象字段、观测单位和样本设计；补齐下列未决项。", "2. 依据研究终点选择对应的 post-count 或 downstream 路径，保留 counts 与样本身份。", "3. 核对候选代码的来源版本、输入对象、依赖与适配点，先以小数据检查数据流。", "4. 在样本设计允许时实施比较，记录参数、设计公式、contrast、随机种子与输出。", "5. 用独立样本与技术检查判断结果，记录失败、备选条件和后续验证。", ""]
-    if candidates:
-        primary = candidates[0]
-        lines.append(f"主候选为 `{primary.get('unit_id', 'unknown')}`（{primary.get('language', '')}/{primary.get('framework', '')}）。选择依据：{primary.get('match_reason', primary.get('match_reasons', '任务与对象匹配，仍需人工核对完整上下文'))}。")
-        lines.append("其余候选仅在对象、平台、依赖或研究假设与主候选不相符时作为备选；检索排序不代表方法优劣。")
+    for table in context.get("metadata_skipped", []):
+        lines.append(f"- 跳过自动发现的表格 {table['path']}。{table['reason']}。")
+    lines += ["", "## 主路线与条件性备选", ""]
+    if request.comparison:
+        coverage = design["coverage"]
+        if coverage is not None:
+            reference, test = coverage["reference"], coverage["test"]
+            lines.extend([
+                f"- 观测范围：{coverage['target_cell_type']}。对比为 {test} 相对 {reference}。",
+                f"- 样本表：<{coverage['metadata_path']}>。",
+                f"- 观测到的供体数：{json.dumps(coverage['donors_by_condition'], ensure_ascii=False)}。"
+                f"样本 ID 数：{json.dumps(coverage['samples_by_condition'], ensure_ascii=False)}。",
+                f"- 完整配对供体数：{coverage['complete_pairs']}。覆盖统计需要和实际实验设计、"
+                "QC 后数据核对。",
+            ])
+        lines += [
+            f"1. {DESIGN_ROUTE[design['status']]}",
+            "2. 检查原始 counts 所在层。按确认的样本 × 目标细胞类型聚合，并核对每个样本的细胞数和覆盖。",
+            "3. 对齐聚合后计数与设计表。核验设计矩阵的秩和 contrast 可识别性，再定模型公式。",
+            "4. 记录纳入样本、效应方向、标准误和多重检验范围。保留缺组和拟合失败记录。",
+        ]
     else:
-        lines.append("本地库未找到满足条件的适用代码。先核对任务用词、输入与平台，再查原始来源及对应软件官方文档；新增代码须独立标为生成候选。")
+        if request.spatial:
+            lines.append("1. 按平台核对观测单位、坐标、图像与分割输入。")
+        elif request.velocity:
+            lines.append("1. 核对 spliced/unspliced 计数层、细胞及基因身份，再定模型与方向证据。")
+        elif request.task == "annotation":
+            lines.append("1. 检查表达对象和参考标签，结合 marker 及置信度审核细胞注释。")
+        else:
+            lines.append("1. 检查原始计数、对象字段、观测单位和样本设计，补齐下列未决项。")
+        lines += [
+            "2. 依据研究终点选择对应的 post-count 或 downstream 路线，保留 counts 与样本身份。",
+            "3. 核对候选代码的来源版本、输入对象、依赖与适配点。",
+            "4. 在前提满足时以小数据检查数据流，记录参数、输出与失败。",
+        ]
+    lines.append("")
+    if candidates:
+        lines.append("以下代码用于参考。先核对项目数据和设计是否满足脚本条件，再选择实现。")
+    else:
+        lines.append("当前索引未找到满足条件的可用代码。核对任务、输入与平台，新增代码应标为生成候选。")
+    if hints := retrieval.get("source_hints"):
+        lines += ["", "## 可查阅的来源", "", "以下链接用于核对方法与文件格式。"]
+        for hint in hints:
+            title = cell(hint["title"]).replace("[", "\\[").replace("]", "\\]")
+            lines.append(f"- [{title}](<{hint['url']}>)")
     lines += ["", "## 带来源代码候选", "", "| ID | 语言/框架 | 来源与版本 | 章节 | 验证状态 |", "|:---|:---|:---|:---|:---|"]
     for item in candidates:
         lines.append("| " + " | ".join(cell(value) for value in (item.get("unit_id"), f"{item.get('language', '')}/{item.get('framework', '')}", f"{item.get('source_path', '')} {item.get('source_version', '')}", item.get("chapter_ids", []), item.get("validation_status", item.get("status", "source-extracted-not-validated")))) + " |")
     for item in candidates:
         code_path = absolute_code_path(item)
         lines += ["", f"### `{item.get('unit_id', 'unknown')}`", "", f"[查看候选代码](<{code_path}>)", "", f"任务：{cell(item.get('tasks', []))}；输入：{cell(item.get('input_object', item.get('input_objects', '需核对')))}；依赖：{cell(item.get('dependencies', []))}。", "", f"适配点：{cell(item.get('adaptation_points', '检查路径、对象字段、样本设计、参数与软件版本；不要直接套用 QC 阈值或比较模型。'))}"]
+        if item.get("evidence_status"):
+            lines += ["", f"历史实测状态为 `{item['historical_validation_status']}`。当前证据为 `{item['evidence_status']}`。{item['evidence_reason']}"]
+        if item.get("validation_scope"):
+            lines.append(f"验证范围为 {item['validation_scope']}。")
+        for constraint in item.get("constraints", []):
+            lines.append(f"- 固定案例条件。{constraint}")
+        for limitation in item.get("validation_limitations", []):
+            lines.append(f"- {limitation}")
+        for method, status in item.get("validation_method_reviews", {}).items():
+            lines.append(f"- {method}。{status}")
+        if evidence := item.get("historical_validation_record"):
+            if (ROOT / evidence).is_file():
+                lines += ["", f"[查看历史实测记录](<{(ROOT / evidence).as_posix()}>)"]
         if item.get("requires_source_version_review"):
             lines += ["", "此代码关联多个来源版本；尚未选择适用版本，需核对原文、对象结构与软件 API 后确定。"]
         if item.get("competing_source_versions"):
@@ -191,8 +369,10 @@ def main() -> int:
     parser.add_argument("--platform")
     parser.add_argument("--input", action="append", default=[])
     parser.add_argument("--metadata")
-    for name in ("donor", "condition", "sample", "cell-type"):
-        parser.add_argument(f"--{name}-col")
+    for key in ALIASES:
+        parser.add_argument(f"--{key.replace('_', '-')}-col")
+    parser.add_argument("--target-cell-type", help="Target cell-type label from the selected metadata table")
+    parser.add_argument("--contrast", nargs=2, metavar=("REF", "TEST"), help="Reference and test condition labels")
     parser.add_argument("--limit", type=int, default=5)
     parser.add_argument("--output")
     args = parser.parse_args()
@@ -200,10 +380,32 @@ def main() -> int:
     if not project.is_dir() or not args.goal.strip():
         parser.error("An existing project and a non-empty goal are required")
     overrides = {key: getattr(args, f"{key}_col") for key in ALIASES}
-    context = discover_context(project, args.input, args.metadata, overrides)
-    candidates = query_candidates(args.goal, args.task, args.language, args.platform, args.limit)
-    target = write_plan(project, args.goal, render_plan(args.goal, context, candidates, args.task, args.language, args.platform), args.output)
-    print(json.dumps({"plan": str(target), "candidates": len(candidates), "analysis_executed": False}, ensure_ascii=False))
+    cell_type = (args.target_cell_type or "").strip() or None
+    contrast = tuple(label.strip() for label in args.contrast) if args.contrast else None
+    if contrast is not None and (not all(contrast) or contrast[0] == contrast[1]):
+        parser.error("--contrast requires two distinct, non-empty condition labels")
+    task = args.task
+    request = resolve_request(args.goal, task, args.platform)
+    if request.task is None and cell_type and contrast:
+        task = "pseudobulk"
+        request = resolve_request(args.goal, task, args.platform)
+    if (cell_type or contrast) and not request.comparison:
+        parser.error("Use --task pseudobulk or differential for a target cell type and condition contrast")
+    try:
+        context = discover_context(project, args.input, args.metadata, overrides)
+        design = (assess_design(context, cell_type, contrast) if request.comparison
+                  else {"status": "not-applicable", "coverage": None})
+        retrieval = search_library(args.goal, task, args.language, args.platform, args.limit)
+        candidates = retrieval["candidates"]
+        content = render_plan(args.goal, context, candidates, task, args.language, args.platform,
+                              request=request, design=design, retrieval=retrieval)
+        target = write_plan(project, args.goal, content, args.output)
+    except (ValueError, OSError) as error:
+        parser.error(str(error))
+    print(json.dumps({"plan": str(target), "candidates": len(candidates), "analysis_executed": False,
+                      "design_status": design["status"], "design_coverage": design["coverage"],
+                      "index_scope": retrieval["index_scope"], "source_hints": retrieval["source_hints"]},
+                     ensure_ascii=False))
     return 0
 
 if __name__ == "__main__":

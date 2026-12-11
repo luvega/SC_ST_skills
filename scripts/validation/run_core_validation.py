@@ -8,7 +8,6 @@ from __future__ import annotations
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
-import hashlib
 import json
 import os
 from pathlib import Path
@@ -17,15 +16,13 @@ import subprocess
 import sys
 
 ROOT=Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from scripts.scst_run_evidence import inspect_run, sha256
+
 OUTPUT=ROOT / "outputs/core_validation"
 SCRIPTS={"pbmc":"pbmc3k", "kang":"kang_pseudobulk", "visium":"visium"}
 IDS={"pbmc":"pbmc", "kang":"pseudobulk", "visium":"visium"}
-
-def sha256(path):
-    digest=hashlib.sha256()
-    with Path(path).open("rb") as stream:
-        for chunk in iter(lambda:stream.read(1024*1024),b""): digest.update(chunk)
-    return digest.hexdigest()
 
 def commands(dataset, python, rscript):
     result=[]
@@ -61,37 +58,17 @@ def execute_case(case):
     return content
 
 def validate_saved_case(case):
-    manifest=case["output"] / "validation_manifest.json"
-    if not manifest.exists(): return {"case_id":case["case_id"],"language":case["language"],"status":"failed","failure":"No completed validation manifest"}
-    content=json.loads(manifest.read_text(encoding="utf-8"))
-    if content.get("status")!="passed": return content
-    checks=content.get("checks")
-    if not isinstance(checks,dict) or not checks or any(value is not True for value in checks.values()):
-        return {**content,"status":"failed","failure":"Completed checks missing or not all true"}
-    if not content.get("script_sha256") or content["script_sha256"]!=sha256(case["script"]):
-        return {**content,"status":"failed","failure":"Script changed or command provenance missing; rerun required"}
-    helper=case["script"].parent / ("common.R" if case["language"]=="R" else "common.py")
-    if not content.get("helper_sha256") or content["helper_sha256"]!=sha256(helper):
-        return {**content,"status":"failed","failure":"Helper changed or command provenance missing; rerun required"}
-    source=OUTPUT / "data" / case["dataset"] / "source_manifest.json"
-    if not source.exists() or content.get("source_manifest_sha256")!=sha256(source):
-        return {**content,"status":"failed","failure":"Source manifest changed or missing; rerun required"}
-    source_content=json.loads(source.read_text(encoding="utf-8"))
-    source_files=source_content.get("files",[])
-    if not source_files: return {**content,"status":"failed","failure":"Source file checksums missing"}
-    archive=source_content.get("archive")
-    if archive and archive.get("path") and archive.get("sha256"): source_files=[*source_files,archive]
-    for item in source_files:
-        path=ROOT / item["path"]
-        if not path.exists() or sha256(path)!=item.get("sha256"):
-            return {**content,"status":"failed","failure":f"Source input changed or missing: {item['path']}"}
-    artifacts=content.get("artifacts",[])
-    if not artifacts: return {**content,"status":"failed","failure":"Output artifact checksums missing"}
-    for item in artifacts:
-        path=ROOT / item["path"]
-        if not path.exists() or sha256(path)!=item.get("sha256"):
-            return {**content,"status":"failed","failure":f"Output artifact changed or missing: {item['path']}"}
-    return content
+    script = case.get("script")
+    helper_name = "common.R" if case["language"] == "R" else "common.py"
+    source = OUTPUT / "data" / case.get("dataset", "") / "source_manifest.json"
+    row = {"case_id": case["case_id"], "validation_manifest": case["output"] / "validation_manifest.json",
+           "local_code_path": script or "", "tested_input_manifest": source,
+           "tested_helper_path": script.with_name(helper_name) if script else ""}
+    status, reason, content = inspect_run(ROOT, row, verify_files=True)
+    if status == "files-verified":
+        return content
+    return {**content, "case_id": case["case_id"], "language": case["language"],
+            "status": "failed", "failure": content.get("failure") or reason}
 
 def compare_count_contract(left, right, prefix="input"):
     from scipy.io import mmread
