@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def test_platform_and_task_affect_eligible_cli_results(tmp_path):
     index = tmp_path / "materials/markdown/code_library/code_units.jsonl"
     index.parent.mkdir(parents=True)
-    (tmp_path / "example.py").touch()
+    (tmp_path / "example.py").write_text("print('routing fixture')\n", encoding="utf-8")
     rows = [
         ("pbmc", [], ["qc"]),
         ("regular", ["Visium"], ["qc", "spatial-qc", "load-data"]),

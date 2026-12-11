@@ -92,7 +92,7 @@ def test_public_checkout_returns_available_code_and_does_not_claim_local_evidenc
     public.write_text("".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8")
     script = tmp_path / "examples/core/pbmc3k.R"
     script.parent.mkdir(parents=True)
-    script.write_text("# selected SCST script", encoding="utf-8")
+    script.write_text("print('selected SCST script')\n", encoding="utf-8")
     result = query.query_library("qc", language="R", root=tmp_path)
     assert [row["unit_id"] for row in result] == ["scst-core-pbmc-r"]
     assert result[0]["index_scope"] == "public-metadata"

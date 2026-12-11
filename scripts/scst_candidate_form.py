@@ -1,0 +1,88 @@
+"""Describe the actual candidate file without importing or running it."""
+import ast
+from pathlib import Path
+import re
+
+
+NOTEBOOK_CELL = re.compile(r"(?m)^\s*#\s*%%(?:\s|$)")
+PYTHON_ENTRY = re.compile(r"(?m)^(?:if\s+__name__\s*==|(?:\w+\s*=\s*)?argparse\.ArgumentParser\()")
+R_INPUT = re.compile(r"(?m)^(?:[\w.]+[ \t]*(?:<-|=)[ \t]*)?(?:\w+::)?(?:commandArgs|readRDS|qread|load|read\.csv|read\.table|Read10X|readH5AD)\s*\(")
+DOCUMENT_TEXT = re.compile(r"(?m)^\s*(?:`{3,}|</?details\b|</?summary\b|https?://)")
+DIRECTORY_TREE = re.compile(r"(?m)^\s*[│ ]*[├└]──")
+R_BROKEN_LINE = re.compile(r"(?m)^\s*(?:<-|<<-|\$|::|:::|\|>|%>%)\s*$")
+R_SPLIT_CALL = re.compile(r"(?m)^[\w.]+[ \t]*\n\s*\([\w.]+\s*,")
+R_FIGURE = re.compile(r"(?:knitr\s*::\s*)?include_graphics\s*\([^()]*\)\s*")
+H5AD_READERS = {"read_h5ad", "readh5ad", "read_h5ad_backed"}
+H5AD_CALL = re.compile(r"\b(?:" + "|".join(sorted(H5AD_READERS)) + r")\s*\(", re.IGNORECASE)
+QUOTED_OR_COMMENT = re.compile(r"""(\x22{3}|\x27{3})(?:\\[\s\S]|(?!\1)[^\\])*\1|"(?:\\[\s\S]|[^"\\])*"|'(?:\\[\s\S]|[^'\\])*'|#[^\n]*""")
+
+
+def python_reads_h5ad(tree):
+    for node in ast.walk(tree):
+        if not isinstance(node, ast.Call):
+            continue
+        name = getattr(node.func, "attr", getattr(node.func, "id", "")).casefold()
+        if name in H5AD_READERS or (name == "read" and any(
+            isinstance(arg, ast.Constant) and isinstance(arg.value, str)
+            and arg.value.casefold().endswith(".h5ad")
+            for arg in [*node.args, *(kw.value for kw in node.keywords)]
+        )):
+            return True
+    return False
+
+
+def inspect_candidate(candidate, *, read_h5ad=False):
+    source = Path(candidate.get("relative_source_path") or "")
+    language = candidate.get("language", "")
+    script_suffix = {"python": ".py", "r": ".r", "shell": ".sh"}.get(language)
+    try:
+        code = Path(candidate["local_code_path"]).read_text(encoding="utf-8-sig")
+    except (OSError, UnicodeError):
+        return "context-dependent-fragment", "unreadable", "候选文件无法按 UTF-8 读取。"
+
+    notebook = (
+        source.suffix.lower() == ".ipynb" or NOTEBOOK_CELL.search(code)
+        or (language == "r" and re.match(r"\s*%%R\b", code))
+    )
+    # Use text checks outside strings for the languages and exports without a Python AST.
+    unquoted = QUOTED_OR_COMMENT.sub(lambda match: re.sub(r"[^\n]", " ", match[0]), code)
+    entry = {
+        "python": PYTHON_ENTRY.search(unquoted),
+        "r": R_INPUT.search(unquoted),
+        "shell": re.match(r"#![ \t]*/", code),
+    }.get(language)
+    if candidate.get("case_id"):
+        form = "standalone-script"
+    elif notebook:
+        form = "notebook-cell"
+    elif (source.suffix.lower() == script_suffix and candidate.get("source_family") != "bioconductor"
+          and not candidate.get("chunk_options") and entry):
+        form = "standalone-script"
+    else:
+        form = "context-dependent-fragment"
+
+    meaningful = "\n".join(line for line in code.splitlines() if line.strip() and not line.lstrip().startswith("#"))
+    tree, syntax_error = None, None
+    if language == "python" and form != "notebook-cell" and meaningful:
+        try:
+            tree = ast.parse(code)
+        except SyntaxError as error:
+            syntax_error = error
+    docstring_only = tree is not None and len(tree.body) == 1 and ast.get_docstring(tree) is not None
+    if not meaningful or docstring_only or DIRECTORY_TREE.search(unquoted) or R_FIGURE.fullmatch(meaningful):
+        return form, "non-code", "此候选仅含说明文字、文件目录示意或插图调用。"
+    # ponytail: screen observed split lines here; use R parse separately for full syntax checks.
+    broken_r = language == "r" and (R_BROKEN_LINE.search(unquoted) or (
+        candidate.get("source_family") == "bioconductor" and R_SPLIT_CALL.search(unquoted)
+    ))
+    if DOCUMENT_TEXT.search(unquoted) or "\ufffd" in unquoted or broken_r:
+        return form, "extraction-damaged", "发现文档标记或残缺语法，回到原始来源核对。"
+    if syntax_error is not None:
+        return form, "syntax-error", f"Python 语法检查失败，第 {syntax_error.lineno} 行。"
+    if read_h5ad and not (python_reads_h5ad(tree) if tree is not None else H5AD_CALL.search(unquoted)):
+        return form, "input-mismatch", "该文件没有可定位的 H5AD 读取调用。"
+    if form == "notebook-cell":
+        return form, "notebook-context", "在原 Notebook 中核对单元顺序、内核及 magic。"
+    if tree is not None:
+        return form, "syntax-checked", "通过 Python 语法检查。变量、依赖和输入仍需核对。"
+    return form, "structure-checked", "已核对来源和文本形态。语法和运行条件需另行检查。"

@@ -16,6 +16,16 @@ python <真实中心库>/scripts/query_code_library.py --query scst-core-pseudob
 
 中文任务词、英文函数和多任务标签共同参与匹配。`candidate_scope: source-reference` 表示来源参考，需要核对上下文和依赖。`candidate_scope: fixed-input-reference` 表示固定教材输入的参考脚本，需要核对新项目是否适用。
 
+检索对排序后的候选核对实际文件，默认补足五条合格结果。`candidate_form` 说明怎样使用候选：
+
+| 值 | 含义 |
+|:---|:---|
+| `standalone-script` | 有维护案例，或源脚本有可定位的输入或命令行入口。按项目说明准备输入、依赖和配套文件。 |
+| `notebook-cell` | 原 Notebook 单元或按单元顺序导出的代码。回到原 Notebook 核对内核、前序单元与 magic。 |
+| `context-dependent-fragment` | 教材代码块、依赖其他对象或环境的代码，或尚无法确认独立入口的文件。先读来源上下文。 |
+
+`code_check` 记录静态检查范围。Python 普通文件检查语法，R 普通检索检查已知抽取问题。本地逐条审查可用 R 的 `parse()` 补查语法。`excluded_candidates` 保留本次遇到的待回查 ID 和原因，目录树、插图调用与已识别的抽取残缺不会占用候选名额。精确查询此类 ID 可查看原因。代码形态、语法结果和历史实测分别记录。
+
 `historical_validation_status` 记录已有实测。`evidence_status: historical-only` 表示已匹配历史记录和维护脚本，当前没有独立核对的本地运行清单。`manifests-matched` 表示脚本与清单匹配且输入输出文件存在，文件内容哈希待检查。`--verify-files` 的 `files-verified` 表示已核对清单所列输入和输出哈希。缺失、变化或失败的证据带有具体原因。`validation_method_reviews` 保留单项方法限制，例如第 6 章 R 的 SCTransform 收敛未确认。
 
 统计检索必须继续检查样本层级、raw counts、contrast 与配对/批次；空间检索必须检查 spot/bin/cell、坐标、图像比例、segmentation 与切片身份。源码文件不可访问时说明可追溯性限制。

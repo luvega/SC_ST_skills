@@ -310,12 +310,18 @@ def render_plan(goal: str, context: dict, candidates: list[dict], task: str | No
         for hint in hints:
             title = cell(hint["title"]).replace("[", "\\[").replace("]", "\\]")
             lines.append(f"- [{title}](<{hint['url']}>)")
-    lines += ["", "## 带来源代码候选", "", "| ID | 语言/框架 | 来源与版本 | 章节 | 验证状态 |", "|:---|:---|:---|:---|:---|"]
+    if excluded := retrieval.get("excluded_candidates"):
+        lines += ["", "## 需回查的条目", ""]
+        for item in excluded:
+            lines.append(f"- `{item['unit_id']}`。{item['code_check_reason']}")
+    lines += ["", "## 带来源代码候选", "", "| ID | 语言/框架 | 形态 | 来源与版本 | 章节 | 验证状态 |", "|:---|:---|:---|:---|:---|:---|"]
     for item in candidates:
-        lines.append("| " + " | ".join(cell(value) for value in (item.get("unit_id"), f"{item.get('language', '')}/{item.get('framework', '')}", f"{item.get('source_path', '')} {item.get('source_version', '')}", item.get("chapter_ids", []), item.get("validation_status", item.get("status", "source-extracted-not-validated")))) + " |")
+        lines.append("| " + " | ".join(cell(value) for value in (item.get("unit_id"), f"{item.get('language', '')}/{item.get('framework', '')}", item.get("candidate_form", "待核对"), f"{item.get('source_path', '')} {item.get('source_version', '')}", item.get("chapter_ids", []), item.get("validation_status", item.get("status", "source-extracted-not-validated")))) + " |")
     for item in candidates:
         code_path = absolute_code_path(item)
         lines += ["", f"### `{item.get('unit_id', 'unknown')}`", "", f"[查看候选代码](<{code_path}>)", "", f"任务：{cell(item.get('tasks', []))}；输入：{cell(item.get('input_object', item.get('input_objects', '需核对')))}；依赖：{cell(item.get('dependencies', []))}。", "", f"适配点：{cell(item.get('adaptation_points', '检查路径、对象字段、样本设计、参数与软件版本；不要直接套用 QC 阈值或比较模型。'))}"]
+        if item.get("code_check_reason"):
+            lines.append(item["code_check_reason"])
         if item.get("evidence_status"):
             lines += ["", f"历史实测状态为 `{item['historical_validation_status']}`。当前证据为 `{item['evidence_status']}`。{item['evidence_reason']}"]
         if item.get("validation_scope"):

@@ -13,6 +13,7 @@ if str(ROOT) not in sys.path:
 
 from scripts.scst_routing import hd_unit, resolve_request, row_platforms
 from scripts.scst_run_evidence import case_evidence
+from scripts.scst_candidate_form import inspect_candidate
 
 PRIVATE_INDEX = Path("materials/markdown/code_library/code_units.jsonl")
 PUBLIC_INDEX = Path("materials/markdown/code_library/public_code_units.jsonl")
@@ -134,7 +135,18 @@ def search_library(query: str, task: str | None = None, language: str | None = N
                                      "score": score}
         candidate["validation_status"] = row.get("validation_status",row.get("status","not-validated"))
         scores.append((score,row["unit_id"],candidate))
-    candidates = [c for _,_,c in sorted(scores,key=lambda x:(-x[0],x[1]))[:limit]]
+    candidates, excluded = [], []
+    read_h5ad = route.task == "load-data" and bool(re.search(r"(?<![a-z0-9])h5ad(?![a-z0-9])|readh5ad\b", query, re.I))
+    for _, _, candidate in sorted(scores, key=lambda x: (-x[0], x[1])):
+        form, check, reason = inspect_candidate(candidate, read_h5ad=read_h5ad)
+        fields = {"candidate_form": form, "code_check": check, "code_check_reason": reason}
+        if check in {"unreadable", "non-code", "extraction-damaged", "syntax-error", "input-mismatch"}:
+            if len(excluded) < limit:
+                excluded.append({key: candidate[key] for key in ("unit_id", "source_path", "local_code_path")} | fields)
+            continue
+        candidates.append(candidate | fields)
+        if len(candidates) == limit:
+            break
     # Separate code versions need not hash identically. Expose competing book
     # versions in the returned shortlist without collapsing code differences.
     series_versions: dict[str,set[str]] = {}
@@ -150,13 +162,15 @@ def search_library(query: str, task: str | None = None, language: str | None = N
             candidate["competing_source_versions"] = versions
             candidate["requires_source_version_review"] = True
     result = {"candidates": candidates, "index_scope": index_scope,
+              "excluded_candidates": excluded,
               "resolved": {"task": route.task, "platforms": route.platforms,
                            "observation_unit": route.observation_unit}, "source_hints": []}
     if index_scope == "public-metadata":
         result["scope_note"] = "Public checkout: source metadata and selected SCST scripts only. Complete source code and local run evidence stay with the maintainer."
     if not candidates:
-        result["gap"] = "No code matches the task, language and platform in this checkout."
-        result["gap_reason"] = "source-only" if sources else "no-matching-code"
+        result["gap"] = ("Matching files need review before use." if excluded else
+                         "No code matches the task, language and platform in this checkout.")
+        result["gap_reason"] = "code-needs-review" if excluded else "source-only" if sources else "no-matching-code"
         hints = {}
         guide_keys = (*route.platforms, "velocity") if route.velocity else route.platforms
         for key in guide_keys:
@@ -197,9 +211,12 @@ def main(argv: list[str] | None = None) -> int:
         for c in candidates:
             evidence = f" | {c['evidence_reason']}" if c.get("evidence_reason") else ""
             print(f"{c['unit_id']} | {c['language']} | {', '.join(c.get('tasks', []))}\n  {c['local_code_path']}\n  {c['source_title']} / {c.get('source_version')}\n  {c['candidate_scope']} | {c['validation_status']}{evidence} | match: {c['match_reason']}")
+            print(f"  {c['candidate_form']} | {c['code_check_reason']}")
             if c.get("validation_method_reviews"):
                 for method, review in c["validation_method_reviews"].items():
                     print(f"  {method}: {review}")
+        for item in payload["excluded_candidates"]:
+            print(f"  {item['unit_id']} 暂不作代码候选。{item['code_check_reason']}")
     return 0
 
 

@@ -21,7 +21,7 @@ description: 检索本地单细胞与空间组学 R/Python 代码及来源，按
 
 1. 从用户问题与当前项目 README、文件目录、样本表发现研究目标、输入路径/对象、平台、物种、样本/供体/条件设计与语言偏好。不要默认加载整个表达矩阵。
 2. 按 [任务路由](references/workflow-routing.md) 区分 FASTQ-to-count、post-count 和 downstream statistics。上游提供输入输出说明；核心方案从 counts/对象/空间导出进入。
-3. 用中心库检索，读取候选的完整代码及上下文、[来源图](references/source-map.md)、相关方法卡/章节和验证记录。R 基础以 Seurat 为主，Bioconductor 支持统计与空间专项，Python 基础用 Scanpy/AnnData。
+3. 用中心库检索，核对 `candidate_form`、完整代码及上下文、[来源图](references/source-map.md)、相关方法卡和验证记录。Notebook 回到原单元检查，依赖上下文的片段先补齐前置对象。R 基础以 Seurat 为主，Bioconductor 支持统计与空间专项，Python 基础用 Scanpy/AnnData。
 4. 先核对对象、平台、观测单位和实验设计，再决定主方案。检索排名用于阅读候选。配对比较需确认一张相关样本表、目标细胞类型及对比方向，并检查供体、缺组、批次和设计矩阵。设计待确认时保留参考候选和缺项。
 5. 按 [方案输出](references/analysis-planning.md) 完成可编辑方案、代码候选、适配点、输出、检查与解释边界。辅助脚本 `scripts/create_analysis_plan.py` 只生成初稿；用实际研究目标和候选上下文补全各步骤后交付。
 
