@@ -13,6 +13,7 @@ book/chapters/**/正文.md -text
 examples/chapter10/* -text
 examples/chapter17/* -text
 examples/spatial/*.py -text
+examples/spatial/visium-hd-tiles.json -text
 book/assets/code/ch10/* -text
 book/assets/code/ch17/* -text
 scripts/book/build_calibration_figures.py -text
