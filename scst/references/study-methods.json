@@ -1,6 +1,7 @@
 [
   {
     "id": "liu2025-caf-spatial",
+    "input_check": "按实际路线补充逐细胞的切片 ID、微米坐标、细胞类型与 CAF 标签；若从 Visium spot 开始，登记表达对象、阵列坐标和去卷积参考。核对切片与患者的对应关系。",
     "title": "Liu 等，Cancer Cell 2025：CAF 空间亚型和细胞邻域",
     "aliases": ["liu2025-caf-spatial", "10.1016/j.ccell.2025.03.004", "00083-2", "pmc12074878", "caf 空间亚型", "caf空间亚型", "caf 空间邻域", "caf空间邻域", "caf 邻域", "caf邻域", "conserved spatial subtypes", "mmc9.pdf"],
     "tasks": ["annotation", "neighborhood", "niche", "deconvolution", "communication"],
@@ -26,6 +27,7 @@
   },
   {
     "id": "januszyk2026-sctme",
+    "input_check": "补充待注释的表达对象、基因标识、物种、谱系与样本 ID，以及对应物种的固定版本参考。先核对表达层与参考标签覆盖。",
     "title": "Januszyk 等，Nature 2026：scTME 泛癌和跨物种肿瘤微环境参考图谱",
     "aliases": ["januszyk2026-sctme", "10.1038/s41586-026-11270-4", "11270-4", "pmid 43052431", "sctme", "tmeatlas", "泛癌图谱", "跨物种tme", "跨物种肿瘤微环境", "conservation of the tumour microenvironment"],
     "tasks": ["annotation", "integration", "composition", "gene-programs", "communication", "neighborhood", "niche"],
@@ -47,6 +49,7 @@
   },
   {
     "id": "cho2026-tls-atlas",
+    "input_check": "按起点补充输入。已有分期标签时提供逐 TLS 表的切片、样本、结构、分期和位置；从空间表达定位时再提供计数与配准图像；从 H&E 开始时提供全切片图像与组织掩膜。",
     "title": "Cho 等，Science 2026：泛癌三级淋巴结构的成熟分期与空间位置",
     "aliases": ["cho2026-tls-atlas", "10.1126/science.adz2742", "science.adz2742", "pmid 42207882", "三级淋巴结构", "三级淋巴样结构", "tls 成熟", "tls成熟", "tls 分期", "tls分期", "tls maturation", "tertiary lymphoid structures"],
     "tasks": ["spatial", "segmentation", "annotation", "composition", "neighborhood", "niche", "image", "gene-programs"],

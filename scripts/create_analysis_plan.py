@@ -207,13 +207,16 @@ def assess_design(context: dict, target: str | None, contrast: tuple[str, str] |
     return design
 
 
-def unresolved_items(goal: str, task: str | None, context: dict, *, request=None, design=None) -> list[str]:
+def unresolved_items(goal: str, task: str | None, context: dict, *, request=None, design=None,
+                     studies=()) -> list[str]:
     request = request or resolve_request(goal, task)
-    items = ["确认物种、组织、参考基因组与研究终点；确认原始 counts 所在 assay/layer，保留原始计数。"]
+    items = [study["input_check"] for study in studies if study.get("input_check")]
+    if not items:
+        items.append("确认物种、组织、参考基因组与研究终点；确认原始 counts 所在 assay/layer，保留原始计数。")
     for item in context["inputs"]:
         if not item["exists"]:
             items.append(f"输入路径尚不存在：{item['path']}")
-    if not context["inputs"]:
+    if not context["inputs"] and not studies:
         items.append("尚未指定表达对象/矩阵；补充实际输入路径和对象类型。")
     if request.comparison:
         design = design or assess_design(context, None, None)
@@ -249,7 +252,9 @@ def render_plan(goal: str, context: dict, candidates: list[dict], task: str | No
     request = request or resolve_request(goal, task, platform)
     if request.comparison and design is None:
         design = assess_design(context, None, None)
-    missing = unresolved_items(goal, task, context, request=request, design=design)
+    retrieval = retrieval or {}
+    studies = retrieval.get("study_methods", [])
+    missing = unresolved_items(goal, task, context, request=request, design=design, studies=studies)
     platform_label = request.platform or "待确认"
     if len(request.platforms) > 1:
         platform_label = "待确认（提到 " + "、".join(request.platforms) + "）"
@@ -257,7 +262,6 @@ def render_plan(goal: str, context: dict, candidates: list[dict], task: str | No
              "", "## 研究目标与输入", "", goal, "",
              f"项目：{context['project']}。偏好语言：{language or '按任务选择'}。"
              f"任务：{request.task or '待确认'}。平台：{platform_label}。", ""]
-    retrieval = retrieval or {}
     if retrieval.get("index_scope") == "public-metadata":
         lines += ["使用公开元数据索引和随仓库提供的精选脚本。完整来源上下文及本地运行记录保留在维护仓库。", ""]
     for item in context["inputs"]:
@@ -286,6 +290,8 @@ def render_plan(goal: str, context: dict, candidates: list[dict], task: str | No
             "3. 对齐聚合后计数与设计表。核验设计矩阵的秩和 contrast 可识别性，再定模型公式。",
             "4. 记录纳入样本、效应方向、标准误和多重检验范围。保留缺组和拟合失败记录。",
         ]
+    elif studies:
+        lines.append("先按下方论文方法卡核对项目输入，再选择与研究问题对应的步骤。")
     else:
         if request.spatial:
             lines.append("1. 按平台核对观测单位、坐标、图像与分割输入。")
@@ -312,7 +318,7 @@ def render_plan(goal: str, context: dict, candidates: list[dict], task: str | No
         for hint in hints:
             title = cell(hint["title"]).replace("[", "\\[").replace("]", "\\]")
             lines.append(f"- [{title}](<{hint['url']}>)")
-    if studies := retrieval.get("study_methods"):
+    if studies:
         lines += ["", "## 研究方法与移用步骤", ""]
         for study in studies:
             lines += [f"### {study['title']}", "",
@@ -332,7 +338,8 @@ def render_plan(goal: str, context: dict, candidates: list[dict], task: str | No
         lines += ["", "## 需回查的条目", ""]
         for item in excluded:
             lines.append(f"- `{item['unit_id']}`。{item['code_check_reason']}")
-    lines += ["", "## 带来源代码候选", "", "| ID | 语言/框架 | 形态 | 来源与版本 | 章节 | 验证状态 |", "|:---|:---|:---|:---|:---|:---|"]
+    if candidates:
+        lines += ["", "## 带来源代码候选", "", "| ID | 语言/框架 | 形态 | 来源与版本 | 章节 | 验证状态 |", "|:---|:---|:---|:---|:---|:---|"]
     for item in candidates:
         lines.append("| " + " | ".join(cell(value) for value in (item.get("unit_id"), f"{item.get('language', '')}/{item.get('framework', '')}", item.get("candidate_form", "待核对"), f"{item.get('source_path', '')} {item.get('source_version', '')}", item.get("chapter_ids", []), item.get("validation_status", item.get("status", "source-extracted-not-validated")))) + " |")
     for item in candidates:
