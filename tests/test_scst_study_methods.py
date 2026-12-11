@@ -67,6 +67,8 @@ def test_study_methods_in_public_query_and_plan(tmp_path):
     text = Path(tls_plan["plan"]).read_text(encoding="utf-8")
     assert "Fig5.R#L189-L193" in text and "fixed-input-counts-checked" in text and "AGPL-3.0" in text
     assert adapter["validation_record_path"] in text and tls_plan["analysis_executed"] is False
+    assert "已有分期标签时提供逐 TLS 表" in text
+    assert "尚未指定表达对象/矩阵" not in text and "原始 counts 所在 assay/layer" not in text
 
 
 def test_caf_vectors_cli_respects_section_self_and_denominator(tmp_path):
