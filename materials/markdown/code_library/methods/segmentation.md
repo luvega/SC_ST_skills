@@ -71,3 +71,5 @@ relations:
 [固定图块的 bin 归属与稀疏计数](../../../../examples/spatial/visium-hd-chain-guide.md)保留 StarDist 的核内与 2 µm 扩张两种结果，并用同一块区域和官方映射作对照。
 
 [多图块扩张敏感性实测](../../../../examples/spatial/visium-hd-tiles-guide.md)比较同一切片的三个核心框及其缓冲区。通过固定掩膜的两种裁切顺序，检查哪些边缘 bin 新分配或更换近邻标签。
+
+[整张供图拼接实测](../../../../examples/spatial/visium-hd-whole-guide.md)把重叠掩膜恢复到同一坐标系，合并跨块核标签，按组织内 barcode 唯一汇总原始 2 µm 计数。Space Ranger 同范围归属和逐基因守恒分别检查。

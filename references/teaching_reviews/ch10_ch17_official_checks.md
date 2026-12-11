@@ -81,3 +81,9 @@ SP00第5课公开页面提供可视化课次定位，没有把课程入口页当
 - 源数据同为 4.0.1 小鼠脑开发归档。三个核心框按 H&E 位置选择，互不重叠。两个内部图块和一个可见组织边缘图块均沿用同一次 Space Ranger 的位置和组织标记。
 - 对同一套带缓冲区掩膜先裁再扩、先扩再裁，可以检验核心区以外的核给归属带来的影响。独立核心掩膜和缓冲区掩膜各自进行百分位归一化，两者差异同时含模型输入上下文改变。
 - 每个半径比较同一组组织内 2 µm bin，并以官方 `in_nucleus` 和 `in_cell` 作同区域参照。检查逐基因的已分配、未分配和原始输入，重叠比例的分母采用并集。
+
+## 第17章补充核查：全供图拼接与跨块细胞归属
+
+- [10x 开发样本](https://www.10xgenomics.com/support/software/space-ranger/4.0/resources/visium-hd-example-data)仅保留低分辨率组织一角，FASTQ 也经下采样。整张供图与未裁剪的原始切片不同。以实际图幅和 fullres 像素中心检查覆盖。
+- [Space Ranger 空间输出](https://www.10xgenomics.com/support/software/space-ranger/4.0/analysis/outputs/spatial-outputs)连接组织标记和 bin 中心。核心所有权和重叠掩膜的标签匹配属于本项目实现，前者决定像素只写一次，后者决定跨块是否共享全图标签。
+- [Space Ranger 分割输出](https://www.10xgenomics.com/support/software/space-ranger/4.0/analysis/outputs/segmented-outputs)提供 2 µm 映射和原始、过滤细胞矩阵。同范围归属用相同组织内 bin，图像外的 bin 单列。官方矩阵重建用其原始 barcode 与导出列定义，逐基因核对整数计数。空间一致性为参照，分割准确率需要独立标注。

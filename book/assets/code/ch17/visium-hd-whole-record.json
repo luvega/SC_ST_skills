@@ -1,0 +1,511 @@
+{
+  "case_id": "scst-spatial-visium-hd-whole-stitch-python",
+  "status": "passed",
+  "date": "2026-12-12",
+  "checks": {
+    "unique_in_tissue_barcodes": true,
+    "outside_image_bins_retained_unassigned": true,
+    "canonicalization_preserves_assignment_support": true,
+    "nuclear_bin_ownership_unchanged_by_expansion": true,
+    "support_changes_within_expansion_plus_one_mask_pixel_of_internal_seam": true,
+    "all_132_mask_hashes_and_exclusive_core_coverage_verified": true,
+    "raw_resampled_rgb_identical_across_all_overlaps": true,
+    "in_image_and_outside_image_bin_counts_verified": true,
+    "sparse_cell_counts_independently_rebuilt_from_raw_h5": true,
+    "independent_nearest_and_seam_distance_checks": true,
+    "at_most_one_local_nucleus_per_source_tile": true,
+    "registered_outs_image_hash_matches": true,
+    "tile_stitch_replay_is_byte_identical": true,
+    "all_12_audit_outputs_replay_byte_identically": true,
+    "exported_feature_table_and_matrices_match": true,
+    "all_methods_per_feature_count_conservation_exact": true,
+    "vendor_raw_and_filtered_cell_matrices_exactly_reconstructed": true,
+    "raw_h5_reconstructs_filtered_2um_bins": true
+  },
+  "script_sha256": "51f35725501c2dac9508e3d67a0786363ffdf91eac86d1953087a0cef6f1b158",
+  "helper_sha256": "6fddbd908313d5fb9dd2a05ca17b8c5f9720d9a45bf24d3ed4d09df995ac3101",
+  "companion_script_sha256": {
+    "visium_hd_segment_tiles.py": "c5435f2bbf6ca21c2efd79899037d9ca2305134c83d4a21b400081be0830a3a5",
+    "visium_hd_audit.py": "1f91172aa29fd15e032f76b9ee89eaa094d68e58b9dd72f9cec483147d330d15"
+  },
+  "dataset": "Visium HD 3′ Tiny Mouse Brain, Space Ranger 4.0.1",
+  "data_url": "https://www.10xgenomics.com/support/software/space-ranger/4.0/resources/visium-hd-example-data",
+  "archive_sha256": "38be766fc4fa077f083b74d9a6746ab6db985838dbbba3006b5a36c51a3c5a50",
+  "source_hires_sha256": "0cd5b436349d773ab4de01dd721992682140ee48de31419b8579f048ff306131",
+  "input_files_sha256": {
+    "tissue_positions.parquet": "0d626b6d180078b58dde711268d724395ba952e8c0753c47a80536bdaf8cdcf2",
+    "raw_feature_bc_matrix.h5": "5a538f1e8830af571138bf096503844d13972f0f3276899799a226efe4326395",
+    "barcode_mappings.parquet": "8fcf90b4dd2975c8a30c788ded9299be0830d6896f6c3d88aeeb37893d34a5c0"
+  },
+  "limitations": [
+    "验证覆盖 10x 开发数据归档的完整 6000×5394 供图。10x 只保留原组织一角并下采样 FASTQ。",
+    "图像外的组织内 bin 保留为未分配，仅在图内比较接缝和归属。",
+    "IoU、缓冲区、核扩张距离为本案例固定参数。保守匹配可能漏合或错合，Space Ranger 是参照。",
+    "没有人工分割真值、未缩减整张样本的性能测试或生物学效应验证。"
+  ],
+  "segmentation": {
+    "image_size_xy": [
+      6000,
+      5394
+    ],
+    "image_sha256": "0cd5b436349d773ab4de01dd721992682140ee48de31419b8579f048ff306131",
+    "core_hires_px": 512,
+    "halo_hires_px": 32,
+    "upsample": 2,
+    "resampling": "Pillow BICUBIC; integer grid over the shared hires frame",
+    "normalization_percentiles": [
+      1,
+      99.8
+    ],
+    "normalization_span_floor_8bit": 1,
+    "model": "2D_versatile_he",
+    "model_components_sha256": {
+      "config.json": "47531372d6436172c94be44882c4c74f8c8edeb4843dba47a89a7782673daccd",
+      "thresholds.json": "05a10c871bb32735e86a1ed2ff5c756e7d207beb1142b6d3c470198b41e93fa6",
+      "weights_best.h5": "ce23a21f09511132c51e2c7b077054355b6b0c1cbece61066dd280054ee7178f"
+    },
+    "thresholds": {
+      "prob": 0.6924782541382084,
+      "nms": 0.3
+    },
+    "environment": {
+      "python": "3.12.13",
+      "stardist": "0.9.2",
+      "csbdeep": "0.8.2",
+      "tensorflow": "2.19.1",
+      "Pillow": "13.0.0",
+      "numpy": "2.1.3",
+      "keras": "3.16.0"
+    },
+    "tile_count": 132,
+    "tile_manifest_sha256": "974e28db397069d92d900729f63c3f02646e7a5f863d53299f470c4956373774"
+  },
+  "segmentation_checks": {
+    "archive_sha256": "38be766fc4fa077f083b74d9a6746ab6db985838dbbba3006b5a36c51a3c5a50",
+    "image_sha256": "0cd5b436349d773ab4de01dd721992682140ee48de31419b8579f048ff306131",
+    "script_sha256": "c5435f2bbf6ca21c2efd79899037d9ca2305134c83d4a21b400081be0830a3a5",
+    "frame_hires_px": [
+      6000,
+      5394
+    ],
+    "all_cores_cover_entire_frame_exactly_once": true,
+    "tile_count": 132,
+    "all_resampled_overlap_rgb_equal": true,
+    "overlap_pairs_compared": 461,
+    "nuclei_in_local_masks": 3019,
+    "masks_with_nuclei": 15,
+    "masks_without_nuclei": 117,
+    "all_masks_sha256_shape_and_count_verified": true,
+    "normalization_floor_tiles": 119,
+    "normalization_floor_tiles_with_registered_tissue_bins_in_context": [
+      {
+        "tile": "r10c02",
+        "registered_tissue_bins_in_context": 186
+      }
+    ],
+    "r00c07_local_predicted_labels": 2,
+    "manifest_sha256": "974e28db397069d92d900729f63c3f02646e7a5f863d53299f470c4956373774"
+  },
+  "stitch": {
+    "image_size_xy": [
+      6000,
+      5394
+    ],
+    "core_hires_px": 512,
+    "halo_hires_px": 32,
+    "upsample": 2,
+    "image_sha256": "0cd5b436349d773ab4de01dd721992682140ee48de31419b8579f048ff306131",
+    "registered_outs_image_hash_verified": true,
+    "manifest_sha256": "974e28db397069d92d900729f63c3f02646e7a5f863d53299f470c4956373774",
+    "script_sha256": "51f35725501c2dac9508e3d67a0786363ffdf91eac86d1953087a0cef6f1b158",
+    "environment": {
+      "python": "3.13.13",
+      "numpy": "2.5.4",
+      "scipy": "1.17.1",
+      "pyarrow": "23.0.1",
+      "h5py": "3.16.0"
+    },
+    "tiles": 132,
+    "fullres_um_per_pixel": 1.003127821720803,
+    "hires_scale": 1.0,
+    "mask_um_per_pixel": 0.5015639108604015,
+    "expand_um": 2.0,
+    "min_overlap_pixels": 16,
+    "min_overlap_iou": 0.5,
+    "in_tissue_bins": 330035,
+    "inside_image_bins": 329774,
+    "outside_image_bins": 261,
+    "bins_in_nucleus": 23010,
+    "bins_expanded": 50499,
+    "bins_expanded_unstitched": 50486,
+    "local_vs_stitched_assignment_support_changed_bins": 27,
+    "bin_labels_unstitched": 2554,
+    "bin_labels_premerge": 2538,
+    "bin_labels_stitched": 2486,
+    "local_nuclei": 3019,
+    "pair_decisions": {
+      "overlapping_label_pairs": 563,
+      "below_threshold_pairs": 13,
+      "ambiguous_pairs": 0,
+      "merged": 498,
+      "already_linked": 52,
+      "same_tile_conflict": 0
+    },
+    "local_nuclei_with_core_pixels": 2543,
+    "stitched_nuclei_with_core_pixels": 2490,
+    "stitched_nuclei_with_multiple_core_parts": 51,
+    "core_owner": "one disjoint half-open core per in-frame bin; nearest seed evaluated with a halo",
+    "comparison": "unique reciprocal overlap partner above both cutoffs; no duplicate tile inside a stitched component",
+    "checks": {
+      "unique_in_tissue_barcodes": true,
+      "outside_image_bins_retained_unassigned": true,
+      "canonicalization_preserves_assignment_support": true,
+      "nuclear_bin_ownership_unchanged_by_expansion": true,
+      "support_changes_within_expansion_plus_one_mask_pixel_of_internal_seam": true
+    }
+  },
+  "stitch_independent": {
+    "entire_registered_grid_core_pixels_reconstructed": 129456000,
+    "foreground_pixels": 393091,
+    "canonical_component_count": 2521,
+    "in_frame_bins_independently_checked": 329774,
+    "nearest_assigned_bins": 50499,
+    "unique_nearest_bins": 45919,
+    "ties_allowing_any_exact_nearest_seed": 4580,
+    "all_finite_seam_distances_independently_checked": true,
+    "each_component_at_most_one_local_nucleus_per_tile": true
+  },
+  "stitch_replay": {
+    "all_outputs_byte_identical": true,
+    "sha256": {
+      "assignments.parquet": "d88f664507f222cfd6434f2871851bd9c1599a71af93b0c177457cd3aafe0fbe",
+      "components.tsv": "d9306073caf1316562077ec4342b3fde80fcc3612de0c6fc5a167fa86d5d80c0",
+      "matches.tsv": "6547344315e5b1ad19e2bd961e42e9fcc1df77a0c1a24aa2fca4c43c6f41a3ce",
+      "nuclei.npy": "c12c6bb3ee9af964d4095a7b1fe4a94b200895b8057441c6be906b519a6dda48",
+      "summary.json": "293a5f16e3556b997d1db5549345cc9887de92d96cc514809d79561869c5c632"
+    }
+  },
+  "audit_replay": {
+    "byte_identical_files": 12,
+    "feature_axis_rows": 32285,
+    "four_matrix_sums_match_conservation_ledger": true,
+    "sha256": {
+      "bins.parquet": "104ddfe344706af4f86bd691bc02742896adf3074747a4006dd07a6cdb0f514d",
+      "features.tsv": "e0062a87e8cce6a495884ef6c8e2ac3a1dd34d8bfc18a2e66be8dab6a2557c8e",
+      "feature_conservation.tsv": "193b1929bcf952aec7ac168d08eb83b8e94e75d5d42f4d19d3c1dc11aae2c3e4",
+      "premerge.npz": "d59641017f91851488a8d4d7749196729fc532358bdc0fab9c9fda8061b4c7f0",
+      "premerge_cells.tsv": "c9725b31fa70dcd28033f76556c2d1a052ebd1d13ce99fe10fe73221e713403c",
+      "space_ranger.npz": "c6f11e88cbb3f8b2c476bb62de220d036d4d1a34a008ae3de8b76f5a52cbd595",
+      "space_ranger_cells.tsv": "ddd250218357a01975c65d219ce73c7bbbde3b4ba7c4beacb7f1bb253432d632",
+      "stitched.npz": "9099153ebd81c44dd0647ea96736d5cc84b9843aa9ef5bb3dfe762c988d02a48",
+      "stitched_cells.tsv": "a88186c723dd7c6d9b0c2fad71c9ff7166621ce229f01138d3ad4aa6bc5dd3e2",
+      "summary.json": "74c58de41863e349831d989da4ada7fa003b5010b51ba6dfb595efb1cc0d7167",
+      "unstitched.npz": "90e81bd6e2f8dff26adb6182b1cf07fde0b90da38e8ee1304e213c62cf4d7e65",
+      "unstitched_cells.tsv": "409daa1b4813d249f53e3da1090c4142ed5217f3fdac09d06966f1c7d88e0b97"
+    }
+  },
+  "audit": {
+    "environment": {
+      "python": "3.12.13",
+      "numpy": "2.5.3",
+      "scipy": "1.18.1",
+      "h5py": "3.16.0",
+      "pyarrow": "25.0.1"
+    },
+    "scope": {
+      "all_positions": 11222500,
+      "in_tissue_bins": 330035,
+      "in_tissue_barcodes_unique_and_exact": true,
+      "inside_image_in_tissue_bins": 329774,
+      "outside_image_in_tissue_bins": 261,
+      "outside_tissue_positions": 10892465,
+      "raw_h5_total_umi": 32089,
+      "raw_h5_outside_tissue_umi": 55,
+      "filtered_2um_reconstruction": {
+        "assigned_nonzero_bins": 27954,
+        "aggregated_umi": 32034,
+        "different_gene_cell_entries": 0,
+        "absolute_umi_difference": 0,
+        "different_cells": 0
+      },
+      "full_raw_per_feature_equals_tissue_plus_outside_tissue": true
+    },
+    "seam_um": 8,
+    "regions": {
+      "all": {
+        "bins": 329774,
+        "nonzero_bins": 27954,
+        "input_umi": 32034,
+        "stitched_assigned_bins": 50499,
+        "unstitched_assigned_bins": 50486,
+        "space_ranger_assigned_bins": 80238,
+        "stitched_assigned_umi": 5852,
+        "unstitched_assigned_umi": 5849,
+        "space_ranger_assigned_umi": 10800,
+        "stitched_only_vs_unstitched_bins": 20,
+        "unstitched_only_vs_stitched_bins": 7,
+        "cell_overlap": {
+          "both": 23036,
+          "predicted_only": 27463,
+          "space_ranger_only": 57202,
+          "neither": 222073,
+          "jaccard": 0.2138884504322151
+        },
+        "nucleus_overlap": {
+          "both": 8769,
+          "predicted_only": 14241,
+          "space_ranger_only": 8787,
+          "neither": 297977,
+          "jaccard": 0.27578073403151243
+        },
+        "unstitched_cell_overlap": {
+          "both": 23030,
+          "predicted_only": 27456,
+          "space_ranger_only": 57208,
+          "neither": 222080,
+          "jaccard": 0.21384663955280703
+        }
+      },
+      "seam": {
+        "bins": 19032,
+        "nonzero_bins": 1794,
+        "input_umi": 2072,
+        "stitched_assigned_bins": 2696,
+        "unstitched_assigned_bins": 2683,
+        "space_ranger_assigned_bins": 4235,
+        "stitched_assigned_umi": 396,
+        "unstitched_assigned_umi": 393,
+        "space_ranger_assigned_umi": 771,
+        "stitched_only_vs_unstitched_bins": 20,
+        "unstitched_only_vs_stitched_bins": 7,
+        "cell_overlap": {
+          "both": 1092,
+          "predicted_only": 1604,
+          "space_ranger_only": 3143,
+          "neither": 13193,
+          "jaccard": 0.1870183250556602
+        },
+        "nucleus_overlap": {
+          "both": 417,
+          "predicted_only": 823,
+          "space_ranger_only": 462,
+          "neither": 17330,
+          "jaccard": 0.24500587544065805
+        },
+        "unstitched_cell_overlap": {
+          "both": 1086,
+          "predicted_only": 1597,
+          "space_ranger_only": 3149,
+          "neither": 13200,
+          "jaccard": 0.18621399176954734
+        }
+      },
+      "interior": {
+        "bins": 310742,
+        "nonzero_bins": 26160,
+        "input_umi": 29962,
+        "stitched_assigned_bins": 47803,
+        "unstitched_assigned_bins": 47803,
+        "space_ranger_assigned_bins": 76003,
+        "stitched_assigned_umi": 5456,
+        "unstitched_assigned_umi": 5456,
+        "space_ranger_assigned_umi": 10029,
+        "stitched_only_vs_unstitched_bins": 0,
+        "unstitched_only_vs_stitched_bins": 0,
+        "cell_overlap": {
+          "both": 21944,
+          "predicted_only": 25859,
+          "space_ranger_only": 54059,
+          "neither": 208880,
+          "jaccard": 0.21542871728416876
+        },
+        "nucleus_overlap": {
+          "both": 8352,
+          "predicted_only": 13418,
+          "space_ranger_only": 8325,
+          "neither": 280647,
+          "jaccard": 0.27752118292075095
+        },
+        "unstitched_cell_overlap": {
+          "both": 21944,
+          "predicted_only": 25859,
+          "space_ranger_only": 54059,
+          "neither": 208880,
+          "jaccard": 0.21542871728416876
+        }
+      },
+      "outside_image": {
+        "bins": 261,
+        "nonzero_bins": 0,
+        "input_umi": 0,
+        "stitched_assigned_bins": 0,
+        "unstitched_assigned_bins": 0,
+        "space_ranger_assigned_bins": 0,
+        "stitched_assigned_umi": 0,
+        "unstitched_assigned_umi": 0,
+        "space_ranger_assigned_umi": 0,
+        "stitched_only_vs_unstitched_bins": 0,
+        "unstitched_only_vs_stitched_bins": 0,
+        "cell_overlap": {
+          "both": 0,
+          "predicted_only": 0,
+          "space_ranger_only": 0,
+          "neither": 261,
+          "jaccard": null
+        },
+        "nucleus_overlap": {
+          "both": 0,
+          "predicted_only": 0,
+          "space_ranger_only": 0,
+          "neither": 261,
+          "jaccard": null
+        },
+        "unstitched_cell_overlap": {
+          "both": 0,
+          "predicted_only": 0,
+          "space_ranger_only": 0,
+          "neither": 261,
+          "jaccard": null
+        }
+      }
+    },
+    "cross_core_cells": {
+      "stitched": {
+        "with_bins": 2486,
+        "owners_gt1": 70,
+        "with_bins_within_seam_band": 195,
+        "owners_gt1_within_seam_band": 70,
+        "with_bins_nonzero": 1314,
+        "owners_gt1_nonzero": 27,
+        "with_bins_nonzero_within_seam_band": 121,
+        "owners_gt1_nonzero_within_seam_band": 27
+      },
+      "premerge": {
+        "with_bins": 2538,
+        "owners_gt1": 39,
+        "with_bins_within_seam_band": 247,
+        "owners_gt1_within_seam_band": 39,
+        "with_bins_nonzero": 1334,
+        "owners_gt1_nonzero": 11,
+        "with_bins_nonzero_within_seam_band": 141,
+        "owners_gt1_nonzero_within_seam_band": 11
+      },
+      "unstitched": {
+        "with_bins": 2554,
+        "owners_gt1": 0,
+        "with_bins_within_seam_band": 263,
+        "owners_gt1_within_seam_band": 0,
+        "with_bins_nonzero": 1338,
+        "owners_gt1_nonzero": 0,
+        "with_bins_nonzero_within_seam_band": 145,
+        "owners_gt1_nonzero_within_seam_band": 0
+      },
+      "space_ranger": {
+        "with_bins": 950,
+        "owners_gt1": 63,
+        "with_bins_within_seam_band": 114,
+        "owners_gt1_within_seam_band": 63,
+        "with_bins_nonzero": 612,
+        "owners_gt1_nonzero": 37,
+        "with_bins_nonzero_within_seam_band": 88,
+        "owners_gt1_nonzero_within_seam_band": 36
+      }
+    },
+    "vendor_reconstruction_from_slide_wide_raw_bins": {
+      "raw": {
+        "shape": [
+          32285,
+          951
+        ],
+        "umi": 10823,
+        "assigned_nonzero_bins": 9122,
+        "aggregated_umi": 10823,
+        "different_gene_cell_entries": 0,
+        "absolute_umi_difference": 0,
+        "different_cells": 0
+      },
+      "filtered": {
+        "shape": [
+          32285,
+          612
+        ],
+        "umi": 10823,
+        "assigned_nonzero_bins": 9122,
+        "aggregated_umi": 10823,
+        "different_gene_cell_entries": 0,
+        "absolute_umi_difference": 0,
+        "different_cells": 0
+      }
+    },
+    "relabeling": {
+      "preliminary_nonzero_labels": 2538,
+      "canonical_nonzero_labels": 2486,
+      "preserves_assigned_bin_footprint": true,
+      "merging_preliminary_counts_reproduces_stitched_matrix_exactly": true
+    },
+    "matrices": {
+      "stitched": {
+        "shape": [
+          32285,
+          2486
+        ],
+        "assigned_umi": 5852,
+        "unassigned_umi": 26182,
+        "nonzero_cells": 1314,
+        "independent_matrix_reconstruction_exact": true,
+        "per_feature_conservation_exact": true
+      },
+      "premerge": {
+        "shape": [
+          32285,
+          2538
+        ],
+        "assigned_umi": 5852,
+        "unassigned_umi": 26182,
+        "nonzero_cells": 1334,
+        "independent_matrix_reconstruction_exact": true,
+        "per_feature_conservation_exact": true
+      },
+      "unstitched": {
+        "shape": [
+          32285,
+          2554
+        ],
+        "assigned_umi": 5849,
+        "unassigned_umi": 26185,
+        "nonzero_cells": 1338,
+        "independent_matrix_reconstruction_exact": true,
+        "per_feature_conservation_exact": true
+      },
+      "space_ranger": {
+        "shape": [
+          32285,
+          950
+        ],
+        "assigned_umi": 10800,
+        "unassigned_umi": 21234,
+        "nonzero_cells": 612,
+        "independent_matrix_reconstruction_exact": true,
+        "per_feature_conservation_exact": true
+      }
+    }
+  },
+  "independent": {
+    "image_exact_core_coverage": true,
+    "source_h_and_e_matches_archive": true,
+    "tile_masks_hashes_match": 132,
+    "unique_tissue_barcodes": 330035,
+    "candidate_sparse_entries_match_h5_dictionary": 5805,
+    "assigned_umi": 5852,
+    "unassigned_tissue_umi": 26182,
+    "tissue_umi": 32034,
+    "outside_tissue_umi": 55,
+    "raw_umi": 32089,
+    "features_conserved": 32285
+  },
+  "command": [
+    "python examples/spatial/visium_hd_segment_tiles.py outputs/maintenance/scst_spatial_python_20261211/visium_hd/tissue_hires_image.png --model-dir outputs/maintenance/scst_spatial_python_20261211/visium_hd/models/2D_versatile_he --outdir outputs/maintenance/visium_hd_whole/segmentation",
+    "python examples/spatial/visium_hd_stitch.py --outs outputs/maintenance/visium_hd_chain/outs --tiles outputs/maintenance/visium_hd_whole/segmentation/tiles.json --outdir outputs/maintenance/visium_hd_whole/stitch",
+    "python examples/spatial/visium_hd_audit.py --outs outputs/maintenance/visium_hd_chain/outs --assignments outputs/maintenance/visium_hd_whole/stitch/assignments.parquet --outdir outputs/maintenance/visium_hd_whole/audit"
+  ]
+}

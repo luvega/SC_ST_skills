@@ -50,6 +50,14 @@
       "derived_from": [],
       "source_url": null,
       "sha256": null
+    },
+    "visium-hd-whole-official-check": {
+      "markdown_path": "references/teaching_reviews/ch10_ch17_official_checks.md",
+      "source_role": "authored-official-check",
+      "source_version": "Space Ranger 4.0 references checked 2026-12-12; data 4.0.1",
+      "derived_from": [],
+      "source_url": null,
+      "sha256": null
     }
   },
   "points": [
@@ -1132,6 +1140,79 @@
       ],
       "code_ids": [
         "scst-spatial-visium-hd-tile-sensitivity-python"
+      ],
+      "verification_urls": [
+        "https://www.10xgenomics.com/support/software/space-ranger/4.0/analysis/outputs/segmented-outputs"
+      ],
+      "execution": "fixed-input-smoke"
+    },
+    {
+      "source": "visium-hd-whole-official-check",
+      "lines": [
+        87,
+        87
+      ],
+      "point": "开发供图和比较范围",
+      "question": "为什么有组织内 bin 的中心在图像外？",
+      "anchor": "sec-ch17-hd-whole",
+      "action": "正文展开",
+      "reason": "采用公开文件的输入定义，并记录本地全供图实测中的范围、归属和计数核对。",
+      "figures": [
+        "fig-ch17-hd-whole"
+      ],
+      "exercises": [],
+      "code_ids": [
+        "scst-spatial-visium-hd-whole-stitch-python"
+      ],
+      "verification_urls": [
+        "https://www.10xgenomics.com/support/software/space-ranger/4.0/resources/visium-hd-example-data"
+      ],
+      "execution": "fixed-input-smoke"
+    },
+    {
+      "source": "visium-hd-whole-official-check",
+      "lines": [
+        88,
+        88
+      ],
+      "point": "重叠标签与唯一核心",
+      "question": "局部核身份和每个像素的所有权怎样分别处理？",
+      "anchor": "sec-ch17-hd-whole-assign",
+      "action": "正文展开",
+      "reason": "采用公开文件的输入定义，并记录本地全供图实测中的范围、归属和计数核对。",
+      "figures": [
+        "fig-ch17-hd-whole"
+      ],
+      "exercises": [
+        "ex-ch17-15"
+      ],
+      "code_ids": [
+        "scst-spatial-visium-hd-whole-stitch-python"
+      ],
+      "verification_urls": [
+        "https://www.10xgenomics.com/support/software/space-ranger/4.0/analysis/outputs/spatial-outputs"
+      ],
+      "execution": "fixed-input-smoke"
+    },
+    {
+      "source": "visium-hd-whole-official-check",
+      "lines": [
+        89,
+        89
+      ],
+      "point": "接缝归属和逐基因核对",
+      "question": "怎样核查 bin 不重复且输入 UMI 有完整去向？",
+      "anchor": "sec-ch17-hd-whole-results",
+      "action": "正文展开",
+      "reason": "采用公开文件的输入定义，并记录本地全供图实测中的范围、归属和计数核对。",
+      "figures": [
+        "fig-ch17-hd-whole"
+      ],
+      "exercises": [
+        "ex-ch17-15"
+      ],
+      "code_ids": [
+        "scst-spatial-visium-hd-whole-stitch-python"
       ],
       "verification_urls": [
         "https://www.10xgenomics.com/support/software/space-ranger/4.0/analysis/outputs/segmented-outputs"

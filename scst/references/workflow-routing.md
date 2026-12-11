@@ -20,6 +20,12 @@
 - CNV、轨迹、hotspot、spatial domain 与预后解释：进入下游统计，写明比较设计；来源论文结论不能视作本地已验证发现。
 - 教材概念图、平台比较、流程示意或章节概括图：先使用可编辑的 Mermaid 源文件；确有图像表达需要时，再生成 schematic/infographic。
 
+涉及论文方法时，带来源检索会返回可移用的步骤和适用条件。CAF 空间亚型从单细胞表达或空间质心开始，整合 Visium 时需明确使用 spot 去卷积结果。[Cancer Cell 方法卡](study-caf-spatial-2025.md)
+
+泛癌和跨物种 TME 比较先做物种内 QC、注释和样本整理，再决定同源基因限制、参考迁移或重建图谱。空间定位需要另有相应平台数据。[Nature scTME 方法卡](study-nature-11270-2026.md)
+
+已有逐 TLS 标签时，先按切片、组织区统计成熟构成。从头定位 TLS 时，有空间表达数据的项目走表达与形态联合路线，只有 H&E 的项目走图像检测。比较患者结局还需核对未检出 TLS 的切片、患者身份和随访。[Science TLS 方法卡](study-tls-atlas-2026.md)
+
 ## 对象与平台条目
 
 - `Scanpy/AnnData`：Python 对象 IO、QC、归一化、聚类、embedding、空间绘图与 AnnData 互操作。

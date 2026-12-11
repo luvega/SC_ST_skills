@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from scripts.scst_routing import hd_unit, resolve_request, row_platforms
+from scripts.scst_routing import hd_unit, resolve_request, row_platforms, term_present
 from scripts.scst_run_evidence import case_evidence
 from scripts.scst_candidate_form import inspect_candidate
 
@@ -19,6 +19,7 @@ PRIVATE_INDEX = Path("materials/markdown/code_library/code_units.jsonl")
 PUBLIC_INDEX = Path("materials/markdown/code_library/public_code_units.jsonl")
 TEACHING_CASES = Path("examples/scst_teaching_cases.json")
 SPATIAL_CASES = Path("examples/spatial/cases.json")
+STUDY_METHODS = Path("scst/references/study-methods.json")
 SOURCE_GUIDES = {
     "Visium": ("10x Genomics · Visium spatial outputs", "https://www.10xgenomics.com/support/software/space-ranger/latest/analysis/outputs/spatial-outputs"),
     "Visium HD": ("10x Genomics · Space Ranger outputs", "https://www.10xgenomics.com/support/software/space-ranger/latest/analysis/outputs/output-overview"),
@@ -35,6 +36,29 @@ def resolve_index(root: Path) -> tuple[Path, str]:
         if index.is_file():
             return index, scope
     raise FileNotFoundError(f"SCST code index unavailable: {Path(root).resolve() / PRIVATE_INDEX} (or {PUBLIC_INDEX})")
+
+
+def study_methods(root: Path, query: str, task: str | None, language: str | None) -> list[dict]:
+    """Match named papers or distinctive study terms independently of code ranking."""
+    registry = root / STUDY_METHODS
+    if not registry.is_file():
+        return []
+    text = query.casefold()
+    return [
+        {**study, "path": (root / study["reference"]).as_posix(),
+         "author_modules": [module for module in study.get("author_modules", [])
+                            if not language or module["language"] == language],
+         "adaptations": [{**code, "path": (root / code["reference"]).as_posix(),
+                          "validation_record_path": (root / code["validation_record"]).as_posix()
+                          if code.get("validation_record") else None}
+                         for code in study.get("adaptations", [])
+                         if (not language or language == code["language"])
+                         and (root / code["reference"]).is_file()]}
+        for study in json.loads(registry.read_text(encoding="utf-8"))
+        if (root / study["reference"]).is_file()
+        and (not task or task.strip().casefold() in study["tasks"])
+        and any(term_present(term.casefold(), text) for term in study["aliases"])
+    ]
 
 
 def query_library(query: str, task: str | None = None, language: str | None = None,
@@ -166,19 +190,23 @@ def search_library(query: str, task: str | None = None, language: str | None = N
     result = {"candidates": candidates, "index_scope": index_scope,
               "excluded_candidates": excluded,
               "resolved": {"task": route.task, "platforms": route.platforms,
-                           "observation_unit": route.observation_unit}, "source_hints": []}
+                           "observation_unit": route.observation_unit}, "source_hints": [],
+              "study_methods": study_methods(root, query, task, language)}
     if index_scope == "public-metadata":
         result["scope_note"] = "Public checkout: source metadata, selected SCST scripts and historical run records. Complete source code and local run artifacts stay with the maintainer."
     if not candidates:
         result["gap"] = ("Matching files need review before use." if excluded else
                          "No code matches the task, language and platform in this checkout.")
-        result["gap_reason"] = "code-needs-review" if excluded else "source-only" if sources else "no-matching-code"
+        result["gap_reason"] = ("code-needs-review" if excluded else "source-only"
+                                if sources or result["study_methods"] else "no-matching-code")
         hints = {}
         guide_keys = (*route.platforms, "velocity") if route.velocity else route.platforms
         for key in guide_keys:
             if key in SOURCE_GUIDES:
                 title, url = SOURCE_GUIDES[key]
                 hints[url] = {"title": title, "url": url, "kind": "documentation"}
+        if result["study_methods"]:
+            result["gap"] = "No matching indexed script. See study-specific methods and code below."
         for _, origin in sorted(sources, key=lambda entry: entry[0], reverse=True):
             url = origin["source_url"]
             hints.setdefault(url, {"title": origin.get("source_title") or url, "url": url,
@@ -210,6 +238,14 @@ def main(argv: list[str] | None = None) -> int:
         if not candidates: print(payload["gap"])
         for hint in payload["source_hints"]:
             print(f"  {hint['title']}: {hint['url']}")
+        for study in payload["study_methods"]:
+            print(f"{study['title']} | {study['validation_status']}\n  {study['path']}\n  {study['source_url']}")
+            if study.get("code_url"):
+                print(f"  {study['code_url']}")
+            for module in study["author_modules"]:
+                print(f"  {module['title']} | {module['validation_status']} | {module['url']}")
+            for code in study["adaptations"]:
+                print(f"  {code['title']} | {code['validation_status']} | {code['path']}")
         for c in candidates:
             evidence = f" | {c['evidence_reason']}" if c.get("evidence_reason") else ""
             print(f"{c['unit_id']} | {c['language']} | {', '.join(c.get('tasks', []))}\n  {c['local_code_path']}\n  {c['source_title']} / {c.get('source_version')}\n  {c['candidate_scope']} | {c['validation_status']}{evidence} | match: {c['match_reason']}")

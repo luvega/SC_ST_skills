@@ -1,0 +1,92 @@
+import csv
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+
+import pytest
+
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def test_study_methods_in_public_query_and_plan(tmp_path):
+    public = tmp_path / "public"
+    index = ROOT / "materials/markdown/code_library/public_code_units.jsonl"
+    studies = list((ROOT / "scst/references").glob("study-*"))
+    scripts = [ROOT / "scripts" / name for name in ("query_code_library.py", "create_analysis_plan.py")]
+    for path in [index, *studies, *scripts, *ROOT.glob("scripts/scst_*.py"),
+                 *ROOT.glob("examples/studies/*.py"), *ROOT.glob("examples/studies/*.R"),
+                 *ROOT.glob("examples/studies/*.json")]:
+        target = public / path.relative_to(ROOT)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(path, target)
+    project = tmp_path / "project"
+    project.mkdir()
+
+    def run(script, *args):
+        proc = subprocess.run([sys.executable, "-I", "-S", "-X", "utf8", str(public / "scripts" / script), *args],
+                              cwd=project, check=True, capture_output=True, encoding="utf-8")
+        return json.loads(proc.stdout)
+
+    query = "query_code_library.py"
+    for term, paper_id, access in (
+        ("CAF 空间邻域 10.1016/j.ccell.2025.03.004", "liu2025-caf-spatial", "on-request"),
+        ("https://www.nature.com/articles/s41586-026-11270-4", "januszyk2026-sctme", "public-version-of-record"),
+        ("TLS 成熟分期", "cho2026-tls-atlas", "public-pinned-commit"),
+    ):
+        output = run(query, "--query", term, "--json")
+        assert output["index_scope"] == "public-metadata"
+        method, = output["study_methods"]
+        assert method["id"] == paper_id and method["author_code_access"] == access
+        assert method["validation_status"] == "source-reviewed-not-run"
+        assert Path(method["path"]).is_file()
+        assert all(candidate["unit_id"] != paper_id for candidate in output["candidates"])
+    caf, nature = run(query, "--query", "CAF 空间邻域和 scTME", "--json")["study_methods"]
+    assert Path(caf["adaptations"][0]["path"]).is_file()
+    assert nature["code_url"].endswith("23027610")
+    caf_r, = run(query, "--query", "CAF 空间邻域", "--language", "R", "--json")["study_methods"]
+    assert not caf_r["adaptations"]
+    assert not run(query, "--query", "Visium HD 整片拼接", "--json")["study_methods"]
+    assert not run(query, "--query", "scTME", "--task", "pseudobulk", "--json")["study_methods"]
+    plan = run("create_analysis_plan.py", "--project", str(project), "--goal", "scTME 标签迁移", "--language", "R")
+    assert plan["analysis_executed"] is False
+    text = Path(plan["plan"]).read_text(encoding="utf-8")
+    assert "研究方法与移用步骤" in text and "低置信" in text and "23027610" in text
+    tls, = run(query, "--query", "10.1126/science.adz2742", "--language", "Python", "--json")["study_methods"]
+    assert not tls["adaptations"]
+    assert {m["url"].split("/")[-1] for m in tls["author_modules"]} == {"yolo_step1.py", "yolo_step2.py"}
+    tls_plan = run("create_analysis_plan.py", "--project", str(project), "--goal", "TLS 成熟分期", "--language", "R")
+    tls, = tls_plan["study_methods"]
+    adapter, = tls["adaptations"]
+    record = json.loads(Path(adapter["validation_record_path"]).read_text(encoding="utf-8"))
+    assert record["validation_status"] == adapter["validation_status"] == "smoke-tested-fixed-input"
+    assert sum(case["tls_rows"] for case in record["cases"]) == 145
+    assert all(m["language"] == "r" for m in tls["author_modules"])
+    text = Path(tls_plan["plan"]).read_text(encoding="utf-8")
+    assert "Fig5.R#L189-L193" in text and "fixed-input-counts-checked" in text and "AGPL-3.0" in text
+    assert adapter["validation_record_path"] in text and tls_plan["analysis_executed"] is False
+
+
+def test_caf_vectors_cli_respects_section_self_and_denominator(tmp_path):
+    pytest.importorskip("scipy")
+    script = ROOT / "examples/studies/caf_neighbor_vectors.py"
+    fixture = tmp_path / "cells.csv"
+    fixture.write_text("section_id,cell_id,cell_type,x_um,y_um,is_caf\n"
+                       "A,a,CAF,0,0,1\nA,b,T,80,0,0\nA,c,T,81,0,0\n"
+                       "B,a,CAF,0,0,1\nB,b,M,1000,0,0\n", encoding="utf-8")
+    output = tmp_path / "vectors.csv"
+    cmd = [sys.executable, str(script), "--cells", str(fixture), "--output", str(output)]
+    subprocess.run(cmd, check=True)
+    with output.open(encoding="utf-8", newline="") as stream:
+        rows = {(row["caf_id"], row["section_id"], row["neighbor_type"]): row for row in csv.DictReader(stream)}
+    assert rows["a", "A", "CAF"]["neighbor_n"] == "0"
+    assert rows["a", "A", "T"]["neighbor_n"] == "1"
+    assert float(rows["a", "A", "T"]["section_normalized"]) == 1.5
+    assert rows["a", "A", "M"]["section_normalized"] == ""
+    assert rows["a", "B", "M"]["neighbor_fraction"] == ""
+    fixture.write_text(fixture.read_text(encoding="utf-8") + "A,a,CAF,0,0,1\n", encoding="utf-8")
+    invalid = tmp_path / "invalid.csv"
+    result = subprocess.run([*cmd[:-1], str(invalid)], capture_output=True)
+    assert result.returncode != 0 and not invalid.exists()
