@@ -48,13 +48,15 @@ def inspect_run(root, row, *, verify_files=False):
             return "failed-checks", "Completed checks missing or not all true", run
 
         script = evidence_path(root, row["local_code_path"])
-        helper = evidence_path(root, row["tested_helper_path"])
         source_path = evidence_path(root, row["tested_input_manifest"])
-        for label, path, hash_key, index_hash_key in (
+        assets = [
             ("Script", script, "script_sha256", "source_version"),
-            ("Helper", helper, "helper_sha256", "tested_helper_sha256"),
             ("Source manifest", source_path, "source_manifest_sha256", "tested_input_manifest_sha256"),
-        ):
+        ]
+        if row.get("tested_helper_path") or row.get("tested_helper_sha256") or run.get("helper_sha256"):
+            helper = evidence_path(root, row["tested_helper_path"])
+            assets.append(("Helper", helper, "helper_sha256", "tested_helper_sha256"))
+        for label, path, hash_key, index_hash_key in assets:
             recorded = run.get(hash_key)
             if not recorded or sha256(path) != recorded or row.get(index_hash_key, recorded) != recorded:
                 return "changed", f"{label} changed or command provenance missing; rerun required", run
@@ -81,7 +83,7 @@ def inspect_run(root, row, *, verify_files=False):
 
     if verify_files:
         return "files-verified", "Recorded input and output file hashes matched; no analysis was run", run
-    return "manifests-matched", "Script, helper and source manifest matched; input and output files present but their hashes were not checked", run
+    return "manifests-matched", "Script and source manifest matched, including any recorded helper; input and output files present but their hashes were not checked", run
 
 
 def historical_case(root, row):

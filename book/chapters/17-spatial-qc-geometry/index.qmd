@@ -52,35 +52,35 @@ relations:
 skill_provenance:
   - skill_name: "academic-chinese-style"
     source: "local"
-    source_path_or_url: "C:/Users/xsui/.codex/skills/academic-chinese-style/SKILL.md"
+    source_path_or_url: "~/.codex/skills/academic-chinese-style/SKILL.md"
     used_for: "prose"
     date: "2026-10-03"
     output_status: "draft"
     evidence_boundary: "文风审查不验证代码或生物学结论。"
   - skill_name: "no-ai-slop"
     source: "local"
-    source_path_or_url: "C:/Users/xsui/.codex/skills/no-ai-slop/SKILL.md"
+    source_path_or_url: "~/.codex/skills/no-ai-slop/SKILL.md"
     used_for: "prose"
     date: "2026-10-03"
     output_status: "draft"
     evidence_boundary: "remove-ai-flavor/stop-slop 文件未找到；按书籍写作规则手动审查，不声称执行这些 skill。"
   - skill_name: "personal-writing-style"
     source: "local"
-    source_path_or_url: "C:/Users/xsui/.codex/skills/personal-writing-style/SKILL.md"
+    source_path_or_url: "~/.codex/skills/personal-writing-style/SKILL.md"
     used_for: "prose"
     date: "2026-10-03"
     output_status: "draft"
     evidence_boundary: "现有档案仅覆盖中文基金候选观察；未宣称拟合个人教学风格。"
   - skill_name: "shuorenhua"
     source: "local"
-    source_path_or_url: "C:/Users/xsui/.codex/skills/shuorenhua/SKILL.md"
+    source_path_or_url: "~/.codex/skills/shuorenhua/SKILL.md"
     used_for: "prose"
     date: "2026-10-03"
     output_status: "draft"
     evidence_boundary: "技术文档场景的局部表达审校，保留事实、术语和解释边界。"
   - skill_name: "sepia"
     source: "local"
-    source_path_or_url: "C:/Users/xsui/.codex/skills/sepia/SKILL.md"
+    source_path_or_url: "~/.codex/skills/sepia/SKILL.md"
     used_for: "prose"
     date: "2026-10-03"
     output_status: "draft"
@@ -871,11 +871,23 @@ global x为95与105，距离10个相同坐标单位。核对输入是否已叫gl
 
 </details>
 
+## 用 Python 核查三个平台的输出 {#sec-ch17-python-platform-qc}
+
+拿到平台导出的文件后，先确认一行或一列代表什么。下面三条路线都以细胞为单位，使用的文件和检查项各有不同。运行命令、数据入口和实测记录见 [SCST 空间平台 Python 示例](https://github.com/luvega/SC_ST_skills/tree/main/examples/spatial)。
+
+| 平台 | 输入 | 核对什么 |
+|:---|:---|:---|
+| Xenium | 同一导出目录的 `cells.csv.gz` 或解压的 `cells.csv` | 核对细胞 ID 和表内计数，汇总细胞面积、质心范围、零转录本细胞和负控制比例。控制比例的分母是这张表里的 `total_counts` 合计。 |
+| CosMx | 同一张切片的 `exprMat` 和 `metadata` 原始平面导出文件 | 用 FOV 与细胞 ID 对齐两表，按视野汇总 RNA 计数和可用的负控制探针；保留全局质心坐标供空间复核。 |
+| Visium HD | Space Ranger 的 `segmented_outputs/`，含细胞边界 GeoJSON 和过滤后的细胞计数 HDF5 | 比较边界 ID 与矩阵列 ID。有边界的细胞可以在过滤矩阵中缺席，矩阵里的细胞缺少对应边界则应先查文件是否配对。 |
+
+从 H&E 图块生成核掩膜可用独立的 StarDist 示例。同一个小鼠脑图块在约 1.003 µm/像素时没有核预测，重采样到约 0.500 µm/像素后得到 385 个核预测。这个差别说明像素尺度会影响模型结果。掩膜应叠加回原图核查，并保留图块起点与缩放记录，后续才能对齐同一切片的表达数据。需要完整的细胞分割和表达矩阵时，可查阅[带组织图像的 Space Ranger 4.0 `count` 流程](https://www.10xgenomics.com/support/software/space-ranger/4.0/analysis/running-pipelines/count-visium-hd)。
+
 ## 结果解释边界 {#sec-ch17-boundaries}
 
 固定输入实测证明两语言能在当前环境中读取同一counts、按barcode连接位置、保存图像与比例、计算基础QC并输出对象/overlay。示意图解释变换与边界如何影响数据，探索性flags说明不同参考规则的行为。三类证据各有范围，不能混为一个已经通过的空间分析流程。
 
-本章没有验证Xenium/CosMx分割、FOV配准、控制探针评分、SpotSweeper、hangnail检测或CODEX/IMC分析。坐标有限和counts一致也没有证明病理区域正确。后续SVG/domain、niche、deconvolution与通讯需各自保留统计单位、方法假设和验证记录。
+新增平台案例的实测范围见各自记录。Xenium 和 CosMx 的表格指标用于发现待复核的细胞和视野。分割准确性、FOV 配准及用于筛除细胞的控制探针阈值仍需结合图像和本次面板检查。SpotSweeper、hangnail 检测及 CODEX/IMC 分析的来源示范各有输入与验证要求。后续 SVG/domain、niche、deconvolution 与通讯需各自保留统计单位、方法假设和验证记录。
 
 ## 可晋级素材 {#sec-ch17-promotion}
 

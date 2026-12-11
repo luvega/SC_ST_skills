@@ -343,7 +343,12 @@ def render_plan(goal: str, context: dict, candidates: list[dict], task: str | No
         if origins:
             lines += ["", "来源关联记录：", ""]
             for origin in origins:
-                lines.append(f"- `{cell(origin.get('source_path', origin.get('path', '待核对')))}`；版本：{cell(origin.get('source_version', origin.get('version', '待核对')))}；来源身份：{cell(origin.get('source_identity', origin.get('source_role', origin.get('role', '见来源登记'))))}。")
+                title = cell(origin.get("source_title") or origin.get("source_path") or origin.get("path") or "待核对")
+                label = f"`{title}`"
+                url = origin.get("source_url") or ""
+                if url.startswith("https://") and not any(char.isspace() or char in "<>" for char in url):
+                    label = f"[{title.replace('[', '&#91;').replace(']', '&#93;')}](<{url}>)"
+                lines.append(f"- {label}。版本：{cell(origin.get('source_version', origin.get('version', '待核对')))}。来源身份：{cell(origin.get('source_identity', origin.get('source_role', origin.get('role', '见来源登记'))))}。")
     lines += ["", "## 预计输出与检查", "", "保存对象审计、参数与环境记录、关键表格和图。统计任务另记录样本层级、设计矩阵、contrast 和多重检验；空间任务记录坐标、图像比例及观测单位。预期输出不代表已经得到结果。", "", "## 未决项", ""]
     lines.extend(f"- {item}" for item in missing)
     lines += ["", "## 解释边界", "", "源代码和检索命中不构成本地验证。注释、整合、评分、轨迹、解卷积与通讯结果需要各自的输入和检查；观察性结构与模型输出只能支持其对应层级的解释。", ""]

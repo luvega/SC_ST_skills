@@ -18,6 +18,7 @@ from scripts.scst_candidate_form import inspect_candidate
 PRIVATE_INDEX = Path("materials/markdown/code_library/code_units.jsonl")
 PUBLIC_INDEX = Path("materials/markdown/code_library/public_code_units.jsonl")
 TEACHING_CASES = Path("examples/scst_teaching_cases.json")
+SPATIAL_CASES = Path("examples/spatial/cases.json")
 SOURCE_GUIDES = {
     "Visium": ("10x Genomics · Visium spatial outputs", "https://www.10xgenomics.com/support/software/space-ranger/latest/analysis/outputs/spatial-outputs"),
     "Visium HD": ("10x Genomics · Space Ranger outputs", "https://www.10xgenomics.com/support/software/space-ranger/latest/analysis/outputs/output-overview"),
@@ -53,7 +54,7 @@ def search_library(query: str, task: str | None = None, language: str | None = N
     if limit < 1: raise ValueError("limit must be a positive integer")
     language = language.strip().casefold() if language else None
     language = {"py": "python", "bash": "shell"}.get(language, language)
-    exact_id = query.strip().casefold() if re.fullmatch(r"(?:code|scst-(?:core|ch\d{2}))-[\w-]+", query.strip(), re.I) else None
+    exact_id = query.strip().casefold() if re.fullmatch(r"(?:code|scst-(?:core|ch\d{2}|spatial))-[\w-]+", query.strip(), re.I) else None
     route = resolve_request("" if exact_id else query, task, platform)
     tokens = re.findall(r"[A-Za-z0-9_.-]+|[\u4e00-\u9fff]+", query.lower())
     inferred = sorted(set(route.terms) | ({route.task} if route.task else set()))
@@ -61,8 +62,9 @@ def search_library(query: str, task: str | None = None, language: str | None = N
     sources = []
     origins: dict[str,list[dict]] = {}
     rows = [json.loads(line) for line in index.read_text(encoding="utf-8").splitlines() if line.strip()]
-    if (root / TEACHING_CASES).is_file():
-        rows.extend(json.loads((root / TEACHING_CASES).read_text(encoding="utf-8")))
+    for registry in (TEACHING_CASES, SPATIAL_CASES):
+        if (root / registry).is_file():
+            rows.extend(json.loads((root / registry).read_text(encoding="utf-8")))
     for row in rows:
         cid = row.get("canonical_unit_id") or row["unit_id"]
         origins.setdefault(cid, []).extend(row.get("source_origins",[]))
@@ -125,7 +127,7 @@ def search_library(query: str, task: str | None = None, language: str | None = N
         candidate["candidate_scope"] = "fixed-input-reference" if row.get("case_id") else "source-reference"
         candidate["source_origins"] = origins.get(row["unit_id"],row.get("source_origins",[]))
         candidate["source_versions"] = sorted({o.get("source_version") for o in candidate["source_origins"] if o.get("source_version")})
-        candidate["requires_source_version_review"] = len(candidate["source_versions"]) > 1
+        candidate["requires_source_version_review"] = not row.get("case_id") and len(candidate["source_versions"]) > 1
         candidate["match_reason"] = {"tokens": token_hits, "inferred_tasks": task_hits,
                                      "executable_task_evidence": code_evidence,
                                      "fixed_input_case_bonus": verified_case_bonus,
@@ -166,7 +168,7 @@ def search_library(query: str, task: str | None = None, language: str | None = N
               "resolved": {"task": route.task, "platforms": route.platforms,
                            "observation_unit": route.observation_unit}, "source_hints": []}
     if index_scope == "public-metadata":
-        result["scope_note"] = "Public checkout: source metadata and selected SCST scripts only. Complete source code and local run evidence stay with the maintainer."
+        result["scope_note"] = "Public checkout: source metadata, selected SCST scripts and historical run records. Complete source code and local run artifacts stay with the maintainer."
     if not candidates:
         result["gap"] = ("Matching files need review before use." if excluded else
                          "No code matches the task, language and platform in this checkout.")
@@ -212,6 +214,9 @@ def main(argv: list[str] | None = None) -> int:
             evidence = f" | {c['evidence_reason']}" if c.get("evidence_reason") else ""
             print(f"{c['unit_id']} | {c['language']} | {', '.join(c.get('tasks', []))}\n  {c['local_code_path']}\n  {c['source_title']} / {c.get('source_version')}\n  {c['candidate_scope']} | {c['validation_status']}{evidence} | match: {c['match_reason']}")
             print(f"  {c['candidate_form']} | {c['code_check_reason']}")
+            for origin in c["source_origins"]:
+                if origin.get("source_url"):
+                    print(f"  {origin.get('source_title', 'Source')}: {origin['source_url']}")
             if c.get("validation_method_reviews"):
                 for method, review in c["validation_method_reviews"].items():
                     print(f"  {method}: {review}")

@@ -132,3 +132,8 @@ relations: []
 
 - 按可定位的入口、Notebook 出处和前置上下文标注代码形态。检索跳过文件目录、单独插图与已识别的抽取残缺，记录条目和原因后顺次补位。Python 静态解析不导入模块或运行分析。
 - 核查常用单细胞、差异分析与空间任务的前五条。结果及 R 静态解析记录保存在 `outputs/maintenance/scst_candidate_forms_20261211/`。候选形态与执行验证继续分别记录。
+
+## [2026-12-11] skill | Python 空间平台示例
+
+- 补入 Xenium 细胞表质控、CosMx RNA 细胞与 FOV 质控，以及 Visium HD 分割输出核查和 H&E 图块核分割。来源、输入契约、命令和验证限度见[空间平台示例](examples/spatial/README.md)。
+- 本地用三份公开平台输入核对计数、标识符和导出结构。原始数据与运行产物位于 `outputs/maintenance/scst_spatial_python_20261211/`，公开仓库提供维护脚本和固定输入记录。

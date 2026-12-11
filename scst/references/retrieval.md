@@ -4,6 +4,8 @@
 
 完整本地索引优先。公开克隆使用 `public_code_units.jsonl`，代码候选来自随仓库提供的精选脚本。没有匹配脚本时，`source_hints` 提供可查阅的来源，`gap_reason` 说明缺口。输出的 `index_scope` 区分 `complete-local` 与 `public-metadata`。第 6、10、17 章的教学路线来自[教学案例清单](../../examples/scst_teaching_cases.json)，在两种索引模式均可按 ID 查找。
 
+[Python 空间平台示例](../../examples/spatial/README.md)在两种索引模式都可检索。Xenium 和 CosMx 从各自的细胞导出开始。Visium HD 要先确认任务是生成核分割掩膜，还是核查已有 Space Ranger 细胞分割结果。输入、来源和实测范围由各自的案例记录给出。
+
 ```text
 python <真实中心库>/scripts/query_code_library.py --query "供体配对 pseudobulk" --language R --task pseudobulk --limit 5 --json
 python <真实中心库>/scripts/query_code_library.py --query scst-ch06-normalization-r --json

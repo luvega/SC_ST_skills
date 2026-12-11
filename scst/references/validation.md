@@ -80,7 +80,7 @@ python -m pytest -q
 
 ## 检索与方案验收
 
-修改检索或方案接口后，运行 `python -m pytest -q`。在干净公开副本运行 `python -m pytest -q tests/test_cross_project_retrieval.py tests/test_create_analysis_plan.py tests/test_public_code_index.py tests/test_scst_routing.py tests/test_scst_teaching_retrieval.py tests/test_scst_design_cli.py`。核对平台与语言、缺失设计、六个教学案例 ID，以及公开候选缺失时的来源链接。
+修改检索或方案接口后，运行 `python -m pytest -q`。在干净公开副本运行 `python -m pytest -q tests/test_cross_project_retrieval.py tests/test_create_analysis_plan.py tests/test_public_code_index.py tests/test_scst_routing.py tests/test_scst_teaching_retrieval.py tests/test_scst_spatial_retrieval.py tests/test_scst_design_cli.py`。核对平台与语言、缺失设计、教学和空间案例 ID，以及公开候选缺失时的来源链接。
 
 方案辅助脚本保留旧方案，限制写入当前项目，并保持 `analysis_executed: false`。用目标类型和指定对比检查完整配对、非配对、缺组、样本冲突和批次混杂。核对本地文件时用 `--verify-files`，再用缺失文件、内容变更和失败检查验证状态是否正确变化。
 

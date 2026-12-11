@@ -12,4 +12,5 @@
 
 | [chapter10/README.md](chapter10/README.md) | example-case | 第10章8供体Kang配对两语言连续路线与实际差异。 | chapter10 | Kang / DESeq2 / PyDESeq2 |
 | [chapter17/README.md](chapter17/README.md) | example-case | 第17章同源Visium对象、图像、坐标与基础QC两语言实测。 | chapter17 | OSTA / SpatialExperiment / AnnData |
+| [spatial/README.md](spatial/README.md) | example-case | Python 检查 Xenium 细胞表、CosMx RNA 与 FOV，以及 Visium HD 分割输出。 | spatial | 10x / NanoString / GEO |
 | [scst_teaching_case_registry.md](scst_teaching_case_registry.md) | example-case | 详细样章新case ID、固定输入范围与未运行专项。 | chapter10 / chapter17 | local run |

@@ -23,7 +23,7 @@ relations: []
 - [第17章正文](../../book/chapters/17-spatial-qc-geometry/正文.md)：从空间输入和几何到Visium QC及成像专题。
 - [第10章来源台账](../teaching_coverage/ch10.md)、[第17章来源台账](../teaching_coverage/ch17.md)：逐项定位讲解来源与采用方式。
 - [全书逐节方案](../teaching_coverage/book_section_plan.md)：25章200项计划知识点及前置、来源与连续案例。
-- 本地HTML位于`book/_book/`；本轮页面可从`http://127.0.0.1:8767/`阅读。
+- 本地 HTML 生成在 `book/_book/`，公开版见 [SCST 在线教材](https://luvega.github.io/SC_ST_skills/)。
 
 重写前仓库提交为`524e8948e35359604103d89aa932bdcd2233c5aa`，已跟踪仓库文件及已渲染页面的快照保存在`outputs/maintenance/teaching_calibration_20261003/`。快照记录用户的原话和适用范围。历史十二章、完整课程转录、原书和镜像保持原样。
 

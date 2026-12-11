@@ -66,3 +66,5 @@ relations:
 ## 第17章详细教学入口
 
 [逐点素材与方法关系](../../../../references/teaching_coverage/calibration_method_map.md)连接本章详细正文、双语言脚本、来源台账和实测记录。固定输入教学案例通过不改变本卡原来源候选的验证状态。
+
+[Python 空间平台示例](../../../../examples/spatial/README.md)另有 Xenium 细胞表和 CosMx RNA/FOV 实测。两种平台的控制探针分母和数据范围分别说明。

@@ -1,0 +1,248 @@
+[
+  {
+    "unit_id": "scst-spatial-xenium-qc-python",
+    "case_id": "scst-spatial-xenium-qc-python",
+    "kind": "code",
+    "source_title": "Xenium spatial QC from the XOA cell summary",
+    "source_path": "examples/spatial/xenium_qc.py",
+    "local_code_path": "examples/spatial/xenium_qc.py",
+    "source_family": "scst-spatial",
+    "source_role": "generated-adaptation",
+    "source_version": "9b5c4330ca958074a11897b2e8387739093430653d94e89226e7e3377edad86f",
+    "source_origins": [
+      {
+        "source_title": "10x Xenium cell summary file",
+        "source_url": "https://www.10xgenomics.com/support/software/xenium-onboard-analysis/3.1/analysis/outputs/xoa-output-understanding-outputs",
+        "source_role": "vendor-format",
+        "source_version": "XOA 3.1 文件格式"
+      },
+      {
+        "source_title": "10x Xenium Prime Mouse Ileum tiny (multimodal)",
+        "source_url": "https://www.10xgenomics.com/support/software/xenium-onboard-analysis/latest/resources/xenium-example-data",
+        "source_role": "public-data",
+        "source_version": "XOA xenium-3.0.0.15"
+      },
+      {
+        "source_title": "10x Xenium 实测归档",
+        "source_url": "https://cf.10xgenomics.com/samples/xenium/3.0.0/Xenium_Prime_MultiCellSeg_Mouse_Ileum_tiny/Xenium_Prime_MultiCellSeg_Mouse_Ileum_tiny_outs.zip",
+        "source_role": "public-data-file"
+      }
+    ],
+    "platform": [
+      "Xenium"
+    ],
+    "tasks": [
+      "spatial-qc",
+      "qc"
+    ],
+    "language": "python",
+    "framework": "stdlib",
+    "chapter_ids": [
+      "17"
+    ],
+    "input_object": [
+      "一个 XOA cells.csv.gz 或 cells.csv",
+      "原始细胞 ID、RNA/负控制/总计数、质心、细胞面积"
+    ],
+    "dependencies": [],
+    "constraints": [
+      "输入为已分割细胞导出表。负控制分数分母是表内 total_counts。"
+    ],
+    "adaptation_points": [
+      "逐切片核对 XOA 版本、面板、可选控制项及坐标单位，结合原图复核异常。"
+    ],
+    "validation_status": "smoke-tested-fixed-input",
+    "historical_validation_record": "examples/spatial/validation-record.json",
+    "tested_input_manifest": "outputs/maintenance/scst_spatial_python_20261211/xenium/source-manifest.json",
+    "tested_input_manifest_sha256": "30c087bd0db0c694935cff9a1f067c9129c3d6ed4debd5c3ce90b74faa6f9e1f",
+    "validation_manifest": "outputs/maintenance/scst_spatial_python_20261211/xenium/validation-manifest.json"
+  },
+  {
+    "unit_id": "scst-spatial-cosmx-qc-python",
+    "case_id": "scst-spatial-cosmx-qc-python",
+    "kind": "code",
+    "source_title": "CosMx RNA spatial QC by cell and FOV",
+    "source_path": "examples/spatial/cosmx_qc.py",
+    "local_code_path": "examples/spatial/cosmx_qc.py",
+    "source_family": "scst-spatial",
+    "source_role": "generated-adaptation",
+    "source_version": "5cb9fefd821b0acfb5cd4732390f470a77bccad32e8caf51bf6c774b52856282",
+    "source_origins": [
+      {
+        "source_title": "NanoString CosMx flat-file schema and version comparison",
+        "source_url": "https://nanostring-biostats.github.io/CosMx-Analysis-Scratch-Space/posts/flat-file-exports/flat-files-compare.html",
+        "source_role": "vendor-format",
+        "source_version": "Legacy 与 AtoMx SIP 1.3.2 平面导出比较"
+      },
+      {
+        "source_title": "GEO GSM9046089 Lung Adenocarcinoma TMA2",
+        "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM9046089",
+        "source_role": "public-data",
+        "source_version": "GEO GSM9046089 原始 RNA 平面文件，AtoMx 版本未登记"
+      }
+    ],
+    "platform": [
+      "CosMx"
+    ],
+    "tasks": [
+      "spatial-qc",
+      "qc"
+    ],
+    "language": "python",
+    "framework": "stdlib",
+    "chapter_ids": [
+      "17"
+    ],
+    "input_object": [
+      "同一张切片的 RNA exprMat 与 metadata CSV/CSV.gz",
+      "fov、cell_ID、CenterX_global_px、CenterY_global_px"
+    ],
+    "dependencies": [],
+    "constraints": [
+      "以 FOV 与 cell_ID 联合对齐，单独统计 cell_ID=0。控制比例分母为 RNA targets 加已识别负探针计数。"
+    ],
+    "adaptation_points": [
+      "旧版缺少 assay_type 时核对面板与 RNA 来源后使用 --assume-rna。对仅出现在一张表的细胞、缺失质心和额外视野回查导出范围。"
+    ],
+    "validation_status": "smoke-tested-fixed-input",
+    "historical_validation_record": "examples/spatial/validation-record.json",
+    "tested_input_manifest": "outputs/maintenance/scst_spatial_python_20261211/cosmx/source-manifest.json",
+    "tested_input_manifest_sha256": "f0143c60c103ebd6630794270f9f74ba4b96d5476a8ef62acfb14feb22483b99",
+    "validation_manifest": "outputs/maintenance/scst_spatial_python_20261211/cosmx/validation-manifest.json"
+  },
+  {
+    "unit_id": "scst-spatial-visium-hd-segmentation-python",
+    "case_id": "scst-spatial-visium-hd-segmentation-python",
+    "kind": "code",
+    "source_title": "Visium HD cell segmentation output audit",
+    "source_path": "examples/spatial/visium_hd_segmentation.py",
+    "local_code_path": "examples/spatial/visium_hd_segmentation.py",
+    "source_family": "scst-spatial",
+    "source_role": "generated-adaptation",
+    "source_version": "e3d69cccae9ab4d4df4b75cb146ca3dd98af7e45c4fafad183687d52be95ea2b",
+    "source_origins": [
+      {
+        "source_title": "10x Space Ranger segmented outputs",
+        "source_url": "https://www.10xgenomics.com/support/software/space-ranger/4.0/analysis/outputs/segmented-outputs",
+        "source_role": "vendor-format",
+        "source_version": "Space Ranger 4.0 文件格式"
+      },
+      {
+        "source_title": "10x Visium HD 3’ Tiny Mouse Brain developer dataset",
+        "source_url": "https://www.10xgenomics.com/support/software/space-ranger/4.0/resources/visium-hd-example-data",
+        "source_role": "public-data",
+        "source_version": "Space Ranger 4.0.1"
+      },
+      {
+        "source_title": "10x Visium HD 实测归档",
+        "source_url": "https://cf.10xgenomics.com/samples/spatial-exp/4.0.1/Visium_HD_Tiny_3prime_Dataset/Visium_HD_Tiny_3prime_Dataset_outs.zip",
+        "source_role": "public-data-file"
+      },
+      {
+        "source_title": "10x Visium HD StarDist segmentation guide",
+        "source_url": "https://www.10xgenomics.com/analysis-guides/segmentation-visium-hd",
+        "source_role": "generation-reference"
+      }
+    ],
+    "platform": [
+      "Visium HD"
+    ],
+    "tasks": [
+      "segmentation",
+      "spatial-qc",
+      "segmentation-qc"
+    ],
+    "language": "python",
+    "framework": "h5py",
+    "chapter_ids": [
+      "17"
+    ],
+    "input_object": [
+      "同一 Space Ranger 4.x segmented_outputs/ 中的 cell_segmentations.geojson 与 filtered_feature_cell_matrix.h5",
+      "过滤矩阵列为 cellid_NNNNNNNNN-1，不用 bin matrix"
+    ],
+    "dependencies": [
+      "h5py"
+    ],
+    "constraints": [
+      "核查已有细胞边界和过滤矩阵，观测单位为分割细胞。"
+    ],
+    "adaptation_points": [
+      "同一运行配对两个输入文件。核对边界与组织图像时另用像素坐标和同源图像。"
+    ],
+    "validation_status": "smoke-tested-fixed-input",
+    "historical_validation_record": "examples/spatial/validation-record.json",
+    "tested_input_manifest": "outputs/maintenance/scst_spatial_python_20261211/visium_hd/source-manifest.json",
+    "tested_input_manifest_sha256": "24bd34c8b81f3b0341cecb8ad659e66915642263f77fa3669a8f41e747846129",
+    "validation_manifest": "outputs/maintenance/scst_spatial_python_20261211/visium_hd/validation-manifest.json"
+  },
+  {
+    "unit_id": "scst-spatial-visium-hd-nuclei-python",
+    "case_id": "scst-spatial-visium-hd-nuclei-python",
+    "kind": "code",
+    "source_title": "Visium HD H&E nuclei segmentation with StarDist",
+    "source_path": "examples/spatial/visium_hd_nuclei.py",
+    "local_code_path": "examples/spatial/visium_hd_nuclei.py",
+    "source_family": "scst-spatial",
+    "source_role": "generated-adaptation",
+    "source_version": "ca0afa9d0b97adfee2161dcc9d20ea97947c6f0e0d459b69aa3f7b1a42af90e9",
+    "source_origins": [
+      {
+        "source_title": "StarDist 2D H&E model",
+        "source_url": "https://github.com/stardist/stardist",
+        "source_role": "vendor-format",
+        "source_version": "StarDist 0.9.2 / 2D_versatile_he"
+      },
+      {
+        "source_title": "10x Visium HD 3’ Tiny Mouse Brain developer dataset",
+        "source_url": "https://www.10xgenomics.com/support/software/space-ranger/4.0/resources/visium-hd-example-data",
+        "source_role": "public-data",
+        "source_version": "Space Ranger 4.0.1"
+      },
+      {
+        "source_title": "StarDist 官方模型归档",
+        "source_url": "https://github.com/stardist/stardist-models/releases/download/v0.1/python_2D_versatile_he.zip",
+        "source_role": "model"
+      },
+      {
+        "source_title": "10x Visium HD StarDist segmentation guide",
+        "source_url": "https://www.10xgenomics.com/analysis-guides/segmentation-visium-hd",
+        "source_role": "generation-reference"
+      }
+    ],
+    "platform": [
+      "Visium HD"
+    ],
+    "tasks": [
+      "segmentation",
+      "nuclei-segmentation"
+    ],
+    "language": "python",
+    "framework": "stardist",
+    "chapter_ids": [
+      "17"
+    ],
+    "input_object": [
+      "RGB H&E 小图块，保留原图起点与像素尺度",
+      "解压的 2D_versatile_he 模型"
+    ],
+    "dependencies": [
+      "stardist",
+      "tensorflow",
+      "csbdeep",
+      "numpy",
+      "Pillow"
+    ],
+    "constraints": [
+      "输出是图块像素下的核掩膜。固定案例使用约 0.500 µm/像素的重采样图块进行正向检查。"
+    ],
+    "adaptation_points": [
+      "先记录图像像素尺度和裁切起点，保留和原图的坐标关系，检查叠加效果。"
+    ],
+    "validation_status": "smoke-tested-fixed-input",
+    "historical_validation_record": "examples/spatial/validation-record.json",
+    "tested_input_manifest": "outputs/maintenance/scst_spatial_python_20261211/visium_hd/nuclei/source-manifest.json",
+    "tested_input_manifest_sha256": "f3aa532e26675b5fbe33fa22b29835c5b343979dff0dacf40aed67bdef09eb11",
+    "validation_manifest": "outputs/maintenance/scst_spatial_python_20261211/visium_hd/nuclei/validation-manifest.json"
+  }
+]

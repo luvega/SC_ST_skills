@@ -1,0 +1,317 @@
+{
+  "status": "passed",
+  "date": "2026-12-11",
+  "scope": "独立的固定公开输入实测。每项结果对应自己的平台、文件和检查范围。",
+  "cases": [
+    {
+      "case_id": "scst-spatial-xenium-qc-python",
+      "status": "passed",
+      "checks": {
+        "xoa_3_0_0_vendor_archive_md5_matches": true,
+        "rows_and_transcript_totals_equal_independent_csv_tally": true,
+        "xoa_count_contract_holds": true,
+        "median_and_zero_transcript_equal_independent_csv_tally": true,
+        "segmentation_methods_account_for_all_rows": true,
+        "uncompressed_csv_matches_gzip": true,
+        "duplicate_cells_rejected_without_output": true,
+        "missing_cells_rejected_without_output": true,
+        "optional_columns_missing_and_zero_denominator_report_null": true,
+        "synthetic_both_negative_controls_in_fraction": true,
+        "hardlink_output_rejected_without_changing_input": true,
+        "same_path_output_rejected_without_changing_input": true
+      },
+      "script_sha256": "9b5c4330ca958074a11897b2e8387739093430653d94e89226e7e3377edad86f",
+      "limitations": [
+        "10x 格式演示数据来自少量裁切区域。结果仅核对单张细胞导出表的结构、计数、面积和质心，无生物学阈值。",
+        "控制分数分母为表内 total_counts 之和。只统计细胞表所覆盖条目，图像对齐、全切片背景和分割准确性需另行检查。"
+      ],
+      "dataset": "10x Xenium Prime Mouse Ileum tiny (multimodal)",
+      "data_url": "https://www.10xgenomics.com/support/software/xenium-onboard-analysis/latest/resources/xenium-example-data",
+      "software_version": "XOA xenium-3.0.0.15",
+      "data_files": [
+        {
+          "sha256": "c4d028676e8b74d0241f77306685d12c237acb9d7ded7d41333ca9398ddc56bf",
+          "file": "xenium_prime_multicellseg_mouse_ileum_tiny_outs.zip"
+        },
+        {
+          "sha256": "65b349096a602b741e8984178ab0e72c88fc695fe8299bd9f8ab7913c160a8c6",
+          "file": "cells.csv.gz"
+        }
+      ],
+      "environment": {
+        "python": "3.13.13",
+        "os": "Windows"
+      },
+      "command": [
+        "python",
+        "-I",
+        "-S",
+        "-X",
+        "utf8",
+        "examples/spatial/xenium_qc.py",
+        "--cells",
+        "outputs/maintenance/scst_spatial_python_20261211/xenium/cells.csv.gz",
+        "--output",
+        "outputs/maintenance/scst_spatial_python_20261211/xenium/qc.json"
+      ],
+      "observed": {
+        "cells": 36,
+        "transcript_counts": 464,
+        "total_counts": 467,
+        "zero_transcript_cells": 15,
+        "documented_total_mismatches": 0
+      }
+    },
+    {
+      "case_id": "scst-spatial-cosmx-qc-python",
+      "status": "passed",
+      "checks": {
+        "Exact expression/output keys": true,
+        "Finite matched XY": true,
+        "Mismatch counts by FOV": true,
+        "Row metrics and median reproduced independently": true,
+        "Duplicate metadata key rejected": true,
+        "Absent assay_type requires provenance assertion, Protein rejected despite assertion": true,
+        "Distinct control quantities after explicitly excluding a known unknown control": true,
+        "Report/input path collision rejected without changing source or creating report": true,
+        "Output I/O failure reported as a CLI error": true
+      },
+      "script_sha256": "5cb9fefd821b0acfb5cd4732390f470a77bccad32e8caf51bf6c774b52856282",
+      "limitations": [
+        "仅核查单份 GEO 数据的 RNA 计数、表间对齐、全局质心与按 FOV 汇总。",
+        "FOV 31–39 只有 metadata；保留差异供回查。图像配准、分割质量和阈值需另验。"
+      ],
+      "dataset": "GEO GSM9046089 Lung Adenocarcinoma TMA2",
+      "data_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM9046089",
+      "software_version": "GEO GSM9046089 原始 RNA 平面文件，AtoMx 版本未登记",
+      "data_files": [
+        {
+          "sha256": "7430fa73c59cffd549493be2c114c4ad097795d22524287a8bd4aa77968bd387",
+          "source": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9046nnn/GSM9046089/suppl/GSM9046089_Lung_Adenocarcinoma_TMA2_CosMx_exprMat_file.csv.gz",
+          "file": "GSM9046089_Lung_Adenocarcinoma_TMA2_CosMx_exprMat_file.csv.gz"
+        },
+        {
+          "sha256": "ceabacba753bcb2616b67b7ac6026347089fa1afe2f3db6b34062d3fa31e74a4",
+          "source": "https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9046nnn/GSM9046089/suppl/GSM9046089_Lung_Adenocarcinoma_TMA2_CosMx_metadata_file.csv.gz",
+          "file": "GSM9046089_Lung_Adenocarcinoma_TMA2_CosMx_metadata_file.csv.gz"
+        }
+      ],
+      "environment": {
+        "python": "3.13.13",
+        "os": "Windows"
+      },
+      "command": [
+        "python",
+        "-I",
+        "-S",
+        "-X",
+        "utf8",
+        "examples/spatial/cosmx_qc.py",
+        "--counts",
+        "outputs/maintenance/scst_spatial_python_20261211/cosmx/GSM9046089_Lung_Adenocarcinoma_TMA2_CosMx_exprMat_file.csv.gz",
+        "--metadata",
+        "outputs/maintenance/scst_spatial_python_20261211/cosmx/GSM9046089_Lung_Adenocarcinoma_TMA2_CosMx_metadata_file.csv.gz",
+        "--outdir",
+        "outputs/maintenance/scst_spatial_python_20261211/cosmx/run",
+        "--assume-rna"
+      ],
+      "observed": {
+        "counts_cells": 39123,
+        "metadata_cells": 48602,
+        "matched_cells": 39123,
+        "metadata_only_cells": 9479,
+        "metadata_only_fovs": [
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39
+        ],
+        "unassigned_expression_rows": 38,
+        "target_columns": 1000,
+        "negative_probe_columns": 10
+      }
+    },
+    {
+      "case_id": "scst-spatial-visium-hd-segmentation-python",
+      "status": "passed",
+      "checks": {
+        "公开档案 MD5 一致": true,
+        "矩阵细胞 ID 全部匹配边界": true,
+        "Matrix cell absent from GeoJSON fails with exit 2 and no report": true,
+        "Report aliasing a source file directly or via hardlink fails with exit 2 and leaves input unchanged": true
+      },
+      "script_sha256": "e3d69cccae9ab4d4df4b75cb146ca3dd98af7e45c4fafad183687d52be95ea2b",
+      "limitations": [
+        "Downsampled real mouse brain platform output for developer testing",
+        "Nonempty Polygon/MultiPolygon and ID concordance only",
+        "No shape validity, image overlay, barcode mapping, redo of inference or biological interpretation"
+      ],
+      "dataset": "10x Visium HD 3’ Tiny Mouse Brain developer dataset",
+      "data_url": "https://www.10xgenomics.com/support/software/space-ranger/4.0/resources/visium-hd-example-data",
+      "software_version": "Space Ranger 4.0.1",
+      "data_files": [
+        {
+          "sha256": "38be766fc4fa077f083b74d9a6746ab6db985838dbbba3006b5a36c51a3c5a50",
+          "file": "Visium_HD_Tiny_3prime_Dataset_outs.zip"
+        },
+        {
+          "sha256": "dffe2ebdd5a931e80e3b2263071953cffffccc92bc68f4331a92c82e218b2c66",
+          "file": "cell_segmentations.geojson"
+        },
+        {
+          "sha256": "3b7adc5c1e451de7d458368c3bc818a1048ae3309e33d36cac6cacda9eba69b9",
+          "file": "filtered_feature_cell_matrix.h5"
+        }
+      ],
+      "environment": {
+        "python": "3.12.13",
+        "h5py": "3.16.0"
+      },
+      "command": [
+        "python",
+        "-X",
+        "utf8",
+        "examples/spatial/visium_hd_segmentation.py",
+        "outputs/maintenance/scst_spatial_python_20261211/visium_hd/segmented_outputs",
+        "--output",
+        "outputs/maintenance/scst_spatial_python_20261211/visium_hd/report.json"
+      ],
+      "observed": {
+        "matrix_features": 32285,
+        "matrix_cells": 612,
+        "segmentation_features": 951,
+        "matched_matrix_cells": 612,
+        "segmentation_features_outside_filtered_matrix": 339,
+        "segmentation_geometry_types": {
+          "Polygon": 951
+        }
+      }
+    },
+    {
+      "case_id": "scst-spatial-visium-hd-nuclei-python",
+      "status": "passed",
+      "checks": {
+        "图块掩膜尺寸匹配且为整数标签": true,
+        "原像素尺度的全背景结果如实保留": true,
+        "重采样后标签连续且有非零预测": true
+      },
+      "script_sha256": "ca0afa9d0b97adfee2161dcc9d20ea97947c6f0e0d459b69aa3f7b1a42af90e9",
+      "limitations": [
+        "固定实测没有人工真值，核数是模型预测。插值不会恢复图像细节。",
+        "未验证整片推理、细胞边界扩张、图像配准或 bin 归属。"
+      ],
+      "dataset": "10x Visium HD 3’ Tiny Mouse Brain developer dataset",
+      "data_url": "https://www.10xgenomics.com/support/software/space-ranger/4.0/resources/visium-hd-example-data",
+      "software_version": "Space Ranger 4.0.1",
+      "data_files": [
+        {
+          "sha256": "38be766fc4fa077f083b74d9a6746ab6db985838dbbba3006b5a36c51a3c5a50",
+          "source": "https://cf.10xgenomics.com/samples/spatial-exp/4.0.1/Visium_HD_Tiny_3prime_Dataset/Visium_HD_Tiny_3prime_Dataset_outs.zip",
+          "file": "Visium_HD_Tiny_3prime_Dataset_outs.zip"
+        },
+        {
+          "sha256": "0cd5b436349d773ab4de01dd721992682140ee48de31419b8579f048ff306131",
+          "file": "tissue_hires_image.png"
+        },
+        {
+          "sha256": "f1696ef0631bd7e1c0e5c0d3017e2b4c6a95e284c6aab9c22fc2f08317817b28",
+          "source": "https://github.com/stardist/stardist-models/releases/download/v0.1/python_2D_versatile_he.zip",
+          "file": "python_2D_versatile_he.zip"
+        },
+        {
+          "sha256": "47531372d6436172c94be44882c4c74f8c8edeb4843dba47a89a7782673daccd",
+          "file": "config.json"
+        },
+        {
+          "sha256": "05a10c871bb32735e86a1ed2ff5c756e7d207beb1142b6d3c470198b41e93fa6",
+          "file": "thresholds.json"
+        },
+        {
+          "sha256": "ce23a21f09511132c51e2c7b077054355b6b0c1cbece61066dd280054ee7178f",
+          "file": "weights_best.h5"
+        },
+        {
+          "sha256": "f840af7780aee9d2cecd2ae55d47e1b0d0a1f2868cc7694541b4f0bfe1952ce8",
+          "file": "mouse_brain_he_crop.png"
+        },
+        {
+          "sha256": "3f44a6bfe0408d717a06191a4434c37b2b2ed33342d6e206d4331a08b50dfa67",
+          "file": "mouse_brain_he_crop_0.5_mpp.png"
+        }
+      ],
+      "environment": {
+        "python": "3.12.13",
+        "tensorflow": "2.19.1",
+        "stardist": "0.9.2",
+        "csbdeep": "0.8.2",
+        "pillow": "13.0.0",
+        "numpy": "2.1.3",
+        "keras": "3.16.0"
+      },
+      "command": [
+        "python",
+        "-X",
+        "utf8",
+        "examples/spatial/visium_hd_nuclei.py",
+        "outputs/maintenance/scst_spatial_python_20261211/visium_hd/mouse_brain_he_crop_0.5_mpp.png",
+        "--model-dir",
+        "outputs/maintenance/scst_spatial_python_20261211/visium_hd/models/2D_versatile_he",
+        "--output",
+        "outputs/maintenance/scst_spatial_python_20261211/visium_hd/labels_0.5_mpp.npy"
+      ],
+      "observed": {
+        "runs": [
+          {
+            "image": "mouse_brain_he_crop.png",
+            "mask": "labels_native.npy",
+            "shape_rows_columns": [
+              512,
+              512
+            ],
+            "nuclear_instances": 0,
+            "foreground_fraction": 0.0,
+            "expected_image_pixel_scale_mpp": 1.003127821720803,
+            "image_sha256": "f840af7780aee9d2cecd2ae55d47e1b0d0a1f2868cc7694541b4f0bfe1952ce8",
+            "mask_sha256": "3e975eddb4db8f5f56c2b15830373e1e8b2d916b629c7cce8e6ad507b1434d77"
+          },
+          {
+            "image": "mouse_brain_he_crop_0.5_mpp.png",
+            "mask": "labels_0.5_mpp.npy",
+            "shape_rows_columns": [
+              1027,
+              1027
+            ],
+            "nuclear_instances": 385,
+            "foreground_fraction": 0.051104122480751024,
+            "expected_image_pixel_scale_mpp": 0.5000987777225425,
+            "image_sha256": "3f44a6bfe0408d717a06191a4434c37b2b2ed33342d6e206d4331a08b50dfa67",
+            "mask_sha256": "92b33623aac615fcc2a6db8f002dfc41a0336ecb95e07a57674b4d441d00e4b4"
+          }
+        ]
+      },
+      "parameters": {
+        "percentile_normalization": [
+          1,
+          99.8
+        ],
+        "thresholds": {
+          "prob": 0.6924782541382084,
+          "nms": 0.3
+        },
+        "resampling": "Pillow bicubic",
+        "source_member": "spatial/tissue_hires_image.png",
+        "crop_box_xyxy": [
+          1000,
+          4550,
+          1512,
+          5062
+        ]
+      }
+    }
+  ]
+}

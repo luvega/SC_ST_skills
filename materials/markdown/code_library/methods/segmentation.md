@@ -65,3 +65,5 @@ relations:
 ## 第17章详细教学入口
 
 [逐点素材与方法关系](../../../../references/teaching_coverage/calibration_method_map.md)连接本章详细正文、双语言脚本、来源台账和实测记录。固定输入教学案例通过不改变本卡原来源候选的验证状态。
+
+[Visium HD Python 示例](../../../../examples/spatial/README.md)展示如何核查已有细胞分割的边界 ID 和过滤矩阵。需要从图像生成分割时按示例页的上游路线准备图像与环境。
