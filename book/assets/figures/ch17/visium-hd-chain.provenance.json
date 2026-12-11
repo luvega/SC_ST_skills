@@ -1,0 +1,98 @@
+{
+  "asset": "book/assets/figures/ch17/visium-hd-chain.png",
+  "sha256": "8071b4397038440b3e0b745759fc4e32f8a9638582315b0477b5917a922ebc12",
+  "figure_source_label": "local-run output",
+  "generator": "scripts/book/build_visium_hd_chain_figure.py",
+  "code_sha256": "5c21f655d488e7a44c21ead4560e3d824eefb48f7ef5e69f9ec922c20b983678",
+  "command": [
+    "outputs/core_validation/python/.venv/Scripts/python.exe",
+    "scripts/book/build_visium_hd_chain_figure.py",
+    "--bins",
+    "outputs/maintenance/visium_hd_chain/run-final/bins.tsv",
+    "--summary",
+    "outputs/maintenance/visium_hd_chain/run-final/summary.json"
+  ],
+  "environment": {
+    "python": "3.12.13",
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.3",
+    "pandas": "3.0.6",
+    "Pillow": "12.3.0"
+  },
+  "inputs": [
+    {
+      "path": "outputs/maintenance/visium_hd_chain/he-native.png",
+      "sha256": "f840af7780aee9d2cecd2ae55d47e1b0d0a1f2868cc7694541b4f0bfe1952ce8"
+    },
+    {
+      "path": "outputs/maintenance/visium_hd_chain/labels.npy",
+      "sha256": "92b33623aac615fcc2a6db8f002dfc41a0336ecb95e07a57674b4d441d00e4b4"
+    },
+    {
+      "path": "outputs/maintenance/scst_spatial_python_20261211/visium_hd/nuclei-validation.json",
+      "sha256": "daa4537e72787629ddf9ec77a3da1f45f6d1230ab53d0d9e0dfecfb79edb0a3c"
+    },
+    {
+      "path": "outputs/maintenance/visium_hd_chain/outs/segmented_outputs/cell_segmentations.geojson",
+      "sha256": "dffe2ebdd5a931e80e3b2263071953cffffccc92bc68f4331a92c82e218b2c66"
+    },
+    {
+      "path": "outputs/maintenance/visium_hd_chain/outs/segmented_outputs/nucleus_segmentations.geojson",
+      "sha256": "91c766749947ae75f1f5f6b8d0e8e90d88dd9f0cc00a815fc61f353a8e575a85"
+    },
+    {
+      "path": "outputs/maintenance/visium_hd_chain/outs/binned_outputs/square_002um/spatial/scalefactors_json.json",
+      "sha256": "24a53fd26516883613923d27d6a160ed28548da12844772dd7da565bff5ceebb"
+    },
+    {
+      "path": "outputs/maintenance/visium_hd_chain/run-final/bins.tsv",
+      "sha256": "54a47bdbf359f49831fca91f4143307bab2482030c1e3c7a6a42236a092d35cf"
+    },
+    {
+      "path": "outputs/maintenance/visium_hd_chain/run-final/summary.json",
+      "sha256": "673f36207256352f5abfff13d1caad971462bc8c18e28518b8c99b378d45a5ee"
+    }
+  ],
+  "source_urls": [
+    "https://www.10xgenomics.com/support/software/space-ranger/4.0/resources/visium-hd-example-data",
+    "https://www.10xgenomics.com/support/software/space-ranger/4.0/analysis/outputs/segmented-outputs",
+    "https://creativecommons.org/licenses/by/4.0/"
+  ],
+  "source_archive_sha256": "38be766fc4fa077f083b74d9a6746ab6db985838dbbba3006b5a36c51a3c5a50",
+  "microscopy_credit": "10x Genomics, Visium HD 3′ Tiny Mouse Brain, Space Ranger 4.0.1, CC BY 4.0; H&E cropped and annotated.",
+  "third_party_microscopy_pixels": true,
+  "crop_box_xyxy": [
+    1000,
+    4550,
+    1512,
+    5062
+  ],
+  "fullres_crop_extent_xyxy": [
+    999.5,
+    4549.5,
+    1511.5,
+    5061.5
+  ],
+  "inset_box_xyxy": [
+    1050,
+    4750,
+    1100,
+    4800
+  ],
+  "crop_tissue_bins": 65566,
+  "inset_bin_states": {
+    "均未分配": 229,
+    "仅 StarDist 核扩张": 70,
+    "仅 Space Ranger 细胞": 228,
+    "两种方法均分配": 98
+  },
+  "crop_input_umis": 10114,
+  "assigned_umis": {
+    "StarDist 核内": 513,
+    "Space Ranger 核内": 353,
+    "StarDist 核扩张": 1337,
+    "Space Ranger 细胞": 1634
+  },
+  "meaning": "Same measured crop, bin-center statuses for two assignment approaches, and assigned raw UMI on a common in-tissue denominator. Neither method's labels serve as truth.",
+  "human_teaching_review": "pending"
+}

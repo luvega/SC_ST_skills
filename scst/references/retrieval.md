@@ -6,6 +6,8 @@
 
 [Python 空间平台示例](../../examples/spatial/README.md)在两种索引模式都可检索。Xenium 和 CosMx 从各自的细胞导出开始。Visium HD 要先确认任务是生成核分割掩膜，还是核查已有 Space Ranger 细胞分割结果。输入、来源和实测范围由各自的案例记录给出。
 
+Visium HD 要从核掩膜汇总 2 µm 计数时，按 `--task bin-to-cell --platform 'Visium HD'` 检索。[固定图块实例](../../examples/spatial/visium-hd-chain-guide.md)记录坐标还原、bin 归属、两种矩阵来源和官方对照。
+
 ```text
 python <真实中心库>/scripts/query_code_library.py --query "供体配对 pseudobulk" --language R --task pseudobulk --limit 5 --json
 python <真实中心库>/scripts/query_code_library.py --query scst-ch06-normalization-r --json

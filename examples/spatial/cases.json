@@ -244,5 +244,70 @@
     "tested_input_manifest": "outputs/maintenance/scst_spatial_python_20261211/visium_hd/nuclei/source-manifest.json",
     "tested_input_manifest_sha256": "f3aa532e26675b5fbe33fa22b29835c5b343979dff0dacf40aed67bdef09eb11",
     "validation_manifest": "outputs/maintenance/scst_spatial_python_20261211/visium_hd/nuclei/validation-manifest.json"
+  },
+  {
+    "unit_id": "scst-spatial-visium-hd-bin-to-cell-python",
+    "case_id": "scst-spatial-visium-hd-bin-to-cell-python",
+    "kind": "code",
+    "source_title": "Visium HD 2 µm bin to cell raw counts with H&E nuclei masks",
+    "source_path": "examples/spatial/visium_hd_bin_to_cell.py",
+    "local_code_path": "examples/spatial/visium_hd_bin_to_cell.py",
+    "source_family": "scst-spatial",
+    "source_role": "generated-adaptation",
+    "source_version": "6fddbd908313d5fb9dd2a05ca17b8c5f9720d9a45bf24d3ed4d09df995ac3101",
+    "language": "python",
+    "framework": "scipy",
+    "chapter_ids": [
+      "17"
+    ],
+    "platform": [
+      "Visium HD"
+    ],
+    "tasks": [
+      "bin-to-cell"
+    ],
+    "source_origins": [
+      {
+        "source_title": "10x Visium HD Tiny Mouse Brain developer data",
+        "source_url": "https://www.10xgenomics.com/support/software/space-ranger/4.0/resources/visium-hd-example-data",
+        "source_role": "public-data",
+        "source_version": "Space Ranger 4.0.1"
+      },
+      {
+        "source_title": "10x Space Ranger spatial outputs",
+        "source_url": "https://www.10xgenomics.com/support/software/space-ranger/4.0/analysis/outputs/spatial-outputs",
+        "source_role": "vendor-format",
+        "source_version": "Space Ranger 4.0"
+      },
+      {
+        "source_title": "10x Space Ranger segmented outputs",
+        "source_url": "https://www.10xgenomics.com/support/software/space-ranger/4.0/analysis/outputs/segmented-outputs",
+        "source_role": "vendor-format",
+        "source_version": "Space Ranger 4.0"
+      }
+    ],
+    "input_object": [
+      "StarDist 整数核掩膜与对应 hires 裁图范围",
+      "同次 Space Ranger 输出的 raw/filtered 2 µm H5、tissue_positions、scalefactors、barcode_mappings 与官方过滤细胞 H5"
+    ],
+    "dependencies": [
+      "numpy",
+      "scipy",
+      "h5py",
+      "pyarrow"
+    ],
+    "constraints": [
+      "固定实测从同一 10x H&E 图块的预测核出发，按 bin 中心归属，输出整数稀疏矩阵。"
+    ],
+    "adaptation_points": [
+      "核对像素中心、缩放、裁图框以及各文件的 barcode。扩张距离与图像尺度独立记录。"
+    ],
+    "validation_status": "smoke-tested-fixed-input",
+    "historical_validation_record": "examples/spatial/validation-record.json",
+    "validation_manifest": "outputs/maintenance/visium_hd_chain/validation-manifest.json",
+    "tested_input_manifest": "outputs/maintenance/visium_hd_chain/source-manifest.json",
+    "tested_input_manifest_sha256": "1c148bd5e341982246ffbe97e7a7b8fc4bf0a0b1a82320192ad1c42a740cb817",
+    "tested_helper_path": "examples/spatial/visium_hd_nuclei.py",
+    "tested_helper_sha256": "ca0afa9d0b97adfee2161dcc9d20ea97947c6f0e0d459b69aa3f7b1a42af90e9"
   }
 ]

@@ -67,3 +67,5 @@ relations:
 [逐点素材与方法关系](../../../../references/teaching_coverage/calibration_method_map.md)连接本章详细正文、双语言脚本、来源台账和实测记录。固定输入教学案例通过不改变本卡原来源候选的验证状态。
 
 [Visium HD Python 示例](../../../../examples/spatial/README.md)展示如何核查已有细胞分割的边界 ID 和过滤矩阵。需要从图像生成分割时按示例页的上游路线准备图像与环境。
+
+[固定图块的 bin 归属与稀疏计数](../../../../examples/spatial/visium-hd-chain-guide.md)保留 StarDist 的核内与 2 µm 扩张两种结果，并用同一块区域和官方映射作对照。

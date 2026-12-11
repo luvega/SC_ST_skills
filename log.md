@@ -137,3 +137,8 @@ relations: []
 
 - 补入 Xenium 细胞表质控、CosMx RNA 细胞与 FOV 质控，以及 Visium HD 分割输出核查和 H&E 图块核分割。来源、输入契约、命令和验证限度见[空间平台示例](examples/spatial/README.md)。
 - 本地用三份公开平台输入核对计数、标识符和导出结构。原始数据与运行产物位于 `outputs/maintenance/scst_spatial_python_20261211/`，公开仓库提供维护脚本和固定输入记录。
+
+## [2026-12-11] 教材 | Visium HD 从 H&E 掩膜到细胞计数
+
+- 用同一份 10x Tiny Mouse Brain 数据重跑 StarDist，通过 crop/fullres 变换和 bin 中心归属汇总稀疏矩阵。用同一图块对照预测与官方覆盖，再用整份 raw 2 µm 输入和官方映射逐元素重建官方过滤矩阵。
+- 第 17 章新增手算、步骤、同框读图和固定数据记录。案例 ID `scst-spatial-visium-hd-bin-to-cell-python`。本地验收保存在 `outputs/maintenance/visium_hd_chain/`。

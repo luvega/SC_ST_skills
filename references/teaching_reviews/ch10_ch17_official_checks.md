@@ -68,3 +68,10 @@ OSTA 1.3.1成像QC采用computeQCScore/computeQCScoreFlags，字段QC_score与lo
 完整图像镜像、对象、原始分子与转录保持本地。新增11张图由本项目代码产生，手算图明确标示构造数据；真实图记录输入hash、环境和参数。
 
 SP00第5课公开页面提供可视化课次定位，没有把课程入口页当作分割或FOV方法的原始证据。原书译文、精修转录和摘要关联同源身份，不声称完成全篇译文质量审查。
+
+## 第17章补充核查：Visium HD 细胞矩阵
+
+- [10x 开发数据页](https://www.10xgenomics.com/support/software/space-ranger/4.0/resources/visium-hd-example-data)列出 Space Ranger 4.0.1 小鼠脑归档、MD5 和 CC BY 4.0。图像和 FASTQ 已缩减，适合输出格式与代码测试。教材图注明裁剪和标注。
+- [Space Ranger 4.0 空间输出](https://www.10xgenomics.com/support/software/space-ranger/4.0/analysis/outputs/spatial-outputs)把 fullres 的行、列分别定义为 y、x。图块例用原像素中心和 Pillow 裁图边缘间的半像素换算。同一数据的官方多边形与位置表同框复核。
+- [Space Ranger 4.0 分割输出](https://www.10xgenomics.com/support/software/space-ranger/4.0/analysis/outputs/segmented-outputs)定义 2 µm 方格连接、`in_cell`、`in_nucleus` 及 cell ID。实际归档表头小写，ID 带 `-1`。使用 raw 2 µm 汇总到官方过滤细胞可逐项一致，提前使用 filtered 2 µm 会丢计数。
+- [Space Ranger 图像处理说明](https://www.10xgenomics.com/support/software/space-ranger/4.0/algorithms-overview/image-processing#cell-segmentation)记载定制 StarDist 模型和最近核扩张。教材另用公开预训练模型和 2 µm 扩张演示，比较共同 bin 的归属和 UMI。没有细胞真值，不能用重叠作为准确率。
