@@ -41,7 +41,7 @@ class ValidationProvenanceTests(unittest.TestCase):
         output_file=output / "result.csv";output_file.write_text("original output",encoding="utf-8")
         source_manifest=source / "source_manifest.json"
         source_manifest.write_text(json.dumps({"files":[{"path":str(input_file.relative_to(path)),"sha256":runner.sha256(input_file)}]}),encoding="utf-8")
-        content={"status":"passed","checks":{"completed":True},"script_sha256":runner.sha256(script),"helper_sha256":runner.sha256(helper),"source_manifest_sha256":runner.sha256(source_manifest),"artifacts":[{"path":str(output_file.relative_to(path)),"sha256":runner.sha256(output_file)}]}
+        content={"case_id":"fixture","status":"passed","checks":{"completed":True},"script_sha256":runner.sha256(script),"helper_sha256":runner.sha256(helper),"source_manifest_sha256":runner.sha256(source_manifest),"artifacts":[{"path":str(output_file.relative_to(path)),"sha256":runner.sha256(output_file)}]}
         manifest=output / "validation_manifest.json";manifest.write_text(json.dumps(content),encoding="utf-8")
         return {"case_id":"fixture","language":"Python","dataset":"pbmc","script":script,"output":output},input_file,output_file,manifest
 

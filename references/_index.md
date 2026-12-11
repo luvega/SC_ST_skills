@@ -13,3 +13,11 @@
 | [wolai_course_manifest.csv](wolai_course_manifest.csv) | source-reference | Wolai 改版课程 page/block/module 转换清单。 | `materials/raw/wolai_course/orKswgbfNbH4deAxcn43KW/page_tree.json` | https://www.wolai.com/jarning/orKswgbfNbH4deAxcn43KW |
 | [workbuddy_source_licenses.json](workbuddy_source_licenses.json) | source-license-map | 文字、代码、图像逐来源许可声明及官方证据。 | WorkBuddy SC00 2026 | primary-source verified 2026-10-03 |
 | [writing_skill_provenance.md](writing_skill_provenance.md) | maintenance | 讲解语言所用三项 skill、个人档案的适用范围与审校记录。 | user-selected local writing skills | local |
+| [teaching_coverage/ch06.md](teaching_coverage/ch06.md) | teaching-coverage | 第6章逐知识点来源位置、采用去向、代码/图表/练习及处理理由。 | six primary method chapters, course, legacy chapter | local |
+| [teaching_reviews/ch06_delivery_review.md](teaching_reviews/ch06_delivery_review.md) | teaching-review | 第6章样稿的保留项、实际改进、技术检查及待审阅事项。 | chapter06 | local |
+
+| [teaching_coverage/ch10.md](teaching_coverage/ch10.md) | teaching-coverage | 第10章41条逐点采用记录，配对/过滤/FDR分歧与处理依据。 | OSCA / sc-best-practices / course | local |
+| [teaching_coverage/ch17.md](teaching_coverage/ch17.md) | teaching-coverage | 第17章54条逐点记录，输入/分割/FOV/score版本差异。 | OSTA / old chapters / SP00 | local |
+| [teaching_coverage/book_section_plan.md](teaching_coverage/book_section_plan.md) | teaching-plan | 全25章200个逐节知识点、前置与来源目标；其余22章待改写。 | scst_chapters | planning only |
+| [teaching_coverage/calibration_method_map.md](teaching_coverage/calibration_method_map.md) | method-map | 任务、详细正文、台账、案例与验证记录之间的关系。 | detailed samples | local |
+| [teaching_reviews/ch10_ch17_delivery_review.md](teaching_reviews/ch10_ch17_delivery_review.md) | teaching-review | 第10/17章详细样稿、实际运行与工程检查；全书续写待办和内容审阅范围。 | chapter10 / chapter17 | local |

@@ -62,3 +62,9 @@ relations:
 - `scst-core-pbmc-python`：`smoke-tested-fixed-input`；[validation manifest](E:/Codex_Projects/SC_ST_skills/outputs/core_validation/pbmc_python/validation_manifest.json)。
 
 案例的 runner、环境、数据 hash 和实测记录由独立验证层维护。验证只适用于相应脚本和案例，其他来源代码保留原状态。
+
+## 第6章详细教学入口
+
+[详细正文](../../../../book/chapters/06-normalization-feature-selection/正文.md)从实验采样和手算矩阵讲到library size、log1p、scran、spike-in及Pearson/SCT；[素材台账](../../../../references/teaching_coverage/ch06.md)记录逐点去向。[独立两语言脚本](../../../../examples/chapter06/README.md)与[验证记录](../../../../examples/chapter06/validation.md)连接固定PBMC输入和实际输出。
+
+新增案例ID为`scst-ch06-normalization-r`和`scst-ch06-normalization-python`，不替换已有代码ID和核心案例ID。选择脚本时须核对输入是否为固定hg19 PBMC3k、当前脚本hash及依赖；其他数据适配另存候选。本章教学理解审阅待用户反馈。

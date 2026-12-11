@@ -110,12 +110,12 @@ def test_query_filters_aliases_dedup_and_cross_project_paths(tmp_path):
     query = load("wb_query", "scripts/query_code_library.py")
     index = tmp_path/"materials/markdown/code_library"; index.mkdir(parents=True)
     (tmp_path/"qc.py").write_text("import scanpy as sc",encoding="utf-8")
-    rows = [{"unit_id":"a","canonical_unit_id":"a","language":"python","source_title":"QC","source_path":"source.md","local_code_path":"qc.py","tasks":["qc","spatial"],"platform":["Visium"],"dependencies":["scanpy"],"framework":"scanpy","status":"source-extracted-not-validated","source_origins":[{"source_path":"en.md"}]}, {"unit_id":"b","canonical_unit_id":"a","language":"python","source_path":"zh.md","source_title":"译文","local_code_path":"qc.py","tasks":["qc"],"source_origins":[{"source_path":"zh.md"}]}, {"unit_id":"m","kind":"mention","status":"mentioned-not-code","language":"python","source_path":"source.md","local_code_path":"qc.py","tasks":["qc"]}]
+    rows = [{"unit_id":"a","canonical_unit_id":"a","language":"python","source_title":"QC","source_path":"source.md","local_code_path":"qc.py","tasks":["qc","spatial","spatial-qc"],"platform":["Visium"],"dependencies":["scanpy"],"framework":"scanpy","status":"source-extracted-not-validated","source_origins":[{"source_path":"en.md"}]}, {"unit_id":"b","canonical_unit_id":"a","language":"python","source_path":"zh.md","source_title":"译文","local_code_path":"qc.py","tasks":["qc"],"source_origins":[{"source_path":"zh.md"}]}, {"unit_id":"m","kind":"mention","status":"mentioned-not-code","language":"python","source_path":"source.md","local_code_path":"qc.py","tasks":["qc"]}]
     (index/"code_units.jsonl").write_text("".join(json.dumps(r)+"\n" for r in rows),encoding="utf-8")
     candidates = query.query_library("空间质控",language="python",platform="Visium",root=tmp_path)
     assert len(candidates) == 1
     assert candidates[0]["unit_id"] == "a"
-    assert candidates[0]["match_reason"]["inferred_tasks"] == ["qc","spatial"]
+    assert candidates[0]["match_reason"]["inferred_tasks"] == ["qc","spatial","spatial-qc"]
     assert Path(candidates[0]["local_code_path"]).is_absolute()
     assert len(candidates[0]["source_origins"]) == 2
     assert query.query_library("",language="r",root=tmp_path) == []
@@ -167,20 +167,42 @@ def test_tested_case_requires_matching_script_and_input_hash(tmp_path,monkeypatc
     assert lib.core_validation_status(script,manifest)[0] == "generated-not-validated"
 
 
-def test_query_rechecks_helper_and_manifest_status(tmp_path):
+def test_query_distinguishes_historical_run_and_current_files(tmp_path):
     query = load("wb_live_evidence","scripts/query_code_library.py")
     import hashlib
     digest = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()
     index = tmp_path/"materials/markdown/code_library"; index.mkdir(parents=True)
     script = tmp_path/"case.py"; script.write_text("print(1)",encoding="utf-8")
     helper = tmp_path/"common.py"; helper.write_text("# fixed helper",encoding="utf-8")
-    source = tmp_path/"inputs.json"; source.write_text('{"fixed":"input"}',encoding="utf-8")
+    data = tmp_path/"input.mtx"; data.write_text("fixed input",encoding="utf-8")
+    output = tmp_path/"result.csv"; output.write_text("fixed output",encoding="utf-8")
+    source = tmp_path/"inputs.json"
+    source.write_text(json.dumps({"files":[{"path":data.name,"sha256":digest(data)}]}),encoding="utf-8")
     manifest = tmp_path/"validation.json"
-    evidence = {"status":"passed","case_id":"test-case","script_sha256":digest(script),"helper_sha256":digest(helper),"source_manifest_sha256":digest(source)}
+    evidence = {"status":"passed","case_id":"test-case","script_sha256":digest(script),
+                "helper_sha256":digest(helper),"source_manifest_sha256":digest(source),
+                "checks":{"completed":True},"artifacts":[{"path":output.name,"sha256":digest(output)}]}
     manifest.write_text(json.dumps(evidence),encoding="utf-8")
     row = {"unit_id":"test-case","case_id":"test-case","language":"python","source_title":"QC","source_path":"case.py","local_code_path":"case.py","tasks":["qc"],"source_version":digest(script),"tested_input_manifest":"inputs.json","tested_input_manifest_sha256":digest(source),"validation_manifest":"validation.json","tested_helper_path":"common.py","tested_helper_sha256":digest(helper),"validation_status":"smoke-tested-fixed-input","status":"smoke-tested-fixed-input"}
     (index/"code_units.jsonl").write_text(json.dumps(row)+"\n",encoding="utf-8")
-    assert query.query_library("QC",root=tmp_path)[0]["validation_status"] == "smoke-tested-fixed-input"
+    normal = query.query_library("QC",root=tmp_path)[0]
+    assert normal["validation_status"] == "validation-files-unverified"
+    assert normal["historical_validation_status"] == "smoke-tested-fixed-input"
+    assert normal["evidence_status"] == "manifests-matched"
+    assert query.query_library("QC",root=tmp_path,verify_files=True)[0]["evidence_status"] == "files-verified"
+
+    for file, original in [(data,"fixed input"),(output,"fixed output")]:
+        file.unlink()
+        assert query.query_library("QC",root=tmp_path)[0]["evidence_status"] == "missing"
+        file.write_text("tampered",encoding="utf-8")
+        assert query.query_library("QC",root=tmp_path,verify_files=True)[0]["evidence_status"] == "changed"
+        file.write_text(original,encoding="utf-8")
+
+    evidence["checks"]["completed"] = False
+    manifest.write_text(json.dumps(evidence),encoding="utf-8")
+    assert query.query_library("QC",root=tmp_path)[0]["evidence_status"] == "failed-checks"
+    evidence["checks"]["completed"] = True
+    manifest.write_text(json.dumps(evidence),encoding="utf-8")
     helper.write_text("# changed helper",encoding="utf-8")
     stale = query.query_library("QC",root=tmp_path)[0]
     assert stale["validation_status"] == stale["status"] == "validation-evidence-stale"

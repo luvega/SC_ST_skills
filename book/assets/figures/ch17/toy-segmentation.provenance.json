@@ -1,0 +1,53 @@
+{
+  "asset": "book/assets/figures/ch17/toy-segmentation.png",
+  "sha256": "adf20a4a6bfd2c6cd46da7a92c191809f7b19aafd0ea592c138a1cebe8a2e5f4",
+  "figure_source_label": "source-backed schematic",
+  "generator": "scripts/book/build_calibration_figures.py",
+  "code_sha256": "0d60da2470d4d46785cda23e98066a2f668f1c587d93d8d43d6ea71ffac1c0ab",
+  "command": [
+    "outputs/core_validation/python/.venv/Scripts/python.exe",
+    "scripts/book/build_calibration_figures.py"
+  ],
+  "environment": {
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.3",
+    "pandas": "3.0.6",
+    "scipy": "1.18.1"
+  },
+  "inputs": [],
+  "toy_parameters": {
+    "molecule_xy": [
+      [
+        2,
+        2
+      ],
+      [
+        3,
+        3
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        6,
+        2
+      ],
+      [
+        7,
+        3
+      ],
+      [
+        8,
+        2
+      ]
+    ],
+    "boundaries": [
+      5,
+      7.5
+    ]
+  },
+  "meaning": "Same molecule positions but different per-cell counts; no segmentation method evaluated",
+  "human_teaching_review": "pending",
+  "third_party_microscopy_pixels": false
+}

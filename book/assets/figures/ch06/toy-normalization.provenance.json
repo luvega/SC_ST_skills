@@ -1,0 +1,53 @@
+{
+  "figure_source_label": "source-backed schematic",
+  "asset": "book/assets/figures/ch06/toy-normalization.png",
+  "sha256": "3132293f315f082ddbb90962a8d6f847e58b72c5cc93fc0f6efc6ed78ec4f025",
+  "bytes": 81660,
+  "generator": "scripts/book/build_ch06_figures.py",
+  "code_sha256": "b05ae8f30c0c769acebb78f164371bd431f73956488c10457e4a3d8fd06ece13",
+  "command_relative_to_repository_root": [
+    "outputs/core_validation/python/.venv/Scripts/python.exe",
+    "scripts/book/build_ch06_figures.py"
+  ],
+  "environment": {
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.3",
+    "pandas": "3.0.6"
+  },
+  "source_inputs": [],
+  "parameters": {
+    "toy_counts_genes_by_cells": [
+      [
+        10.0,
+        20.0,
+        10.0
+      ],
+      [
+        20.0,
+        40.0,
+        20.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        70.0,
+        140.0,
+        270.0
+      ]
+    ],
+    "target_sum": 100,
+    "log_base": "natural"
+  },
+  "meaning": "Four genes and three invented cells show scaling, a composition change and log1p",
+  "contains_real_data": false,
+  "date": "2026-10-03",
+  "human_review_status": "pending user sample review",
+  "limitations": [
+    "Illustrates this chapter's stated calculations; no biological inference validated"
+  ],
+  "source_data": "Explicit mathematical teaching example; no experiment",
+  "asset_license": "SCST authored figure; repository prose/asset license boundary"
+}

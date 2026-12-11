@@ -1,0 +1,224 @@
+[
+  {
+    "asset": "book/assets/figures/ch17/toy-coordinate-transform.png",
+    "sha256": "5bf1172e6859ce781594e48993815a3b8ebdb7e35a692809f7532169e2af2cc9",
+    "figure_source_label": "source-backed schematic",
+    "generator": "scripts/book/build_calibration_figures.py",
+    "code_sha256": "0d60da2470d4d46785cda23e98066a2f668f1c587d93d8d43d6ea71ffac1c0ab",
+    "command": [
+      "outputs/core_validation/python/.venv/Scripts/python.exe",
+      "scripts/book/build_calibration_figures.py"
+    ],
+    "environment": {
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.3",
+      "pandas": "3.0.6",
+      "scipy": "1.18.1"
+    },
+    "inputs": [],
+    "toy_parameters": {
+      "xy_fullres": [
+        2000,
+        1000
+      ],
+      "scale": 0.1,
+      "axis_swapped_example": [
+        100,
+        200
+      ]
+    },
+    "meaning": "Invented numbers; image origin top left",
+    "human_teaching_review": "pending",
+    "third_party_microscopy_pixels": false
+  },
+  {
+    "asset": "book/assets/figures/ch17/breast-spatial-qc.png",
+    "sha256": "b8b0558eec7706c0cc271abe786d72bcd111439a3ecc46dd36aa6bd06332655e",
+    "figure_source_label": "local-run output",
+    "generator": "scripts/book/build_calibration_figures.py",
+    "code_sha256": "0d60da2470d4d46785cda23e98066a2f668f1c587d93d8d43d6ea71ffac1c0ab",
+    "command": [
+      "outputs/core_validation/python/.venv/Scripts/python.exe",
+      "scripts/book/build_calibration_figures.py"
+    ],
+    "environment": {
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.3",
+      "pandas": "3.0.6",
+      "scipy": "1.18.1"
+    },
+    "inputs": [
+      {
+        "path": "outputs/teaching_rewrite/ch17/python/metadata.csv",
+        "sha256": "bd07b4cc71f049a92afed903074a75d122d5e2f5d54d7190687dac0a9c89f304"
+      },
+      {
+        "path": "outputs/teaching_rewrite/ch17/python/coordinates.csv",
+        "sha256": "37e9f01e56fff1de173181d46752c74c442fe067641fec13173f3778b3207708"
+      },
+      {
+        "path": "outputs/teaching_rewrite/ch17/python/scalefactors.json",
+        "sha256": "bebd0cb4a90f699f00b62c13082f9ea01668b6daee1b6030dbb49b9ba43d38ea"
+      }
+    ],
+    "toy_parameters": null,
+    "meaning": "Counts/coordinate plots without original microscopy image; no pathology annotation inferred",
+    "human_teaching_review": "pending",
+    "third_party_microscopy_pixels": false
+  },
+  {
+    "asset": "book/assets/figures/ch17/breast-qc-distributions.png",
+    "sha256": "c8671cc6e621f11c89f71fa3a6ddf131e26e4b513404d778db9536491eeead09",
+    "figure_source_label": "local-run output",
+    "generator": "scripts/book/build_calibration_figures.py",
+    "code_sha256": "0d60da2470d4d46785cda23e98066a2f668f1c587d93d8d43d6ea71ffac1c0ab",
+    "command": [
+      "outputs/core_validation/python/.venv/Scripts/python.exe",
+      "scripts/book/build_calibration_figures.py"
+    ],
+    "environment": {
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.3",
+      "pandas": "3.0.6",
+      "scipy": "1.18.1"
+    },
+    "inputs": [
+      {
+        "path": "outputs/teaching_rewrite/ch17/python/metadata.csv",
+        "sha256": "bd07b4cc71f049a92afed903074a75d122d5e2f5d54d7190687dac0a9c89f304"
+      }
+    ],
+    "toy_parameters": null,
+    "meaning": "Actual distributions; median line is descriptive, not a cutoff",
+    "human_teaching_review": "pending",
+    "third_party_microscopy_pixels": false
+  },
+  {
+    "asset": "book/assets/figures/ch17/breast-qc-review.png",
+    "sha256": "09f4e6f4e028d7137f39acc842043b6b4f353d56c6c1288b537a3956adf97cd5",
+    "figure_source_label": "local-run output",
+    "generator": "scripts/book/build_calibration_figures.py",
+    "code_sha256": "0d60da2470d4d46785cda23e98066a2f668f1c587d93d8d43d6ea71ffac1c0ab",
+    "command": [
+      "outputs/core_validation/python/.venv/Scripts/python.exe",
+      "scripts/book/build_calibration_figures.py"
+    ],
+    "environment": {
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.3",
+      "pandas": "3.0.6",
+      "scipy": "1.18.1"
+    },
+    "inputs": [
+      {
+        "path": "outputs/teaching_rewrite/ch17/python/metadata.csv",
+        "sha256": "bd07b4cc71f049a92afed903074a75d122d5e2f5d54d7190687dac0a9c89f304"
+      },
+      {
+        "path": "outputs/teaching_rewrite/ch17/python/coordinates.csv",
+        "sha256": "37e9f01e56fff1de173181d46752c74c442fe067641fec13173f3778b3207708"
+      },
+      {
+        "path": "outputs/teaching_rewrite/ch17/qc_review_demo.csv",
+        "sha256": "5e304670f9bf6c57215ed56a0ef3fff70a86e47f00549298a8a409ff7e455926"
+      }
+    ],
+    "toy_parameters": null,
+    "meaning": "Explicit exploratory flag demonstration; k6, log1p difference<−ln2; not SpotSweeper nor automatic exclusion",
+    "human_teaching_review": "pending",
+    "third_party_microscopy_pixels": false
+  },
+  {
+    "asset": "book/assets/figures/ch17/toy-segmentation.png",
+    "sha256": "adf20a4a6bfd2c6cd46da7a92c191809f7b19aafd0ea592c138a1cebe8a2e5f4",
+    "figure_source_label": "source-backed schematic",
+    "generator": "scripts/book/build_calibration_figures.py",
+    "code_sha256": "0d60da2470d4d46785cda23e98066a2f668f1c587d93d8d43d6ea71ffac1c0ab",
+    "command": [
+      "outputs/core_validation/python/.venv/Scripts/python.exe",
+      "scripts/book/build_calibration_figures.py"
+    ],
+    "environment": {
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.3",
+      "pandas": "3.0.6",
+      "scipy": "1.18.1"
+    },
+    "inputs": [],
+    "toy_parameters": {
+      "molecule_xy": [
+        [
+          2,
+          2
+        ],
+        [
+          3,
+          3
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          6,
+          2
+        ],
+        [
+          7,
+          3
+        ],
+        [
+          8,
+          2
+        ]
+      ],
+      "boundaries": [
+        5,
+        7.5
+      ]
+    },
+    "meaning": "Same molecule positions but different per-cell counts; no segmentation method evaluated",
+    "human_teaching_review": "pending",
+    "third_party_microscopy_pixels": false
+  },
+  {
+    "asset": "book/assets/figures/ch17/toy-fov-score.png",
+    "sha256": "696f653b7e793368c08d8752e7ae8f81379299c27b33bb220c52cbf7fcf1caf8",
+    "figure_source_label": "source-backed schematic",
+    "generator": "scripts/book/build_calibration_figures.py",
+    "code_sha256": "0d60da2470d4d46785cda23e98066a2f668f1c587d93d8d43d6ea71ffac1c0ab",
+    "command": [
+      "outputs/core_validation/python/.venv/Scripts/python.exe",
+      "scripts/book/build_calibration_figures.py"
+    ],
+    "environment": {
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.3",
+      "pandas": "3.0.6",
+      "scipy": "1.18.1"
+    },
+    "inputs": [],
+    "toy_parameters": {
+      "fov_width": 100,
+      "border_cells": [
+        95,
+        105
+      ],
+      "quality_scores": [
+        0.1,
+        0.2,
+        0.4,
+        0.55,
+        0.6,
+        0.65,
+        0.7,
+        0.8,
+        0.9,
+        0.95
+      ]
+    },
+    "meaning": "Explicit illustrative score direction; not fitted SpaceTrooper output",
+    "human_teaching_review": "pending",
+    "third_party_microscopy_pixels": false
+  }
+]

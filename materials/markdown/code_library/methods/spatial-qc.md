@@ -62,3 +62,9 @@ relations:
 - `scst-core-visium-python`：`smoke-tested-fixed-input`；[validation manifest](E:/Codex_Projects/SC_ST_skills/outputs/core_validation/visium_python/validation_manifest.json)。
 
 案例的 runner、环境、数据 hash 和实测记录由独立验证层维护。验证只适用于相应脚本和案例，其他来源代码保留原状态。
+
+## 第17章详细教学入口
+
+[逐点素材与方法关系](../../../../references/teaching_coverage/calibration_method_map.md)连接本章详细正文、双语言脚本、来源台账和实测记录。固定输入教学案例通过不改变本卡原来源候选的验证状态。
+
+[Python 空间平台示例](../../../../examples/spatial/README.md)另有 Xenium 细胞表和 CosMx RNA/FOV 实测。两种平台的控制探针分母和数据范围分别说明。

@@ -17,7 +17,7 @@ def test_paired_metadata_detects_real_donor_and_condition(tmp_path):
     assert record["observed_unique"]["donor"] == 2
     text = module.render_plan("pseudobulk差异分析", context, [], "differential", "R", None)
     assert "审核配对关系" in text
-    assert "本地库未找到" in text
+    assert "未找到满足条件" in text
 
 def test_missing_design_is_not_invented(tmp_path):
     context = module.discover_context(tmp_path, ["missing.h5ad"], None)

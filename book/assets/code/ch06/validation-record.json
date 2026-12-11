@@ -1,0 +1,191 @@
+{
+  "date": "2026-10-03",
+  "status": "passed-fixed-input",
+  "scope": "Two chapter 6 fixed PBMC3k teaching routes, R scran/SCT and Python analytic Pearson HVG; no DE/batch validation",
+  "input": {
+    "dataset": "10x PBMC3k v1 hg19",
+    "files": [
+      {
+        "name": "matrix.mtx",
+        "sha256": "7d92358b9d29128a225c50f2a662d6ccca9c71bc665e0af82692ed1361eb94e4"
+      },
+      {
+        "name": "genes.tsv",
+        "sha256": "8778dd78085086be6dcafa8334f95f7cf76b25526e8ef2b63186db5127a1492c"
+      },
+      {
+        "name": "barcodes.tsv",
+        "sha256": "58c2a224a2b4258f7e8799a18890bda6d23824b247b80db2b08a0dcc36a4c660"
+      }
+    ],
+    "shape_cells_by_genes": [
+      2700,
+      32738
+    ]
+  },
+  "output_shape_cells_by_genes": [
+    2638,
+    13656
+  ],
+  "cases": [
+    {
+      "case_id": "scst-ch06-normalization-r",
+      "script_sha256": "f73466e298906512e0507df82f2db9a74ab92c639c31d5a35f57daf533280614",
+      "environment": {
+        "R": "R version 4.6.0 (2026-04-24 ucrt)",
+        "Seurat": "5.5.0",
+        "Matrix": "1.7.5",
+        "SingleCellExperiment": "1.34.0",
+        "scran": "1.40.0",
+        "scuttle": "1.22.0",
+        "sctransform": "0.4.3"
+      },
+      "parameters": {
+        "scale.factor": 10000,
+        "n_hvg": 2000,
+        "seed": 42,
+        "qc": "200 < detected genes < 2500; mt < 5%; then min_cells=3",
+        "scran_min_mean": 0.1,
+        "scran_min_cluster_size": 100,
+        "sct_flavor": "v2"
+      },
+      "checks": {
+        "unique_ids": true,
+        "counts_unchanged_after_normalization": true,
+        "finite_log_values": true,
+        "target_sum_before_log": true,
+        "all_qc_genes_retained": true,
+        "hvg_count": true,
+        "scran_positive_factors": true,
+        "scran_counts_preserved": true,
+        "sct_finite_residuals": true,
+        "sct_raw_rna_counts_preserved": true
+      },
+      "limitations": [
+        "One fixed PBMC3k dataset; no biological DE or multi-batch validation",
+        "SCT and analytic Pearson residuals are different models",
+        "Zeisel, Richard, 416B and CellBench source cases not rerun"
+      ],
+      "completed_at": "2026-10-03 08:32:53 UTC"
+    },
+    {
+      "case_id": "scst-ch06-normalization-python",
+      "script_sha256": "fc775f0e55f4e929479e3317524167c98cb4a7b8b5a46fea4d8d1fb555ccb90a",
+      "environment": {
+        "scanpy": "1.12.4",
+        "anndata": "0.13.2",
+        "numpy": "2.5.3",
+        "scipy": "1.18.1"
+      },
+      "parameters": {
+        "target_sum": 10000,
+        "n_hvg": 2000,
+        "qc": "200 < detected genes < 2500; mt < 5%; then min_cells=3",
+        "pearson_theta": 100,
+        "pearson_clip": "sqrt(n_cells)"
+      },
+      "checks": {
+        "unique_ids": true,
+        "counts_unchanged_after_normalization": true,
+        "finite_log_values": true,
+        "target_sum_before_log": true,
+        "all_qc_genes_retained": true,
+        "hvg_count": true,
+        "analytic_pearson_hvg_finite": true
+      },
+      "limitations": [
+        "One fixed PBMC3k dataset; no batch or biological DE validation",
+        "Seurat R VST and Scanpy seurat flavor use different feature selection algorithms",
+        "Analytic Pearson selection is not an SCTransform equivalence test"
+      ],
+      "completed_at": "2026-10-03T07:21:01.930791+00:00"
+    }
+  ],
+  "comparison": {
+    "id_order_identical": true,
+    "matrices": {
+      "counts_qc": {
+        "shape_genes_by_cells": [
+          13656,
+          2638
+        ],
+        "max_absolute_difference": 0.0,
+        "tolerance": 0
+      },
+      "normalized": {
+        "shape_genes_by_cells": [
+          13656,
+          2638
+        ],
+        "max_absolute_difference": 2.2737367544323206e-13,
+        "tolerance": 1e-07
+      },
+      "log_normalized": {
+        "shape_genes_by_cells": [
+          13656,
+          2638
+        ],
+        "max_absolute_difference": 8.881784197001252e-16,
+        "tolerance": 1e-07
+      }
+    },
+    "cell_metrics_agree": true,
+    "hvg_r": 2000,
+    "hvg_python": 2000,
+    "hvg_intersection": 1508,
+    "hvg_jaccard": 0.6051364365971108,
+    "hvg_note": "Seurat VST and Scanpy seurat dispersion bins differ; overlap is descriptive"
+  },
+  "r_warnings": [
+    "package 'S4Vectors' was built under R version 4.6.1",
+    "'normalizeCounts' is deprecated.\nUse 'scrapper::normalizeCounts' instead.\nSee help(\"Deprecated\")",
+    "'fitTrendVar' is deprecated.\nUse 'scrapper::fitVarianceTrend' instead.\nSee help(\"Deprecated\")",
+    "'combineBlocks' is deprecated.\nSee help(\"Deprecated\")",
+    "'getTopHVGs' is deprecated.\nUse 'scrapper::chooseHighlyVariableGenes' instead.\nSee help(\"Deprecated\")",
+    "iteration limit reached",
+    "NaNs produced",
+    "alternation limit reached"
+  ],
+  "method_reviews": {
+    "R LogNormalize / VST": "passed fixed-input numeric/object checks",
+    "R scran": "passed final-object checks; API deprecation warnings retained",
+    "R SCTransform": "executed with iteration/alternation and NaN fitting warnings; final residuals finite; convergence not established",
+    "Python normalize_total / log1p / HVG": "passed fixed-input numeric/object checks",
+    "Python analytic Pearson HVG": "passed finite-table and feature-count checks"
+  },
+  "commands": [
+    {
+      "language": "r",
+      "command": [
+        "C:/Program Files/R/R-4.6.0/bin/Rscript.exe",
+        "<repository>\\examples\\chapter06\\normalization.R",
+        "--input",
+        "<repository>\\outputs\\core_validation\\data\\pbmc\\filtered_gene_bc_matrices\\hg19",
+        "--output",
+        "<repository>\\outputs\\teaching_rewrite\\ch06\\r",
+        "--r-library",
+        "<repository>\\environments\\core-r\\renv\\library\\windows\\R-4.6\\x86_64-w64-mingw32"
+      ],
+      "exit_code": 0
+    },
+    {
+      "language": "python",
+      "command": [
+        "<repository>\\outputs\\core_validation\\python\\.venv\\Scripts\\python.exe",
+        "<repository>\\examples\\chapter06\\normalization.py",
+        "--input",
+        "<repository>\\outputs\\core_validation\\data\\pbmc\\filtered_gene_bc_matrices\\hg19",
+        "--output",
+        "<repository>\\outputs\\teaching_rewrite\\ch06\\python"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "data_and_objects": "local only; not distributed",
+  "teaching_review": "user accepted teaching standard 2026-10-03; scientific review and SCT convergence limits remain",
+  "python_runtime": {
+    "python": "3.12.13 (main, May 10 2026, 19:35:37) [MSC v.1944 64 bit (AMD64)]",
+    "pandas": "3.0.6",
+    "runtime_inspected_at": "2026-10-03"
+  }
+}

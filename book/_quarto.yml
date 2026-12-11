@@ -3,6 +3,12 @@ project:
   output-dir: _book
   resources:
     - assets/code/core/**
+    - assets/code/ch06/**
+    - assets/code/ch10/**
+    - assets/code/ch17/**
+    - assets/figures/ch06/**
+    - assets/figures/ch10/**
+    - assets/figures/ch17/**
     - assets/figures/core-visium-spatial-qc.png
     - assets/figures/core-visium-spatial-qc.provenance.json
   render:

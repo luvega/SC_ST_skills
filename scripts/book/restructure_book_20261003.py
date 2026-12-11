@@ -1,7 +1,8 @@
-"""Rebuild the approved 25 research-task chapters from an immutable snapshot.
+"""Preview the historical 25-chapter migration from an immutable snapshot.
 
-Default: inspect and report. --write creates the reviewed migration artifacts.
-This tool never rewrites raw materials or the twelve historical chapter folders.
+Default: inspect and report. --write writes ONLY an isolated preview under outputs/.
+Authored active chapters are maintained in 正文.md and synchronized separately.
+This tool never rewrites raw materials, active chapters or historical chapters.
 """
 from __future__ import annotations
 
@@ -406,11 +407,25 @@ SC00/SP00 提供课程情境；WorkBuddy 2026 材料增加英文 OSCA/OSTA、Pyt
             ROOT / "knowledge/methods/scst_book_course_map.md": course}
 
 
+def preview_root(value: Path) -> Path:
+    """Keep all migration writes in the ignored output tree, including reports."""
+    directory = value.resolve()
+    allowed = (ROOT / "outputs").resolve()
+    if directory == allowed or allowed not in directory.parents:
+        raise ValueError("Migration previews require a subdirectory of repository outputs/")
+    return directory
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--write", action="store_true")
-    parser.add_argument("--replace-active", action="store_true", help="Explicitly regenerate existing active drafts")
+    parser.add_argument("--replace-active", action="store_true", help="Retired: active prose must not be regenerated")
+    parser.add_argument("--preview-dir", type=Path,
+                        default=ROOT / "outputs/maintenance/teaching_rewrite_20261003/migration_preview")
     args = parser.parse_args()
+    if args.replace_active:
+        parser.error("--replace-active is retired: edit 正文.md and use sync_chapter_bodies.py; migration --write only creates a preview")
+    destination = preview_root(args.preview_dir)
     chapters = json.loads(MANIFEST.read_text(encoding="utf-8"))
     if len(chapters) != 25: raise ValueError("Expected exactly 25 approved chapters")
     global LEGACY_SLUGS
@@ -434,8 +449,6 @@ def main():
         ch["source_files"] = list(dict.fromkeys(["book/chapters/" + s + "/正文.md" for s in ch["old_chapters"]] + derived + raws))
         text, inherited = body(ch)
         qmd, prose = ROOT / ch["active_qmd"], ROOT / ch["active_body"]
-        if args.write and not args.replace_active and (qmd.exists() or prose.exists()):
-            raise FileExistsError(f"Active draft exists, use --replace-active deliberately: {qmd}")
         outputs[prose], outputs[qmd] = text, frontmatter(ch) + text
         report.append({"id": ch["id"], "slug": ch["slug"], "body_chars": len(text),
                        "body_lines": len(text.splitlines()), "inherited_sections": inherited})
@@ -445,21 +458,19 @@ def main():
     outputs[MANIFEST] = json.dumps(chapters, ensure_ascii=False, indent=2) + "\n"
     if args.write:
         for path, text in outputs.items():
-            path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(text, encoding="utf-8")
-        # Ancillary public pages also lose links to private provenance layers.
-        for path in (BOOK / "cases").glob("*.qmd"):
-            fm, prose = split_frontmatter(path.read_text(encoding="utf-8"))
-            path.write_text(fm + public_links(prose, path.parent), encoding="utf-8")
-        for path in (BOOK / "appendices").glob("*.qmd"):
-            fm, prose = split_frontmatter(path.read_text(encoding="utf-8"))
-            path.write_text(fm + public_links(prose, path.parent), encoding="utf-8")
-        from normalize_book_titles import normalize_titles
-        normalize_titles(ROOT, write=True)
-        REPORT_DIR.mkdir(parents=True, exist_ok=True)
-        (REPORT_DIR / "chapter_migration_report.json").write_text(json.dumps({"date": DATE, "active_count": 25,
+            preview = destination / path.relative_to(ROOT)
+            preview.parent.mkdir(parents=True, exist_ok=True)
+            preview.write_text(text, encoding="utf-8")
+        for folder in [BOOK / "cases", BOOK / "appendices"]:
+            for path in folder.glob("*.qmd"):
+                fm, prose = split_frontmatter(path.read_text(encoding="utf-8"))
+                preview = destination / path.relative_to(ROOT)
+                preview.parent.mkdir(parents=True, exist_ok=True)
+                preview.write_text(fm + public_links(prose, path.parent), encoding="utf-8")
+        (destination / "chapter_migration_report.json").write_text(json.dumps({"date": DATE, "active_count": 25,
             "legacy_sha256": legacy_hashes, "chapters": report}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(json.dumps({"write": args.write, "active_count": len(chapters), "body_chars": sum(c["body_chars"] for c in report),
+    print(json.dumps({"write": args.write, "write_scope": "isolated-migration-preview",
+                      "preview_dir": str(destination), "active_count": len(chapters), "body_chars": sum(c["body_chars"] for c in report),
                       "inherited_sections": sum(len(c["inherited_sections"]) for c in report), "legacy_preserved": len(legacy_hashes)}, ensure_ascii=False))
     return 0
 

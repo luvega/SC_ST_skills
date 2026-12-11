@@ -1,0 +1,314 @@
+{
+  "chapter_id": "17",
+  "status": "passed-fixed-input",
+  "date": "2026-10-03",
+  "scope": "fixed-input numerical/object checks; source extensions and biological conclusions not validated",
+  "data_source": {
+    "source": "OSTA.data OSF directory Visium_HumanBreast_Janesick",
+    "reference": "https://bioconductor.org/packages/OSTA.data",
+    "geo": "GSM7782699",
+    "retrieved_at": "2026-10-03T02:50:08.077708+00:00",
+    "license": "\nAttribution: https://www.10xgenomics.com/datasets\n\nIn each dataset link, the following text is given: \"This dataset is licensed under the Creative Commons Attribution license.\"\n\nThis license enables us to distribute the material in any medium or format, so long as attribution is given to the creator (see above)."
+  },
+  "input_files": [
+    {
+      "path": "outputs/core_validation/data/visium/Visium_HumanBreast_Janesick/outs/filtered_feature_bc_matrix.h5",
+      "sha256": "6b00ec1f4abcafde2d2f140ea0456553dd47b8279c684a38eaa45adc09e72a4b"
+    },
+    {
+      "path": "outputs/core_validation/data/visium/Visium_HumanBreast_Janesick/outs/spatial/tissue_positions.csv",
+      "sha256": "fd8953276dad4f010ab1a876fb6eff78b7fca641e4ee1b268dd4d5e46fe33492"
+    },
+    {
+      "path": "outputs/core_validation/data/visium/Visium_HumanBreast_Janesick/outs/spatial/scalefactors_json.json",
+      "sha256": "050ed3a08e48bd99bb9055584b455390e7aa82c6aa8d4622676808e7145142c0"
+    },
+    {
+      "path": "outputs/core_validation/data/visium/Visium_HumanBreast_Janesick/outs/spatial/tissue_lowres_image.png",
+      "sha256": "4edf63260b792b1219b2eda3b80e246deb6898f7a46e40908d69efac8f5b5d4b"
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "scst-ch17-visium-r",
+      "language": "R",
+      "status": "passed",
+      "completed_at": "2026-10-03 13:02:41 UTC",
+      "input_shape_cells_by_genes": [
+        4992,
+        18085
+      ],
+      "environment": {
+        "R": "R version 4.6.0 (2026-04-24 ucrt)",
+        "Seurat": "5.5.0",
+        "DESeq2": "1.52.0",
+        "SpatialExperiment": "1.22.0",
+        "scDblFinder": "1.26.7",
+        "Matrix": "1.7.5"
+      },
+      "checks": {
+        "raw_integer_counts": true,
+        "unique_gene_and_spot_ids": true,
+        "coordinate_barcode_alignment": true,
+        "coordinates_inside_lowres_image": true,
+        "image_and_scalefactors_stored": true
+      },
+      "parameters": {
+        "x": "pxl_col_in_fullres",
+        "y": "pxl_row_in_fullres",
+        "scale": 0.027815122,
+        "image_origin": "upper"
+      },
+      "image_shape": [
+        600,
+        543,
+        3
+      ],
+      "limitations": [
+        "One breast Visium section; no biological replication",
+        "No deconvolution, registration, domains, neighborhoods or communication inference validated",
+        "Does not validate Xenium, CosMx or Visium HD"
+      ],
+      "warnings": [
+        "package 'S4Vectors' was built under R version 4.6.1"
+      ],
+      "artifacts": [
+        {
+          "file": "coordinates.csv",
+          "sha256": "dce23c3e3848d4c15db4e6410cf03108d9c6ec919c95284826f993e629d5dec0"
+        },
+        {
+          "file": "input_cells.tsv",
+          "sha256": "f4b08b988dabffcf62a52aba143037a8ea68282e27a2374839b2bb5ebb262e98"
+        },
+        {
+          "file": "input_counts.mtx",
+          "sha256": "384651964c284665ef1b53ca271ee2470accbe3ea1c6c6cf76283e6fcaefd187"
+        },
+        {
+          "file": "input_genes.tsv",
+          "sha256": "5b6fd3660f8ea1b802e768b918d0d46d5b3c79ae91ea51f9719600cd66835e0f"
+        },
+        {
+          "file": "metadata.csv",
+          "sha256": "f771f2add8c46a3cdf3321d5ae5407fc9565951522f2ea43d24b02c8ff3b0787"
+        },
+        {
+          "file": "run.log",
+          "sha256": "7fb2c925e43b78637987993a3e12aea2f41435f7fce362b84b79a263f689d036"
+        },
+        {
+          "file": "scalefactors.json",
+          "sha256": "6f6cc1522842391955be5cc370c50bc6b1e79484c863e3a98dc990b1764f7475"
+        },
+        {
+          "file": "sessionInfo.txt",
+          "sha256": "32338918cf6e0adf59f5540253cce1db877ec07c0ce9120cc98cafa95cc503ff"
+        },
+        {
+          "file": "spatial_qc.png",
+          "sha256": "a57fe5a5477cfba7cb9718e1675f8ed15d2da255197ff71f6c3c213680a264f4"
+        },
+        {
+          "file": "validation_manifest.json",
+          "sha256": "1b566d5079992f4f091db8a797d5cc9f74566d5fedb5b893a39e1c3d422f7044"
+        },
+        {
+          "file": "visium.rds",
+          "sha256": "886bd02e75dc27e49c2c84f93b37666c562deb3172bbbd735b848b14d955aca4"
+        },
+        {
+          "file": "warnings.txt",
+          "sha256": "145d8ae30f441da00d1cfa8925d348ec837d3527c826e24cae55ae3d97175d0c"
+        }
+      ],
+      "command": {
+        "command": [
+          "C:/Program Files/R/R-4.6.0/bin/Rscript.exe",
+          "--vanilla",
+          "<repository>\\examples\\chapter17\\visium.R",
+          "--input",
+          "<repository>\\outputs\\core_validation\\data\\visium",
+          "--output",
+          "<repository>\\outputs\\teaching_rewrite\\ch17\\r",
+          "--r-library",
+          "<repository>\\environments\\core-r\\renv\\library\\windows\\R-4.6\\x86_64-w64-mingw32"
+        ],
+        "started_at": "2026-10-03T13:01:24.605109+00:00",
+        "script_sha256": "2871adbbee74d25c488d9e4064a18fa484287b34fd7cfca5e5085c1605a39dce",
+        "helper_sha256": "2e48a16796053deb5f7a2c80612332b5d8e3d3da3b6054a6f864af94fe5e9836",
+        "exit_code": 0,
+        "completed_at": "2026-10-03T13:02:41.724375+00:00"
+      }
+    },
+    {
+      "case_id": "scst-ch17-visium-python",
+      "language": "Python",
+      "status": "passed",
+      "completed_at": "2026-10-03T13:01:53.269424+00:00",
+      "input_shape_cells_by_genes": [
+        4992,
+        18085
+      ],
+      "environment": {
+        "python": "3.12.13",
+        "scanpy": "1.12.4",
+        "anndata": "0.13.2",
+        "numpy": "2.5.3",
+        "scipy": "1.18.1",
+        "pandas": "3.0.6",
+        "pydeseq2": "0.5.4"
+      },
+      "checks": {
+        "raw_integer_counts": true,
+        "unique_gene_and_spot_ids": true,
+        "coordinate_barcode_alignment": true,
+        "coordinates_inside_lowres_image": true,
+        "image_and_scalefactors_stored": true
+      },
+      "parameters": {
+        "x": "pxl_col_in_fullres",
+        "y": "pxl_row_in_fullres",
+        "scale": 0.027815122,
+        "image_origin": "upper"
+      },
+      "image_shape": [
+        600,
+        543,
+        3
+      ],
+      "limitations": [
+        "One breast Visium section; no biological replication",
+        "No deconvolution, registration, spatial domain, neighborhood or communication inference validated",
+        "Does not validate Xenium, CosMx or Visium HD"
+      ],
+      "warnings": [],
+      "artifacts": [
+        {
+          "file": "coordinates.csv",
+          "sha256": "37e9f01e56fff1de173181d46752c74c442fe067641fec13173f3778b3207708"
+        },
+        {
+          "file": "input_cells.tsv",
+          "sha256": "f4b08b988dabffcf62a52aba143037a8ea68282e27a2374839b2bb5ebb262e98"
+        },
+        {
+          "file": "input_counts.mtx",
+          "sha256": "3cb8f8b959e93008f09ae506f8733586d7f22e51266bb7cd15667195b08a2843"
+        },
+        {
+          "file": "input_genes.tsv",
+          "sha256": "5b6fd3660f8ea1b802e768b918d0d46d5b3c79ae91ea51f9719600cd66835e0f"
+        },
+        {
+          "file": "metadata.csv",
+          "sha256": "bd07b4cc71f049a92afed903074a75d122d5e2f5d54d7190687dac0a9c89f304"
+        },
+        {
+          "file": "run.log",
+          "sha256": "5f177f57766fd136f02aeffb42b8a1150aba6f27a3315b92a97c6bbb746ac3ac"
+        },
+        {
+          "file": "scalefactors.json",
+          "sha256": "bebd0cb4a90f699f00b62c13082f9ea01668b6daee1b6030dbb49b9ba43d38ea"
+        },
+        {
+          "file": "spatial_qc.png",
+          "sha256": "ccaa6436e80435e6869ba42b4c60eac94d3c5e9692bf16846730b43786e395c3"
+        },
+        {
+          "file": "validation_manifest.json",
+          "sha256": "8d93b01cace500132d1bf9b067b48ef8479eae0fe85efd6c4d21ddd3457c8931"
+        },
+        {
+          "file": "visium.h5ad",
+          "sha256": "09725228273dbcb1d2c2119dba598617935f55ad0eb0a683fab8266a1efcd125"
+        }
+      ],
+      "command": {
+        "command": [
+          "<repository>\\outputs\\core_validation\\python\\.venv\\Scripts\\python.exe",
+          "<repository>\\examples\\chapter17\\visium.py",
+          "--input",
+          "<repository>\\outputs\\core_validation\\data\\visium",
+          "--output",
+          "<repository>\\outputs\\teaching_rewrite\\ch17\\python"
+        ],
+        "started_at": "2026-10-03T13:01:24.605109+00:00",
+        "script_sha256": "9e5a81e678357f7f0c5603cbb98a160e7fdf6032fa3affe3f2fc5daf055d258b",
+        "helper_sha256": "86c3d282675b99b48825fed649d74e51de3dbbe6cf5920c8ace29e1d9a1e7661",
+        "exit_code": 0,
+        "completed_at": "2026-10-03T13:01:56.529089+00:00"
+      }
+    }
+  ],
+  "comparison": {
+    "ids_order_identical": true,
+    "counts_max_difference": 0,
+    "shape_genes_by_observations": [
+      18085,
+      4992
+    ],
+    "total_counts": 115297808,
+    "coordinates_identical": true,
+    "qc_metrics_agree": true,
+    "scalefactors_tolerance": "1e-12",
+    "image_sha256": "4edf63260b792b1219b2eda3b80e246deb6898f7a46e40908d69efac8f5b5d4b",
+    "image_size_xy": [
+      543,
+      600
+    ]
+  },
+  "large_data_and_objects": "local only; no source bundle or analysis objects distributed",
+  "teaching_review": "chapter6 standard accepted by user; chapter10/17 content review pending",
+  "inline_code_validation": {
+    "status": "passed",
+    "completed_at": "2026-10-03T14:01:27.166530+00:00",
+    "body_path": "book/chapters/17-spatial-qc-geometry/正文.md",
+    "body_sha256": "0c24ebd884c6cd0149039399fe545d2ce28eeebf3648c533384f45dffa028757",
+    "cases": [
+      {
+        "language": "r",
+        "blocks": 4,
+        "exit_code": 0,
+        "command": [
+          "C:/Program Files/R/R-4.6.0/bin/Rscript.exe",
+          "--vanilla",
+          "<repository>\\outputs\\teaching_rewrite\\ch17\\displayed_route.R"
+        ],
+        "cwd": "<repository>",
+        "script_path": "outputs/teaching_rewrite/ch17/displayed_route.R",
+        "log_path": "outputs/teaching_rewrite/ch17/displayed_route.R.log",
+        "extracted_script_sha256": "732e975d111132d3d3e9bbd441e9abb935a496774990e9bd8185e341732b2c58",
+        "log_sha256": "bf89cff9005c4662fab3fa9d1f8c2742787694c5e105046a5fcdd300c6f6e093"
+      },
+      {
+        "language": "python",
+        "blocks": 3,
+        "exit_code": 0,
+        "command": [
+          "<repository>\\outputs\\core_validation\\python\\.venv\\Scripts\\python.exe",
+          "<repository>\\outputs\\teaching_rewrite\\ch17\\displayed_route.py"
+        ],
+        "cwd": "<repository>",
+        "script_path": "outputs/teaching_rewrite/ch17/displayed_route.py",
+        "log_path": "outputs/teaching_rewrite/ch17/displayed_route.py.log",
+        "extracted_script_sha256": "da01681e26d48b143223f7eddbbbae943f17e76ec3ccd6e69fb1b899b5cccfa2",
+        "log_sha256": "5f177f57766fd136f02aeffb42b8a1150aba6f27a3315b92a97c6bbb746ac3ac"
+      }
+    ],
+    "comparison_to_maintained_route": {
+      "r": {
+        "same_spot_ids": true,
+        "coordinates_identical": true,
+        "qc_metrics_agree": true
+      },
+      "python": {
+        "same_spot_ids": true,
+        "coordinates_identical": true,
+        "qc_metrics_agree": true
+      }
+    },
+    "scope": "all displayed smoke-tested-fixed-input blocks in each language run sequentially; source topic blocks not executed"
+  }
+}

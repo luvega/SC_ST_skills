@@ -1,0 +1,40 @@
+{
+  "figure_source_label": "local-run output",
+  "asset": "book/assets/figures/ch06/pbmc-hvg-selection.png",
+  "sha256": "15033f62703f098a6c56c553d87ce7cc4b147b2a7dc98b90b81f52706f46bad2",
+  "bytes": 186604,
+  "generator": "scripts/book/build_ch06_figures.py",
+  "code_sha256": "b05ae8f30c0c769acebb78f164371bd431f73956488c10457e4a3d8fd06ece13",
+  "command_relative_to_repository_root": [
+    "outputs/core_validation/python/.venv/Scripts/python.exe",
+    "scripts/book/build_ch06_figures.py"
+  ],
+  "environment": {
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.3",
+    "pandas": "3.0.6"
+  },
+  "source_inputs": [
+    {
+      "path": "outputs/teaching_rewrite/ch06/r/hvg.csv",
+      "sha256": "e131a2479671f47d0d5396731fad37adeb4c3dfc4f691486c90a1769067f83f7"
+    },
+    {
+      "path": "outputs/teaching_rewrite/ch06/python/hvg.csv",
+      "sha256": "dca25e455c2ad7401a92e65586b07fe17a7eee00736318858714e2d926875358"
+    }
+  ],
+  "parameters": {
+    "hvg_per_route": 2000,
+    "intersection": 1508
+  },
+  "meaning": "Different algorithms select features from the same cells and genes; the two vertical axes are different statistics",
+  "contains_real_data": true,
+  "date": "2026-10-03",
+  "human_review_status": "pending user sample review",
+  "limitations": [
+    "Illustrates this chapter's stated calculations; no biological inference validated"
+  ],
+  "source_data": "Archived 10x PBMC3k used by SCST core examples",
+  "asset_license": "SCST authored figure; repository prose/asset license boundary"
+}

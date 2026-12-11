@@ -1,0 +1,965 @@
+{
+  "chapter_id": "17",
+  "body_path": "book/chapters/17-spatial-qc-geometry/正文.md",
+  "scope": "本章逐点使用OSTA 1.3.1测序型QC、成像型QC、分割与Python互操作原文，旧教材平台/成像专题、旧OSTA渲染镜像及SP00可视化课次页。新旧API与原输出身份分别核对，不复制来源图像目录或把来源结果当成本地实测。",
+  "source_aliases": {
+    "official-check": {
+      "markdown_path": "references/teaching_reviews/ch10_ch17_official_checks.md",
+      "source_role": "authored-official-check",
+      "source_version": "official interfaces checked 2026-10-03",
+      "derived_from": [],
+      "source_url": null,
+      "sha256": null
+    },
+    "legacy-ch07": {
+      "markdown_path": "book/chapters/07-visium-hd/正文.md",
+      "source_role": "authored-legacy-chapter",
+      "source_version": "d86e57c8ff095963a9fedfde2ebc744abba88a8b",
+      "derived_from": [],
+      "source_url": null,
+      "sha256": null
+    },
+    "legacy-ch08": {
+      "markdown_path": "book/chapters/08-xenium-cosmx-codex/正文.md",
+      "source_role": "authored-legacy-chapter",
+      "source_version": "d86e57c8ff095963a9fedfde2ebc744abba88a8b",
+      "derived_from": [],
+      "source_url": null,
+      "sha256": null
+    },
+    "osta-old-qc": {
+      "markdown_path": "materials/markdown/bioconductor_books/OSTA/pages/img-quality-control.md",
+      "source_role": "rendered-original-version-unconfirmed",
+      "source_version": "earlier local OSTA render; exact hash retained",
+      "derived_from": [],
+      "source_url": null,
+      "sha256": null
+    },
+    "sp00-visual-page": {
+      "markdown_path": "materials/markdown/wolai_sp00/pages/果子SP00空间转录组-第5次课-空间转录组可视化_e76JohZsSdi4G5tLxXLmes.md",
+      "source_role": "course-entry-page",
+      "source_version": "local Wolai snapshot 2026-06-22",
+      "derived_from": [],
+      "source_url": null,
+      "sha256": null
+    }
+  },
+  "points": [
+    {
+      "source": "legacy-ch07",
+      "lines": [
+        104,
+        177
+      ],
+      "point": "spot与bin观测单位",
+      "question": "每个点、bin和cell怎样定义？",
+      "anchor": "sec-ch17-units",
+      "action": "正文展开",
+      "reason": "旧稿平台与文件解释融入正文，补RNA分子和蛋白强度单位表。",
+      "figures": [],
+      "exercises": [
+        "ex-ch17-01"
+      ],
+      "code_ids": []
+    },
+    {
+      "source": "wb-a98c024ad99feea0",
+      "lines": [
+        5,
+        9
+      ],
+      "point": "分子与细胞矩阵层级",
+      "question": "解码分子怎样汇总成cell counts？",
+      "anchor": "sec-ch17-units",
+      "action": "正文展开",
+      "reason": "恢复点记录到边界汇总原理，不把每条分子作为独立细胞。",
+      "figures": [],
+      "exercises": [],
+      "code_ids": []
+    },
+    {
+      "source": "official-check",
+      "lines": [
+        34,
+        42
+      ],
+      "point": "FFPE/CytAssist背景",
+      "question": "本乳腺输入怎样形成，MT比例如何解释？",
+      "anchor": "sec-ch17-units",
+      "action": "正文展开",
+      "reason": "按GSM7782699记录恢复探针式背景，避免把PBMC阈值照搬。",
+      "figures": [],
+      "exercises": [],
+      "code_ids": [],
+      "verification_urls": [
+        "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM7782699"
+      ]
+    },
+    {
+      "source": "legacy-ch07",
+      "lines": [
+        122,
+        177
+      ],
+      "point": "输入四件套",
+      "question": "counts、positions、image和scale各承担什么？",
+      "anchor": "sec-ch17-input",
+      "action": "正文展开",
+      "reason": "保留旧契约并补barcode排列示意、列意义与版本差异。",
+      "figures": [],
+      "exercises": [
+        "ex-ch17-02"
+      ],
+      "code_ids": [
+        "scst-ch17-visium-r",
+        "scst-ch17-visium-python"
+      ]
+    },
+    {
+      "source": "wb-f0702f5fb0690b03",
+      "lines": [
+        145,
+        220
+      ],
+      "point": "两语言空间字段",
+      "question": "SPE与AnnData怎样保留图像及坐标？",
+      "anchor": "sec-ch17-input",
+      "action": "正文展开",
+      "reason": "保留共同对象映射，当前测试独立导入并数值对照，不假定转换无损。",
+      "figures": [],
+      "exercises": [],
+      "code_ids": [
+        "scst-ch17-visium-r",
+        "scst-ch17-visium-python"
+      ]
+    },
+    {
+      "source": "official-check",
+      "lines": [
+        34,
+        38
+      ],
+      "point": "fullres/lowres缩放",
+      "question": "比例怎样同时作用于x、y与直径？",
+      "anchor": "sec-ch17-geometry",
+      "action": "正文展开",
+      "reason": "数值示意先算200/100，再用真实比例算构造点与直径；不冒充真实barcode。",
+      "figures": [
+        "fig-ch17-transform"
+      ],
+      "exercises": [
+        "ex-ch17-03",
+        "ex-ch17-04"
+      ],
+      "code_ids": []
+    },
+    {
+      "source": "wb-f0702f5fb0690b03",
+      "lines": [
+        195,
+        220
+      ],
+      "point": "图像维度、原点与方向",
+      "question": "图像array维度与绘图x/y怎样对应？",
+      "anchor": "sec-ch17-geometry",
+      "action": "正文展开",
+      "reason": "补行/列、高/宽、上方原点和R y轴方向，防重复scale。",
+      "figures": [
+        "fig-ch17-transform"
+      ],
+      "exercises": [],
+      "code_ids": [
+        "scst-ch17-visium-r",
+        "scst-ch17-visium-python"
+      ]
+    },
+    {
+      "source": "legacy-ch08",
+      "lines": [
+        342,
+        396
+      ],
+      "point": "物理单位与FOV",
+      "question": "像素距离/面积怎样转成物理单位？",
+      "anchor": "sec-ch17-geometry",
+      "action": "深读专题",
+      "reason": "补pixel-size平方演算和仿射方向，原句FOV位置约束融入，不声称registration通过。",
+      "figures": [],
+      "exercises": [
+        "ex-ch17-05"
+      ],
+      "code_ids": []
+    },
+    {
+      "source": "wb-3e5fdd178f291069",
+      "lines": [
+        63,
+        104
+      ],
+      "point": "读取、覆盖和QC字段",
+      "question": "同源数据怎样连接后计算指标？",
+      "anchor": "sec-ch17-code",
+      "action": "正文展开",
+      "reason": "DLPFC来源导入与当前乳腺固定测试分开，解释counts/coordinates/image完整路线。",
+      "figures": [],
+      "exercises": [],
+      "code_ids": [
+        "scst-ch17-visium-r",
+        "scst-ch17-visium-python"
+      ],
+      "execution": "fixed Visium teaching route run; source DLPFC not run"
+    },
+    {
+      "source": "wb-3e5fdd178f291069",
+      "lines": [
+        7,
+        38
+      ],
+      "point": "空间异质性",
+      "question": "为什么同片spot的量差别很大？",
+      "anchor": "sec-ch17-qc",
+      "action": "正文展开",
+      "reason": "恢复组织覆盖/细胞密度/实验背景，说明判断需要组织参照。",
+      "figures": [
+        "fig-ch17-spatial"
+      ],
+      "exercises": [],
+      "code_ids": []
+    },
+    {
+      "source": "wb-3e5fdd178f291069",
+      "lines": [
+        105,
+        232
+      ],
+      "point": "全局指标与分布",
+      "question": "中位数、MAD和cutoff各是什么？",
+      "anchor": "sec-ch17-qc",
+      "action": "正文展开",
+      "reason": "补MAD尺度手算与对数轴；真实中位数线只描述分布。",
+      "figures": [
+        "fig-ch17-distributions"
+      ],
+      "exercises": [],
+      "code_ids": []
+    },
+    {
+      "source": "wb-3e5fdd178f291069",
+      "lines": [
+        163,
+        202
+      ],
+      "point": "图像中的组织位置",
+      "question": "为什么直方图不能替代位置图？",
+      "anchor": "sec-ch17-qc",
+      "action": "正文展开",
+      "reason": "重绘同一输入的三指标地图并复用已核对overlay，逐轴/点/色条讲解。",
+      "figures": [
+        "fig-ch17-spatial",
+        "fig-ch17-overlay"
+      ],
+      "exercises": [],
+      "code_ids": []
+    },
+    {
+      "source": "wb-3e5fdd178f291069",
+      "lines": [
+        183,
+        202
+      ],
+      "point": "区域被阈值误伤",
+      "question": "全片cutoff可能删掉正常解剖区域吗？",
+      "anchor": "sec-ch17-qc",
+      "action": "案例专题",
+      "reason": "保留DLPFC层次例子作不同组织专题，阈值不能直接移植。",
+      "figures": [],
+      "exercises": [],
+      "code_ids": [],
+      "execution": "not run"
+    },
+    {
+      "source": "wb-3e5fdd178f291069",
+      "lines": [
+        233,
+        251
+      ],
+      "point": "局部QC参照",
+      "question": "局部规则比全局多了什么信息？",
+      "anchor": "sec-ch17-qc",
+      "action": "正文展开",
+      "reason": "说明平台邻域与log变换；本章k6教学演示与SpotSweeper算法分开标记。",
+      "figures": [
+        "fig-ch17-review"
+      ],
+      "exercises": [
+        "ex-ch17-06"
+      ],
+      "code_ids": []
+    },
+    {
+      "source": "wb-3e5fdd178f291069",
+      "lines": [
+        233,
+        313
+      ],
+      "point": "邻居数与异常阈值",
+      "question": "36或48邻居的设置能直接复用吗？",
+      "anchor": "sec-ch17-qc",
+      "action": "正文展开",
+      "reason": "恢复hex/square邻域差异、边界和组织空洞，变参数需重新看图。",
+      "figures": [
+        "fig-ch17-review"
+      ],
+      "exercises": [],
+      "code_ids": []
+    },
+    {
+      "source": "wb-3e5fdd178f291069",
+      "lines": [
+        314,
+        363
+      ],
+      "point": "标记与排除",
+      "question": "global/local flags怎样变成可审查决定？",
+      "anchor": "sec-ch17-fov-score",
+      "action": "正文展开",
+      "reason": "保留合并复核流程；本片只演示250/77候选且不删除spot。",
+      "figures": [
+        "fig-ch17-review"
+      ],
+      "exercises": [],
+      "code_ids": [
+        "scst-ch17-visium-r",
+        "scst-ch17-visium-python"
+      ]
+    },
+    {
+      "source": "wb-3e5fdd178f291069",
+      "lines": [
+        366,
+        438
+      ],
+      "point": "hangnail背景",
+      "question": "低局部变异为什么可能提示损伤？",
+      "anchor": "sec-ch17-qc",
+      "action": "案例专题",
+      "reason": "恢复制备背景与多尺度变异解释，保留正常均匀区域可能低变异的限制。",
+      "figures": [],
+      "exercises": [],
+      "code_ids": [],
+      "execution": "not run"
+    },
+    {
+      "source": "wb-3e5fdd178f291069",
+      "lines": [
+        439,
+        455
+      ],
+      "point": "artifact参数",
+      "question": "findArtifacts尺度和平台形状怎样记录？",
+      "anchor": "sec-ch17-qc",
+      "action": "深读专题",
+      "reason": "保留尺度/布局入口，不将来源artifact标签或阈值当作乳腺真值。",
+      "figures": [],
+      "exercises": [],
+      "code_ids": [],
+      "execution": "not run"
+    },
+    {
+      "source": "wb-3e5fdd178f291069",
+      "lines": [
+        456,
+        492
+      ],
+      "point": "每spot细胞数",
+      "question": "高细胞数却低检出提示查什么？",
+      "anchor": "sec-ch17-qc",
+      "action": "案例专题",
+      "reason": "恢复分割/捕获/错位可能原因，10的参考线限定于来源例。",
+      "figures": [],
+      "exercises": [],
+      "code_ids": [],
+      "execution": "not run"
+    },
+    {
+      "source": "wb-3e5fdd178f291069",
+      "lines": [
+        493,
+        514
+      ],
+      "point": "零与单细胞spot",
+      "question": "有RNA却没有核就必定污染吗？",
+      "anchor": "sec-ch17-qc",
+      "action": "正文展开",
+      "reason": "补核检测、边界与背景的替代解释，保留观测单位。",
+      "figures": [],
+      "exercises": [],
+      "code_ids": []
+    },
+    {
+      "source": "wb-a98c024ad99feea0",
+      "lines": [
+        5,
+        24
+      ],
+      "point": "分割与分子归属",
+      "question": "边界改变如何改变counts？",
+      "anchor": "sec-ch17-segmentation",
+      "action": "正文展开",
+      "reason": "自编6分子边界演算，3/3变5/1，总量仍6，未拟合算法。",
+      "figures": [
+        "fig-ch17-segmentation"
+      ],
+      "exercises": [
+        "ex-ch17-07"
+      ],
+      "code_ids": []
+    },
+    {
+      "source": "wb-a98c024ad99feea0",
+      "lines": [
+        11,
+        24
+      ],
+      "point": "算法输入与先验",
+      "question": "Cellpose/Baysor/proseg需要哪些层？",
+      "anchor": "sec-ch17-segmentation",
+      "action": "正文展开",
+      "reason": "按图像与分子依据比较适配条件，未沿用来源把proseg称Julia package的语言信息。",
+      "figures": [],
+      "exercises": [],
+      "code_ids": []
+    },
+    {
+      "source": "wb-a98c024ad99feea0",
+      "lines": [
+        25,
+        36
+      ],
+      "point": "商业分割版本",
+      "question": "DAPI、膜/胞质marker与核扩展何时可用？",
+      "anchor": "sec-ch17-segmentation",
+      "action": "正文展开",
+      "reason": "恢复实验通道与版本条件，不假定每个导出使用全部通道。",
+      "figures": [],
+      "exercises": [],
+      "code_ids": []
+    },
+    {
+      "source": "wb-a98c024ad99feea0",
+      "lines": [
+        38,
+        55
+      ],
+      "point": "spatial bleeding",
+      "question": "二维边界为何仍可能有混合分子？",
+      "anchor": "sec-ch17-segmentation",
+      "action": "正文展开",
+      "reason": "补三维切片背景、marker混合与DE/通讯影响的复核，不声称已完成修正。",
+      "figures": [],
+      "exercises": [],
+      "code_ids": []
+    },
+    {
+      "source": "wb-a98c024ad99feea0",
+      "lines": [
+        38,
+        55
+      ],
+      "point": "重新分配延伸入口",
+      "question": "有哪些问题适合进入混合修正专题？",
+      "anchor": "sec-ch17-segmentation",
+      "action": "深读专题",
+      "reason": "保留cellAdmix/SPLIT等来源方法入口，各自输入和运行另验收。",
+      "figures": [],
+      "exercises": [],
+      "code_ids": [],
+      "execution": "not run"
+    },
+    {
+      "source": "wb-a98c024ad99feea0",
+      "lines": [
+        57,
+        66
+      ],
+      "point": "segmentation-free单位",
+      "question": "表达场能直接当成分割细胞吗？",
+      "anchor": "sec-ch17-segmentation",
+      "action": "深读专题",
+      "reason": "恢复SSAM分子密度思路，说明位置/区域结果和cell边界的区别。",
+      "figures": [],
+      "exercises": [],
+      "code_ids": [],
+      "execution": "not run"
+    },
+    {
+      "source": "legacy-ch08",
+      "lines": [
+        397,
+        427
+      ],
+      "point": "CODEX与IMC",
+      "question": "蛋白强度与RNA counts能共用同一模型吗？",
+      "anchor": "sec-ch17-segmentation",
+      "action": "深读专题",
+      "reason": "保留旧稿蛋白/IF特点，补汇总、通道、染色与背景前提。",
+      "figures": [],
+      "exercises": [],
+      "code_ids": [],
+      "execution": "not run"
+    },
+    {
+      "source": "wb-6c1b783f40e37233",
+      "lines": [
+        7,
+        26
+      ],
+      "point": "成像来源案例",
+      "question": "Xenium乳腺与CosMx脑和当前Visium有什么区别？",
+      "anchor": "sec-ch17-imaging",
+      "action": "案例专题",
+      "reason": "分别解释目标集、观测单位与案例任务，没有继承Visium验证。",
+      "figures": [],
+      "exercises": [],
+      "code_ids": [],
+      "execution": "not run"
+    },
+    {
+      "source": "legacy-ch08",
+      "lines": [
+        123,
+        167
+      ],
+      "point": "成像文件层",
+      "question": "matrix、cells、transcripts与boundaries怎样互补？",
+      "anchor": "sec-ch17-imaging",
+      "action": "正文展开",
+      "reason": "有效文件解释融入来源专题，并强调实际导出版本与分子表需求。",
+      "figures": [],
+      "exercises": [],
+      "code_ids": []
+    },
+    {
+      "source": "wb-6c1b783f40e37233",
+      "lines": [
+        59,
+        68
+      ],
+      "point": "Xenium导入前置",
+      "question": "对象坐标、features与image分别如何核对？",
+      "anchor": "sec-ch17-imaging",
+      "action": "案例专题",
+      "reason": "保留来源完整最短前置；in_tissue TRUE是准备，不是重新组织检测。",
+      "figures": [],
+      "exercises": [],
+      "code_ids": [],
+      "execution": "not run"
+    },
+    {
+      "source": "wb-6c1b783f40e37233",
+      "lines": [
+        70,
+        100
+      ],
+      "point": "CosMx导入与polygons",
+      "question": "NegPrb、FOV和边界为什么要另读？",
+      "anchor": "sec-ch17-imaging",
+      "action": "案例专题",
+      "reason": "恢复下载/解压/reader/geometry顺序，mol=FALSE说明没有加载分子表。",
+      "figures": [],
+      "exercises": [],
+      "code_ids": [],
+      "execution": "not run"
+    },
+    {
+      "source": "osta-old-qc",
+      "lines": [
+        53,
+        119
+      ],
+      "point": "旧镜像对象结果",
+      "question": "313×167780和950×48556属于哪次运行？",
+      "anchor": "sec-ch17-imaging",
+      "action": "案例专题",
+      "reason": "保留旧对象字段解释，版本未确认、维度为来源旧输出，不写成本机结果。",
+      "figures": [],
+      "exercises": [],
+      "code_ids": [],
+      "execution": "source console output only, not locally run"
+    },
+    {
+      "source": "wb-6c1b783f40e37233",
+      "lines": [
+        117,
+        162
+      ],
+      "point": "RNA QC",
+      "question": "总targets和检出数分别回答什么？",
+      "anchor": "sec-ch17-imaging",
+      "action": "正文展开",
+      "reason": "补panel/计数口径与缺失指标，不把控制信号混入注释features。",
+      "figures": [],
+      "exercises": [],
+      "code_ids": []
+    },
+    {
+      "source": "wb-6c1b783f40e37233",
+      "lines": [
+        163,
+        190
+      ],
+      "point": "IF染色",
+      "question": "Mean通道能够提供什么检查？",
+      "anchor": "sec-ch17-imaging",
+      "action": "正文展开",
+      "reason": "保留IF平均强度用途和汇总限制，不直接解释为可比蛋白表达量。",
+      "figures": [],
+      "exercises": [],
+      "code_ids": []
+    },
+    {
+      "source": "wb-6c1b783f40e37233",
+      "lines": [
+        191,
+        226
+      ],
+      "point": "面积和RNA密度",
+      "question": "相同counts在不同面积怎样解释？",
+      "anchor": "sec-ch17-imaging",
+      "action": "正文展开",
+      "reason": "补100/20和100/100手算，Area_um按面积量核对单位平方，不能混写距离。",
+      "figures": [],
+      "exercises": [
+        "ex-ch17-05"
+      ],
+      "code_ids": []
+    },
+    {
+      "source": "wb-6c1b783f40e37233",
+      "lines": [
+        191,
+        226
+      ],
+      "point": "控制信号与分母",
+      "question": "控制/targets和控制/合计有什么差别？",
+      "anchor": "sec-ch17-imaging",
+      "action": "正文展开",
+      "reason": "补900/100数值例，字段分母回计算函数，零分母与缺失保留原因。",
+      "figures": [],
+      "exercises": [
+        "ex-ch17-08"
+      ],
+      "code_ids": []
+    },
+    {
+      "source": "wb-6c1b783f40e37233",
+      "lines": [
+        206,
+        212
+      ],
+      "point": "成像QC操作",
+      "question": "输入有NegPrb与geometry后增加哪些metadata？",
+      "anchor": "sec-ch17-imaging",
+      "action": "案例专题",
+      "reason": "保留source-compatible spatialPerCellQC前置，缺失不能填0冒充测量。",
+      "figures": [],
+      "exercises": [],
+      "code_ids": [],
+      "execution": "not run"
+    },
+    {
+      "source": "wb-6c1b783f40e37233",
+      "lines": [
+        303,
+        375
+      ],
+      "point": "FOV局部/全片",
+      "question": "未拼接坐标会怎样误算距离？",
+      "anchor": "sec-ch17-fov-score",
+      "action": "正文展开",
+      "reason": "自编local95/5到global95/105的连续计算，保留唯一ID和重复offset检查。",
+      "figures": [
+        "fig-ch17-fov-score"
+      ],
+      "exercises": [
+        "ex-ch17-09"
+      ],
+      "code_ids": []
+    },
+    {
+      "source": "wb-6c1b783f40e37233",
+      "lines": [
+        376,
+        443
+      ],
+      "point": "接边与截断",
+      "question": "border距离怎样与面积比较？",
+      "anchor": "sec-ch17-fov-score",
+      "action": "正文展开",
+      "reason": "补矩形最近边界公式与等面积圆半径，强调同单位、候选不等于删除依据。",
+      "figures": [
+        "fig-ch17-fov-score"
+      ],
+      "exercises": [
+        "ex-ch17-10"
+      ],
+      "code_ids": []
+    },
+    {
+      "source": "wb-6c1b783f40e37233",
+      "lines": [
+        444,
+        473
+      ],
+      "point": "单指标异常",
+      "question": "缺失、极端形态和局部outlier如何处理？",
+      "anchor": "sec-ch17-troubleshooting",
+      "action": "深读专题",
+      "reason": "恢复各指标先图像复核再综合的路线，不运行mc/MAD来源例。",
+      "figures": [],
+      "exercises": [],
+      "code_ids": [],
+      "execution": "not run"
+    },
+    {
+      "source": "wb-6c1b783f40e37233",
+      "lines": [
+        474,
+        487
+      ],
+      "point": "旧综合评分原理",
+      "question": "ridge logistic怎样汇总多指标，^2是什么？",
+      "anchor": "sec-ch17-fov-score",
+      "action": "正文展开",
+      "reason": "逐项解释密度/面积/控制/形状及交互，logistic数值为示意，未拟合真实评分。",
+      "figures": [
+        "fig-ch17-fov-score"
+      ],
+      "exercises": [],
+      "code_ids": []
+    },
+    {
+      "source": "wb-6c1b783f40e37233",
+      "lines": [
+        489,
+        501
+      ],
+      "point": "来源percentile注释冲突",
+      "question": "qsThreshold0.5到底是绝对值还是百分位？",
+      "anchor": "sec-ch17-fov-score",
+      "action": "正文展开",
+      "reason": "核对发布版useQSQuantiles默认FALSE，明确来源注释与参数语义不同。",
+      "figures": [],
+      "exercises": [
+        "ex-ch17-11"
+      ],
+      "code_ids": [],
+      "conflict": "来源称percentile，但默认阈值为绝对分数。",
+      "verification_urls": [
+        "https://bioc-release.r-universe.dev/SpaceTrooper/doc/manual.html"
+      ]
+    },
+    {
+      "source": "official-check",
+      "lines": [
+        58,
+        60
+      ],
+      "point": "新版score方向",
+      "question": "只替换QC_score列名为什么可能反向过滤？",
+      "anchor": "sec-ch17-fov-score",
+      "action": "正文展开",
+      "reason": "记录当前devel新接口高分flag与旧兼容入口，版本/方向需分别检查，不承诺数值等价。",
+      "figures": [],
+      "exercises": [
+        "ex-ch17-11"
+      ],
+      "code_ids": [],
+      "verification_urls": [
+        "https://github.com/drighelli/SpaceTrooper"
+      ]
+    },
+    {
+      "source": "wb-6c1b783f40e37233",
+      "lines": [
+        516,
+        589
+      ],
+      "point": "过滤后的保存与检查",
+      "question": "过滤前后哪些记录必须保留？",
+      "anchor": "sec-ch17-fov-score",
+      "action": "正文展开",
+      "reason": "恢复源过滤与保存意图，新增原因表、保留ID、区域/FOV/样本数量与影响图；本片无自动过滤。",
+      "figures": [],
+      "exercises": [],
+      "code_ids": []
+    },
+    {
+      "source": "legacy-ch08",
+      "lines": [
+        428,
+        443
+      ],
+      "point": "观察与解释边界",
+      "question": "共现、邻接和LR表达分别能支持什么？",
+      "anchor": "sec-ch17-boundaries",
+      "action": "正文展开",
+      "reason": "保留旧稿观察/假设/统计的层级，扩成第12题与后续章节接口。",
+      "figures": [],
+      "exercises": [
+        "ex-ch17-12"
+      ],
+      "code_ids": []
+    },
+    {
+      "source": "wb-f0702f5fb0690b03",
+      "lines": [
+        145,
+        243
+      ],
+      "point": "Python互操作保留",
+      "question": "跨语言要核对哪些内容而不只类名？",
+      "anchor": "sec-ch17-code",
+      "action": "正文展开",
+      "reason": "补counts/IDs/coords/image/scale数值契约；未运行R-Python round-trip。",
+      "figures": [],
+      "exercises": [],
+      "code_ids": [
+        "scst-ch17-visium-r",
+        "scst-ch17-visium-python"
+      ]
+    },
+    {
+      "source": "wb-f0702f5fb0690b03",
+      "lines": [
+        240,
+        247
+      ],
+      "point": "缓存清理代码",
+      "question": "来源unlink缓存能进入读者操作吗？",
+      "anchor": "sec-ch17-code",
+      "action": "不采用",
+      "reason": "删除缓存仅属于来源构建环境，本章输出应保留，不复制清理命令。",
+      "figures": [],
+      "exercises": [],
+      "code_ids": []
+    },
+    {
+      "source": "wb-3e5fdd178f291069",
+      "lines": [
+        515,
+        523
+      ],
+      "point": "来源注释中的gene QC",
+      "question": "HTML注释是否等于已发布方法专题？",
+      "anchor": "sec-ch17-qc",
+      "action": "不采用",
+      "reason": "该段处于注释区，仅保留feature检查概念；不称已公开完整gene-QC流程。",
+      "figures": [],
+      "exercises": [],
+      "code_ids": []
+    },
+    {
+      "source": "wb-6c1b783f40e37233",
+      "lines": [
+        590,
+        624
+      ],
+      "point": "构建缓存与原图",
+      "question": "来源cache/gc与全图镜像如何处理？",
+      "anchor": "sec-ch17-imaging",
+      "action": "不采用",
+      "reason": "保留本地原文件；正文自行解释与绘图，不复制GC构建细节或未选大图。",
+      "figures": [],
+      "exercises": [],
+      "code_ids": []
+    },
+    {
+      "source": "sp00-visual-page",
+      "lines": [
+        1,
+        61
+      ],
+      "point": "课程任务定位",
+      "question": "可视化课次如何衔接后续niche/通讯？",
+      "anchor": "sec-ch17-units",
+      "action": "正文展开",
+      "reason": "仅课程入口与任务定位，不把61行入口页当作FOV/分割专业方法证据。",
+      "figures": [],
+      "exercises": [],
+      "code_ids": []
+    },
+    {
+      "source": "wb-a4a289fd5047fac1",
+      "lines": [
+        1,
+        null
+      ],
+      "point": "OSTA译文身份关联",
+      "question": "译文与原书如何关联而不重复生成章节？",
+      "anchor": "sec-ch17-units",
+      "action": "重复合并",
+      "reason": "同源译文关联原始章节，专业声明回原文核对；未宣称已完成全篇翻译质量审阅。",
+      "figures": [],
+      "exercises": [],
+      "code_ids": [],
+      "merged_into": [
+        "ch17-005"
+      ]
+    },
+    {
+      "source": "wb-ffc95c2b2b011ef2",
+      "lines": [
+        1,
+        null
+      ],
+      "point": "OSTA译文身份关联",
+      "question": "译文与原书如何关联而不重复生成章节？",
+      "anchor": "sec-ch17-units",
+      "action": "重复合并",
+      "reason": "同源译文关联原始章节，专业声明回原文核对；未宣称已完成全篇翻译质量审阅。",
+      "figures": [],
+      "exercises": [],
+      "code_ids": [],
+      "merged_into": [
+        "ch17-010"
+      ]
+    },
+    {
+      "source": "wb-1e71435d9c1e3596",
+      "lines": [
+        1,
+        null
+      ],
+      "point": "OSTA译文身份关联",
+      "question": "译文与原书如何关联而不重复生成章节？",
+      "anchor": "sec-ch17-units",
+      "action": "重复合并",
+      "reason": "同源译文关联原始章节，专业声明回原文核对；未宣称已完成全篇翻译质量审阅。",
+      "figures": [],
+      "exercises": [],
+      "code_ids": [],
+      "merged_into": [
+        "ch17-021"
+      ]
+    },
+    {
+      "source": "wb-358172c3df5cbbfa",
+      "lines": [
+        1,
+        null
+      ],
+      "point": "OSTA译文身份关联",
+      "question": "译文与原书如何关联而不重复生成章节？",
+      "anchor": "sec-ch17-units",
+      "action": "重复合并",
+      "reason": "同源译文关联原始章节，专业声明回原文核对；未宣称已完成全篇翻译质量审阅。",
+      "figures": [],
+      "exercises": [],
+      "code_ids": [],
+      "merged_into": [
+        "ch17-028"
+      ]
+    }
+  ]
+}

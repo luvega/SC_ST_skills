@@ -1,0 +1,70 @@
+---
+title: 第10与17章官方接口与来源分歧核对
+created: 2026-10-03
+type: maintenance
+status: complete
+topics: [pseudobulk, spatial-qc, version-check]
+source_files: []
+related: [ch10_ch17_preflight.md]
+wiki_role: maintenance
+source_count: 0
+last_reviewed: 2026-10-03
+claims: []
+relations: []
+---
+
+# 第10与17章官方接口与来源分歧核对
+
+本记录是编者的核对结果，原书、官方说明和本地运行各保留自己的身份。它不替代原始来源。
+
+## 第10章：统计输入与实现
+
+DESeq2 1.52.0官方vignette要求计数输入与设计相符，覆盖原始整数计数、size factors、负二项拟合、contrast、NA和效应收缩。实际脚本固定`~ replicate + label`及stim/ctrl方向。
+
+来源：[DESeq2官方vignette](https://bioconductor.org/packages/release/bioc/vignettes/DESeq2/inst/doc/DESeq2.html)，2026-10-03核对；实测包版本1.52.0。
+
+PyDESeq2示例的DeseqDataSet/DeseqStats接口与本机0.5.4一致。输入为sample×gene整数计数及对齐metadata，模型式显式包含replicate，结果方向显式指定。
+
+来源：[PyDESeq2官方示例](https://pydeseq2.readthedocs.io/en/stable/auto_examples/plot_minimal_pydeseq2_pipeline.html)，2026-10-03核对；实测包版本0.5.4。
+
+Kang本地来源描述IFNβ刺激6小时并保留8个供体配对；同一来源某处写成8个control和8个disease patients，代码又因PCA无明显关联去掉replicate。正文按实验设计与实际metadata解释8供体ctrl/stim，不以PCA代替配对设计。
+
+OSCA在删除低细胞数pseudobulk后仍引用过滤前current$tomato作为filterByExpr分组，可能与保留列错位。正文改用y$samples建立完整设计；该来源适配片段尚未运行。
+
+多重校正处理同时检验造成的错误发现控制；样本量影响功效，不能把“样本量少”当作需要校正的原因。课程原转录中的提問情境进入解释，原因表述未沿用。
+
+## 第17章：坐标与观测单位
+
+Space Ranger 2.1空间输出说明区分array_row/col、pxl_row/col_in_fullres及lowres/hires scalefactors。本例保存fullres x=column、y=row，绘图副本乘对应lowres比例。
+
+来源：[Space Ranger 2.1空间输出](https://www.10xgenomics.com/support/cn/software/space-ranger/2.1/analysis/outputs/spatial-outputs)，2026-10-03核对；说明字段，不推断数据实际运行Space Ranger版本。
+
+GEO GSM7782699为乳腺Visium CytAssist Spatial Gene Expression，记录FFPE切片与probe-reference processing。正文按探针式输入解释计数及MT-related比例，没有套用PBMC阈值。
+
+来源：[GSM7782699官方记录](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSM7782699)，2026-10-03核对；来源实验不是本次重新进行的实验。
+
+HD/segmented outputs有自己版本、bin、segmentation及坐标文件。正文区分这些单位；本次没有运行HD或registration。
+
+来源：[Space Ranger segmented outputs](https://www.10xgenomics.com/support/software/space-ranger/latest/analysis/segmented-outputs)，2026-10-03核对；延伸入口。
+
+## 第17章：综合QC评分的版本差异
+
+OSTA 1.3.1成像QC采用computeQCScore/computeQCScoreFlags，字段QC_score与low_qcscore，来源中高分为较好质量。
+
+发布版手册中computeQCScoreFlags默认useQSQuantiles=FALSE，此时qsThreshold=0.5为绝对值；TRUE才使用分位数。来源代码注释称percentile，正文明确修正该歧义。
+
+来源：[SpaceTrooper发布版手册](https://bioc-release.r-universe.dev/SpaceTrooper/doc/manual.html)，2026-10-03核对；没有在本地拟合该评分。
+
+上游devel README改用computeQScore/QScore，说明高于阈值的flag入口；旧API仍为deprecated兼容函数，保留历史输出名称。正文要求核对安装版本和方向，不只替换列名，不保证两套评分数值等价。
+
+来源：[SpaceTrooper上游README](https://github.com/drighelli/SpaceTrooper)，2026-10-03核对；开发版状态可能继续变化。
+
+面积与距离分别需要平方与一次pixel-size转换；控制比例分母按计算函数与panel核对。正文自编数值示意只用于理解量纲和阈值，没有声明成像分割得到验证。
+
+## 图像、课程与公开资产
+
+现有core-visium-spatial-qc资产保留独立provenance，原始图像SHA256与当前基础输入一致。来源目录LICENSE.txt声明10x数据CC BY与归属要求，公开书中复用该已选小型overlay并标明10x/Janesick/OSTA.data。
+
+完整图像镜像、对象、原始分子与转录保持本地。新增11张图由本项目代码产生，手算图明确标示构造数据；真实图记录输入hash、环境和参数。
+
+SP00第5课公开页面提供可视化课次定位，没有把课程入口页当作分割或FOV方法的原始证据。原书译文、精修转录和摘要关联同源身份，不声称完成全篇译文质量审查。

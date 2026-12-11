@@ -62,3 +62,9 @@ relations:
 - `scst-core-pbmc-python`：`smoke-tested-fixed-input`；[validation manifest](E:/Codex_Projects/SC_ST_skills/outputs/core_validation/pbmc_python/validation_manifest.json)。
 
 案例的 runner、环境、数据 hash 和实测记录由独立验证层维护。验证只适用于相应脚本和案例，其他来源代码保留原状态。
+
+## 第6章详细教学入口
+
+[详细正文](../../../../book/chapters/06-normalization-feature-selection/正文.md)展开均值—方差、HVG、deviance、CV²、批次/协变量、先验基因集合及完整对象保存。[素材台账](../../../../references/teaching_coverage/ch06.md)与[两语言示例及验证](../../../../examples/chapter06/README.md)保留采用位置和实际运行范围。
+
+Seurat VST和Scanpy seurat flavor的输入与排名统计不同；本次各选2000个，交集1508，仅描述固定数据的算法差异。Python解析Pearson及R scran/SCT扩展已运行；scry、seurat_v3和来源专题未运行，保留真实状态。本章教学理解审阅待用户反馈。

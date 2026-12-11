@@ -1,0 +1,46 @@
+{
+  "asset": "book/assets/figures/ch10/toy-pseudobulk.png",
+  "sha256": "40b153ac1cd736b2107af0f20005b48da57ba27ef973089d06e31d9f267931ba",
+  "figure_source_label": "source-backed schematic",
+  "generator": "scripts/book/build_calibration_figures.py",
+  "code_sha256": "0d60da2470d4d46785cda23e98066a2f668f1c587d93d8d43d6ea71ffac1c0ab",
+  "command": [
+    "outputs/core_validation/python/.venv/Scripts/python.exe",
+    "scripts/book/build_calibration_figures.py"
+  ],
+  "environment": {
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.3",
+    "pandas": "3.0.6",
+    "scipy": "1.18.1"
+  },
+  "inputs": [],
+  "toy_parameters": {
+    "counts_genes_by_cells": [
+      [
+        1,
+        3,
+        4,
+        6,
+        2,
+        4,
+        5,
+        7
+      ],
+      [
+        9,
+        7,
+        6,
+        4,
+        8,
+        6,
+        5,
+        3
+      ]
+    ],
+    "group_size": 2
+  },
+  "meaning": "Invented two-gene matrix; each group sums to20",
+  "human_teaching_review": "pending",
+  "third_party_microscopy_pixels": false
+}

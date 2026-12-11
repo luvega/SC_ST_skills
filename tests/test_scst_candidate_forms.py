@@ -1,0 +1,83 @@
+import json
+from pathlib import Path
+import subprocess
+import sys
+
+
+QUERY = Path(__file__).resolve().parents[1] / "scripts/query_code_library.py"
+
+
+def test_query_labels_forms_and_refills_after_bad_extractions(tmp_path):
+    index = tmp_path / "materials/markdown/code_library/code_units.jsonl"
+    index.parent.mkdir(parents=True)
+    files = {
+        "code-1": ("source/quality.qmd", "import\n    anndata\n"),
+        "code-2": ("source/qc.Rmd", "├── matrix.h5\n└── spatial\n"),
+        "code-3": ("source/qc.ipynb", "# %% cell 1\n!ls\n# %% cell 2\nadata.obs\n"),
+        "code-4": ("source/qc.py", 'if __name__ == "__main__":\n    print("qc")\n'),
+        "code-5": ("source/qc.md", "adata.obs\n"),
+    }
+    rows = []
+    for uid, (source, code) in files.items():
+        path = tmp_path / (uid + ".py")
+        path.write_text(code, encoding="utf-8")
+        rows.append(dict(unit_id=uid, source_path=source, local_code_path=path.name,
+                         source_title="quality control", tasks=["qc"], language="python"))
+    index.write_text("".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8")
+
+    def query(text):
+        proc = subprocess.run([sys.executable, "-I", "-S", "-X", "utf8", str(QUERY),
+                               "--root", str(tmp_path), "--query", text, "--limit", "3", "--json"],
+                              cwd=tmp_path, capture_output=True, encoding="utf-8", check=True)
+        return json.loads(proc.stdout)
+
+    result = query("qc")
+    assert [(row["unit_id"], row["candidate_form"]) for row in result["candidates"]] == [
+        ("code-3", "notebook-cell"), ("code-4", "standalone-script"),
+        ("code-5", "context-dependent-fragment"),
+    ]
+    assert {row["unit_id"]: row["code_check"] for row in result["excluded_candidates"]} == {
+        "code-1": "syntax-error", "code-2": "non-code",
+    }
+    assert result["candidates"][0]["code_check"] == "notebook-context"
+    exact = query("code-1")
+    assert exact["count"] == 0 and exact["excluded_candidates"][0]["unit_id"] == "code-1"
+    assert exact["gap_reason"] == "code-needs-review"
+
+
+def test_query_checks_h5ad_calls_and_r_inputs(tmp_path):
+    index = tmp_path / "materials/markdown/code_library/code_units.jsonl"
+    index.parent.mkdir(parents=True)
+    rows = [
+        ("code-1", "py", "python", 'help_text = "Use sc.read_h5ad(...) manually"\n'),
+        ("code-2", "py", "python", '"""Files\n├── matrix.mtx\n"""\nadata = sc.read_h5ad(path)\n'),
+        ("code-3", "R", "r", 'notes <- "Files\n```\n"\nsce <- zellkonverter::readH5AD(path)\n'),
+        ("code-4", "R", "r", "#!/usr/bin/env R\nplot(sce_obj)\n"),
+        ("code-5", "R", "r", 'sce <- qs::qread("data/sce.qs")\nplot(sce)\n'),
+        ("code-6", "R", "r", "library(Seurat)\nhttps://example.org\n"),
+        ("code-7", "R", "r", "%%R -i adata\nprint(adata)\n"),
+    ]
+    records = []
+    for uid, ext, language, code in rows:
+        path = tmp_path / f"{uid}.{ext}"
+        path.write_text(code, encoding="utf-8")
+        records.append(dict(unit_id=uid, source_path=f"source/{path.name}", local_code_path=path.name,
+                            source_title="read h5ad data", tasks=["load-data"], language=language))
+    index.write_text("".join(json.dumps(row) + "\n" for row in records), encoding="utf-8")
+
+    def query(text):
+        result = subprocess.run([sys.executable, "-I", "-S", "-X", "utf8", str(QUERY),
+                                 "--root", str(tmp_path), "--query", text, "--json"],
+                                cwd=tmp_path, capture_output=True, encoding="utf-8", check=True)
+        return json.loads(result.stdout)
+
+    for term in ("read h5ad", "anndata.read_h5ad", "read .h5ad", "如何读取.h5ad"):
+        result = query(term)
+        assert {row["unit_id"] for row in result["candidates"]} == {"code-2", "code-3"}
+        assert {row["unit_id"]: row["code_check"] for row in result["excluded_candidates"]} == {
+            "code-1": "input-mismatch", "code-4": "input-mismatch", "code-5": "input-mismatch",
+            "code-6": "extraction-damaged", "code-7": "input-mismatch",
+        }
+    assert query("code-4")["candidates"][0]["candidate_form"] == "context-dependent-fragment"
+    assert query("code-5")["candidates"][0]["candidate_form"] == "standalone-script"
+    assert query("code-7")["candidates"][0]["candidate_form"] == "notebook-cell"

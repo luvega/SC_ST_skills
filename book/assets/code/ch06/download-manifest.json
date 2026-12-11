@@ -1,0 +1,26 @@
+{
+  "chapter_id": "06",
+  "scope": "authored selected downloads",
+  "files": [
+    {
+      "source": "examples/chapter06/normalization.R",
+      "target_name": "normalization.R",
+      "sha256": "f73466e298906512e0507df82f2db9a74ab92c639c31d5a35f57daf533280614"
+    },
+    {
+      "source": "examples/chapter06/normalization.py",
+      "target_name": "normalization.py",
+      "sha256": "fc775f0e55f4e929479e3317524167c98cb4a7b8b5a46fea4d8d1fb555ccb90a"
+    },
+    {
+      "source": "examples/chapter06/README.md",
+      "target_name": "README.md",
+      "sha256": "95172fd87baed18a605e91e3c0a14d1779abb73f81cdd3a961a9631bd3ea868b"
+    },
+    {
+      "source": "examples/chapter06/validation.md",
+      "target_name": "validation-record.md",
+      "sha256": "e0f21d5d7e7f9f3f0a9fa15739584b73968fb321cb2641ba911342dc9f7f2b4e"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "chapter_id": "10",
+  "scope": "selected original teaching downloads",
+  "files": [
+    {
+      "source": "examples/chapter10/kang_pseudobulk.R",
+      "target_name": "kang_pseudobulk.R",
+      "sha256": "bc860d4874ce7225f10a69f031bb93bc76ac30a219cf1fba414a3627b3d4c77a"
+    },
+    {
+      "source": "examples/chapter10/kang_pseudobulk.py",
+      "target_name": "kang_pseudobulk.py",
+      "sha256": "2fbf688ee2a2d644b643dcfe7013b2a288d6d45c0102f6d6032f726db7b588d2"
+    },
+    {
+      "source": "examples/chapter10/common.R",
+      "target_name": "common.R",
+      "sha256": "b02ab33c16cc7e092286c1563afb965f5e8102b3d2eeab050abdab9481dc642a"
+    },
+    {
+      "source": "examples/chapter10/common.py",
+      "target_name": "common.py",
+      "sha256": "b0358c28c802a10cf4ffed85e0ab1a9d59050bcb721116fe53872e283fc861d4"
+    },
+    {
+      "source": "examples/chapter10/README.md",
+      "target_name": "README.md",
+      "sha256": "1d07f7867b466b811606c587bfaa07e2bbffa282fd5695bdc093461685628aef"
+    },
+    {
+      "source": "examples/chapter10/validation.md",
+      "target_name": "validation-record.md",
+      "sha256": "a87c934f230c7f2c46e4518db7e11e6fef9906391b272aa9b2b38cd382887a04"
+    }
+  ]
+}

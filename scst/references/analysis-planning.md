@@ -9,10 +9,12 @@
 ## 辅助入口
 
 ```text
-python <真实中心库>/scripts/create_analysis_plan.py --project <当前项目绝对目录> --goal "供体配对条件差异分析" --task pseudobulk --language R --input data/counts.h5ad --metadata metadata/samples.tsv
+python <真实中心库>/scripts/create_analysis_plan.py --project <当前项目绝对目录> --goal "供体配对条件差异分析" --task pseudobulk --language R --input data/counts.h5ad --metadata metadata/samples.tsv --target-cell-type Mono --contrast ctrl stim
 ```
 
-可显式指定 `--donor-col`、`--condition-col`、`--sample-col`、`--cell-type-col`，以及 `--platform`、`--limit`、`--output`。未指定 metadata 时只检查项目根、data、metadata 目录下名称明确的 CSV/TSV，最多四个文件；每表最多读 50,000 行并标明是否截断。它不读取表达矩阵、RDS 或图像，不执行来源代码。
+列名不同可用 `--donor-col`、`--condition-col`、`--sample-col`、`--cell-type-col`、`--batch-col` 显式指定。`--contrast REF TEST` 以 `REF` 为参照。未指定表格时，最多检查项目根、`data`、`metadata` 中名字匹配的四个 CSV/TSV 文件。设计核对使用一张表，遇到多个可用表时先指定 `--metadata`。每表最多检查 50,000 行，截断时完整覆盖仍待核实。`--input` 可指文件或平台导出目录，命令只检查路径。
+
+草稿的 `design_status` 与 `design_coverage` 分别描述设计状态和观测覆盖。配对、非配对和部分配对由目标类型在指定条件中的供体分布计算。空表、缺组、冲突样本映射和明显混杂会写明原因。最终方案须核实统计单位、批次、设计矩阵秩与 contrast 可识别性，并查看 QC 后实际数据。固定案例代码列在参考候选区。
 
 辅助脚本提供可编辑初稿，不能代替方法选择。交付前逐项完善具体步骤与语言/包选择、输入输出、raw counts 检查、样本设计、适配点、失败模式及为何采用备选。不要只交付通用的“QC→降维→差异”列表。
 

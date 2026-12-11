@@ -1,0 +1,37 @@
+{
+  "figure_source_label": "local-run output",
+  "asset": "book/assets/figures/ch06/pbmc-scran-diagnostics.png",
+  "sha256": "4d5f7fd1e36c790b10d04555e602519977b3b1aa79df337e0055941e31f491ec",
+  "bytes": 177236,
+  "generator": "scripts/book/build_ch06_figures.py",
+  "code_sha256": "b05ae8f30c0c769acebb78f164371bd431f73956488c10457e4a3d8fd06ece13",
+  "command_relative_to_repository_root": [
+    "outputs/core_validation/python/.venv/Scripts/python.exe",
+    "scripts/book/build_ch06_figures.py"
+  ],
+  "environment": {
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.3",
+    "pandas": "3.0.6"
+  },
+  "source_inputs": [
+    {
+      "path": "outputs/teaching_rewrite/ch06/r/scran_factors.csv",
+      "sha256": "4d550b0241454a4899dba8e8df072cc38a1ea76969dc6a98886fec4d1a78f156"
+    },
+    {
+      "path": "outputs/teaching_rewrite/ch06/r/scran_variance.csv",
+      "sha256": "3b632b4ae90d1ebe6bb2241715cc61ff223455d3788d197b5ef82e5fa7710de4"
+    }
+  ],
+  "parameters": {},
+  "meaning": "Library/deconvolution size factor comparison and scran variance decomposition; initial groups are not cell-type annotations",
+  "contains_real_data": true,
+  "date": "2026-10-03",
+  "human_review_status": "pending user sample review",
+  "limitations": [
+    "Illustrates this chapter's stated calculations; no biological inference validated"
+  ],
+  "source_data": "Archived 10x PBMC3k used by SCST core examples",
+  "asset_license": "SCST authored figure; repository prose/asset license boundary"
+}

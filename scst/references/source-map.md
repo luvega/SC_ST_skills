@@ -39,6 +39,10 @@
 
 `examples/core/` 保存精选原创脚本；实际案例日志和数据位于 `outputs/core_validation/`。运行状态只适用于相应案例，不能据此认定教材来源片段也已验证。
 
+归一化与特征选择的详细教学入口为[第6章正文](../../book/chapters/06-normalization-feature-selection/正文.md)，配套[逐知识点素材台账](../../references/teaching_coverage/ch06.md)与[两语言示例](../../examples/chapter06/README.md)。完整脚本从同一份PBMC3k counts读取，保留全部QC后基因；[实测记录](../../examples/chapter06/validation.md)限定到该数据、脚本和参数。
+
+这份详细样章的讲解标准已获用户认可，专业核验及SCT收敛仍按实测记录保留状态。规划时可检索原有normalization、feature-selection候选，再读样章核对矩阵、算法及适配位置；来源Zeisel、Richard、416B、Segerstolpe、CellBench和未运行方法继续保留来源支持状态。不要把样章的PBMC通过项推广到所有来源片段或批次分析。
+
 ## 检索顺序
 
 1. 项目索引：`index.md`、`knowledge/_index.md`、`patterns/_index.md`、`examples/_index.md`、`flashcards/_index.md`、`references/_index.md`。
@@ -48,3 +52,12 @@
 5. 工作流与模式目录：`materials/markdown/bioconductor_books/workflow_case_catalog.md`、`patterns/*.md`、`examples/*.md`。
 6. Manifest：`materials/markdown/**/source_manifest.json`、`code_snippets.jsonl`、`code_manifest.jsonl`、`pdf_manifest.json` 与视频/参考资料 manifest。
 7. 派生层缺少来源或代码上下文时，再查原始文件。
+
+
+## 按详细样章使用素材与教学代码
+
+第6章讲解标准已获用户认可；新增[第10章](../../book/chapters/10-pseudobulk-differential-expression/正文.md)与[第17章](../../book/chapters/17-spatial-qc-geometry/正文.md)补齐背景、手算、连续R/Python操作、读图与练习。[方法关系](../../references/teaching_coverage/calibration_method_map.md)连接任务、原方法卡、教学脚本、逐点台账和实际验证。
+
+pseudobulk/differential请求同时查看[8供体配对实例](../../examples/chapter10/README.md)；spatial-qc/image请求查看[同源Visium实例](../../examples/chapter17/README.md)。[教学登记](../../examples/scst_teaching_case_registry.md)保留新case ID，既有core ID和来源unit_id不改写。固定输入实例只作适配参照，skill给当前研究项目的方案仍是“尚未执行”。
+
+成像分割、FOV和QC score专题保留source-backed未运行状态。SpaceTrooper旧/新API、分数方向和阈值语义须按安装版本核对；Visium成功不能证明Xenium/CosMx或HD可用。逐点台账说明采用/合并/不采用理由，译文/摘要没有整体人工审查保证。全书其他章节的待改写知识点见[逐节方案](../../references/teaching_coverage/book_section_plan.md)。

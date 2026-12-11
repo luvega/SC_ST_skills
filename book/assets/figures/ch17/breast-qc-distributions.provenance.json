@@ -1,0 +1,27 @@
+{
+  "asset": "book/assets/figures/ch17/breast-qc-distributions.png",
+  "sha256": "c8671cc6e621f11c89f71fa3a6ddf131e26e4b513404d778db9536491eeead09",
+  "figure_source_label": "local-run output",
+  "generator": "scripts/book/build_calibration_figures.py",
+  "code_sha256": "0d60da2470d4d46785cda23e98066a2f668f1c587d93d8d43d6ea71ffac1c0ab",
+  "command": [
+    "outputs/core_validation/python/.venv/Scripts/python.exe",
+    "scripts/book/build_calibration_figures.py"
+  ],
+  "environment": {
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.3",
+    "pandas": "3.0.6",
+    "scipy": "1.18.1"
+  },
+  "inputs": [
+    {
+      "path": "outputs/teaching_rewrite/ch17/python/metadata.csv",
+      "sha256": "bd07b4cc71f049a92afed903074a75d122d5e2f5d54d7190687dac0a9c89f304"
+    }
+  ],
+  "toy_parameters": null,
+  "meaning": "Actual distributions; median line is descriptive, not a cutoff",
+  "human_teaching_review": "pending",
+  "third_party_microscopy_pixels": false
+}

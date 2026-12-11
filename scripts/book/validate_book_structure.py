@@ -146,7 +146,9 @@ def missing_required_sections(text: str, headings: list[str]) -> list[str]:
     for line in text.splitlines():
         if not line.startswith("## "):
             continue
-        present.add(line[3:].strip())
+        heading = re.sub(r"\s+\{[^}]*\}\s*$", "", line[3:]).strip()
+        # Numbered teaching sections and Quarto anchors preserve the contract title.
+        present.add(re.sub(r"^\d+\.\s*", "", heading))
     return [heading for heading in headings if heading not in present]
 
 

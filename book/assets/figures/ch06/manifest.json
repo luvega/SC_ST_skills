@@ -1,0 +1,268 @@
+[
+  {
+    "figure_source_label": "source-backed schematic",
+    "asset": "book/assets/figures/ch06/toy-normalization.png",
+    "sha256": "3132293f315f082ddbb90962a8d6f847e58b72c5cc93fc0f6efc6ed78ec4f025",
+    "bytes": 81660,
+    "generator": "scripts/book/build_ch06_figures.py",
+    "code_sha256": "b05ae8f30c0c769acebb78f164371bd431f73956488c10457e4a3d8fd06ece13",
+    "command_relative_to_repository_root": [
+      "outputs/core_validation/python/.venv/Scripts/python.exe",
+      "scripts/book/build_ch06_figures.py"
+    ],
+    "environment": {
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.3",
+      "pandas": "3.0.6"
+    },
+    "source_inputs": [],
+    "parameters": {
+      "toy_counts_genes_by_cells": [
+        [
+          10.0,
+          20.0,
+          10.0
+        ],
+        [
+          20.0,
+          40.0,
+          20.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          70.0,
+          140.0,
+          270.0
+        ]
+      ],
+      "target_sum": 100,
+      "log_base": "natural"
+    },
+    "meaning": "Four genes and three invented cells show scaling, a composition change and log1p",
+    "contains_real_data": false,
+    "date": "2026-10-03",
+    "human_review_status": "pending user sample review",
+    "limitations": [
+      "Illustrates this chapter's stated calculations; no biological inference validated"
+    ],
+    "source_data": "Explicit mathematical teaching example; no experiment",
+    "asset_license": "SCST authored figure; repository prose/asset license boundary"
+  },
+  {
+    "figure_source_label": "source-backed schematic",
+    "asset": "book/assets/figures/ch06/pseudocount-effect.png",
+    "sha256": "401052491e4340ccec02f37b8025baa0a806cb4035db54563efe6fc4e07df35a",
+    "bytes": 89716,
+    "generator": "scripts/book/build_ch06_figures.py",
+    "code_sha256": "b05ae8f30c0c769acebb78f164371bd431f73956488c10457e4a3d8fd06ece13",
+    "command_relative_to_repository_root": [
+      "outputs/core_validation/python/.venv/Scripts/python.exe",
+      "scripts/book/build_ch06_figures.py"
+    ],
+    "environment": {
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.3",
+      "pandas": "3.0.6"
+    },
+    "source_inputs": [],
+    "parameters": {
+      "pseudocounts": [
+        0.1,
+        1,
+        10
+      ],
+      "fold": 2,
+      "x_min": 0.01,
+      "x_max": 1000
+    },
+    "meaning": "Theoretical change in a twofold log difference as pseudocount and abundance change",
+    "contains_real_data": false,
+    "date": "2026-10-03",
+    "human_review_status": "pending user sample review",
+    "limitations": [
+      "Illustrates this chapter's stated calculations; no biological inference validated"
+    ],
+    "source_data": "Explicit mathematical teaching example; no experiment",
+    "asset_license": "SCST authored figure; repository prose/asset license boundary"
+  },
+  {
+    "figure_source_label": "local-run output",
+    "asset": "book/assets/figures/ch06/pbmc-normalization-distributions.png",
+    "sha256": "73cdf14f2db253e53bffd2544b3f9b4b922c0bbf5ce6a3c8e37fb198320a42d0",
+    "bytes": 85543,
+    "generator": "scripts/book/build_ch06_figures.py",
+    "code_sha256": "b05ae8f30c0c769acebb78f164371bd431f73956488c10457e4a3d8fd06ece13",
+    "command_relative_to_repository_root": [
+      "outputs/core_validation/python/.venv/Scripts/python.exe",
+      "scripts/book/build_ch06_figures.py"
+    ],
+    "environment": {
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.3",
+      "pandas": "3.0.6"
+    },
+    "source_inputs": [
+      {
+        "path": "outputs/teaching_rewrite/ch06/python/cell_metrics.csv",
+        "sha256": "b56bc16edd21158d4d01c997049f057a2ecadb5a8fb67803d852d772d7439499"
+      }
+    ],
+    "parameters": {},
+    "meaning": "Raw retained-count depth, fixed scaled totals, and non-fixed sums of log1p values across 2638 cells",
+    "contains_real_data": true,
+    "date": "2026-10-03",
+    "human_review_status": "pending user sample review",
+    "limitations": [
+      "Illustrates this chapter's stated calculations; no biological inference validated"
+    ],
+    "source_data": "Archived 10x PBMC3k used by SCST core examples",
+    "asset_license": "SCST authored figure; repository prose/asset license boundary"
+  },
+  {
+    "figure_source_label": "local-run output",
+    "asset": "book/assets/figures/ch06/pbmc-mean-variance.png",
+    "sha256": "b9081255fd47a9985e5d1245864fa7d6e5d73ae6335a6a20489efd7a4f05ddff",
+    "bytes": 164331,
+    "generator": "scripts/book/build_ch06_figures.py",
+    "code_sha256": "b05ae8f30c0c769acebb78f164371bd431f73956488c10457e4a3d8fd06ece13",
+    "command_relative_to_repository_root": [
+      "outputs/core_validation/python/.venv/Scripts/python.exe",
+      "scripts/book/build_ch06_figures.py"
+    ],
+    "environment": {
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.3",
+      "pandas": "3.0.6"
+    },
+    "source_inputs": [
+      {
+        "path": "outputs/teaching_rewrite/ch06/python/gene_moments.csv",
+        "sha256": "b27c077aa49924e700f16e678abff6f6324ab9fa172c45042c5b28af490dcb2e"
+      }
+    ],
+    "parameters": {},
+    "meaning": "Gene-level mean-variance structure before and after log normalization; dashed line is a theoretical reference, not a fitted technical noise model",
+    "contains_real_data": true,
+    "date": "2026-10-03",
+    "human_review_status": "pending user sample review",
+    "limitations": [
+      "Illustrates this chapter's stated calculations; no biological inference validated"
+    ],
+    "source_data": "Archived 10x PBMC3k used by SCST core examples",
+    "asset_license": "SCST authored figure; repository prose/asset license boundary"
+  },
+  {
+    "figure_source_label": "local-run output",
+    "asset": "book/assets/figures/ch06/pbmc-hvg-selection.png",
+    "sha256": "15033f62703f098a6c56c553d87ce7cc4b147b2a7dc98b90b81f52706f46bad2",
+    "bytes": 186604,
+    "generator": "scripts/book/build_ch06_figures.py",
+    "code_sha256": "b05ae8f30c0c769acebb78f164371bd431f73956488c10457e4a3d8fd06ece13",
+    "command_relative_to_repository_root": [
+      "outputs/core_validation/python/.venv/Scripts/python.exe",
+      "scripts/book/build_ch06_figures.py"
+    ],
+    "environment": {
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.3",
+      "pandas": "3.0.6"
+    },
+    "source_inputs": [
+      {
+        "path": "outputs/teaching_rewrite/ch06/r/hvg.csv",
+        "sha256": "e131a2479671f47d0d5396731fad37adeb4c3dfc4f691486c90a1769067f83f7"
+      },
+      {
+        "path": "outputs/teaching_rewrite/ch06/python/hvg.csv",
+        "sha256": "dca25e455c2ad7401a92e65586b07fe17a7eee00736318858714e2d926875358"
+      }
+    ],
+    "parameters": {
+      "hvg_per_route": 2000,
+      "intersection": 1508
+    },
+    "meaning": "Different algorithms select features from the same cells and genes; the two vertical axes are different statistics",
+    "contains_real_data": true,
+    "date": "2026-10-03",
+    "human_review_status": "pending user sample review",
+    "limitations": [
+      "Illustrates this chapter's stated calculations; no biological inference validated"
+    ],
+    "source_data": "Archived 10x PBMC3k used by SCST core examples",
+    "asset_license": "SCST authored figure; repository prose/asset license boundary"
+  },
+  {
+    "figure_source_label": "local-run output",
+    "asset": "book/assets/figures/ch06/pbmc-scran-diagnostics.png",
+    "sha256": "4d5f7fd1e36c790b10d04555e602519977b3b1aa79df337e0055941e31f491ec",
+    "bytes": 177236,
+    "generator": "scripts/book/build_ch06_figures.py",
+    "code_sha256": "b05ae8f30c0c769acebb78f164371bd431f73956488c10457e4a3d8fd06ece13",
+    "command_relative_to_repository_root": [
+      "outputs/core_validation/python/.venv/Scripts/python.exe",
+      "scripts/book/build_ch06_figures.py"
+    ],
+    "environment": {
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.3",
+      "pandas": "3.0.6"
+    },
+    "source_inputs": [
+      {
+        "path": "outputs/teaching_rewrite/ch06/r/scran_factors.csv",
+        "sha256": "4d550b0241454a4899dba8e8df072cc38a1ea76969dc6a98886fec4d1a78f156"
+      },
+      {
+        "path": "outputs/teaching_rewrite/ch06/r/scran_variance.csv",
+        "sha256": "3b632b4ae90d1ebe6bb2241715cc61ff223455d3788d197b5ef82e5fa7710de4"
+      }
+    ],
+    "parameters": {},
+    "meaning": "Library/deconvolution size factor comparison and scran variance decomposition; initial groups are not cell-type annotations",
+    "contains_real_data": true,
+    "date": "2026-10-03",
+    "human_review_status": "pending user sample review",
+    "limitations": [
+      "Illustrates this chapter's stated calculations; no biological inference validated"
+    ],
+    "source_data": "Archived 10x PBMC3k used by SCST core examples",
+    "asset_license": "SCST authored figure; repository prose/asset license boundary"
+  },
+  {
+    "figure_source_label": "local-run output",
+    "asset": "book/assets/figures/ch06/pbmc-pearson-features.png",
+    "sha256": "f17b864c997afd1f2dcc2b542612fd4808bb729f51756474067f1577f704000d",
+    "bytes": 95818,
+    "generator": "scripts/book/build_ch06_figures.py",
+    "code_sha256": "b05ae8f30c0c769acebb78f164371bd431f73956488c10457e4a3d8fd06ece13",
+    "command_relative_to_repository_root": [
+      "outputs/core_validation/python/.venv/Scripts/python.exe",
+      "scripts/book/build_ch06_figures.py"
+    ],
+    "environment": {
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.3",
+      "pandas": "3.0.6"
+    },
+    "source_inputs": [
+      {
+        "path": "outputs/teaching_rewrite/ch06/python/pearson_hvg.csv",
+        "sha256": "f8bacc8588ac4709e8a7e0a38666dce767158dd8a0cf74f73bfc1806e9d48b54"
+      }
+    ],
+    "parameters": {},
+    "meaning": "Analytic Pearson residual variance at theta=100, clipped at sqrt(2638); variance 1 is a model reference, not a gene significance test",
+    "contains_real_data": true,
+    "date": "2026-10-03",
+    "human_review_status": "pending user sample review",
+    "limitations": [
+      "Illustrates this chapter's stated calculations; no biological inference validated"
+    ],
+    "source_data": "Archived 10x PBMC3k used by SCST core examples",
+    "asset_license": "SCST authored figure; repository prose/asset license boundary"
+  }
+]

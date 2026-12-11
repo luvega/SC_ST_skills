@@ -45,6 +45,33 @@ def test_export_check_detects_changed_metadata_without_writing(tmp_path):
     assert public.read_text(encoding="utf-8") == "changed"
 
 
+def test_public_export_keeps_official_source_links_and_omits_local_paths(tmp_path):
+    official = ["https://bioconductor.org/books/release/OSCA/",
+                "https://lmweber.org/OSTA/pages/img-quality-control.html",
+                "https://www.sc-best-practices.org/trajectories/rna-velocity"]
+    rejected = ["http://bioconductor.org/books/", "https://bioconductor.org.evil.example/books/",
+                "https://name@bioconductor.org/books/", "https://bioconductor.org/books/?token=local",
+                "https://[invalid", "file:///private/notes.md"]
+    row = {"unit_id": "code-123", "source_id": "source-123", "source_path": "C:/private/source.md",
+           "local_code_path": "/private/code.R", "source_origins": [
+               {"source_id": f"origin-{index}", "source_url": url, "source_path": r"\\host\private\book.md"}
+               for index, url in enumerate(official + rejected)
+           ] + [{"source_id": "relative", "source_path": "books/notes.md", "context": "unpublished text"}]}
+    source = tmp_path / exporter.SOURCE
+    source.parent.mkdir(parents=True)
+    source.write_text(json.dumps(row) + "\n", encoding="utf-8")
+
+    exporter.export_index(tmp_path)
+    output = json.loads((tmp_path / exporter.TARGET).read_text(encoding="utf-8"))
+
+    assert (output["unit_id"], output["source_id"]) == ("code-123", "source-123")
+    assert "source_path" not in output and "local_code_path" not in output
+    assert output["source_origins"] == [
+        {"source_id": f"origin-{index}", **({"source_url": url} if url in official else {})}
+        for index, url in enumerate(official + rejected)
+    ] + [{"source_id": "relative", "source_path": "books/notes.md"}]
+
+
 def test_complete_local_index_takes_priority_over_public_metadata(tmp_path):
     for relative in (query.PRIVATE_INDEX, query.PUBLIC_INDEX):
         path = tmp_path / relative
@@ -65,7 +92,7 @@ def test_public_checkout_returns_available_code_and_does_not_claim_local_evidenc
     public.write_text("".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8")
     script = tmp_path / "examples/core/pbmc3k.R"
     script.parent.mkdir(parents=True)
-    script.write_text("# selected SCST script", encoding="utf-8")
+    script.write_text("print('selected SCST script')\n", encoding="utf-8")
     result = query.query_library("qc", language="R", root=tmp_path)
     assert [row["unit_id"] for row in result] == ["scst-core-pbmc-r"]
     assert result[0]["index_scope"] == "public-metadata"

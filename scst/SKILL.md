@@ -13,16 +13,16 @@ description: 检索本地单细胞与空间组学 R/Python 代码及来源，按
 
 必要时用 Python 解析：`Path(skill_directory).resolve().parent`。中心库应含有 `scripts/query_code_library.py`，以及完整本地索引 `materials/markdown/code_library/code_units.jsonl` 或公开元数据索引 `public_code_units.jsonl`；两份索引均不可访问时报告路径问题，不创建替代空库。
 
-优先使用完整本地索引。只有公开文件时，说明 `index_scope: public-metadata`：可追溯来源事实，但完整第三方代码与上下文没有分发，只返回实际存在的精选脚本。公开实测摘要记录维护者的固定输入运行；当前机器缺少原始输入和运行 manifest 时，候选验证证据保持未确认，不声称当前机器已通过分析验证。
+优先使用完整本地索引。`index_scope: public-metadata` 表示当前可查到公开元数据、精选脚本和来源链接。`source_hints` 是供查阅的来源。没有可用脚本时，返回这些链接并说明代码缺口。
 
-中央检索脚本提供 `--query`、`--task`、`--language`、`--platform`、`--limit`（默认 5）、`--json`。读 [检索接口](references/retrieval.md) 了解标签、返回字段及来源层级。检索只读取索引与候选上下文，不运行抽取出来的脚本。
+中央检索脚本提供 `--query`、`--task`、`--language`、`--platform`、`--limit`（默认 5）、`--json`。已知案例 ID 时直接精确查询。普通检索显示清单核对范围，`--verify-files` 检查当前输入及输出哈希。两种检索都不会运行分析。字段见[检索接口](references/retrieval.md)。
 
 ## 分析规划
 
 1. 从用户问题与当前项目 README、文件目录、样本表发现研究目标、输入路径/对象、平台、物种、样本/供体/条件设计与语言偏好。不要默认加载整个表达矩阵。
 2. 按 [任务路由](references/workflow-routing.md) 区分 FASTQ-to-count、post-count 和 downstream statistics。上游提供输入输出说明；核心方案从 counts/对象/空间导出进入。
-3. 用中心库检索，读取候选的完整代码及上下文、[来源图](references/source-map.md)、相关方法卡/章节和验证记录。R 基础以 Seurat 为主，Bioconductor 支持统计与空间专项，Python 基础用 Scanpy/AnnData。
-4. 根据对象、平台和样本设计给出主方案，并列出有条件的备选。排序分数仅表明文字/标签匹配，不代表方法优劣或研究适用性。
+3. 用中心库检索，核对 `candidate_form`、完整代码及上下文、[来源图](references/source-map.md)、相关方法卡和验证记录。Notebook 回到原单元检查，依赖上下文的片段先补齐前置对象。R 基础以 Seurat 为主，Bioconductor 支持统计与空间专项，Python 基础用 Scanpy/AnnData。
+4. 先核对对象、平台、观测单位和实验设计，再决定主方案。检索排名用于阅读候选。配对比较需确认一张相关样本表、目标细胞类型及对比方向，并检查供体、缺组、批次和设计矩阵。设计待确认时保留参考候选和缺项。
 5. 按 [方案输出](references/analysis-planning.md) 完成可编辑方案、代码候选、适配点、输出、检查与解释边界。辅助脚本 `scripts/create_analysis_plan.py` 只生成初稿；用实际研究目标和候选上下文补全各步骤后交付。
 
 供体、条件、配对/批次、目标细胞类型或原始 counts 缺失且影响模型时，保留未决项并询问缺失信息。metadata 列名自动匹配只能提供候选，不能据此确认实验设计。不要将细胞、spots 或多个 ROI 自动当成独立生物重复。
@@ -33,7 +33,7 @@ description: 检索本地单细胞与空间组学 R/Python 代码及来源，按
 
 - 没有匹配代码时说明缺口，给需核实的官方资料入口；不把新生成代码说成来源中的现成实现。
 - 原始转录、译文、校正稿、AI 摘要分别保留身份。整理稿用于定位，专业表述和 API 回到原始来源/对应版本官方资料核对。
-- `source-backed`、`generated`、`smoke-planned` 与 `smoke-tested` 独立记录。成功的核心脚本只验证其数据、环境和范围，不提升整套来源或其他平台代码的等级。
+- 分别读取历史实测、当前文件证据与项目适用条件。固定输入实测范围以案例记录为准。来源片段可以供阅读，新生成代码另行标注。
 - 默认不执行分析，不安装研究项目依赖，不生成适配脚本。用户另行明确请求这些工作时按相应项目规则处理。
 - 中心原始库只读；方案写入当前研究项目 `docs/analysis_plans/`。保留已有方案版本。
 
