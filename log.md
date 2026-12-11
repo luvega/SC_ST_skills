@@ -147,3 +147,18 @@ relations: []
 
 - 在同一 10x 开发切片的三个核心框比较 0、2、4、8 µm。每个框分别做独立推断和有缓冲区推断，再固定同一掩膜拆开扩张边缘效应。
 - 同范围对照 Space Ranger，独立逐项复算 42 份稀疏矩阵并核对守恒。第 17 章新增对照图、用法和边界，固定输入记录见 `scst-spatial-visium-hd-tile-sensitivity-python`。
+
+## [2026-12-12] 教材 | Visium HD 整张供图的拼接与计数核对
+
+- 从同一 10x 开发归档推断全部 132 个重叠图块，核对核心覆盖、跨块核标签与每个组织内 bin 的唯一归属。接缝对照和计数分别使用对应范围的 Space Ranger 输出。
+- 在 32,285 个 feature 上精确核对原始计数和去向，并逐项重建官方原始、过滤细胞矩阵。第 17 章新增步骤、对照图和证据边界，检索案例 ID 为 `scst-spatial-visium-hd-whole-stitch-python`。本地验收保存在 `outputs/maintenance/visium_hd_whole/`。
+
+## [2026-12-12] skill | CAF 空间亚型和泛癌 TME 图谱两项研究
+
+- 校对用户提供的两篇论文 PDF，以及作者公开的原文、补充方法、代码版本和数据入口。研究方法卡和移用步骤经检索与方案命令读取，独立于本地可执行代码候选。
+- [Cancer Cell 路线](scst/references/study-caf-spatial-2025.md)保留作者代码按申请提供的状态，SCST 以模拟坐标核对独立编写的 CAF 邻域向量脚本。[Nature 路线](scst/references/study-nature-11270-2026.md)固定 scTME v1.1.1 并记录对象、数据及移用条件。
+
+## [2026-12-12] skill | 泛癌 TLS 成熟分期与组织位置
+
+- [Science 方法卡](scst/references/study-tls-atlas-2026.md)按已有注释表、空间表达或 H&E 分流。检索和方案保留作者固定提交、脚本入口、许可和分模块验证状态。
+- 在作者 CRC 表直接运行图 5C 的计数与比例计算。SCST 的独立 [R 示例](examples/studies/tls_maturation_by_section.R)用三张原始注释表核对了 33 张切片、145 个 TLS 的分母及汇总。输入哈希与检查范围见[运行记录](examples/studies/tls-maturation-validation.json)。

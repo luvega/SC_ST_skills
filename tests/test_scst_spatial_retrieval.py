@@ -64,3 +64,9 @@ def test_public_spatial_queries_use_documented_platform_cases(tmp_path):
     case, = result["candidates"]
     assert case["unit_id"] == "scst-spatial-visium-hd-tile-sensitivity-python"
     assert case["evidence_status"] == "historical-only"
+
+    result = query("Visium HD 整片拼接和跨块细胞去重", "--language", "python")
+    assert result["resolved"]["task"] == "tile-stitching"
+    case, = result["candidates"]
+    assert case["unit_id"] == "scst-spatial-visium-hd-whole-stitch-python"
+    assert case["evidence_status"] == "historical-only"

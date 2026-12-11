@@ -1,0 +1,49 @@
+{
+  "asset": "book/assets/figures/ch17/visium-hd-whole.png",
+  "figure_source_label": "local-run output",
+  "sha256": "20ee310d8e0de28ae21364280a56f0487f2d414b6122d0e260c7c8a581b38030",
+  "generator": "scripts/book/build_visium_hd_whole_figure.py",
+  "code_sha256": "b958e062dd8cbb580a4cc28da9d58a5b2ff6927cda8545de04d72161e6588167",
+  "source_urls": [
+    "https://www.10xgenomics.com/support/software/space-ranger/4.0/resources/visium-hd-example-data",
+    "https://www.10xgenomics.com/support/software/space-ranger/4.0/analysis/outputs/segmented-outputs",
+    "https://creativecommons.org/licenses/by/4.0/"
+  ],
+  "microscopy_credit": "10x Genomics, Visium HD 3′ Tiny Mouse Brain, Space Ranger 4.0.1, CC BY 4.0; scaled, cropped and annotated.",
+  "third_party_microscopy_pixels": true,
+  "command": [
+    "python",
+    "scripts/book/build_visium_hd_whole_figure.py"
+  ],
+  "environment": {
+    "python": "3.12.13",
+    "matplotlib": "3.11.2",
+    "font": "Microsoft YaHei"
+  },
+  "inputs": [
+    {
+      "path": "outputs/maintenance/scst_spatial_python_20261211/visium_hd/tissue_hires_image.png",
+      "sha256": "0cd5b436349d773ab4de01dd721992682140ee48de31419b8579f048ff306131"
+    },
+    {
+      "path": "outputs/maintenance/visium_hd_whole/segmentation/tiles.json",
+      "sha256": "974e28db397069d92d900729f63c3f02646e7a5f863d53299f470c4956373774"
+    },
+    {
+      "path": "outputs/maintenance/visium_hd_whole/audit/bins.parquet",
+      "sha256": "104ddfe344706af4f86bd691bc02742896adf3074747a4006dd07a6cdb0f514d"
+    },
+    {
+      "path": "outputs/maintenance/visium_hd_whole/audit/summary.json",
+      "sha256": "74c58de41863e349831d989da4ada7fa003b5010b51ba6dfb595efb1cc0d7167"
+    }
+  ],
+  "zoom_xyxy_hires": [
+    1967,
+    4527,
+    2127,
+    4687
+  ],
+  "zoom_bins": 6480,
+  "figure_scope": "Same in-tissue 2 µm bin universe. Full delivered H&E canvas, reduced developer sample. Zoom maximizes tissue bin count among internal grid crossings."
+}

@@ -35,3 +35,5 @@ Visium HD 输出核查读取已有的矩阵和边界。核分割脚本使用 Sta
 [Visium HD 从 H&E 核掩膜到细胞计数](visium-hd-chain-guide.md)在同一 10x 图块上贯通坐标、bin 归属和稀疏矩阵，并用全片官方映射验证计数聚合。
 
 [Visium HD 多图块核扩张比较](visium-hd-tiles-guide.md)复用同一份切片，在三个独立裁框内比较 0、2、4、8 µm，分别核对图像上下文、扩张边缘和逐基因计数守恒。
+
+[Visium HD 整张供图拼接](visium-hd-whole-guide.md)沿用同一开发归档，拼接重叠核标签，在唯一核心归属下汇总 2 µm bin，再用 Space Ranger 核对接缝和逐基因计数。可用「Visium HD 整片拼接和跨块细胞去重」检索。

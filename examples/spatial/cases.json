@@ -374,5 +374,71 @@
     "tested_input_manifest_sha256": "f878cdbcb3a3306788e10cea42105e06b812d083a79a5b2dbfb111f7515350dd",
     "tested_helper_path": "examples/spatial/visium_hd_bin_to_cell.py",
     "tested_helper_sha256": "6fddbd908313d5fb9dd2a05ca17b8c5f9720d9a45bf24d3ed4d09df995ac3101"
+  },
+  {
+    "unit_id": "scst-spatial-visium-hd-whole-stitch-python",
+    "case_id": "scst-spatial-visium-hd-whole-stitch-python",
+    "kind": "code",
+    "source_title": "Visium HD whole-slide tile stitching and cross-tile cell deduplication",
+    "source_path": "examples/spatial/visium_hd_stitch.py",
+    "local_code_path": "examples/spatial/visium_hd_stitch.py",
+    "source_family": "scst-spatial",
+    "source_role": "generated-adaptation",
+    "source_version": "51f35725501c2dac9508e3d67a0786363ffdf91eac86d1953087a0cef6f1b158",
+    "language": "python",
+    "framework": "scipy",
+    "chapter_ids": [
+      "17"
+    ],
+    "platform": [
+      "Visium HD"
+    ],
+    "tasks": [
+      "tile-stitching"
+    ],
+    "source_origins": [
+      {
+        "source_title": "10x Visium HD Tiny Mouse Brain developer data",
+        "source_url": "https://www.10xgenomics.com/support/software/space-ranger/4.0/resources/visium-hd-example-data",
+        "source_role": "public-data",
+        "source_version": "Space Ranger 4.0.1"
+      },
+      {
+        "source_title": "10x Space Ranger segmented outputs",
+        "source_url": "https://www.10xgenomics.com/support/software/space-ranger/4.0/analysis/outputs/segmented-outputs",
+        "source_role": "vendor-format",
+        "source_version": "Space Ranger 4.0"
+      },
+      {
+        "source_title": "10x image processing and cell segmentation",
+        "source_url": "https://www.10xgenomics.com/support/software/space-ranger/4.0/algorithms-overview/image-processing#cell-segmentation",
+        "source_role": "method-reference",
+        "source_version": "Space Ranger 4.0"
+      }
+    ],
+    "input_object": [
+      "全张配准供图的重叠 StarDist 标签掩膜与 tiles.json",
+      "同一次 Space Ranger 2 µm 位置表、scalefactors 与 raw H5、barcode_mappings"
+    ],
+    "dependencies": [
+      "numpy",
+      "scipy",
+      "h5py",
+      "pyarrow"
+    ],
+    "constraints": [
+      "已验证 10x 缩减开发归档的完整供图。每个组织内 bin 保留唯一归属或未分配。"
+    ],
+    "adaptation_points": [
+      "先用 segment_tiles 生成清单和掩膜，拼接后运行 visium_hd_audit.py。",
+      "检查配准、像素尺度、核心覆盖、重叠匹配阈值与接缝。"
+    ],
+    "validation_status": "smoke-tested-fixed-input",
+    "historical_validation_record": "examples/spatial/validation-record.json",
+    "validation_manifest": "outputs/maintenance/visium_hd_whole/validation-manifest.json",
+    "tested_input_manifest": "outputs/maintenance/visium_hd_whole/source-manifest.json",
+    "tested_input_manifest_sha256": "6b650e78c6e5ac0f6ee44f80573ea6effd5fea7f4566bd85d4ffc2608aeb4b48",
+    "tested_helper_path": "examples/spatial/visium_hd_bin_to_cell.py",
+    "tested_helper_sha256": "6fddbd908313d5fb9dd2a05ca17b8c5f9720d9a45bf24d3ed4d09df995ac3101"
   }
 ]

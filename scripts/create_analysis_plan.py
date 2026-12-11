@@ -303,6 +303,8 @@ def render_plan(goal: str, context: dict, candidates: list[dict], task: str | No
     lines.append("")
     if candidates:
         lines.append("以下代码用于参考。先核对项目数据和设计是否满足脚本条件，再选择实现。")
+    elif retrieval.get("study_methods"):
+        lines.append("本次命中论文方法卡。可用的作者代码、SCST 示例及各自的核对范围见下节。")
     else:
         lines.append("当前索引未找到满足条件的可用代码。核对任务、输入与平台，新增代码应标为生成候选。")
     if hints := retrieval.get("source_hints"):
@@ -310,6 +312,22 @@ def render_plan(goal: str, context: dict, candidates: list[dict], task: str | No
         for hint in hints:
             title = cell(hint["title"]).replace("[", "\\[").replace("]", "\\]")
             lines.append(f"- [{title}](<{hint['url']}>)")
+    if studies := retrieval.get("study_methods"):
+        lines += ["", "## 研究方法与移用步骤", ""]
+        for study in studies:
+            lines += [f"### {study['title']}", "",
+                      f"[方法卡](<{study['path']}>) · [原论文](<{study['source_url']}>)",
+                      f"论文整体流程的核对状态 `{study['validation_status']}`。"]
+            if code_url := study.get("code_url"):
+                lines.append(f"[作者固定版本代码 {study.get('code_version', '')}](<{code_url}>)"
+                             f"（{study.get('code_license', '许可见来源')}）")
+            for module in study.get("author_modules", []):
+                lines.append(f"- [{module['title']}](<{module['url']}>)，`{module['validation_status']}`。")
+            for code in study["adaptations"]:
+                lines.append(f"- [{code['title']}](<{code['path']}>)，`{code['validation_status']}`。")
+                if record_path := code.get("validation_record_path"):
+                    lines.append(f"  [固定输入实测记录](<{record_path}>)")
+            lines += ["", *(f"{number}. {step}" for number, step in enumerate(study["planning_steps"], 1)), ""]
     if excluded := retrieval.get("excluded_candidates"):
         lines += ["", "## 需回查的条目", ""]
         for item in excluded:
@@ -415,7 +433,8 @@ def main() -> int:
         parser.error(str(error))
     print(json.dumps({"plan": str(target), "candidates": len(candidates), "analysis_executed": False,
                       "design_status": design["status"], "design_coverage": design["coverage"],
-                      "index_scope": retrieval["index_scope"], "source_hints": retrieval["source_hints"]},
+                      "index_scope": retrieval["index_scope"], "source_hints": retrieval["source_hints"],
+                      "study_methods": retrieval["study_methods"]},
                      ensure_ascii=False))
     return 0
 

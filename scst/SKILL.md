@@ -17,6 +17,8 @@ description: 检索本地单细胞与空间组学 R/Python 代码及来源，按
 
 中央检索脚本提供 `--query`、`--task`、`--language`、`--platform`、`--limit`（默认 5）、`--json`。已知案例 ID 时直接精确查询。普通检索显示清单核对范围，`--verify-files` 检查当前输入及输出哈希。两种检索都不会运行分析。字段见[检索接口](references/retrieval.md)。
 
+用户给出论文、DOI 或图谱名称时，先读命中的 `study_methods` 方法卡。CAF 空间邻域关注单个成纤维细胞周围的组成，scTME 以参考图谱辅助细胞标签迁移，TLS 成熟分期则以一个淋巴结构为观测单位。按自己的观测单位选择路线，再补项目的输入、样本设计与检验。方法卡分别说明作者代码、论文整体流程和 SCST 示例的来源与验证状态。[CAF 空间邻域](references/study-caf-spatial-2025.md) · [scTME 参考迁移](references/study-nature-11270-2026.md) · [TLS 成熟分期](references/study-tls-atlas-2026.md)
+
 ## 分析规划
 
 1. 从用户问题与当前项目 README、文件目录、样本表发现研究目标、输入路径/对象、平台、物种、样本/供体/条件设计与语言偏好。不要默认加载整个表达矩阵。

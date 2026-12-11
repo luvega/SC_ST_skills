@@ -61,3 +61,9 @@
 pseudobulk/differential请求同时查看[8供体配对实例](../../examples/chapter10/README.md)；spatial-qc/image请求查看[同源Visium实例](../../examples/chapter17/README.md)。[教学登记](../../examples/scst_teaching_case_registry.md)保留新case ID，既有core ID和来源unit_id不改写。固定输入实例只作适配参照，skill给当前研究项目的方案仍是“尚未执行”。
 
 成像分割、FOV和QC score专题保留source-backed未运行状态。SpaceTrooper旧/新API、分数方向和阈值语义须按安装版本核对；Visium成功不能证明Xenium/CosMx或HD可用。逐点台账说明采用/合并/不采用理由，译文/摘要没有整体人工审查保证。全书其他章节的待改写知识点见[逐节方案](../../references/teaching_coverage/book_section_plan.md)。
+
+## 论文分析路线
+
+- [Cancer Cell CAF 空间亚型与邻域](study-caf-spatial-2025.md)依据论文、STAR Methods 和补充材料。作者分析代码按申请提供，SCST 邻域向量脚本独立标注为改写。
+- [Nature scTME 参考图谱](study-nature-11270-2026.md)依据论文和固定版本作者代码，保留 GitHub/Zenodo 及参考数据入口，分别核对图谱迁移与重建。
+- [Science 三级淋巴结构](study-tls-atlas-2026.md)关联固定提交的作者图 1–6 代码、模型和数据，记录图 5C 的局部核对及 SCST R 示例在三个队列注释表上的实测。

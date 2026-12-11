@@ -8,11 +8,16 @@
 
 Visium HD 要从核掩膜汇总 2 µm 计数时，按 `--task bin-to-cell --platform 'Visium HD'` 检索。[固定图块实例](../../examples/spatial/visium-hd-chain-guide.md)记录坐标还原、bin 归属、两种矩阵来源和官方对照。
 
+用 DOI、论文 ID 或显著的方法名查询，可返回 `study_methods`。例如 `CAF 空间邻域`、`scTME 标签迁移`。每条方法卡包含 `path`、论文地址、`author_code_access`、`validation_status` 和项目移用步骤。已公开作者代码提供固定来源，SCST 改写的代码另列在 `adaptations`。论文方法卡独立于代码候选排名和名额。显式任务限制适用模块，语言筛选也适用于改写脚本。跨平台的论文方法卡提供研究设计参考，实际运行前按各自路线确认输入是否适用。
+
 ```text
+python <真实中心库>/scripts/query_code_library.py --query "TLS 成熟分期" --language R --json
 python <真实中心库>/scripts/query_code_library.py --query "供体配对 pseudobulk" --language R --task pseudobulk --limit 5 --json
 python <真实中心库>/scripts/query_code_library.py --query scst-ch06-normalization-r --json
 python <真实中心库>/scripts/query_code_library.py --query scst-core-pseudobulk-r --verify-files --json
 ```
+
+Science TLS 卡的 `author_modules` 指向作者固定提交中的具体图或脚本。语言过滤同时作用于这些模块和 `adaptations`。图 5C 的 `fixed-input-counts-checked` 仅涵盖指定行对 CRC 表的计数与比例。SCST R 示例的固定输入记录单独返回。
 
 可用过滤为 `--task`、`--language R|python|shell`、`--platform`。显式参数优先。自然语言中的已识别任务和平台也用于筛选，`resolved` 显示实际采用的筛选范围。Visium 和 Visium HD 各有自己的范围。请求涉及多个平台时，逐个核对输入和脚本适用条件。精确案例 ID 仍受显式筛选约束。
 

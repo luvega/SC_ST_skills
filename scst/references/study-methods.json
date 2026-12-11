@@ -1,0 +1,81 @@
+[
+  {
+    "id": "liu2025-caf-spatial",
+    "title": "Liu 等，Cancer Cell 2025：CAF 空间亚型和细胞邻域",
+    "aliases": ["liu2025-caf-spatial", "10.1016/j.ccell.2025.03.004", "00083-2", "pmc12074878", "caf 空间亚型", "caf空间亚型", "caf 空间邻域", "caf空间邻域", "caf 邻域", "caf邻域", "conserved spatial subtypes", "mmc9.pdf"],
+    "tasks": ["annotation", "neighborhood", "niche", "deconvolution", "communication"],
+    "chapter_ids": ["08", "12", "15", "17", "19", "20", "21"],
+    "reference": "scst/references/study-caf-spatial-2025.md",
+    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12074878/",
+    "author_code_access": "on-request",
+    "validation_status": "source-reviewed-not-run",
+    "adaptations": [
+      {
+        "title": "SCST Python 示例：按切片计算 CAF 邻域组成和背景比例",
+        "reference": "examples/studies/caf_neighbor_vectors.py",
+        "language": "python",
+        "validation_status": "synthetic-tested"
+      }
+    ],
+    "planning_steps": [
+      "核对供体、癌种、标本和切片 ID。先确定是单细胞表达、Visium spot，还是有质心及细胞类型的 CODEX/IMC；为每个平台保留原始单位。",
+      "结合多样本 CAF 亚型或基因程序建立参考标签，核对空间平台可测的面板。细胞质心用半径邻域，Visium spot 先做 RCTD，再按阵列拓扑找邻居。",
+      "按切片计算邻域或距 CAF 的空间关联，报告受边缘、细胞密度和细胞类型组成影响的分母。跨标本比较采用样本或供体为重复。",
+      "用另一平台或队列检查可转移性，把距离、共定位、通讯推断和实验验证分别记录。作者的项目分析代码需向作者申请。"
+    ]
+  },
+  {
+    "id": "januszyk2026-sctme",
+    "title": "Januszyk 等，Nature 2026：scTME 泛癌和跨物种肿瘤微环境参考图谱",
+    "aliases": ["januszyk2026-sctme", "10.1038/s41586-026-11270-4", "11270-4", "pmid 43052431", "sctme", "tmeatlas", "泛癌图谱", "跨物种tme", "跨物种肿瘤微环境", "conservation of the tumour microenvironment"],
+    "tasks": ["annotation", "integration", "composition", "gene-programs", "communication", "neighborhood", "niche"],
+    "chapter_ids": ["08", "09", "10", "11", "12", "15", "19", "22"],
+    "reference": "scst/references/study-nature-11270-2026.md",
+    "source_url": "https://www.nature.com/articles/s41586-026-11270-4",
+    "code_url": "https://doi.org/10.5281/zenodo.23027610",
+    "code_repository_url": "https://github.com/michaeljanuszyk/scTME/tree/0e08397f36a3170618eb3c62c20795a70879da3f",
+    "code_version": "v1.1.1",
+    "code_license": "MIT",
+    "author_code_access": "public-version-of-record",
+    "validation_status": "source-reviewed-not-run",
+    "planning_steps": [
+      "先选用固定 scTME 参考做标签迁移，或重建图谱。准备有原始 counts、物种、供体和组织标签的输入，核对健康、邻癌、肿瘤的定义与覆盖。",
+      "从论文固定版本代码选择对象依赖。先在物种内核查 QC、恶性细胞处理、批次与谱系，跨物种比较再对齐一对一同源基因、谱系和组织条件。",
+      "保留迁移分数、低置信及未知标签和每样本细胞数；按供体/标本估计丰度或表达差异，将癌种和数据集效应纳入设计检查。",
+      "独立核对跨癌种复现与图谱外样本验证。空间定位和通讯推断只使用有相应数据的子集，与单细胞参考标签分别记录。"
+    ]
+  },
+  {
+    "id": "cho2026-tls-atlas",
+    "title": "Cho 等，Science 2026：泛癌三级淋巴结构的成熟分期与空间位置",
+    "aliases": ["cho2026-tls-atlas", "10.1126/science.adz2742", "science.adz2742", "pmid 42207882", "三级淋巴结构", "三级淋巴样结构", "tls 成熟", "tls成熟", "tls 分期", "tls分期", "tls maturation", "tertiary lymphoid structures"],
+    "tasks": ["spatial", "segmentation", "annotation", "composition", "neighborhood", "niche", "image", "gene-programs"],
+    "chapter_ids": ["16", "17", "18", "19", "21", "24"],
+    "reference": "scst/references/study-tls-atlas-2026.md",
+    "source_url": "https://doi.org/10.1126/science.adz2742",
+    "code_url": "https://github.com/Coolgenome/Pan-Cancer_Spatial_Atlas_TLS/tree/8f376e89eb378e000fd410e691993392e81474c8",
+    "code_version": "8f376e89",
+    "code_license": "AGPL-3.0",
+    "author_code_access": "public-pinned-commit",
+    "validation_status": "source-reviewed-not-run",
+    "author_modules": [
+      {"title": "ST 表达、配准图像及组织掩膜 → TLS 候选区域", "language": "shell", "url": "https://github.com/Coolgenome/Pan-Cancer_Spatial_Atlas_TLS/blob/8f376e89eb378e000fd410e691993392e81474c8/code/Fig1.sh", "validation_status": "source-reviewed-not-run"},
+      {"title": "TLS 标志与成熟标签，图 2", "language": "r", "url": "https://github.com/Coolgenome/Pan-Cancer_Spatial_Atlas_TLS/blob/8f376e89eb378e000fd410e691993392e81474c8/code/Fig2.R", "validation_status": "source-reviewed-not-run"},
+      {"title": "TLS 周围的空间表达梯度，图 4", "language": "r", "url": "https://github.com/Coolgenome/Pan-Cancer_Spatial_Atlas_TLS/blob/8f376e89eb378e000fd410e691993392e81474c8/code/Fig4.R", "validation_status": "source-reviewed-not-run"},
+      {"title": "CRC 的成熟分期 × 组织位置，图 5C 计数与行比例", "language": "r", "url": "https://github.com/Coolgenome/Pan-Cancer_Spatial_Atlas_TLS/blob/8f376e89eb378e000fd410e691993392e81474c8/code/Fig5.R#L189-L193", "validation_status": "fixed-input-counts-checked"},
+      {"title": "H&E 候选区域的两步分类入口及依赖", "language": "shell", "url": "https://github.com/Coolgenome/Pan-Cancer_Spatial_Atlas_TLS/blob/8f376e89eb378e000fd410e691993392e81474c8/code/Fig6.sh", "validation_status": "source-reviewed-not-run"},
+      {"title": "H&E 图块第一步预测", "language": "python", "url": "https://github.com/Coolgenome/Pan-Cancer_Spatial_Atlas_TLS/blob/8f376e89eb378e000fd410e691993392e81474c8/code/yolo_step1.py", "validation_status": "source-reviewed-not-run"},
+      {"title": "H&E 图块第二步预测", "language": "python", "url": "https://github.com/Coolgenome/Pan-Cancer_Spatial_Atlas_TLS/blob/8f376e89eb378e000fd410e691993392e81474c8/code/yolo_step2.py", "validation_status": "source-reviewed-not-run"},
+      {"title": "按队列汇总 H&E 检测并关联结局，图 6", "language": "r", "url": "https://github.com/Coolgenome/Pan-Cancer_Spatial_Atlas_TLS/blob/8f376e89eb378e000fd410e691993392e81474c8/code/Fig6.R", "validation_status": "source-reviewed-not-run"}
+    ],
+    "adaptations": [
+      {"title": "SCST R 示例：按切片和组织位置汇总成熟分期", "language": "r", "reference": "examples/studies/tls_maturation_by_section.R", "validation_status": "smoke-tested-fixed-input", "validation_record": "examples/studies/tls-maturation-validation.json"}
+    ],
+    "planning_steps": [
+      "先确定起点。有逐 TLS 的成熟标签和组织位置时直接汇总；有表达计数和配准图像时先定位结构并审核标志；只有 H&E 时另走图像检测与分期分支。",
+      "保留患者、样本、切片、组织区、TLS 标识和未评估区域。逐个核对 E/P/S 标签；比较切片内成熟构成时以该切片该组织区有标签的 TLS 数为分母，复查图 5C 时改为同一成熟阶段的总数。",
+      "距离梯度需要组织掩膜、空间尺度和到 TLS 的距离。先在切片内比较，再按患者归纳方向。空间距离描述位置关系。",
+      "生存和疗效比较另需患者级结局、治疗、随访与独立评估队列；保留经评估的 TLS 阴性患者，记录扫描面积、缺失分期和多个切片的汇总规则。"
+    ]
+  }
+]
