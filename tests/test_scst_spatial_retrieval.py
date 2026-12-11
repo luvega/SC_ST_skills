@@ -54,3 +54,7 @@ def test_public_spatial_queries_use_documented_platform_cases(tmp_path):
     result = query("Visium HD H&E 核分割", "--language", "python")
     assert result["resolved"]["task"] == "nuclei-segmentation"
     assert [item["unit_id"] for item in result["candidates"]] == ["scst-spatial-visium-hd-nuclei-python"]
+    result = query("Visium HD H&E 核分割到 2 µm bin 归属与细胞计数矩阵", "--language", "python")
+    assert result["resolved"]["task"] == "bin-to-cell"
+    assert [item["unit_id"] for item in result["candidates"]] == ["scst-spatial-visium-hd-bin-to-cell-python"]
+    assert result["candidates"][0]["evidence_status"] == "historical-only"
