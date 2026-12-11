@@ -309,5 +309,70 @@
     "tested_input_manifest_sha256": "1c148bd5e341982246ffbe97e7a7b8fc4bf0a0b1a82320192ad1c42a740cb817",
     "tested_helper_path": "examples/spatial/visium_hd_nuclei.py",
     "tested_helper_sha256": "ca0afa9d0b97adfee2161dcc9d20ea97947c6f0e0d459b69aa3f7b1a42af90e9"
+  },
+  {
+    "unit_id": "scst-spatial-visium-hd-tile-sensitivity-python",
+    "case_id": "scst-spatial-visium-hd-tile-sensitivity-python",
+    "kind": "code",
+    "source_title": "Visium HD nucleus expansion sensitivity on paired core and context tiles",
+    "source_path": "examples/spatial/visium_hd_tile_sensitivity.py",
+    "local_code_path": "examples/spatial/visium_hd_tile_sensitivity.py",
+    "source_family": "scst-spatial",
+    "source_role": "generated-adaptation",
+    "source_version": "ea37b275d536ed065d155594b67ba9ace4d74386c85de74f7eee2b7f6b11e2f2",
+    "language": "python",
+    "framework": "scipy",
+    "chapter_ids": [
+      "17"
+    ],
+    "platform": [
+      "Visium HD"
+    ],
+    "tasks": [
+      "nucleus-expansion-sensitivity"
+    ],
+    "source_origins": [
+      {
+        "source_title": "10x Visium HD Tiny Mouse Brain developer data",
+        "source_url": "https://www.10xgenomics.com/support/software/space-ranger/4.0/resources/visium-hd-example-data",
+        "source_role": "public-data",
+        "source_version": "Space Ranger 4.0.1"
+      },
+      {
+        "source_title": "10x Space Ranger segmented outputs",
+        "source_url": "https://www.10xgenomics.com/support/software/space-ranger/4.0/analysis/outputs/segmented-outputs",
+        "source_role": "vendor-format",
+        "source_version": "Space Ranger 4.0"
+      },
+      {
+        "source_title": "10x image processing and cell segmentation",
+        "source_url": "https://www.10xgenomics.com/support/software/space-ranger/4.0/algorithms-overview/image-processing#cell-segmentation",
+        "source_role": "method-reference",
+        "source_version": "Space Ranger 4.0"
+      }
+    ],
+    "input_object": [
+      "同一 10x 数据的核心框、带缓冲框与 paired StarDist 整数掩膜",
+      "同一次 Space Ranger raw 2 µm H5、位置表、scalefactors 和分割映射"
+    ],
+    "dependencies": [
+      "numpy",
+      "scipy",
+      "h5py",
+      "pyarrow"
+    ],
+    "constraints": [
+      "核心框互不重叠。实测半径为 0、2、4、8 µm，分开保留裁图上下文与扩张边缘。"
+    ],
+    "adaptation_points": [
+      "用同一原图标注裁框，检查缓冲区宽度与图像物理尺度，固定比较的组织内 bin。"
+    ],
+    "validation_status": "smoke-tested-fixed-input",
+    "historical_validation_record": "examples/spatial/validation-record.json",
+    "validation_manifest": "outputs/maintenance/visium_hd_tiles/validation-manifest.json",
+    "tested_input_manifest": "outputs/maintenance/visium_hd_tiles/source-manifest.json",
+    "tested_input_manifest_sha256": "f878cdbcb3a3306788e10cea42105e06b812d083a79a5b2dbfb111f7515350dd",
+    "tested_helper_path": "examples/spatial/visium_hd_bin_to_cell.py",
+    "tested_helper_sha256": "6fddbd908313d5fb9dd2a05ca17b8c5f9720d9a45bf24d3ed4d09df995ac3101"
   }
 ]

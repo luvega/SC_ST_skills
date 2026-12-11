@@ -24,6 +24,7 @@ TASK_TERMS = {
     "pseudobulk": ("pseudobulk", "pseudo-bulk", "伪批量"),
     "velocity": ("velocity", "scvelo"),
     "spatial-qc": ("spatial qc", "spatial quality", "空间质控"),
+    "nucleus-expansion-sensitivity": ("nucleus expansion sensitivity", "核扩张距离", "核扩张敏感性", "多图块扩张"),
     "bin-to-cell": ("bin-to-cell", "bin to cell", "bin assignment", "bin 归属", "bin归属", "细胞计数矩阵"),
     "segmentation-qc": ("segmentation qc", "segmentation audit", "分割质控", "分割结果核查"),
     "nuclei-segmentation": ("nuclei segmentation", "nuclear segmentation", "stardist", "核分割"),
@@ -52,7 +53,8 @@ TASK_TERMS = {
     "load-data": ("read", "load-data", "读取"),
     "spatial": ("spatial", "空间"),
 }
-SPATIAL_TASKS = {"segmentation", "segmentation-qc", "nuclei-segmentation", "bin-to-cell", "niche", "neighborhood", "deconvolution", "image"}
+SPATIAL_TASKS = {"segmentation", "segmentation-qc", "nuclei-segmentation", "bin-to-cell",
+                 "nucleus-expansion-sensitivity", "niche", "neighborhood", "deconvolution", "image"}
 COMPARISON_TASKS = {"pseudobulk", "differential", "differential-expression"}
 HD_UNITS = {"bin": ("bin", "binned", "bins", "分箱"),
             "cell": ("segmented", "segmentation", "cell", "cells", "分割细胞", "分割")}

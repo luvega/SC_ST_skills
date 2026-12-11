@@ -142,3 +142,8 @@ relations: []
 
 - 用同一份 10x Tiny Mouse Brain 数据重跑 StarDist，通过 crop/fullres 变换和 bin 中心归属汇总稀疏矩阵。用同一图块对照预测与官方覆盖，再用整份 raw 2 µm 输入和官方映射逐元素重建官方过滤矩阵。
 - 第 17 章新增手算、步骤、同框读图和固定数据记录。案例 ID `scst-spatial-visium-hd-bin-to-cell-python`。本地验收保存在 `outputs/maintenance/visium_hd_chain/`。
+
+## [2026-12-11] 教材 | Visium HD 多图块扩张敏感性
+
+- 在同一 10x 开发切片的三个核心框比较 0、2、4、8 µm。每个框分别做独立推断和有缓冲区推断，再固定同一掩膜拆开扩张边缘效应。
+- 同范围对照 Space Ranger，独立逐项复算 42 份稀疏矩阵并核对守恒。第 17 章新增对照图、用法和边界，固定输入记录见 `scst-spatial-visium-hd-tile-sensitivity-python`。

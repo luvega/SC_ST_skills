@@ -75,3 +75,9 @@ SP00第5课公开页面提供可视化课次定位，没有把课程入口页当
 - [Space Ranger 4.0 空间输出](https://www.10xgenomics.com/support/software/space-ranger/4.0/analysis/outputs/spatial-outputs)把 fullres 的行、列分别定义为 y、x。图块例用原像素中心和 Pillow 裁图边缘间的半像素换算。同一数据的官方多边形与位置表同框复核。
 - [Space Ranger 4.0 分割输出](https://www.10xgenomics.com/support/software/space-ranger/4.0/analysis/outputs/segmented-outputs)定义 2 µm 方格连接、`in_cell`、`in_nucleus` 及 cell ID。实际归档表头小写，ID 带 `-1`。使用 raw 2 µm 汇总到官方过滤细胞可逐项一致，提前使用 filtered 2 µm 会丢计数。
 - [Space Ranger 图像处理说明](https://www.10xgenomics.com/support/software/space-ranger/4.0/algorithms-overview/image-processing#cell-segmentation)记载定制 StarDist 模型和最近核扩张。教材另用公开预训练模型和 2 µm 扩张演示，比较共同 bin 的归属和 UMI。没有细胞真值，不能用重叠作为准确率。
+
+## 第17章补充核查：多图块和扩张边缘
+
+- 源数据同为 4.0.1 小鼠脑开发归档。三个核心框按 H&E 位置选择，互不重叠。两个内部图块和一个可见组织边缘图块均沿用同一次 Space Ranger 的位置和组织标记。
+- 对同一套带缓冲区掩膜先裁再扩、先扩再裁，可以检验核心区以外的核给归属带来的影响。独立核心掩膜和缓冲区掩膜各自进行百分位归一化，两者差异同时含模型输入上下文改变。
+- 每个半径比较同一组组织内 2 µm bin，并以官方 `in_nucleus` 和 `in_cell` 作同区域参照。检查逐基因的已分配、未分配和原始输入，重叠比例的分母采用并集。
