@@ -31,12 +31,16 @@ def python_reads_h5ad(tree):
     return False
 
 
-def inspect_candidate(candidate, *, read_h5ad=False):
+def inspect_candidate(candidate, *, read_h5ad=False, operation=None, exclude_doublet=False):
     source = Path(candidate.get("relative_source_path") or "")
     language = candidate.get("language", "")
     script_suffix = {"python": ".py", "r": ".r", "shell": ".sh"}.get(language)
     try:
-        code = Path(candidate["local_code_path"]).read_text(encoding="utf-8-sig")
+        code = Path(candidate["local_code_path"]).read_bytes().decode("utf-8-sig")
+        # Match Windows readLines() on R exports containing CR CR LF.
+        if language == "r":
+            code = code.replace("\r\r\n", "\n")
+        code = code.replace("\r\n", "\n").replace("\r", "\n")
     except (OSError, UnicodeError):
         return "context-dependent-fragment", "unreadable", "候选文件无法按 UTF-8 读取。"
 
@@ -79,8 +83,69 @@ def inspect_candidate(candidate, *, read_h5ad=False):
         return form, "extraction-damaged", "发现文档标记或残缺语法，回到原始来源核对。"
     if syntax_error is not None:
         return form, "syntax-error", f"Python 语法检查失败，第 {syntax_error.lineno} 行。"
+    if language == "python" and notebook and "<-" in unquoted and re.search(
+        r"(?m)^\s*(?:library\s*\(|\w+::\w+|%%R\b)", unquoted
+    ) and not re.search(r"(?m)^(?:from|import)\s", unquoted):
+        return form, "input-mismatch", "该 Notebook 的调用和赋值符合 R 语法，不能当作 Python 使用。"
+    call = None
+    if operation == "fraction":
+        for match in re.finditer(r"\b(table|crosstab|group_by|groupby)\s*\(", unquoted, re.I):
+            closing = re.match(r"(?:[^()\n]|\([^()\n]*\))*\)", unquoted[match.end():])
+            if not closing:
+                continue
+            end = match.end() + closing.end()
+            args = code[match.end():end]
+            if not re.search(r"sample|donor|patient|orig\.ident|replicate", args, re.I):
+                continue
+            if match[1].lower().startswith("group") and not re.search(
+                r"\b(?:n|size|count|value_counts)\s*\(", unquoted[end:end+240]
+            ):
+                continue
+            call = match
+            break
+        if not call:
+            return form, "input-mismatch", "未定位到按样本制表或分组计数的调用。"
+    if operation == "pseudobulk" and not candidate.get("case_id"):
+        aggregation = re.search(
+            r"\b(?:get_pseudobulk|pseudobulk|aggregateAcrossCells|aggregateData|AggregateExpression|"
+            r"aggregate_counts|sumCountsAcrossCells|make_pseudobulk)\s*\(|"
+            r"groupby\([^\n]+\).*?\.sum\(|(?:rowSums|colSums)\s*\(\w+\[\s*,\s*\w+", unquoted, re.I)
+        fields = re.sub(r"(?m)#.*", "", code).lower()
+        averages = re.search(r"""(?:statistics|mode|use\.assay\.type)\s*=\s*["'](?:mean|median|logcounts)["']""", fields)
+        if not aggregation or averages or not (
+            re.search(r"sample|donor|patient|replicate|orig\.ident|subject", fields)
+            and re.search(r"groups_col|cell[._ ]?type|collabels|cluster|annotation|label|group\.by|cell[._ ]?class", fields)
+        ):
+            return form, "input-mismatch", "没有同时定位到所需的计数汇总与样本层级证据。单独的差异分析调用不足以完成 pseudobulk。"
+        call = aggregation
     if read_h5ad and not (python_reads_h5ad(tree) if tree is not None else H5AD_CALL.search(unquoted)):
         return form, "input-mismatch", "该文件没有可定位的 H5AD 读取调用。"
+    if operation == "doublet" or exclude_doublet:
+        detector = {"python": r"scrublet|scrub_doublets|doublet_detection",
+                    "r": r"scDblFinder|doubletFinder(?:_v3)?|computeDoubletDensity"}.get(language)
+        detected = detector and re.search(rf"\b(?:{detector})\s*\(", unquoted, re.I)
+        if detected and exclude_doublet:
+            return form, "input-mismatch", "该脚本包含本次排除的双细胞检测调用。"
+        if not detected and operation == "doublet":
+            return form, "input-mismatch", "未定位到该语言的双细胞检测调用。读取或展示外部标记不能代替检测。"
+        if detected:
+            call = detected
+    if call:
+        number = code.count("\n", 0, call.start()) + 1
+        line = code.splitlines()[number - 1].partition("#")[0].strip()
+        candidate["match_reason"].update(operation_line=number, operation_code=line,
+                                         operation_call=call[0].split("(")[0].strip())
+    if operation == "fastq-to-count":
+        command = re.search(
+            r"(?m)^\s*(?:\S*/)?(cellranger\s+(?:count|multi)|spaceranger\s+count|simpleaf\s+quant|"
+            r"salmon\s+alevin|alevin-fry\s+quant|STAR\b(?=[^#]*?--soloType))\b", unquoted)
+        if not command:
+            return form, "input-mismatch", "未定位到从测序读段开始的计数或定量命令。"
+        tool = command[1]
+        note = "需要上一步比对结果，不能直接读取 FASTQ。" if tool.startswith("alevin-fry") else "须核对读段结构及输出格式。"
+        return form, "structure-checked", f"定位到 {tool}。{note}"
+    if operation == "velocity" and not re.search(r"\b(?:velocity|velocity_graph|gene_relative_velocity_estimates)\s*\(", unquoted):
+        return form, "input-mismatch", "未定位到速度估计或速度图计算，需另查原方法。"
     if form == "notebook-cell":
         return form, "notebook-context", "在原 Notebook 中核对单元顺序、内核及 magic。"
     if tree is not None:

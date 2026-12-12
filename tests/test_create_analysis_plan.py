@@ -49,3 +49,31 @@ def test_version_conflicts_remain_unresolved_in_plan(tmp_path):
     text = module.render_plan("QC", context, [candidate], "qc", "R", None)
     assert "尚未选择适用版本" in text
     assert "old/source.R" in text and "new/source.R" in text
+
+
+def test_plan_respects_missing_inputs_and_hard_constraints(tmp_path):
+    context = module.discover_context(tmp_path, [], None)
+    for goal, language, platform, required, excluded in [
+        ("H&E TLS 整片检测", "R", None, "暂不安排图像推断", "tls_he_scan.py"),
+        ("H&E TLS 整片检测", "Python", "Visium HD", "是否另有 H&E", "tls_he_whole.py"),
+        ("配对比较 T 细胞比例", "R", None, "百分点", "基因计数"),
+        ("没有 spliced 和 unspliced，想做 velocity", "Python", None, "无法据此估计", "先拟合"),
+        ("只有 FASTQ，后续想质控", None, None, "条形码", "尚未指定表达对象"),
+    ]:
+        draft = module.render_plan(goal, context, [], None, language, platform)
+        assert required in draft and excluded not in draft
+
+
+def test_composition_direction_uses_explicit_reference(tmp_path):
+    context = module.discover_context(tmp_path, [], None)
+    draft = module.render_plan("占比变化", context, [], "composition", "R", None,
+                               design={"target": "Mono", "contrast": ("post", "pre")})
+    assert "pre 减 post" in draft and "Mono" in draft and "分母" in draft
+
+
+def test_table_summary_does_not_require_redetection_when_slides_exist(tmp_path):
+    context = module.discover_context(tmp_path, [], None)
+    draft = module.render_plan("HE 全切片还在，已标好 TLS 分期。只想按患者汇总成熟占比",
+                               context, [], None, None, None)
+    assert "tls-table" in draft and "患者有明确分期的结构总数" in draft
+    assert "无需重新检测" in draft and "tls_he_scan" not in draft

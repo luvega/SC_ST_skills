@@ -37,6 +37,20 @@ quarto render book --to html --no-execute
 
 运行 `./scripts/install_scst_skill.ps1` 建立本机 Codex skill 的目录联接。全局入口指向仓库维护的同一份 skill；它读取中心代码库，将方案写入当前研究项目。
 
+**咨询具体课题时，先指定交接材料。** 例如「请用 $scst，先读项目 README 和样本表。刺激后 CD8 在 T 细胞里的份额怎么比？先核对分母和完整供体对数，只讨论，不写文件。」交接说明里写明哪些文件还没收到，能避免把计划交付的图像或坐标当作现有数据。
+
+如果希望同一项目的简短咨询也先读资料，可以在本仓库运行 `./scripts/install_scst_skill.ps1 -CodexDirectory 'E:/Research/CurrentProject/.agents'`。先换成实际研究项目路径，确认联接可用后，在该项目的 `AGENTS.md` 中酌情加入下段。保留原有规则，只有全局入口时请使用上面的直接提问方式。
+
+> 项目中涉及单细胞、空间组学研究判断或选图咨询时，先读 .agents/skills/scst/SKILL.md 和项目的 README，再回答。仅翻译、普通排版、通用绘图以及服务器问题不触发。尊重用户对执行、检索和文件写入的限制。
+
+**只核对设计**时，下面的例子假设每名供体每个条件有一行 CD8 记录。`n_cells` 是该样本的 CD8 细胞数，`t_pool` 是同一样本中项目定义的 T 细胞总数。执行前按实际表替换列名与组名。
+
+```powershell
+python scripts/create_analysis_plan.py --project E:/Research/CurrentProject --check-design --goal "刺激后 CD8 在 T 细胞里的份额" --task composition --metadata subsets.csv --target-cell-type CD8 --contrast ctrl stim --count-col n_cells --denominator-col t_pool
+```
+
+若问有多少份样本检出 CD8，换用 `--task sample-detection`。各组分母包含本组所有可评价样本。若只比较完整配对，须按供体取两组可评价名单的交集。母群大于零时，目标数为零表示未检出。分母为零或记录不完整时，另列原因。命令仅核对样本表，计数来源与细胞注释仍需查原始记录。
+
 只读检索：
 
 ```powershell

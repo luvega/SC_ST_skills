@@ -1,6 +1,6 @@
 # 分析任务路由
 
-先确定输入层级、平台和研究目标，再选择方法与代码来源。
+先确定研究者要比较的量，再选择输入层级、平台和代码。询问“治疗后 T 细胞有没有变化”时，先看表里是细胞总数、分群数还是基因计数。只有配对信息时先确认终点。已有分期表、图块和整片分别用 `tls-table`、`tls-he`、`tls-he-whole`。明确没有细胞级分割时保留原始分箱作为观测单位。
 
 ## 三行分析模型
 
@@ -42,7 +42,7 @@ H&E 整片用 [`tls-he-whole`](../../examples/studies/tls-he-whole.md)。先用 
 
 - Python/scverse：外部 `scanpy`、`anndata`、`scvi-tools`、`scvelo` 与 `cellxgene-census` 可供方法参考；SCST 来源与验证状态单独记录。
 - 下游统计：按统计单位和比较设计使用 `pathway-enrichment`、`pydeseq2`、`statsmodels`、本地 `statistical-analysis`、本地 `networkx` 和 `umap-learn`。
-- 真实数据图：生物信息模块模板优先 `bioinformatics-figureya-plotting`，发表用图优先本地 `scientific-visualization`；K-Dense `matplotlib`/`seaborn` 作为参考。
+- 真实数据图按[图表建议与模板](figure-planning.md)分开处理选图、找模板与实际绘制。项目的分析单位、平台和语言约束贯穿三步。
 - 教材图示：本地 `markdown-mermaid-writing` 保存可版本管理的图源；本地 `scientific-schematics` 用于生成概念/流程图；K-Dense `infographics` 可供章节概括图参考。
 - 生成示意图或信息图只用于表达，不能验证生物学结果、复刻论文图片或替代本地数据图。
 

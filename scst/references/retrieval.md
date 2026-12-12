@@ -1,6 +1,17 @@
 # 代码检索接口
 
+每条候选的 `handoff.input` 给出前置文件或对象，`output` 说明预期产物，`next` 说明交给下一步前需要核对什么。结合原件、依赖和当前项目逐项比对。固定案例的字段、供体数与分组名只适用于该例。交接说明不改变验证状态，也不能证明项目已具备这些文件。
+
 中心库脚本：`scripts/query_code_library.py`。它读取 JSONL 索引，返回代码候选与匹配依据。无需安装 Scanpy、Seurat 或数据库服务。
+
+在当前研究项目中，可直接通过已联接的技能目录调用原脚本。入口自动定位中心库，保留工作目录和原脚本参数。省略 `--project` 时，方案写入当前项目的 `docs/analysis_plans/`。
+
+```powershell
+python -X utf8 '<技能目录>/scripts/scst.py' query --query '供体配对 pseudobulk' --language R --json
+python -X utf8 '<技能目录>/scripts/scst.py' plan --goal '供体配对 pseudobulk' --language R
+```
+
+若找不到脚本，请将技能目录重新联接到完整仓库的 `scst/`。若两份索引都缺失，请恢复公开索引或本地完整索引，不要创建空库。
 
 完整本地索引优先。公开克隆使用 `public_code_units.jsonl`，代码候选来自随仓库提供的精选脚本。没有匹配脚本时，`source_hints` 提供可查阅的来源，`gap_reason` 说明缺口。输出的 `index_scope` 区分 `complete-local` 与 `public-metadata`。第 6、10、17 章的教学路线来自[教学案例清单](../../examples/scst_teaching_cases.json)，在两种索引模式均可按 ID 查找。
 
@@ -37,7 +48,13 @@ Science TLS 卡的 `author_modules` 指向作者固定提交中的具体图或�
 
 中文任务词、英文函数和多任务标签共同参与匹配。`candidate_scope: source-reference` 表示来源参考，需要核对上下文和依赖。`candidate_scope: fixed-input-reference` 表示固定教材输入的参考脚本，需要核对新项目是否适用。
 
-检索对排序后的候选核对实际文件，默认补足五条合格结果。`candidate_form` 说明怎样使用候选：
+`resolved` 包括实际任务、语言、平台、观测单位、操作和明确缺失的计数层。自然语言中的排除条件和单一语言选择用于过滤，显式参数可纠正推断。核对实际输入后再使用，尤其注意多个平台、否定和配对描述。`endpoint-unknown` 时先确认比较的量。`partial-match` 表示只定位到相关操作，尚未确认能完成整个请求。
+
+`--json` 默认返回最多五条候选。普通输出与草稿默认展示一到三条。显式 `--limit` 可调整数量。`applicability` 说明初步适用范围。只有读到实际代码并核对项目对象、关键字段、前置依赖、操作和输出，才能称为可直接复用。只找到标签导入、绘图或评分时，指出还缺哪一步。双细胞检测、上游定量、速度估计等只检查部分常见调用，未命中时保留资料入口和检索范围。
+
+按研究案例检索时先看对应方法卡的作者资料与改写脚本。普通同名工具或绘图代码不自动列为该研究的实现。`exclude_doublet` 为真时排除已识别的双细胞检测调用，仍须核对脚本是否导入外部评分。已有 Visium HD 细胞矩阵的质控与从 bin 生成细胞矩阵分开查。
+
+`candidate_form` 说明怎样使用候选。
 
 | 值 | 含义 |
 |:---|:---|
@@ -49,6 +66,14 @@ Science TLS 卡的 `author_modules` 指向作者固定提交中的具体图或�
 
 `historical_validation_status` 记录已有实测。`evidence_status: historical-only` 表示已匹配历史记录和维护脚本，当前没有独立核对的本地运行清单。`manifests-matched` 表示脚本与清单匹配且输入输出文件存在，文件内容哈希待检查。`--verify-files` 的 `files-verified` 表示已核对清单所列输入和输出哈希。缺失、变化或失败的证据带有具体原因。`validation_method_reviews` 保留单项方法限制，例如第 6 章 R 的 SCTransform 收敛未确认。
 
-统计检索必须继续检查样本层级、raw counts、contrast 与配对/批次；空间检索必须检查 spot/bin/cell、坐标、图像比例、segmentation 与切片身份。源码文件不可访问时说明可追溯性限制。
+方法卡适配项与索引案例都要看 `historical_validation_status`、`evidence_status` 和 `evidence_reason`。适配项的 `validation_status` 保留原记录口径，单看该字段不能认定本机文件或当前项目已验证。`registered-only` 只有登记。`changed`、`missing`、`invalid` 分别表示文件变化、缺失或证据无效。原件实测范围仍按原版本记录，另行适配后需重新核对。
+
+统计检索先看原始计数在哪一层，再核对汇总键、比较方向和配对或批次。若同一供体有两个条件，仅按供体和细胞类型求和会把两次测量并为一列。逐列核对每个样本键只对应一个条件，汇总前后逐基因核对计数。只用 condition 建模的示例还需补供体项并重查秩。比例表若只列观察到的群，必须先对齐合格样本清单，才能区分零和缺访。
+
+候选筛选依据常见调用与字段，可能漏掉自定义函数。原 Notebook 与检查点重复时优先原本。查看指定版本直接按代码 ID 查。表格调用、聚合步骤和完整检验要分开说明。即使文件形态是独立脚本，也可能只有一行可借用。适配时分别列出原件状态、改动、固定输入实测和新项目尚缺的证据。
+
+占比制表、双细胞检测和部分 pseudobulk 聚合会在 `match_reason` 中给出候选文件的起始行 `operation_line` 与代码 `operation_code`。按函数名复核原文，特别是换行符转换过的文件。制表与检测的同目录、同来源系列中，重复单行调用只展示一条，未审校课程汇编与摘要按同一课程系列和版本比较。已遇到的同调用 ID 见 `same_call_ids`，可逐个直查不同上下文。只合并本次借用的步骤，输入质量、后续流程和验证状态各自独立。分组后有计数操作也需核实分母，检查缺失类别是否漏记。
+
+空间检索核对 spot、bin 或分割细胞、坐标、图像比例、分割版本和切片身份。源码文件不可访问时说明可追溯性限制。
 
 来源关系和完整任务目录见 [来源图](source-map.md) 与 [章节目录数据](../../references/scst_chapters.json)。本地实测证据只适用于登记过的脚本与固定案例。
