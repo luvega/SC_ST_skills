@@ -1,0 +1,17 @@
+{
+  "record_sha256": "be1d5b020d0d8e00c941fe2e142f2c9f30a1f731b5592e51e155d50846a452d6",
+  "script_sha256": "c828124c7749a06d5c05aa6deb94efd61b7a373759d758f84f20181949469391",
+  "font": "Microsoft YaHei",
+  "matplotlib": "3.11.2",
+  "opencv": "4.12.0",
+  "real_data": true,
+  "study": "https://doi.org/10.1126/science.adz2742",
+  "slide": "https://api.gdc.cancer.gov/data/f8127af7-a598-48bf-94f7-f7d395ba0b52",
+  "source": "TCGA Research Network. Tissue mask, window overlays, mapped crop and scores by SCST.",
+  "annotation": "Mart van Rijthoven, doi:10.5281/zenodo.10614928 and 10614942, CC BY-NC 4.0. Rasterized and overlaid.",
+  "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+  "sha256": {
+    "tls-he-whole-coverage.png": "4604fcd49b6475b0def28c0999d6ab50d98a7ac0d15161236f1b98dc041dff4a",
+    "tls-he-whole-comparison.png": "e3d5483a54e9f465dec98445dcec54664aea4ac2f07e8d2911839858e01c11bb"
+  }
+}

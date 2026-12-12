@@ -598,5 +598,107 @@
     "validation_manifest": "outputs/maintenance/tls_he_20261212/classify-validation.json",
     "tested_input_manifest": "outputs/maintenance/tls_he_20261212/classify-inputs.json",
     "tested_input_manifest_sha256": "d8b29f2eb0dbf006c394b37a2efb208e558ae727eca61481db1978b611e14027"
+  },
+  {
+    "unit_id": "scst-spatial-tls-he-whole-python",
+    "case_id": "scst-spatial-tls-he-whole-python",
+    "study_id": "cho2026-tls-atlas",
+    "kind": "code",
+    "source_title": "TCGA 肺鳞癌 H&E 整片 TLS 检测、跨块去重与逐结构成熟分期",
+    "source_path": "examples/studies/tls_he_whole.py",
+    "local_code_path": "examples/studies/tls_he_whole.py",
+    "source_family": "scst-spatial",
+    "source_role": "generated-adaptation",
+    "source_version": "1e5ca2725c4f5ddd09975f5a863f17f7224a8105d2c109069efd842e5eec73f4",
+    "source_origins": [
+      {
+        "source_title": "Cho et al. Science, Fig. 6",
+        "source_url": "https://doi.org/10.1126/science.adz2742",
+        "source_role": "paper",
+        "source_version": "2026"
+      },
+      {
+        "source_title": "作者图块、两步分类权重与代码",
+        "source_url": "https://github.com/Coolgenome/Pan-Cancer_Spatial_Atlas_TLS/tree/8f376e89eb378e000fd410e691993392e81474c8",
+        "source_role": "author-repository",
+        "source_version": "8f376e89"
+      },
+      {
+        "source_title": "HookNet-TLS 配置",
+        "source_url": "https://github.com/DIAGNijmegen/pathology-hooknet-tls/blob/573680a5b962b1acae88cdeb6f8b1c9597570539/hooknettls/configs/config.yml",
+        "source_role": "model-config",
+        "source_version": "573680a5"
+      },
+      {
+        "source_title": "HookNet 源码",
+        "source_url": "https://github.com/DIAGNijmegen/pathology-hooknet/tree/3f2a28a4e91c7d4e70502ee11a50fb10c798ef65",
+        "source_role": "model-code",
+        "source_version": "3f2a28a4"
+      },
+      {
+        "source_title": "HookNet-TLS 权重",
+        "source_url": "https://doi.org/10.5281/zenodo.10614942",
+        "source_role": "model-weights",
+        "source_version": "10614942 · CC BY-NC 4.0"
+      },
+      {
+        "source_title": "参考轮廓",
+        "source_url": "https://doi.org/10.5281/zenodo.10614928",
+        "source_role": "reference-annotation",
+        "source_version": "10614928 · CC BY-NC 4.0"
+      },
+      {
+        "source_title": "TCGA Research Network · GDC",
+        "source_url": "https://portal.gdc.cancer.gov/files/f8127af7-a598-48bf-94f7-f7d395ba0b52",
+        "source_role": "public-data",
+        "source_version": "TCGA-56-8628-01Z-00-DX1"
+      },
+      {
+        "source_title": "Cho 等同片分期汇总",
+        "source_url": "https://github.com/Coolgenome/Pan-Cancer_Spatial_Atlas_TLS/blob/8f376e89eb378e000fd410e691993392e81474c8/data/TLS_classification_TCGA.rds",
+        "source_role": "author-results",
+        "source_version": "8f376e89"
+      },
+      {
+        "source_title": "HookNet-TLS 检测测试表",
+        "source_url": "https://github.com/DIAGNijmegen/pathology-hooknet-tls/blob/573680a5b962b1acae88cdeb6f8b1c9597570539/paper/datasources.zip",
+        "source_role": "author-results",
+        "source_version": "573680a5"
+      }
+    ],
+    "platform": [
+      "H&E"
+    ],
+    "tasks": [
+      "tls-he-whole"
+    ],
+    "language": "python",
+    "framework": "HookNet-TLS + Ultralytics",
+    "chapter_ids": [
+      "24"
+    ],
+    "context": "Cho et al. Science 10.1126/science.adz2742 H&E TLS WSI 全切片 组织掩膜 重叠滑窗 跨块去重 原图坐标 漏检 误检 分期 按切片汇总",
+    "input_object": [
+      "固定 TCGA-56-8628-01Z-00-DX1.svs、HookNet 代码与权重、两份 YOLO 权重，预测固定后读取公开人工 XML。"
+    ],
+    "dependencies": [
+      "检测、合并和核对用 Python 3.11、tensorflow 2.15.1、numpy 1.26.4、openslide-python 1.4.7、openslide-bin 4.0.1.2、opencv-python-headless 4.10.0.84、Pillow 13.0.0",
+      "逐结构分期用 Python 3.12、ultralytics 8.3.176、torch 2.8.0+cpu、torchvision 0.23.0+cpu、numpy 2.2.6、opencv-python 4.12.0.88、Pillow 13.0.0"
+    ],
+    "constraints": [
+      "本例的像素间距和文件校验值只适用于指定切片。",
+      "请遵守检测权重和标注的 CC BY-NC 4.0 许可，分类模型参见作者仓库的使用条件。"
+    ],
+    "adaptation_points": [
+      "将 tls_he_scan.py、tls_he_whole.py、tls_he_detect.py、tls_he_classify.py 放在一起。按 examples/studies/tls-he-whole.md 分用检测与分期环境。",
+      "换片须重新核对尺度、染色、组织掩膜和重叠窗口，按结构 ID 核对原图与参考标注，保留未决分期和病理复核状态。"
+    ],
+    "validation_status": "smoke-tested-fixed-input",
+    "historical_validation_record": "examples/studies/tls-he-whole-validation.json",
+    "validation_manifest": "outputs/maintenance/tls_whole_20261212/validation.json",
+    "tested_input_manifest": "outputs/maintenance/tls_whole_20261212/inputs.json",
+    "tested_input_manifest_sha256": "3f07bcc252a06b3d1935956c46be2709c68b3c7c632725dcd7d90f77e413921b",
+    "tested_helper_path": "examples/studies/tls_he_scan.py",
+    "tested_helper_sha256": "e5af1cc7f7c1c23cec975ae3f6a5a11a79fd913db71a9885f1d705ffdd33f859"
   }
 ]

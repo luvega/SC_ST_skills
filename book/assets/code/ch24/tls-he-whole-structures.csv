@@ -1,0 +1,2 @@
+slide,TLS_ID,x,y,w,h,step1,mature_score,step2,primary_score,secondary_score,predicted_stage,reviewed_stage,review_status,matched_reference,best_iou
+TCGA-56-8628-01Z-00-DX1,TLS_001,10158,11940,1388,1290,Mature,0.982304573059082,Primary,0.9595289826393127,0.04047102853655815,P-TLS,,unreviewed,Annotation 0,0.6108921731501853

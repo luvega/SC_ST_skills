@@ -18,7 +18,7 @@ def test_study_methods_in_public_query_and_plan(tmp_path):
     scripts = [ROOT / "scripts" / name for name in ("query_code_library.py", "create_analysis_plan.py")]
     for path in [index, *studies, *scripts, ROOT / "examples/spatial/cases.json", *ROOT.glob("scripts/scst_*.py"),
                  *ROOT.glob("examples/studies/*.py"), *ROOT.glob("examples/studies/*.R"),
-                 *ROOT.glob("examples/studies/*.json")]:
+                 *ROOT.glob("examples/studies/*.json"), ROOT / "examples/studies/tls-he-whole.md"]:
         target = public / path.relative_to(ROOT)
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(path, target)
@@ -55,7 +55,8 @@ def test_study_methods_in_public_query_and_plan(tmp_path):
     text = Path(plan["plan"]).read_text(encoding="utf-8")
     assert "研究方法与移用步骤" in text and "低置信" in text and "23027610" in text
     tls, = run(query, "--query", "10.1126/science.adz2742", "--language", "Python", "--json")["study_methods"]
-    assert {Path(code["path"]).name for code in tls["adaptations"]} == {"tls_he_detect.py", "tls_he_classify.py"}
+    assert {Path(code["path"]).name for code in tls["adaptations"]} == {
+        "tls_he_detect.py", "tls_he_classify.py", "tls_he_whole.py"}
     assert {m["url"].split("/")[-1] for m in tls["author_modules"]} == {"yolo_step1.py", "yolo_step2.py"}
     assert all(m["validation_status"] == "smoke-tested-fixed-input" for m in tls["author_modules"])
     goal = "H&E TLS 检测和成熟分期"
@@ -73,7 +74,37 @@ def test_study_methods_in_public_query_and_plan(tmp_path):
     assert not run(query, "--query", goal, "--platform", "Visium HD", "--json")["candidates"]
     no_r = run(query, "--query", goal, "--language", "R", "--json")
     assert not no_r["candidates"] and not no_r["study_methods"][0]["adaptations"]
-    assert not run(query, "--query", "已有 TLS 分期表按切片汇总", "--json")["candidates"]
+    for term in ("已有 TLS 分期表按切片汇总", "已有整片 H&E TLS 分期表按切片汇总"):
+        table = run(query, "--query", term, "--json")
+        assert not table["candidates"] and table["resolved"]["task"] == "tls-table"
+        table_script, = table["study_methods"][0]["adaptations"]
+        assert Path(table_script["path"]).name == "tls_maturation_by_section.R"
+    whole = "H&E TLS 整片检测和成熟分期"
+    for args in (("--query", whole), ("--query", "TCGA 肺鳞癌 TLS 组织掩膜 重叠滑窗 跨块去重"),
+                 ("--query", "TLS WSI"), ("--query", "已有整片 H&E TLS 图像，检测后输出分期表"),
+                 ("--task", "tls-he-whole")):
+        reply = run(query, *args, "--verify-files", "--json")
+        assert reply["resolved"]["task"] == "tls-he-whole" and reply["resolved"]["platforms"] == ["H&E"]
+        code, = reply["candidates"]
+        assert code["unit_id"] == "scst-spatial-tls-he-whole-python"
+        assert code["evidence_status"] == "historical-only"
+        assert code["historical_validation_status"] == "smoke-tested-fixed-input"
+        assert code["validation_scope"] and code["validation_limitations"]
+        study, = reply["study_methods"]
+        assert study["id"] == "cho2026-tls-atlas"
+        adapter, = study["adaptations"]
+        assert Path(adapter["path"]).name == "tls_he_whole.py"
+        assert Path(adapter["validation_record_path"]).name == "tls-he-whole-validation.json"
+    assert not run(query, "--query", whole, "--platform", "Visium HD", "--json")["candidates"]
+    no_r = run(query, "--query", whole, "--language", "R", "--json")
+    assert not no_r["candidates"] and not no_r["study_methods"][0]["adaptations"]
+    whole_plan = run("create_analysis_plan.py", "--project", str(project), "--goal", whole, "--language", "Python")
+    text = Path(whole_plan["plan"]).read_text(encoding="utf-8")
+    assert whole_plan["analysis_executed"] is False and "spot/bin/cell" not in text
+    for expected in ("tls_he_whole.py", "tls-he-whole-validation.json", "tls-he-whole.md",
+                     "检测、合并和核对用 Python 3.11", "逐结构分期用 Python 3.12", "组织掩膜", "重叠滑窗", "跨块去重",
+                     "参考 XML", "step2_used", "未匹配", "独立病理", "historical-only"):
+        assert expected in text
     image_plan = run("create_analysis_plan.py", "--project", str(project), "--goal", goal,
                      "--language", "Python", "--verify-files")
     text = Path(image_plan["plan"]).read_text(encoding="utf-8")
@@ -93,6 +124,10 @@ def test_study_methods_in_public_query_and_plan(tmp_path):
     assert adapter["validation_record_path"] in text and tls_plan["analysis_executed"] is False
     assert "已有分期标签时提供逐 TLS 表" in text
     assert "尚未指定表达对象/矩阵" not in text and "原始 counts 所在 assay/layer" not in text
+    (public / "examples/studies/tls_he_classify.py").write_text("# changed\n", encoding="utf-8")
+    changed, = run(query, "--query", whole, "--json")["candidates"]
+    assert changed["historical_validation_status"] == "historical-evidence-unverified"
+    assert changed["evidence_status"] != "historical-only"
 
 
 def test_caf_vectors_cli_respects_section_self_and_denominator(tmp_path):

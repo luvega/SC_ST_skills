@@ -26,7 +26,9 @@
 
 已有逐 TLS 标签时，先按切片、组织区统计成熟构成。从头定位 TLS 时，有空间表达数据的项目走表达与形态联合路线，只有 H&E 的项目走图像检测。比较患者结局还需核对未检出 TLS 的切片、患者身份和随访。[Science TLS 方法卡](study-tls-atlas-2026.md)
 
-H&E 全片先查组织掩膜、像素尺度和重叠窗口。`tls_he_detect.py` 只演示固定窗口检测与原图裁剪。单结构图块可从 `tls_he_classify.py` 开始，只有 `Mature` 进入 P/S 判断。复裁保留同一结构 ID，预测与病理复核分列。
+H&E 整片用 [`tls-he-whole`](../../examples/studies/tls-he-whole.md)。先用 `tls_he_scan.py` 从图像生成组织掩膜，核对尺度与滑窗覆盖。用 `tls_he_whole.py merge` 合并重叠预测，在全局网格提取轮廓并裁图。用 `tls_he_classify.py` 逐个分期，再由 `tls_he_whole.py report` 读取参考 XML 比对。复核未匹配结构，分开记录检测结果与独立病理分期。
+
+已选好窗口或已有裁图时用 `tls-he`。`tls_he_detect.py` 只演示固定窗口检测与原图裁剪。单结构图块可从 `tls_he_classify.py` 开始，只有 `Mature` 进入 P/S 判断。复裁保留同一结构 ID。
 
 ## 对象与平台条目
 

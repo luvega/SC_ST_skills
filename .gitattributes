@@ -27,3 +27,4 @@ examples/studies/tls_maturation_by_section.R -text
 examples/studies/tls-maturation-validation.json -text
 book/assets/code/ch24/* -text
 scripts/book/build_tls_he_figures.py -text
+scripts/book/build_tls_he_whole_figures.py -text

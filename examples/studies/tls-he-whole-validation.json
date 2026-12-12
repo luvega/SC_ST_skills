@@ -1,0 +1,537 @@
+{
+  "date": "2026-12-12",
+  "status": "passed-fixed-input",
+  "scope": "同一张 TCGA 肺鳞癌整片 H&E，115 个窗口，3 次局部检出合并为 1 个候选。人工 XML 匹配 1、漏检 0、未匹配预测 0。分期模型预测 P-TLS，作者同片汇总 E/P/S 亦为 0/1/0。",
+  "cases": [
+    {
+      "case_id": "scst-spatial-tls-he-whole-python",
+      "status": "passed",
+      "checks": {
+        "all_windows_hashed": true,
+        "all_tissue_covered": true,
+        "overlap_mean_recalculated": true,
+        "three_local_to_one_global": true,
+        "level0_crop_pixel_exact": true,
+        "manual_xml_both_scales": true,
+        "one_to_one_iou": true,
+        "author_yolo_labels_2dp": true,
+        "same_slide_author_totals": true,
+        "download_replay_merge_classify_report": true,
+        "full_download_replay_bitwise_equal": true
+      },
+      "command": [
+        "$det tls_he_scan.py --inputs detector --outdir scan",
+        "$det tls_he_whole.py merge --inputs detector --scan scan --outdir merged",
+        "$cls tls_he_classify.py --weights-dir author/data --out stages.json merged/TLS_001.png",
+        "$det tls_he_whole.py report --inputs detector --scan scan --merged merged --stages stages.json --outdir report"
+      ],
+      "limitations": [
+        "固定 TCGA-56-8628 一片、一个人工 TLS。选窗只用图像，切片本身已在单窗案例使用。缺少阴性切片和外部病例。",
+        "掩膜面积依赖染色、阈值和尺度。SCST 的 1024/768 输出网格、全局概率融合、原分辨率裁图和 IoU≥0.50 均为本例约定。",
+        "自动轮廓多出 112,658 个网格像素。匹配以公开人工 XML 为参照，未匹配须复核。",
+        "作者同片表仅提供分期汇总，缺少独立病理分期真值。无法确认本片是否参与分类训练，不能估计模型准确率。"
+      ],
+      "script_sha256": "1e5ca2725c4f5ddd09975f5a863f17f7224a8105d2c109069efd842e5eec73f4",
+      "helper_sha256": "e5af1cc7f7c1c23cec975ae3f6a5a11a79fd913db71a9885f1d705ffdd33f859",
+      "source_manifest_sha256": "3f07bcc252a06b3d1935956c46be2709c68b3c7c632725dcd7d90f77e413921b"
+    }
+  ],
+  "study": "https://doi.org/10.1126/science.adz2742",
+  "author_repo": "https://github.com/Coolgenome/Pan-Cancer_Spatial_Atlas_TLS/tree/8f376e89eb378e000fd410e691993392e81474c8",
+  "hooknet_config": "https://github.com/DIAGNijmegen/pathology-hooknet-tls/blob/573680a5b962b1acae88cdeb6f8b1c9597570539/hooknettls/configs/config.yml",
+  "detector_inputs": {
+    "TCGA-56-8628-01Z-00-DX1.svs": {
+      "url": "https://api.gdc.cancer.gov/data/f8127af7-a598-48bf-94f7-f7d395ba0b52",
+      "sha256": "2ea522c30e2eabbd868023e601a01b8025db0b7a5732ee2b2faa832c459295e7"
+    },
+    "weights.h5": {
+      "url": "https://zenodo.org/records/10614942/files/weights.h5",
+      "sha256": "1c1344bb8bd74e948bf1996f38467bed93db371f88c5190fc5466da4457fd042"
+    },
+    "data.zip": {
+      "url": "https://zenodo.org/records/10614928/files/data.zip",
+      "sha256": "73724fcdf7d4ae554213fd33b864dc37da98988ad937de1c3d0cbc45bb1c6da1"
+    },
+    "tensorflowmodel.py": {
+      "url": "https://raw.githubusercontent.com/DIAGNijmegen/pathology-hooknet/3f2a28a4e91c7d4e70502ee11a50fb10c798ef65/hooknet/models/tensorflowmodel.py",
+      "sha256": "e9977e2fc33a19a7b8a5a8fc7e115477f89317a2d676276929d11bbb9a9d38e7"
+    },
+    "utils.py": {
+      "url": "https://raw.githubusercontent.com/DIAGNijmegen/pathology-hooknet/3f2a28a4e91c7d4e70502ee11a50fb10c798ef65/hooknet/utils.py",
+      "sha256": "593c5ce1b1467ca5081cb2c8c04152371aeac3a05139479ef9961cc80eb6da37"
+    }
+  },
+  "detector_python": "3.11.15",
+  "platform": "Windows CPU",
+  "environment": {
+    "TF_NUM_INTRAOP_THREADS": 6,
+    "TF_NUM_INTEROP_THREADS": 1,
+    "OMP_NUM_THREADS": 5,
+    "MKL_NUM_THREADS": 5
+  },
+  "scripts": {
+    "tls_he_whole.py": "1e5ca2725c4f5ddd09975f5a863f17f7224a8105d2c109069efd842e5eec73f4",
+    "tls_he_scan.py": "e5af1cc7f7c1c23cec975ae3f6a5a11a79fd913db71a9885f1d705ffdd33f859",
+    "tls_he_detect.py": "c4ae1f80923da37860a98f09197be7cbe7eac53e866ee2200807fb30956bf3ae",
+    "tls_he_classify.py": "4282934f7a54e347bcbcd457b8f6f99f374fd92552de4ddda117034e2683d6e0"
+  },
+  "scan": {
+    "slide": "TCGA-56-8628-01Z-00-DX1",
+    "level0_wh": [
+      32614,
+      15632
+    ],
+    "level0_mpp": 0.252,
+    "downsamples": [
+      1.0,
+      4.000122654237703,
+      16.00147203140334
+    ],
+    "grid_mpp": 0.504,
+    "mask_saturation_gt": 26.5,
+    "components": 2,
+    "tissue_px": 38897680,
+    "mask_sha256": "dc63dce997ca895df67add567a60fd5a0abd04e65ba5d4848667995152543105",
+    "grid_windows": 210,
+    "stride": 768,
+    "size": 1024,
+    "inputs": {
+      "TCGA-56-8628-01Z-00-DX1.svs": "2ea522c30e2eabbd868023e601a01b8025db0b7a5732ee2b2faa832c459295e7",
+      "weights.h5": "1c1344bb8bd74e948bf1996f38467bed93db371f88c5190fc5466da4457fd042",
+      "tensorflowmodel.py": "e9977e2fc33a19a7b8a5a8fc7e115477f89317a2d676276929d11bbb9a9d38e7",
+      "utils.py": "593c5ce1b1467ca5081cb2c8c04152371aeac3a05139479ef9961cc80eb6da37"
+    },
+    "script_sha256": "e5af1cc7f7c1c23cec975ae3f6a5a11a79fd913db71a9885f1d705ffdd33f859",
+    "openslide": "4.0.1",
+    "versions": {
+      "tensorflow": "2.15.1",
+      "numpy": "1.26.4",
+      "pillow": "13.0.0",
+      "openslide-python": "1.4.7",
+      "opencv-python-headless": "4.10.0.84"
+    }
+  },
+  "scanned_windows": 115,
+  "geometry": "Level 2 saturation > Otsu/2, 5x5 ellipse closing, components >= 1000 level-2 pixels. Nearest mapping to half-resolution. Last tile anchored to edge. White padding. 1244 dual inputs, central 1024 from 1030, stride 768.",
+  "fusion": "Arithmetic mean of three-class probability vectors at each covered pixel. Fill tissue-restricted external TLS contours. At least 147^2 pixels with floor(255 * mean p_TLS) >= 210. Local candidates are audit only.",
+  "matching": "Reference polygons from annotations_svs_spacings, divide coordinates by two, nearest integer, OpenCV fillPoly without clipping to tissue. Descending IoU >= 0.50, one-to-one. This is a local choice.",
+  "pixel_example": {
+    "grid_xy": [
+      5467,
+      6395
+    ],
+    "windows": [
+      {
+        "window": 86,
+        "origin": [
+          4608,
+          5376
+        ],
+        "offset": [
+          859,
+          1019
+        ],
+        "tls_score": 0.8222888708114624,
+        "positive_high_counts": [
+          42777
+        ]
+      },
+      {
+        "window": 87,
+        "origin": [
+          5376,
+          5376
+        ],
+        "offset": [
+          91,
+          1019
+        ],
+        "tls_score": 0.8218933343887329,
+        "positive_high_counts": [
+          16390
+        ]
+      },
+      {
+        "window": 101,
+        "origin": [
+          4608,
+          6144
+        ],
+        "offset": [
+          859,
+          251
+        ],
+        "tls_score": 0.8225393295288086,
+        "positive_high_counts": [
+          56114
+        ]
+      },
+      {
+        "window": 102,
+        "origin": [
+          5376,
+          6144
+        ],
+        "offset": [
+          91,
+          251
+        ],
+        "tls_score": 0.8236340880393982,
+        "positive_high_counts": [
+          28268,
+          15530
+        ]
+      }
+    ],
+    "mean": 0.8225889205932617,
+    "heat": 209,
+    "label": 1
+  },
+  "detection": {
+    "slide": "TCGA-56-8628-01Z-00-DX1",
+    "scan_sha256": "7036ce8d893fb921683d06a8c60d9355f3aff0efaafe4db026ed64cc669c2646",
+    "mask_sha256": "dc63dce997ca895df67add567a60fd5a0abd04e65ba5d4848667995152543105",
+    "grid_mpp": 0.504,
+    "tissue_pixels": 38897680,
+    "coverage_histogram": [
+      0,
+      17224976,
+      17388240,
+      0,
+      4284464
+    ],
+    "tissue_mm2": 9.88063308288,
+    "windows": 115,
+    "labels_sha256": "eff930cc91fddc05723ab79745894916b4bb45f9c22b75a68ba0aede911ee633",
+    "local_detections": [
+      {
+        "window": 86,
+        "grid_xywh": [
+          5079,
+          5970,
+          553,
+          430
+        ],
+        "high_pixels": 42777,
+        "shared_pixels": {
+          "TLS_001": 186846
+        }
+      },
+      {
+        "window": 101,
+        "grid_xywh": [
+          5079,
+          6144,
+          553,
+          471
+        ],
+        "high_pixels": 56114,
+        "shared_pixels": {
+          "TLS_001": 184588
+        }
+      },
+      {
+        "window": 102,
+        "grid_xywh": [
+          5376,
+          6144,
+          397,
+          471
+        ],
+        "high_pixels": 28268,
+        "shared_pixels": {
+          "TLS_001": 134376
+        }
+      }
+    ],
+    "candidates": [
+      {
+        "id": "TLS_001",
+        "crop": "TLS_001.png",
+        "sha256": "6cd0d70c1f926865fabb5219f673ecebb99e57f6c041795ea47df387f7e5dd4a",
+        "level0_xywh": [
+          10158,
+          11940,
+          1388,
+          1290
+        ],
+        "pixels": 289529,
+        "high_pixels": 65533,
+        "overlap_pixels": 241329
+      }
+    ]
+  },
+  "classification": {
+    "weights_sha256": {
+      "TLS_classification_HE_YOLO_step1.pt": "3aa3bafbc86e9e31f748727e9fdc523e823b1e0584d94c173265e0471c80ef0d",
+      "TLS_classification_HE_YOLO_step2.pt": "7a4bb7bb371dd2feb6ac87a97625f673f7d0dbc31c223ae66523bc99a89a6085"
+    },
+    "python": "3.12.13",
+    "packages": {
+      "ultralytics": "8.3.176",
+      "torch": "2.8.0+cpu",
+      "torchvision": "0.23.0+cpu",
+      "numpy": "2.2.6",
+      "opencv-python": "4.12.0.88",
+      "Pillow": "13.0.0"
+    },
+    "imgsz": 640,
+    "device": "cpu",
+    "audit_all": false,
+    "predictions": [
+      {
+        "image": "TLS_001.png",
+        "sha256": "6cd0d70c1f926865fabb5219f673ecebb99e57f6c041795ea47df387f7e5dd4a",
+        "step1": {
+          "Immature": 0.017694182693958282,
+          "Mature": 0.982304573059082,
+          "Primary": 7.173702556428907e-07,
+          "Secondary": 5.471097210829612e-07
+        },
+        "step1_top": "Mature",
+        "step2": {
+          "Primary": 0.9595289826393127,
+          "Secondary": 0.04047102853655815
+        },
+        "step2_top": "Primary",
+        "step2_used": true,
+        "stage": "P-TLS"
+      }
+    ]
+  },
+  "author_labels": {
+    "step1": [
+      "0.98 Mature",
+      "0.02 Immature",
+      "0.00 Primary",
+      "0.00 Secondary"
+    ],
+    "step2": [
+      "0.96 Primary",
+      "0.04 Secondary"
+    ]
+  },
+  "author_scripts": [
+    {
+      "file": "code/yolo_step1.py",
+      "git_blob": "41bcb741a2072ef273641ac00cafa955a72b0bba",
+      "sha256": "c4f0cf1919602f8f4deb2174af3c2a2e7c0e198069e87a5d563e013dbec30ea6",
+      "bytes": 259
+    },
+    {
+      "file": "code/yolo_step2.py",
+      "git_blob": "2ca48e32a370906b4847da0068f68b21fe037f35",
+      "sha256": "1187e71714d34d57a936d797a46d7a725324615888897c486431125fb85f8dff",
+      "bytes": 259
+    }
+  ],
+  "audit": {
+    "slide": {
+      "slide": "TCGA-56-8628-01Z-00-DX1",
+      "tissue_mm2": 9.88063308288,
+      "candidates": 1,
+      "per_mm2": 0.10120808976630076,
+      "E-TLS": 0,
+      "P-TLS": 1,
+      "S-TLS": 0,
+      "review": 0,
+      "decided": 1,
+      "mature_fraction": 1.0
+    },
+    "references": [
+      {
+        "name": "Annotation 0",
+        "pixels": 176871,
+        "outside_mask": 0
+      }
+    ],
+    "pairs": [
+      {
+        "id": "TLS_001",
+        "reference": "Annotation 0",
+        "intersection": 176871,
+        "union": 289529,
+        "iou": 0.6108921731501853,
+        "reference_coverage": 1.0
+      }
+    ],
+    "matches": {
+      "TLS_001": "Annotation 0"
+    },
+    "unmatched_predictions": [],
+    "unmatched_references": [],
+    "tp": 1,
+    "fp": 0,
+    "fn": 0
+  },
+  "same_slide": {
+    "cho": {
+      "url": "https://github.com/Coolgenome/Pan-Cancer_Spatial_Atlas_TLS/blob/8f376e89eb378e000fd410e691993392e81474c8/data/TLS_classification_TCGA.rds",
+      "sha256": "1d0ff638466b0fa235e94e408256b7c8eb3c3f5e6e93e19e58fafe686a46cfcb",
+      "row": 175,
+      "R": "4.6.0",
+      "counts_EPS": [
+        0,
+        1,
+        0
+      ]
+    },
+    "hooknet": {
+      "url": "https://github.com/DIAGNijmegen/pathology-hooknet-tls/blob/573680a5b962b1acae88cdeb6f8b1c9597570539/paper/datasources.zip",
+      "sha256": "ff4667ccd2ef1db8d473b83a72ed2774ad661d1bc57706fc299aa6e89b0d12b6",
+      "file": "Figures/F1_perslide_TCGAtest.csv",
+      "model": "IT1",
+      "test_TP_FP_FN": [
+        1,
+        0,
+        0
+      ]
+    }
+  },
+  "independent_check": {
+    "slide": "TCGA-56-8628-01Z-00-DX1",
+    "scope": "Single slide. Recomputed from cached scores. No neural inference or manual stage review.",
+    "scan_sha256": "7036ce8d893fb921683d06a8c60d9355f3aff0efaafe4db026ed64cc669c2646",
+    "stages_sha256": "db71689337c96c33040858459f11df8386499f709d1b40c0ce9584463cd17b3d",
+    "tissue": {
+      "saturation_gt": 26.5,
+      "retained_areas_level2": [
+        60581,
+        547090
+      ],
+      "grid_pixels": 38897680,
+      "grid_mpp": 0.504,
+      "mismatched_pixels": 0
+    },
+    "windows": {
+      "scanned": 115,
+      "total": 210,
+      "coverage_histogram": [
+        0,
+        17224976,
+        17388240,
+        0,
+        4284464
+      ],
+      "missed_tissue_pixels": 0,
+      "overlapping_tissue_pixels": 21672704,
+      "max_class_sum_error": 1.7881393432617188e-07,
+      "averaged_heat_mismatches": 0,
+      "tissue_pixels_high_in_any_window_but_not_after_average": 155
+    },
+    "detections": {
+      "local": [
+        {
+          "window": 86,
+          "grid_xywh": [
+            5079,
+            5970,
+            553,
+            430
+          ],
+          "high_pixels": 42777,
+          "shared_pixels": {
+            "TLS_001": 186846
+          }
+        },
+        {
+          "window": 101,
+          "grid_xywh": [
+            5079,
+            6144,
+            553,
+            471
+          ],
+          "high_pixels": 56114,
+          "shared_pixels": {
+            "TLS_001": 184588
+          }
+        },
+        {
+          "window": 102,
+          "grid_xywh": [
+            5376,
+            6144,
+            397,
+            471
+          ],
+          "high_pixels": 28268,
+          "shared_pixels": {
+            "TLS_001": 134376
+          }
+        }
+      ],
+      "global_count": 1,
+      "grid_pixels": 289529,
+      "high_pixels": 65533,
+      "label_mismatches": 0,
+      "overlap_pixels": 241329,
+      "level0_xywh": [
+        10158,
+        11940,
+        1388,
+        1290
+      ],
+      "crop_sha256": "6cd0d70c1f926865fabb5219f673ecebb99e57f6c041795ea47df387f7e5dd4a",
+      "crop_pixels": 1790520,
+      "crop_mismatches": 0
+    },
+    "reference": {
+      "source": "annotations_approx_05um",
+      "vertices": 39,
+      "outside_tissue": 0,
+      "prediction_only_pixels": 112658,
+      "iou_threshold": 0.5,
+      "alternate_pillow_iou": 0.6102324810295342,
+      "id": "TLS_001",
+      "reference": "Annotation 0",
+      "intersection": 176871,
+      "union": 289529,
+      "iou": 0.6108921731501853,
+      "reference_coverage": 1.0,
+      "tp": 1,
+      "fp": 0,
+      "fn": 0
+    },
+    "gate": {
+      "step1": "Mature",
+      "mature": 0.982304573059082,
+      "step2": "Primary",
+      "primary": 0.9595289826393127,
+      "secondary": 0.04047102853655815,
+      "stage": "P-TLS",
+      "review_status": "unreviewed"
+    },
+    "summary": {
+      "slide": "TCGA-56-8628-01Z-00-DX1",
+      "tissue_mm2": 9.880633082880001,
+      "candidates": 1,
+      "per_mm2": 0.10120808976630075,
+      "review": 0,
+      "decided": 1,
+      "mature_fraction": 1.0,
+      "E-TLS": 0,
+      "P-TLS": 1,
+      "S-TLS": 0
+    },
+    "author_slide_counts_eps": [
+      0,
+      1,
+      0
+    ]
+  },
+  "results_sha256": {
+    "scan/thumbnail.png": "83ab1fdf5cc554086798628f6e824ae5462e033e5023a4e998f3c2c0ad2560c3",
+    "scan/tissue.png": "dc63dce997ca895df67add567a60fd5a0abd04e65ba5d4848667995152543105",
+    "merged/coverage.png": "8f3ca5975d891aa4ca743c681590825eebc7c929ea81ff547907f8172ba495b1",
+    "merged/detections.json": "012933d40bc940b2ff2428f613bac34aa244904369a16a915ff574681a78df41",
+    "merged/heat.png": "8bbd57c3fd960f46f13e0ef86797d75143a90f0eda76092dfe12cd02b48fd172",
+    "merged/labels.png": "eff930cc91fddc05723ab79745894916b4bb45f9c22b75a68ba0aede911ee633",
+    "merged/TLS_001.png": "6cd0d70c1f926865fabb5219f673ecebb99e57f6c041795ea47df387f7e5dd4a",
+    "stages.json": "db71689337c96c33040858459f11df8386499f709d1b40c0ce9584463cd17b3d",
+    "report/audit.json": "d803804a4b59439e1349f3ed287d3cf364ad083830bb3b327eee47c5af395f0a",
+    "report/reference_001.png": "9d40defde3f8df75495dc1dabc0cc8cf206ed0be8b0626c09bb68fd2559391a4",
+    "report/slide.csv": "2d9dd5a6fa69c5773a6fa7d1af61f3a68d6c3b14a3448c6f1c900635dc0341b9",
+    "report/structures.csv": "781ae5881153d8ca231216136defc619bbebcb3ed33f7f0828c81427183c6218"
+  }
+}
