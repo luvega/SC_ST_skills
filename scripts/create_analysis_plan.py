@@ -31,6 +31,8 @@ DESIGN_FIELDS = {
     "cell_type": "目标细胞类型字段",
 }
 METADATA_ROW_LIMIT = 50000
+SAMPLE_TASKS = {"composition", "sample-detection"}
+MISSING_IDS = {"na", "n/a", "null", "nan", "unknown", "缺失", "未知"}
 
 def inspect_metadata(path: Path, overrides: dict[str, str | None] | None = None,
                      donor_missing: str | None = None) -> dict:
@@ -61,6 +63,13 @@ def inspect_metadata(path: Path, overrides: dict[str, str | None] | None = None,
             resolved["n_cells"] = count
         elif {"target_count", "n_target", "cell_count"}.intersection(lookup) or {"target", "total"} <= lookup.keys():
             column_issues.append("疑似汇总表。请用 --count-col 指定目标群细胞数列，不能按记录行数判断检出。")
+        if denominator := (overrides or {}).get("denominator"):
+            if denominator not in columns:
+                raise ValueError(f"Metadata column does not exist: {denominator}")
+            resolved["denominator"] = denominator
+        for key in ("n_cells", "denominator"):
+            if key in resolved and list(resolved.values()).count(resolved[key]) > 1:
+                column_issues.append(f"{resolved[key]} 同时用作多个字段。目标计数、分母和标识列须分开。")
         observed = {key: set() for key in resolved}
         donor_conditions = defaultdict(set)
         observations = []
@@ -73,7 +82,7 @@ def inspect_metadata(path: Path, overrides: dict[str, str | None] | None = None,
             observation = {key: (row.get(column) or "").strip() if column else ""
                            for key, column in resolved.items()}
             donor = observation["donor"]
-            if donor_missing is None and donor.casefold() in {"na", "n/a", "null", "nan", "unknown", "缺失", "未知"}:
+            if donor_missing is None and donor.casefold() in MISSING_IDS:
                 suspect_id = True
                 observation["donor"] = ""
             elif donor == donor_missing:
@@ -86,6 +95,7 @@ def inspect_metadata(path: Path, overrides: dict[str, str | None] | None = None,
                 donor_conditions[observation["donor"]].add(observation["condition"])
     return {
         "path": str(path.resolve()), "columns": columns, "resolved_columns": resolved,
+        "explicit_count": bool((overrides or {}).get("count")),
         "column_issues": column_issues, "suspect_id": suspect_id, "donor_missing": donor_missing,
         "observed_unique": {key: len(values) for key, values in observed.items()},
         "conditions": sorted(observed["condition"]), "inspected_rows": len(observations), "truncated": truncated,
@@ -163,15 +173,11 @@ def paired_batch_model(pairs: list[tuple[str, str]]) -> dict:
             "columns": len(pairs) + len(edges)}
 
 
-def has_cells(row: dict) -> bool | None:
-    """A coverage row implies presence unless an explicit cell count says otherwise."""
-    if "n_cells" not in row:
-        return True
+def cell_count(value: str) -> int | None:
     try:
-        count = int(row["n_cells"])
+        return int(value) if value.isdecimal() else None
     except ValueError:
         return None
-    return count > 0 if count >= 0 else None
 
 
 def partial_coverage(table, target, contrast):
@@ -185,10 +191,10 @@ def partial_coverage(table, target, contrast):
         counts = dict.fromkeys(contrast, 0)
         for row in rows:
             if row["cell_type"] == target and row["condition"] in counts:
-                present = has_cells(row)
-                if present is None:
+                count = cell_count(row.get("n_cells", "1"))
+                if count is None:
                     return {"unknown_counts": True}
-                counts[row["condition"]] += int(present)
+                counts[row["condition"]] += int(count > 0)
         complete = all(r["condition"] and r["cell_type"] for r in rows)
         groups = {r["condition"] for r in rows}
         return {"target_rows": counts, "missing_group": complete and groups.issuperset(contrast) and not all(counts.values())}
@@ -205,14 +211,18 @@ def partial_coverage(table, target, contrast):
 
 
 def assess_design(context: dict, target: str | None, contrast: tuple[str, str] | None,
-                  *, adjust_batch: bool = False) -> dict:
-    design = {"status": "unknown", "coverage": None, "issues": []}
+                  *, adjust_batch: bool = False, sample_based: bool = False) -> dict:
+    design = {"status": "unknown", "coverage": None, "issues": [], "target": target, "contrast": contrast}
     issues = design["issues"]
     tables = context["metadata_tables"]
     if context.get("metadata_count", 0) > 4:
         issues.append("自动发现仅检查前四张表，先按项目说明用 --metadata 指定当前表。")
         return design
-    eligible = [table for table in tables if all(table["resolved_columns"].get(key) for key in DESIGN_FIELDS)]
+    fields = dict(DESIGN_FIELDS)
+    if sample_based:
+        del fields["cell_type"]
+        fields.update(n_cells="目标群细胞数（--count-col）", denominator="每份样本的合格母群细胞数（--denominator-col）")
+    eligible = [table for table in tables if all(table["resolved_columns"].get(key) for key in fields)]
     if len(eligible) == 1 and not any(t["column_issues"] for t in tables if t is not eligible[0]):
         table = eligible[0]
     elif not eligible and len(tables) == 1:
@@ -224,13 +234,18 @@ def assess_design(context: dict, target: str | None, contrast: tuple[str, str] |
     else:
         issues.extend(table["column_issues"])
     mapping = table["resolved_columns"] if table is not None else {}
-    for key, label in DESIGN_FIELDS.items():
+    for key, label in fields.items():
         if not mapping.get(key):
             issues.append(f"缺少{label}，确认单表内字段及其含义。")
     if not target:
         issues.append("指定本次目标细胞类型（--target-cell-type）。")
     if contrast is None:
         issues.append("指定条件对比的参考组与比较组（--contrast REF TEST）。")
+    if sample_based:
+        if table and not mapping["cell_type"] and not table["explicit_count"]:
+            issues.append("没有细胞类型列。核对每份样本一行的宽表后用 --count-col 指明目标群。")
+        if issues:
+            return design
     if table is None or not eligible or table["column_issues"]:
         if table is not None:
             partial = partial_coverage(table, target, contrast)
@@ -263,21 +278,51 @@ def assess_design(context: dict, target: str | None, contrast: tuple[str, str] |
     batches_by_condition = {value: set() for value in contrast}
     donor_batches = defaultdict(set)
     unresolved_rows = 0
+    sample_values = []
+    units = {}
+    duplicate_summary = False
+    zero_denominator = 0
     for row in table["observations"]:
         donor, condition, sample, cell_type, batch = (row[key] for key in (*DESIGN_FIELDS, "batch"))
+        if sample_based and not mapping["cell_type"]:
+            cell_type = target
+        if batch.casefold() in MISSING_IDS:
+            batch = ""
         if sample and donor and condition:
             sample_assignments[sample].add((donor, condition))
             if batch:
                 sample_batches[sample].add(batch)
-        possible_target = cell_type in ("", target) and (not condition or condition in contrast)
-        present = has_cells(row)
-        if possible_target and (present is None or not all((donor, condition, sample, cell_type))):
+        if cell_type not in ("", target) or (condition and condition not in contrast and condition.casefold() not in MISSING_IDS):
+            continue
+        if not all((donor, sample, cell_type)) or condition not in contrast or sample.casefold() in MISSING_IDS:
             unresolved_rows += 1
-        if present and cell_type == target and condition in contrast and donor and sample:
-            donors_by_condition[condition].add(donor)
-            samples_by_condition[condition].add(sample)
-            batches_by_condition[condition].add(batch)
-            donor_batches[donor, condition].add(batch)
+            continue
+        count = cell_count(row.get("n_cells", "1"))
+        if mapping.get("n_cells"):
+            if (donor, condition) in units:
+                duplicate_summary = True
+            units[donor, condition] = sample
+        if sample_based:
+            denominator = cell_count(row["denominator"])
+            if count is None or denominator is None:
+                unresolved_rows += 1
+                continue
+            if count > denominator:
+                issues.append("目标细胞数超过母群细胞数，先核对计数和分母口径。")
+                design["status"] = "blocked"
+                return design
+            if not denominator:
+                zero_denominator += 1
+                continue
+            sample_values.append(dict(sample=sample, donor=donor, condition=condition, target=count,
+                                      denominator=denominator, fraction=count / denominator))
+        elif not count:
+            unresolved_rows += int(count is None)
+            continue
+        donors_by_condition[condition].add(donor)
+        samples_by_condition[condition].add(sample)
+        batches_by_condition[condition].add(batch)
+        donor_batches[donor, condition].add(batch)
 
     reference, test = contrast
     paired = donors_by_condition[reference] & donors_by_condition[test]
@@ -292,15 +337,39 @@ def assess_design(context: dict, target: str | None, contrast: tuple[str, str] |
         "truncated": table["truncated"],
         "metadata_path": table["path"],
     }
+    if duplicate_summary:
+        issues.append("同一供体同一条件有多条目标汇总记录。先区分重复建库、重复取样和分装，核实去重与合并口径。")
+        if sample_based:
+            design.update(status="blocked", coverage=None)
+            return design
+    if sample_based:
+        detected = {g: set() for g in contrast}
+        for v in sample_values:
+            if v["target"]:
+                detected[v["condition"]].add(v["donor"])
+        observed = {s for s, keys in sample_assignments.items() if any(g in contrast for _, g in keys)}
+        missing_target = len(observed.difference(units.values()))
+        design["coverage"].update(sample_values=sample_values, missing_target_samples=missing_target,
+                                  zero_denominator=zero_denominator,
+                                  count_column=mapping["n_cells"], denominator_column=mapping["denominator"],
+                                  detected_by_condition={g: len(detected[g]) for g in contrast},
+                                  paired_detected_by_condition={g: len(detected[g] & paired) for g in contrast},
+                                  detection_changes=len((detected[reference] ^ detected[test]) & paired))
     if (any(len(values) > 1 for values in sample_assignments.values())
             or any(len(values) > 1 for values in sample_batches.values())):
         design["status"] = "blocked"
+        if sample_based:
+            design["coverage"] = None
         issues.append("样本 ID 对应多个供体、条件或批次，先核对样本表。")
     elif table["truncated"]:
         issues.append("表格截断，完整配对和缺组状态待复核。")
+    elif sample_based and missing_target:
+        issues.append(f"{missing_target} 份样本没有完整目标行。先核查清单，不能把缺行当作零细胞。")
     elif unresolved_rows:
-        fields = "供体、条件、样本 ID、细胞类型" + ("、n_cells（非负整数）" if mapping.get("n_cells") else "")
-        issues.append(f"对比范围内有 {unresolved_rows} 行字段缺失或无效，暂不纳入覆盖统计。请核对{fields}。")
+        check = "供体、条件、样本 ID、细胞类型" + ("、n_cells（非负整数）" if mapping.get("n_cells") else "")
+        if sample_based:
+            check += "和分母"
+        issues.append(f"对比范围内有 {unresolved_rows} 行字段缺失或无效，暂不纳入覆盖统计。请核对{check}。")
         if table["suspect_id"]:
             issues.append("供体列含疑似缺失编码。查阅项目说明后用 --donor-missing 指定缺失码，确认为合法 ID 时传空字符串。")
     elif not table["observations"]:
@@ -308,10 +377,14 @@ def assess_design(context: dict, target: str | None, contrast: tuple[str, str] |
         issues.append("样本表没有数据行。")
     elif not all(donor_counts.values()):
         design["status"] = "blocked"
-        issues.append("目标细胞类型在对比条件中缺失，先核对缺组原因。")
+        issues.append("至少一组没有合格分母和完整目标计数。" if sample_based else "目标细胞类型在对比条件中缺失，先核对缺组原因。")
     elif complete_pairs == 1 and all(count == 1 for count in donor_counts.values()):
         design["status"] = "blocked"
         issues.append("只有一对供体，缺少独立配对重复。")
+    elif duplicate_summary:
+        return design
+    elif any(len(samples_by_condition[g]) > donor_counts[g] for g in contrast):
+        issues.append("同一供体同一条件有多个样本 ID。核实技术重复或重复取样，不能增加独立供体数。")
     elif adjust_batch and not mapping["batch"]:
         issues.append("要求校正批次，但缺少批次字段。请核实批次记录并用 --batch-col 指定。")
     elif mapping["batch"] and any("" in values for values in batches_by_condition.values()):
@@ -364,7 +437,7 @@ def assess_design(context: dict, target: str | None, contrast: tuple[str, str] |
 def unresolved_items(goal: str, task: str | None, context: dict, *, request=None, design=None,
                      studies=()) -> list[str]:
     request = request or resolve_request(goal, task)
-    items = []
+    items = list((design or {}).get("issues", [])) if request.task in SAMPLE_TASKS else []
     if request.comparison:
         design = design or assess_design(context, None, None)
         items.extend(design["issues"])
@@ -421,6 +494,7 @@ DESIGN_ROUTE = {
 }
 
 DETECTION = "样本检出率按条件分组，分子为检出目标细胞的样本数，分母为具备检出条件的样本数。"
+NO_CHANGE = "完整配对中无人改变检出状态。仅描述检出情况，暂停配对检验，不能据此认定无效应。"
 FRACTION = "细胞占比逐样本计算，分子为目标细胞数，分母为同一样本中按统一口径筛选的有效细胞总数。"
 EXPRESSION = "群内表达比较需要与细胞注释对齐的原始基因计数。仅有检出记录或细胞数时，无法确认表达数据已交付。若任一组缺少目标群，暂停表达比较，不能补零。"
 
@@ -453,6 +527,39 @@ def batch_checks(coverage):
     return lines
 
 
+def sample_checks(task, design):
+    if not (coverage := design.get("coverage")):
+        return design.get("issues", [])[:1]
+    state = design["status"]
+    lines = [f"目标群为 {coverage['target_cell_type']}。{DESIGN_ROUTE[state]}",
+             f"- 仅按表内可核实的记录统计。完整配对供体数：{coverage['complete_pairs']}。"
+             f"分母为零排除 {coverage['zero_denominator']} 行，待核实 {coverage['unresolved_rows']} 行。"]
+    if state in {"blocked", "unknown"}:
+        lines[0] += design["issues"][0]
+    if task == "sample-detection":
+        lines.append(f"- `{coverage['denominator_column']}` 大于零且目标数有效时才纳入。"
+                     f"`{coverage['count_column']}` 至少为 1 记为检出。各组统计包含单侧记录。")
+        for group, n in coverage["samples_by_condition"].items():
+            k = coverage["detected_by_condition"][group]
+            lines.append(f"- {group} {k}/{n}（{k/n:.1%}）。" if n else f"- {group} 无合格样本，检出率缺失。")
+        if pairs := coverage["complete_pairs"]:
+            counts = "，".join(f"{g} {k}/{pairs}" for g, k in coverage["paired_detected_by_condition"].items())
+            lines.append(f"- 仅看完整配对，{counts}。其中有 {coverage['detection_changes']} 位供体的检出状态改变。")
+            if not coverage["detection_changes"] and state == "paired":
+                lines[0] = f"目标群为 {coverage['target_cell_type']}。{NO_CHANGE}"
+    else:
+        values = coverage["sample_values"]
+        lines.append(f"- 可核实 {len(values)} 份样本。每份按 `{coverage['count_column']} / {coverage['denominator_column']}` 计算占比，以下最多列前 10 份。")
+        if values and not coverage["truncated"]:
+            n = min(v["denominator"] for v in values)
+            lines.append(f"- 已核实样本中最小母群为 {n} 个细胞。母群不变时，1 个细胞改归或移出目标群会让占比变动 {100/n:.4g} 个百分点。母群越小，分类波动的影响越大。")
+        for v in values[:10]:
+            lines.append(f"  - {v['sample']}（{v['condition']}）{v['target']}/{v['denominator']} = {v['fraction']:.2%}。")
+    if coverage.get("batch_model"):
+        lines += batch_checks(coverage)
+    return [*lines, ""]
+
+
 def analysis_steps(request, design, studies, candidates, language):
     if request.comparison:
         lines = [DESIGN_ROUTE[design["status"]]]
@@ -479,18 +586,18 @@ def analysis_steps(request, design, studies, candidates, language):
     if request.task == "sample-detection":
         target = design.get("target") or "目标群"
         ref, test = design.get("contrast") or ("参照组", "比较组")
-        return [DETECTION, "",
+        return [*sample_checks(request.task, design), DETECTION, "",
                 f"1. 按样本 ID 对齐样本清单和注释，逐样本标记 {target} 是否检出。未采样、未通过质控和记录不全的样本单列，不能算作未检出。",
                 f"2. 分别列出 {ref} 与 {test} 的分子、分母和检出率。分母为零时记为缺失。技术重复合并后每个样本只计一次。",
                 "3. 按供体核对独立重复。配对时逐人列出两次检出状态和缺访原因。"]
     if request.task == "composition":
         target = design.get("target") or "目标细胞"
         ref, test = design.get("contrast") or ("参照组", "比较组")
-        return [
+        return [*sample_checks(request.task, design),
             f"先核实每份样本的{target}数和分母。仅有目标计数时无法比较占比。", "",
             f"1. {FRACTION}同一样本的技术重复先核对计数是否重叠，再分别合计分子和分母。分母为零或目标数超过总数时先查原表。",
             f"2. 每份样本用目标数除以约定分母。已完整采样且分母为正时，未检出记为零。未采样或分母为零记为缺失。配对时逐人用 {test} 减 {ref}，乘 100 后以百分点报告。确认对比方向后再汇总。",
-            "3. 保留原始计数、占比、缺失原因和可配对供体数。用连线图检查个体方向。独立分组按样本展示分布，不跨患者合并细胞。占比变化不能证明组织内绝对数量改变。"]
+            "3. 保留原始计数、占比、缺失原因和可配对供体数。只连接同一供体的两次观测。独立分组按样本展示分布，不跨患者合并细胞。占比变化不能证明组织内绝对数量改变。"]
     if request.task == "fastq-to-count":
         return [
             "当前从 FASTQ 读段开始。建库和参考版本确认后才能确定计数参数。", "",
@@ -549,6 +656,10 @@ def analysis_steps(request, design, studies, candidates, language):
         if request.task == "segmentation-qc":
             return ["核查已有分割结果。按细胞 ID 连接轮廓与计数矩阵，分别列出重复和未匹配记录。",
                     "记录过滤前后的分母。只有分割细胞表时先核查计数，不能据此判断核边界是否准确。"]
+        if request.task == "spatial-qc" and request.platform == "Xenium":
+            return ["先核对每张切片的细胞表。每行代表一个已分割细胞，逐片检查细胞 ID 是否唯一、计数类别是否齐全。",
+                    "先对照导出记录核对细胞总数和零转录本细胞数。区分实测零值和未交付的列，缺少必需列时取回完整导出。",
+                    "整表汇总不能定位异常。需要空间复核时，从原始细胞表取出细胞 ID、质心与计数，另行核对坐标和图像配准。"]
         steps = [f"按 {unit} 对齐计数和坐标，逐片检查重复 ID、缺失位置、轴方向及比例尺。",
                  "在同一坐标系绘制组织覆盖和计数分布。边缘或接缝异常时先核查尺度与配准，保留逐片记录。"]
         if request.task == "spatial-domain":
@@ -579,6 +690,9 @@ def figure_advice(request, design, candidates):
         return (f"选定基因后，横轴放条件，纵轴放同一尺度的样本汇总归一化表达。每位供体每个条件一个点，{pairing}。"
                 "若关注全基因效应，待模型可估且拟合通过后再画效应量与区间图。")
     if request.task == "composition":
+        if design.get("status") == "unpaired":
+            return ("按条件展示独立供体的样本占比，每人一个点，不跨人连线。"
+                    "标明目标数和母群分母，保留真实零，分母为零时留空。")
         return ("先核实每份样本的目标数和分母，分母缺失或为零时标为不可计算。横轴放条件，纵轴放占比。"
                 "核清重复取样后展示各供体的点，只连接同一供体的配对观测。有配对时可另画逐人的百分点差。")
     if request.task == "sample-detection":
@@ -637,9 +751,11 @@ def render_plan(goal: str, context: dict, candidates: list[dict], task: str | No
         lines += ["", "## 分析步骤与检查", "", *route[1:]]
     if figures:
         lines += ["", "## 图表建议", "", figure_advice(request, design, candidates), "",
-                  "选图参考 scipilot-figure-skill。尚未检查作图数据的分布，未绘图。"]
+                  "初稿未调用 scipilot-figure-skill，未检查作图数据的分布，未绘图。"]
         if figures == "templates":
-            needs = {"composition": "样本占比点图、百分比轴、配对可连线、缺访保留单点",
+            composition = ("独立供体分组点图、百分比轴、不连线" if design.get("status") == "unpaired"
+                           else "样本占比点图、百分比轴、仅核实配对后连线、缺访保留单点")
+            needs = {"composition": composition,
                      "sample-detection": "样本状态矩阵、分组检出率和有效分母",
                      "spatial-qc": "空间散点、等比例坐标、跨切片共用色标"}
             brief = ("逐片计数分布与零值比例" if request.spatial and "coordinates" in request.missing
@@ -710,10 +826,27 @@ def render_plan(goal: str, context: dict, candidates: list[dict], task: str | No
             lines.append(f"中心库相对路径 `{path}`。用上方 ID 在完整库定位，公开副本可能只提供出处。")
         if request.task == "tls-he-whole":
             lines += [cited_file("整片复跑说明", "examples/studies/tls-he-whole.md"), "检测与分期需分开配置环境。"]
-        for key, label in (("input_object", "输入"), ("dependencies", "依赖"), ("adaptation_points", "适配")):
-            values = item.get(key)
+        handoff = item.get("handoff", {})
+        details = (("输入", handoff.get("input") or item.get("input_object")),
+                   ("依赖", item.get("dependencies")), ("预期输出", handoff.get("output")),
+                   ("适配", None if handoff else item.get("adaptation_points")))
+        for label, values in details:
             if values:
                 lines.append(f"- {label}　" + ("、".join(values) if isinstance(values, list) else str(values)))
+        if handoff:
+            followup = handoff["next"]
+            if request.comparison:
+                if design.get("status") in {"blocked", "unknown"}:
+                    followup = "仅核对输入格式和聚合条件。解决上述设计问题并重新核算后，才能进行条件检验。"
+                elif design["status"] == "unpaired":
+                    followup = "核对各独立供体的计数和组别。不能照搬配对模型。按项目条件和可估的批次项重建设计，重查秩与剩余自由度。"
+                elif design["status"] == "partial-pairing":
+                    followup = "标出单侧样本。若只分析完整配对，先核实排除原因，重算可用供体数与设计矩阵。"
+                elif design["status"] == "paired" and item.get("case_id"):
+                    ref, test = design["contrast"]
+                    followup = (f"按项目供体和条件对齐聚合矩阵与设计表，核对每组细胞数与计数总和。"
+                                f"复核供体项、批次、秩和剩余自由度，再解释 {test} 相对 {ref} 的 log2FoldChange 和 padj。")
+            lines.append(f"- 下一步　{followup}")
         if item.get("source_role", "").endswith("unreviewed"):
             lines.append("- 来源尚未系统核对。回到原书或软件文档检查接口、参数和前置变量。")
         if item.get("code_check_reason"):
@@ -795,7 +928,7 @@ def main() -> int:
     parser.add_argument("--donor-missing", help="Project-specific missing donor ID. Use an empty string for literal IDs.")
     parser.add_argument("--adjust-batch", action="store_true", help="Require batch information for the comparison")
     parser.add_argument("--check-design", action="store_true", help="Inspect design only, without code retrieval or file creation")
-    for key in (*ALIASES, "count"):
+    for key in (*ALIASES, "count", "denominator"):
         parser.add_argument(f"--{key.replace('_', '-')}-col")
     parser.add_argument("--target-cell-type", help="Target cell-type label from the selected metadata table")
     parser.add_argument("--contrast", nargs=2, metavar=("REF", "TEST"), help="Reference and test condition labels")
@@ -806,14 +939,17 @@ def main() -> int:
     project = args.project.resolve()
     if not project.is_dir() or not args.goal.strip():
         parser.error("An existing project and a non-empty goal are required")
-    overrides = {key: getattr(args, f"{key}_col") for key in (*ALIASES, "count")}
+    overrides = {key: getattr(args, f"{key}_col") for key in (*ALIASES, "count", "denominator")}
     cell_type = (args.target_cell_type or "").strip() or None
     contrast = tuple(label.strip() for label in args.contrast) if args.contrast else None
     if contrast is not None and (not all(contrast) or contrast[0] == contrast[1]):
         parser.error("--contrast requires two distinct, non-empty condition labels")
     task = args.task
     request = resolve_request(args.goal, task, args.platform)
-    if request.task is None and cell_type and contrast and not request.endpoint_unknown:
+    sample_based = request.task in SAMPLE_TASKS
+    if args.denominator_col and not sample_based:
+        parser.error("--denominator-col requires a composition or sample-detection goal")
+    if not args.check_design and request.task is None and cell_type and contrast and not request.endpoint_unknown:
         task = "pseudobulk"
         request = resolve_request(args.goal, task, args.platform)
     if (cell_type or contrast) and not request.comparison and request.task not in ("composition", "sample-detection", None):
@@ -821,17 +957,23 @@ def main() -> int:
     try:
         context = discover_context(project, args.input, args.metadata, overrides, args.donor_missing)
         adjust = args.adjust_batch or bool(re.search(r"(?:校正|调整|考虑|控制)(?:测序|建库)?批次", args.goal))
-        check_design = request.comparison or (request.task is None and (args.check_design or (cell_type and contrast)))
+        check_design = sample_based or request.comparison or (request.task is None and (args.check_design or (cell_type and contrast)))
         if args.check_design and not check_design:
-            parser.error("--check-design checks expression design or target coverage before choosing an endpoint")
-        design = (assess_design(context, cell_type, contrast, adjust_batch=adjust) if check_design
+            parser.error("--check-design supports expression, composition, sample detection or unresolved comparisons")
+        design = (assess_design(context, cell_type, contrast, adjust_batch=adjust, sample_based=sample_based) if check_design
                   else {"status": "not-applicable", "coverage": None, "target": cell_type, "contrast": contrast})
+        coverage = design["coverage"]
+        if (request.task == "sample-detection" and coverage
+                and coverage["complete_pairs"] and not coverage["detection_changes"]):
+            design["issues"].append(NO_CHANGE)
         if not request.task:
             design["status"] = "unknown"
+            if args.check_design:
+                design["issues"].append("尚未指定比较指标。目标群覆盖只能用于核对样本，不能替代占比或检出率的分母。")
         if request.comparison and "raw-counts" in request.missing:
             design["status"] = "blocked"
             design["issues"].insert(0, "缺少原始计数。不能把归一化表达加总或取整后用于计数模型。")
-        report = {"analysis_executed": False, "endpoint_unknown": request.endpoint_unknown,
+        report = {"analysis_executed": False, "endpoint_unknown": request.endpoint_unknown or not request.task,
                   "design_status": design["status"], "design_coverage": design["coverage"],
                   "design_issues": design.get("issues", [])}
         if args.check_design:

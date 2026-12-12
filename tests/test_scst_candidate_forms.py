@@ -7,6 +7,16 @@ import sys
 QUERY = Path(__file__).resolve().parents[1] / "scripts/query_code_library.py"
 
 
+def test_kang_advice_keeps_cell_types_separate():
+    from scripts.query_code_library import search_library
+
+    rows = search_library("Kang 配对 pseudobulk", language="Python")["candidates"]
+    fixed = [r for r in rows if r["unit_id"] in {"scst-core-pseudobulk-python", "scst-ch10-pseudobulk-python"}]
+    assert len(fixed) == 2
+    for row in fixed:
+        assert "单一" in row["applicability"] and "n_cells" in row["applicability"]
+
+
 def test_doublet_detection_requires_an_actual_call(tmp_path):
     index = tmp_path / "materials/markdown/code_library/code_units.jsonl"
     index.parent.mkdir(parents=True)
@@ -154,3 +164,30 @@ def test_sample_fraction_and_rna_qc_reject_incompatible_inputs(tmp_path):
         result = subprocess.check_output([sys.executable, "-X", "utf8", str(QUERY), "--root",
                                           str(tmp_path), "--json", "--query", goal])
         assert [r["unit_id"] for r in json.loads(result)["candidates"]] == [expected]
+
+
+def test_shortlist_collapses_only_repeated_operation_in_same_source(tmp_path):
+    from scripts.query_code_library import search_library
+
+    index = tmp_path / "materials/markdown/code_library/code_units.jsonl"
+    index.parent.mkdir(parents=True)
+    rows = []
+    for uid, code in [
+        ("code-a", "# intro\r\r\ntable(x$sample, x$celltype)"),
+        ("code-b", "# intro\ntable(x$sample, x$celltype) # note\nplot(x)"),
+        ("code-c", "table(x$donor, x$celltype)"),
+        ("code-d", "group_by(type) %>% summarise(samples = n())"),
+        ("code-e", 'print("table(x$sample, x$celltype)")'),
+        ("code-f", "table(x$sample, x$celltype)"),
+        ("code-g", "table(x$sample, x$celltype, useNA='ifany')"),
+    ]:
+        (tmp_path / uid).write_bytes(code.encode())
+        folder = "other" if uid == "code-f" else "project"
+        rows.append(dict(unit_id=uid, language="r", tasks=["composition"], source_family="study",
+                         local_code_path=uid, source_path=f"{folder}/{uid}.R"))
+    index.write_text("\n".join(map(json.dumps, rows)), encoding="utf-8")
+    result = search_library("同一供体 T 细胞占比", root=tmp_path)
+    assert [r["unit_id"] for r in result["candidates"]] == ["code-a", "code-c", "code-f", "code-g"]
+    match = result["candidates"][0]["match_reason"]
+    assert match["operation_line"] == 2 and match["same_call_ids"] == ["code-b"]
+    assert search_library("code-b", root=tmp_path)["candidates"][0]["unit_id"] == "code-b"

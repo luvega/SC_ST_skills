@@ -9,6 +9,16 @@ from scripts.scst_routing import resolve_request
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def test_count_model_requires_access_to_raw_input():
+    from scripts.query_code_library import search_library
+
+    for note in ('只拿到 logcounts', 'adata.layers["counts"] 为空', 'raw counts are missing'):
+        result = search_library("用 R 做配对 pseudobulk，" + note)
+        assert result["gap_reason"] == "missing-input" and not result["candidates"]
+    for note in ("X 只有 log1p，另有原始计数", "原始计数没有问题", "logcounts 层为空"):
+        assert "raw-counts" not in resolve_request("配对 pseudobulk，" + note).missing
+
+
 def test_qc_and_missing_inputs_follow_the_requested_unit():
     assert resolve_request("Visium HD 已有分割细胞，空间 QC").task == "segmentation-qc"
     assert resolve_request("Visium HD 想做核分割和质控").task == "nuclei-segmentation"
@@ -105,10 +115,13 @@ def test_condition_labels_do_not_define_the_endpoint():
 def test_sample_detection_does_not_offer_expression_or_abundance_scripts():
     from scripts.query_code_library import search_library
 
-    for goal in ("比较 Mono 样本检出率", "配对比较 Mono 样本阳性率差异"):
+    for goal in ("比较 Mono 样本检出率", "配对比较 Mono 样本阳性率差异",
+                 "有多少份样本检出 NK", "配对比较 B 细胞的检出样本比例"):
         result = search_library(goal)
         assert result["resolved"]["task"] == "sample-detection" and not result["candidates"]
     assert resolve_request("不看样本阳性率，只做差异表达").task == "differential"
+    assert resolve_request("不比较样本检出率，做 pseudobulk").task == "pseudobulk"
+    assert resolve_request("每个样本检出的基因数怎么质控").task == "qc"
 
 
 def test_question_with_known_inputs_uses_the_intended_operation():

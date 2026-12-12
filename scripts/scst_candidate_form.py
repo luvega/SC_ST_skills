@@ -36,7 +36,11 @@ def inspect_candidate(candidate, *, read_h5ad=False, operation=None, exclude_dou
     language = candidate.get("language", "")
     script_suffix = {"python": ".py", "r": ".r", "shell": ".sh"}.get(language)
     try:
-        code = Path(candidate["local_code_path"]).read_text(encoding="utf-8-sig")
+        code = Path(candidate["local_code_path"]).read_bytes().decode("utf-8-sig")
+        # Match Windows readLines() on R exports containing CR CR LF.
+        if language == "r":
+            code = code.replace("\r\r\n", "\n")
+        code = code.replace("\r\n", "\n").replace("\r", "\n")
     except (OSError, UnicodeError):
         return "context-dependent-fragment", "unreadable", "候选文件无法按 UTF-8 读取。"
 
@@ -83,11 +87,24 @@ def inspect_candidate(candidate, *, read_h5ad=False, operation=None, exclude_dou
         r"(?m)^\s*(?:library\s*\(|\w+::\w+|%%R\b)", unquoted
     ) and not re.search(r"(?m)^(?:from|import)\s", unquoted):
         return form, "input-mismatch", "该 Notebook 的调用和赋值符合 R 语法，不能当作 Python 使用。"
-    if operation == "fraction" and not re.search(
-        r"(?m)^[^#\n]*\b(?:group_by|groupby|table|crosstab)\s*\([^#\n]*(?:sample|donor|patient|orig\.ident|replicate)",
-        code, re.I
-    ):
-        return form, "input-mismatch", "未定位到样本层级的分组或制表调用。"
+    call = None
+    if operation == "fraction":
+        for match in re.finditer(r"\b(table|crosstab|group_by|groupby)\s*\(", unquoted, re.I):
+            closing = re.match(r"(?:[^()\n]|\([^()\n]*\))*\)", unquoted[match.end():])
+            if not closing:
+                continue
+            end = match.end() + closing.end()
+            args = code[match.end():end]
+            if not re.search(r"sample|donor|patient|orig\.ident|replicate", args, re.I):
+                continue
+            if match[1].lower().startswith("group") and not re.search(
+                r"\b(?:n|size|count|value_counts)\s*\(", unquoted[end:end+240]
+            ):
+                continue
+            call = match
+            break
+        if not call:
+            return form, "input-mismatch", "未定位到按样本制表或分组计数的调用。"
     if operation == "pseudobulk" and not candidate.get("case_id"):
         aggregation = re.search(
             r"\b(?:get_pseudobulk|pseudobulk|aggregateAcrossCells|aggregateData|AggregateExpression|"
@@ -100,6 +117,7 @@ def inspect_candidate(candidate, *, read_h5ad=False, operation=None, exclude_dou
             and re.search(r"groups_col|cell[._ ]?type|collabels|cluster|annotation|label|group\.by|cell[._ ]?class", fields)
         ):
             return form, "input-mismatch", "没有同时定位到所需的计数汇总与样本层级证据。单独的差异分析调用不足以完成 pseudobulk。"
+        call = aggregation
     if read_h5ad and not (python_reads_h5ad(tree) if tree is not None else H5AD_CALL.search(unquoted)):
         return form, "input-mismatch", "该文件没有可定位的 H5AD 读取调用。"
     if operation == "doublet" or exclude_doublet:
@@ -110,6 +128,13 @@ def inspect_candidate(candidate, *, read_h5ad=False, operation=None, exclude_dou
             return form, "input-mismatch", "该脚本包含本次排除的双细胞检测调用。"
         if not detected and operation == "doublet":
             return form, "input-mismatch", "未定位到该语言的双细胞检测调用。读取或展示外部标记不能代替检测。"
+        if detected:
+            call = detected
+    if call:
+        number = code.count("\n", 0, call.start()) + 1
+        line = code.splitlines()[number - 1].partition("#")[0].strip()
+        candidate["match_reason"].update(operation_line=number, operation_code=line,
+                                         operation_call=call[0].split("(")[0].strip())
     if operation == "fastq-to-count":
         command = re.search(
             r"(?m)^\s*(?:\S*/)?(cellranger\s+(?:count|multi)|spaceranger\s+count|simpleaf\s+quant|"

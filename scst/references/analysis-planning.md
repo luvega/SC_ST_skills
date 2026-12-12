@@ -10,13 +10,20 @@
 
 用户指定 `personal-writing-style`、`shuorenhua`、`sepia` 时，按可用且符合文体的指导润色，保留数字、术语、代码、来源和解释限制。没有匹配的个人风格档案时沿用用户原稿，不扫描私人语料。
 
-## 辅助入口
+## 下判断前的只读核算
 
-需要报告配对设计的秩、自由度或条件可估性时，先用下方命令加 `--check-design` 只读检查。它不查代码索引、不写文件。终点尚未确定时，用原问题替换目标，去掉 `--task`，保留实际的目标群和对比条件。此时 `design_status=unknown`，覆盖与批次核算只适用于观察到该群的样本，不能用这部分样本替代检出率分母。不能从批次数量或配对总数猜测矩阵秩。
+已读到能核算的两组样本表、目标群和所需列时，先运行 `plan --check-design`，拿到结果再回答或写方案。它不查代码索引、不写文件、不拟合模型。用户禁止运行命令、仅查代码或缺必要信息时跳过，说明原因。终点尚未确定时，用原问题替换目标，去掉 `--task`，保留实际的目标群和对比条件。此时 `design_status=unknown`，覆盖与批次核算只适用于观察到该群的样本，不能用这部分样本替代检出率分母。不能从批次数量或配对总数猜测矩阵秩。
 
 ```text
 python -X utf8 "<技能目录>/scripts/scst.py" plan --goal "供体配对条件差异表达" --task pseudobulk --language R --input data/counts.rds --metadata metadata/samples.tsv --target-cell-type Mono --contrast ctrl stim
+python -X utf8 "<技能目录>/scripts/scst.py" plan --check-design --goal "比较单核细胞在免疫细胞中的占比" --task composition --metadata samples.csv --target-cell-type Mono --contrast ctrl stim --count-col n_cells --denominator-col immune
 ```
+
+第二条命令用每份样本的免疫细胞总数作分母。查样本检出率时改用 `--task sample-detection` 并替换目标描述。`--denominator-col` 仍指每份样本中符合检出条件的母群细胞数，用它判断该样本能否纳入。检出判据固定为至少一个目标细胞。项目另定阈值时须另算。
+
+先核实样本均已按同一口径通过质控，每位供体每个条件仅保留一份生物样本。重复建库先辨认重叠，只有确认互不重叠的分装才能将目标数和母群数分别相加。长表每份样本须有一行目标群，真实零也要写出。宽表没有细胞类型列时用 `--count-col` 指定目标群列。只有逐细胞表时先核对样本清单并按约定口径制表，不能将重复出现的总数字段逐行相加。
+
+`design_coverage.sample_values` 给出表内可核实样本的计数、分母和占比。各组检出率用 `detected_by_condition` 除以 `samples_by_condition`，含单侧样本。配对分析另取两侧均合格的供体。各组的配对检出率用 `paired_detected_by_condition` 除以 `complete_pairs`，不能沿用包含单侧记录的分子。检查 `zero_denominator`、`unresolved_rows` 和 `missing_target_samples`，分别查回分母为零的记录、字段不全的行及没有目标记录的样本。三项不能直接相加。全表未出现的未采样样本只能从交接清单确认。状态为 `unknown` 或 `blocked` 时，保留可核实的描述，暂停条件推断。检出任务另查 `detection_changes`。若完整配对中无人改变检出状态，仅报告观察值。即便设计覆盖为 `paired`，也暂停配对检验。
 
 研究者要求在方案中说明如何展示结果时，加 `--figures`。若还要求拟定模板检索条件，加 `--figures templates`。按[图表建议与模板](figure-planning.md)核对草稿，两者都只写文字。
 

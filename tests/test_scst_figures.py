@@ -54,6 +54,17 @@ def test_templates_are_only_a_brief(tmp_path):
     assert "配对" in draft.split("待查 figure-library")[1].splitlines()[0]
 
 
+def test_unpaired_composition_brief_does_not_connect_independent_people(tmp_path):
+    (tmp_path / "samples.csv").write_text(
+        "donor,condition,sample_id,cell_type,n_cells,total\n"
+        "A,x,1,T,0,5\nB,x,2,T,2,5\nC,y,3,T,1,7\nD,y,4,T,1,8\n")
+    draft = plan(tmp_path, "T 细胞占比", "--target-cell-type", "T", "--contrast", "x", "y",
+                 "--denominator-col", "total", "--figures", "templates")
+    section = draft.split("## 图表建议")[1].split("## ")[0]
+    assert "独立供体" in section and "配对可连线" not in section and "百分点差" not in section
+    assert "未调用" in section and "未检索" in section
+
+
 def test_hd_without_image_and_without_segmentation(tmp_path):
     text = plan(tmp_path, "Visium HD 8 µm bin，没有分割，也没图像，边缘低计数怎么展示", "--figures")
     section = text.split("## 图表建议")[1].split("## ")[0]

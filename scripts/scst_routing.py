@@ -27,8 +27,9 @@ DOUBLET = ("doublet", "doublets", "双细胞", "scrublet", "scdblfinder")
 LAYERS = r"(?:un)?spliced(?:\s*(?:和|或|及|、|/|and|or)\s*(?:un)?spliced)?"
 SEGMENTATION = r"(?:单?细胞|核)?分割|(?:cell\s+)?segmentation|segmented cells"
 MISSING = r"没有|未提供|暂无|缺少|缺失|缺乏|(?<!有)无|\b(?:missing|absent)\b"
+RAW = r"(?:原始\s*(?:基因)?(?:counts?|umi|计数)|raw\s*(?:counts?|umi))"
 INPUTS = {
-    "raw-counts": r"原始\s*(?:基因)?(?:counts?|umi|计数)|raw\s*(?:counts?|umi)",
+    "raw-counts": rf"{RAW}|(?<![a-z])counts\s*层|layers\[['\"]counts['\"]\]",
     "coordinates": r"(?:空间)?(?:坐标|位置)|coordinates?",
     "image": r"(?:组织|病理|配准)?(?:图像|底图|图片)|images?",
     "mask": r"(?:独立)?(?:组织)?(?:掩膜|边界)|(?:tissue )?mask",
@@ -37,15 +38,17 @@ INPUT = "(?:" + "|".join(INPUTS.values()) + ")"
 INPUT_LIST = rf"{INPUT}(?:\s*(?:和|及|、|或|与|/|and)\s*{INPUT})*"
 ABSENT_INPUTS = re.compile(
     rf"(?:{MISSING}|未交付|未收到|没|without\b|\bno\b)\s*({INPUT_LIST})"
-    rf"|({INPUT_LIST})\s*(?:均|都|尚|还)?(?:{MISSING}|未交付|不可用)(?!缺失|缺项|缺漏)"
+    rf"|({INPUT_LIST})\s*(?:均|都|尚|还|are\s+|is\s+)?"
+    rf"(?:{MISSING}|未交付|未保留|已丢失|不可用|为空|是空的|unavailable|empty)(?!缺失|缺项|缺漏|问题|空值)"
 )
+DETECTION = r"样本(?:检出率|阳性率)|检出样本(?:比例|占比)|多少份?样本(?:中)?有?检出(?!的?基因)"
 NEGATED = re.compile(
     rf"(?:{MISSING}|不是|非|不要|不能|不想|不|(?<!分)别用|未|没|用不了|\b(?:not|without|no)\b|"
     rf"(?:排除|\bexclude\b)(?!\s*(?:双细胞|doublets?)))"
-    rf"\s*(?:使用|做过?|用|进行|看|完成|考虑|提供)?\s*("
+    rf"\s*(?:使用|做过?|用|进行|看|比较|完成|考虑|提供)?\s*("
     rf"{PLATFORM_PATTERN.pattern}|{LANGUAGE.pattern}|{LAYERS}|{SEGMENTATION}|"
     rf"velocity|binned|bins?|分箱|h&e|整片|图像|分期表|(?:去除?|检测|识别)?(?:{'|'.join(DOUBLET)})|"
-    rf"(?:细胞)?(?:比例|占比|丰度)|样本(?:检出率|阳性率)|差异表达|表达差异|pseudobulk|配对)"
+    rf"(?:细胞)?(?:比例|占比|丰度)|{DETECTION}|差异表达|表达差异|pseudobulk|配对)"
 )
 ABSENT = re.compile(rf"({LAYERS}|{SEGMENTATION})\s*(?:层)?(?:均|都|还|尚)?(?:{MISSING}|没做|未做|未完成)")
 
@@ -157,9 +160,11 @@ def resolve_request(query: str, task: str | None = None, platform: str | None = 
     text = query.casefold()
     absent = " ".join(a or b for a, b in ABSENT_INPUTS.findall(text))
     missing = [name for name, pattern in INPUTS.items() if re.search(pattern, absent)]
-    if re.search(r"(?<!不)(?:只有|仅有|只剩|只保留了?|仅提供|only)\s*(?:已)?(?:log1p|归一化|标准化表达|normalized)", text):
-        if "raw-counts" not in missing:
-            missing.append("raw-counts")
+    only_processed = re.search(
+        r"(?<!不)(?:只有|仅有|只剩|只保留了?|仅提供|只拿到|仅拿到|\bonly)\s*已?"
+        r"(?:log1p|logcounts|归一化|标准化(?:表达|矩阵)|sct\s*残差|(?:log[- ])?normalized)", text)
+    if only_processed and "raw-counts" not in missing and not re.search(rf"(?:有|保留了?|提供了?)\s*{RAW}", text):
+        missing.append("raw-counts")
     excluded = " ".join(NEGATED.findall(text) + ABSENT.findall(text))
     text = ABSENT.sub(" ", NEGATED.sub(" ", text))
     required = set(LANGUAGE.findall(" ".join(REQUIRED_LANGUAGE.findall(text))))
@@ -168,7 +173,9 @@ def resolve_request(query: str, task: str | None = None, platform: str | None = 
     terms = tuple(key for key, aliases in TASK_TERMS.items()
                   if any(term_present(term, text) for term in aliases))
     cell_fraction = re.search(r"(?:细胞|亚群|群体|单核)的?\s*(?:比例|占比)", text)
-    if "composition" not in terms and (cell_fraction or (
+    if re.search(DETECTION, text) and "sample-detection" not in terms:
+        terms = ("sample-detection", *terms)
+    if "sample-detection" not in terms and "composition" not in terms and (cell_fraction or (
         not {"qc", "spatial-qc"}.intersection(terms) and re.search(r"占比|比例变化|配对[^，。；,]*比例", text)
     )):
         terms = ("composition", *terms)
@@ -215,7 +222,8 @@ def resolve_request(query: str, task: str | None = None, platform: str | None = 
         resolved_task = "spatial-qc"
     batch_only = resolved_task == "integration" and "整合" not in text and "integration" not in text
     if (batch_only or resolved_task in (None, "paired-comparison", "differential-expression")) and re.search(
-        r"比较(?!好|合适|稳妥)|对比|有(?:什么|何|没有)差异|细胞.{0,5}(?:变了|变化|差别|改变)", text
+        r"比较(?!好|合适|稳妥)|对比|有(?:什么|何|没有)差异|细胞.{0,5}(?:变了|变化|差别|改变)"
+        r"|(?:供体|样本|患者)覆盖|(?:donor|sample) coverage", text
     ):
         if re.search(r"(?:细胞(?:内|的)?|基因)表达", text):
             resolved_task = "differential"
