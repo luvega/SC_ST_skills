@@ -19,6 +19,22 @@ def test_count_model_requires_access_to_raw_input():
         assert "raw-counts" not in resolve_request("配对 pseudobulk，" + note).missing
 
 
+def test_raw_counts_require_a_statement_of_availability():
+    for status, notes in {
+        "missing": ("只交付了各样本的细胞数汇总", "原始计数矩阵尚未交付", "仅归一化层", "没有原始 UMI，计划提供原始计数",
+                    "原始计数暂未交付", "逐基因 UMI 尚未交付"),
+        "unknown": ("计划提供原始计数", "有原始计数文件路径", "有没有原始 UMI", "有原始计数吗", "raw/counts.mtx",
+                    "不确定有原始计数", "未确认有原始计数", "不清楚有没有原始计数", "不确定原始计数可用"),
+        "reported": ("另有原始计数矩阵已交付", "有原始 UMI", "X 只有 log1p，另有原始计数"),
+        "conflict": ("已提供原始计数，但清单说原始计数矩阵未交付",),
+    }.items():
+        for note in notes:
+            route = resolve_request("群内差异表达，" + note)
+            assert ("raw-counts" in route.missing) == (status in {"missing", "conflict"}), note
+            assert route.raw_counts_status == status, note
+    assert not resolve_request("只交付细胞数汇总，比较细胞占比").missing
+
+
 def test_qc_and_missing_inputs_follow_the_requested_unit():
     assert resolve_request("Visium HD 已有分割细胞，空间 QC").task == "segmentation-qc"
     assert resolve_request("Visium HD 想做核分割和质控").task == "nuclei-segmentation"

@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass
 import re
+from typing import Literal
 
 
 PLATFORMS = {
@@ -28,6 +29,7 @@ LAYERS = r"(?:un)?spliced(?:\s*(?:和|或|及|、|/|and|or)\s*(?:un)?spliced)?"
 SEGMENTATION = r"(?:单?细胞|核)?分割|(?:cell\s+)?segmentation|segmented cells"
 MISSING = r"没有|未提供|暂无|缺少|缺失|缺乏|(?<!有)无|\b(?:missing|absent)\b"
 RAW = r"(?:原始\s*(?:基因)?(?:counts?|umi|计数)|raw\s*(?:counts?|umi))"
+RAW_MATRIX = rf"{RAW}(?:\s*计数)?(?:\s*(?:矩阵|层|matrix))?"
 INPUTS = {
     "raw-counts": rf"{RAW}|(?<![a-z])counts\s*层|layers\[['\"]counts['\"]\]",
     "coordinates": r"(?:空间)?(?:坐标|位置)|coordinates?",
@@ -117,6 +119,42 @@ def term_present(term: str, text: str) -> bool:
     return term in text
 
 
+_RawCountsStatus = Literal["missing", "reported", "unknown", "conflict"]
+
+
+def _input_evidence(text: str, comparison: bool) -> tuple[list[str], _RawCountsStatus]:
+    if comparison:
+        # Normalize the object before testing both absence and delivery.
+        text = re.sub(rf"{RAW_MATRIX}|逐基因\s*(?:umi|计数)(?:矩阵)?", "原始计数", text)
+        text = re.sub(
+            r"(?:是否|有没有|如果|若|假如|计划|拟|将|待|可能|不确定|不清楚|未确认|未核实)\s*(?:已|会)?(?:有|提供|交付|收到)?\s*原始计数"
+            r"|原始计数\s*(?:的?(?:文件的?)?(?:路径|名|地址)|总数|汇总|[./\\_]|(?:已交付|可用)?了?(?:吗|[?？]))", " ", text)
+        text = re.sub(r"(?:没(?:有)?|暂?未)(?:交付|收到|拿到|提供|保留)", "未提供", text)
+    absent = " ".join(a or b for a, b in ABSENT_INPUTS.findall(text))
+    missing = [name for name, pattern in INPUTS.items() if re.search(pattern, absent)]
+    only_processed = re.search(
+        r"(?<!不)(?:只有|仅有|只剩|只保留了?|仅提供|只拿到|仅拿到|\bonly)\s*已?"
+        r"(?:log1p|logcounts|归一化|标准化(?:表达|矩阵)|sct\s*残差|(?:log[- ])?normalized)", text)
+    if not comparison:
+        if only_processed and "raw-counts" not in missing and not re.search(rf"(?:有|保留了?|提供了?)\s*{RAW}", text):
+            missing.append("raw-counts")
+        return missing, "unknown"
+    delivered = r"(?:提供|交付|收到|拿到|保留)"
+    reported = re.search(
+        rf"(?:有|已(?:经)?{delivered}|{delivered}了)\s*原始计数"
+        rf"|原始计数\s*(?:另?已(?:经)?{delivered}|可用|(?:无|没有)(?:缺失|问题)|(?:is|are) available)",
+        ABSENT_INPUTS.sub(" ", text))
+    limited = only_processed or re.search(
+        rf"(?<!不)(?:只|仅)(?:有|剩|给|{delivered})?了?\s*(?:归一化|标准化(?:层|矩阵|表达)|log1p|logcounts)"
+        rf"|(?<!不)(?:只|仅)(?:有|剩|给|{delivered})了?[^，。；,;]{{0,20}}细胞(?:数(?!据)|计数(?:汇总|表))", text)
+    separate = reported and re.search(r"另有\s*原始计数|原始计数\s*另已|(?<![a-z])x\s*(?:只|仅)", text)
+    if limited and "原始计数" not in limited[0] and not separate and "raw-counts" not in missing:
+        missing.append("raw-counts")
+    if "raw-counts" in missing:
+        return missing, "conflict" if reported else "missing"
+    return missing, "reported" if reported else "unknown"
+
+
 @dataclass(frozen=True)
 class RequestRoute:
     task: str | None
@@ -132,6 +170,7 @@ class RequestRoute:
     doublet: bool = False
     exclude_doublet: bool = False
     by_patient: bool = False
+    raw_counts_status: _RawCountsStatus = "unknown"
 
     @property
     def platform(self) -> str | None:
@@ -158,13 +197,6 @@ class RequestRoute:
 
 def resolve_request(query: str, task: str | None = None, platform: str | None = None) -> RequestRoute:
     text = query.casefold()
-    absent = " ".join(a or b for a, b in ABSENT_INPUTS.findall(text))
-    missing = [name for name, pattern in INPUTS.items() if re.search(pattern, absent)]
-    only_processed = re.search(
-        r"(?<!不)(?:只有|仅有|只剩|只保留了?|仅提供|只拿到|仅拿到|\bonly)\s*已?"
-        r"(?:log1p|logcounts|归一化|标准化(?:表达|矩阵)|sct\s*残差|(?:log[- ])?normalized)", text)
-    if only_processed and "raw-counts" not in missing and not re.search(rf"(?:有|保留了?|提供了?)\s*{RAW}", text):
-        missing.append("raw-counts")
     excluded = " ".join(NEGATED.findall(text) + ABSENT.findall(text))
     text = ABSENT.sub(" ", NEGATED.sub(" ", text))
     required = set(LANGUAGE.findall(" ".join(REQUIRED_LANGUAGE.findall(text))))
@@ -239,6 +271,7 @@ def resolve_request(query: str, task: str | None = None, platform: str | None = 
         resolved_task = "spatial-qc"
     explicit_doublet = explicit_task == "doublet"
     task = "qc" if explicit_doublet else explicit_task or resolved_task
+    missing, raw_counts_status = _input_evidence(query.casefold(), task in COMPARISON_TASKS)
     exclude_doublet = any(term_present(term, excluded) for term in DOUBLET)
     return RequestRoute(
         task, platforms, terms, single_cell and not platforms,
@@ -247,6 +280,7 @@ def resolve_request(query: str, task: str | None = None, platform: str | None = 
         language_required=bool(required),
         excluded_languages=tuple(LANGUAGE.findall(excluded)),
         excluded_platforms=mentioned_platforms(excluded),
+        raw_counts_status=raw_counts_status,
         missing=tuple(name for name in ("spliced", "unspliced") if term_present(name, excluded)) if (
             task == "velocity" or (task == "trajectory" and "velocity" in terms)
         ) else tuple(missing),

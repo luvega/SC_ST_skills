@@ -199,6 +199,65 @@ def test_a_truncated_table_does_not_establish_missing_condition(tmp_path):
 MONO = ("--target-cell-type", "Mono", "--contrast", "ctrl", "stim")
 
 
+def test_filter_rechecks_the_remaining_pairs_without_rewriting_the_table(tmp_path):
+    table = tmp_path / "samples.csv"
+    contents = "donor,condition,sample_id,cell_type,batch\n" + "".join(
+        f"D{i},ctrl,C{i},Mono,{x}\nD{i},stim,S{i},Mono,{y}\n"
+        for i, (x, y) in enumerate(("XY", "XY", "XY", "YX"), 1))
+    table.write_text(contents)
+    opts = (*MONO, "--adjust-batch", "--metadata", table.name)
+    result, draft = plan(tmp_path, *opts, "--exclude-samples", "S4", goal="已有原始计数")
+    assert result["raw_counts_status"] == "reported"
+    prior = result["before_filter"]
+    assert prior["design_coverage"]["complete_pairs"] == 4
+    assert prior["design_assessment"]["rank_with_condition"] == 6
+    assert result["design_coverage"]["complete_pairs"] == 3
+    assert result["design_coverage"]["unpaired_samples"] == ["C4"]
+    assert result["design_assessment"]["status"] == "confounded"
+    assert result["design_assessment"]["residual_df"] == 2
+    assert all(x in draft for x in ("筛前", "筛后", "S4", "C4", "不可估"))
+    assert "保存基因、变化方向" not in draft
+    lost, _ = plan(tmp_path, *opts, "--exclude-samples", "C1", "C2", "S3", "S4")
+    assert lost["design_assessment"]["status"] == "no-pairs"
+    assert lost["design_status"] == "blocked"
+    assert lost["design_coverage"]["unpaired_samples"] == ["C3", "C4", "S1", "S2"]
+    assert table.read_text() == contents
+
+
+@pytest.mark.parametrize(("sample", "options"), [
+    ("a", ["--task", "pseudobulk", "--exclude-donors", "A"]),
+    ("NA", ["--task", "pseudobulk", "--exclude-samples", "NA"]),
+    ("b", ["--task", "pseudobulk", "--donor-col", "sample_id", "--exclude-samples", "a"]),
+    ("b", ["--exclude-samples", "a"]),
+])
+def test_exclusion_requires_unambiguous_ids_and_endpoint(tmp_path, sample, options):
+    (tmp_path / "samples.csv").write_text(
+        f"donor,condition,sample_id,cell_type\nA,ctrl,a,Mono\nB,stim,{sample},Mono\n")
+    proc = subprocess.run([sys.executable, str(PLANNER), "--goal", "比较 Mono 变化", *MONO,
+                           "--metadata", "samples.csv", *options], cwd=tmp_path, capture_output=True)
+    assert proc.returncode == 2 and not (tmp_path / "docs").exists()
+
+
+def test_counts_do_not_change_estimability_or_restore_residual_df(tmp_path):
+    table = tmp_path / "samples.csv"
+    table.write_text("donor,condition,sample_id,cell_type,batch\n"
+                     "A,ctrl,a,Mono,X\nA,stim,b,Mono,Y\nB,ctrl,c,Mono,Y\nB,stim,d,Mono,X\n"
+                     "C,ctrl,e,Mono,X\nC,stim,f,Mono,X\n")
+    opts = (*MONO, "--adjust-batch", "--metadata", table.name)
+    missing, draft = plan(tmp_path, *opts, goal="原始计数尚未交付")
+    reported, _ = plan(tmp_path, *opts, goal="已有原始计数")
+    assert missing["design_assessment"] == reported["design_assessment"]
+    assert missing["design_assessment"]["estimable"] and missing["raw_counts_status"] == "missing"
+    assert "条件可估" in draft and "当前设计不支持" not in draft
+    saturated, _ = plan(tmp_path, *opts, "--exclude-donors", "C", goal="已有原始计数")
+    model = saturated["design_assessment"]
+    assert model["estimable"] and model["residual_df"] == 0 and model["status"] == "saturated"
+    assert saturated["design_status"] == "blocked"
+    bad = subprocess.run([sys.executable, str(PLANNER), "--goal", "pseudobulk", *opts,
+                          "--check-design", "--exclude-donors", "typo"], cwd=tmp_path, capture_output=True)
+    assert bad.returncode == 2 and b"typo" in bad.stderr
+
+
 @pytest.mark.parametrize("task", ["sample-detection", "composition"])
 def test_summary_coverage_counts_zero_only_with_valid_denominator(tmp_path, task):
     table = tmp_path / "samples.csv"
