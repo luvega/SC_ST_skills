@@ -54,7 +54,7 @@ TASK_TERMS = {
     "load-data": ("read", "load-data", "读取"),
     "spatial": ("spatial", "空间"),
 }
-SPATIAL_TASKS = {"segmentation", "segmentation-qc", "nuclei-segmentation", "bin-to-cell",
+SPATIAL_TASKS = {"tls-he", "segmentation", "segmentation-qc", "nuclei-segmentation", "bin-to-cell",
                  "nucleus-expansion-sensitivity", "tile-stitching", "niche", "neighborhood", "deconvolution", "image"}
 COMPARISON_TASKS = {"pseudobulk", "differential", "differential-expression"}
 HD_UNITS = {"bin": ("bin", "binned", "bins", "分箱"),
@@ -108,6 +108,12 @@ def resolve_request(query: str, task: str | None = None, platform: str | None = 
     text = query.casefold()
     terms = tuple(key for key, aliases in TASK_TERMS.items()
                   if any(term_present(term, text) for term in aliases))
+    if any(term_present(t, text) for t in ("tls", "三级淋巴结构", "三级淋巴样结构", "tertiary lymphoid structures")):
+        image_terms = ("h&e", "he", "hooknet", "yolo", "wsi", "图像", "图块", "检测", "裁图", "两步分类")
+        if (platform or "").casefold() == "h&e" or any(term_present(t, text) for t in image_terms):
+            terms = ("tls-he", *terms)
+        elif any(t in text for t in ("注释表", "分期表", "已有分期", "按切片汇总")):
+            terms = ("tls-table", *terms)
     explicit_task = task.strip().casefold() if task else None
     single_cell = any(term_present(term, text) for term in (
         "pbmc", "scrna-seq", "snrna-seq", "single cell", "single-cell", "单细胞",
@@ -121,6 +127,8 @@ def resolve_request(query: str, task: str | None = None, platform: str | None = 
     ):
         platforms = ()
     resolved_task = next(iter(terms), None)
+    if not platforms and (explicit_task or resolved_task) == "tls-he":
+        platforms = ("H&E",)
     if resolved_task == "paired-comparison":
         resolved_task = "pseudobulk"
     if resolved_task == "qc" and ("spatial" in terms or any(name in PLATFORMS for name in platforms)):

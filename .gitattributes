@@ -21,3 +21,9 @@ scripts/book/build_calibration_figures.py -text
 scripts/book/build_visium_hd_chain_figure.py -text
 scripts/book/build_visium_hd_tiles_figure.py -text
 scripts/book/build_visium_hd_whole_figure.py -text
+examples/studies/tls_he_*.py -text
+examples/studies/tls-he-* -text
+examples/studies/tls_maturation_by_section.R -text
+examples/studies/tls-maturation-validation.json -text
+book/assets/code/ch24/* -text
+scripts/book/build_tls_he_figures.py -text

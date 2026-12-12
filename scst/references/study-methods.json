@@ -49,10 +49,10 @@
   },
   {
     "id": "cho2026-tls-atlas",
-    "input_check": "按起点补充输入。已有分期标签时提供逐 TLS 表的切片、样本、结构、分期和位置；从空间表达定位时再提供计数与配准图像；从 H&E 开始时提供全切片图像与组织掩膜。",
+    "input_check": "已有分期标签时提供逐 TLS 表的切片、样本、结构、分期和位置。空间表达定位另需计数与配准图像。H&E 全片需尺度与组织掩膜，已裁图块需一图一个候选、结构 ID 和裁剪记录。",
     "title": "Cho 等，Science 2026：泛癌三级淋巴结构的成熟分期与空间位置",
-    "aliases": ["cho2026-tls-atlas", "10.1126/science.adz2742", "science.adz2742", "pmid 42207882", "三级淋巴结构", "三级淋巴样结构", "tls 成熟", "tls成熟", "tls 分期", "tls分期", "tls maturation", "tertiary lymphoid structures"],
-    "tasks": ["spatial", "segmentation", "annotation", "composition", "neighborhood", "niche", "image", "gene-programs"],
+    "aliases": ["cho2026-tls-atlas", "10.1126/science.adz2742", "science.adz2742", "pmid 42207882", "三级淋巴结构", "三级淋巴样结构", "tls", "tertiary lymphoid structures"],
+    "tasks": ["tls-he", "tls-table", "spatial", "segmentation", "annotation", "composition", "neighborhood", "niche", "image", "gene-programs"],
     "chapter_ids": ["16", "17", "18", "19", "21", "24"],
     "reference": "scst/references/study-tls-atlas-2026.md",
     "source_url": "https://doi.org/10.1126/science.adz2742",
@@ -67,15 +67,17 @@
       {"title": "TLS 周围的空间表达梯度，图 4", "language": "r", "url": "https://github.com/Coolgenome/Pan-Cancer_Spatial_Atlas_TLS/blob/8f376e89eb378e000fd410e691993392e81474c8/code/Fig4.R", "validation_status": "source-reviewed-not-run"},
       {"title": "CRC 的成熟分期 × 组织位置，图 5C 计数与行比例", "language": "r", "url": "https://github.com/Coolgenome/Pan-Cancer_Spatial_Atlas_TLS/blob/8f376e89eb378e000fd410e691993392e81474c8/code/Fig5.R#L189-L193", "validation_status": "fixed-input-counts-checked"},
       {"title": "H&E 候选区域的两步分类入口及依赖", "language": "shell", "url": "https://github.com/Coolgenome/Pan-Cancer_Spatial_Atlas_TLS/blob/8f376e89eb378e000fd410e691993392e81474c8/code/Fig6.sh", "validation_status": "source-reviewed-not-run"},
-      {"title": "H&E 图块第一步预测", "language": "python", "url": "https://github.com/Coolgenome/Pan-Cancer_Spatial_Atlas_TLS/blob/8f376e89eb378e000fd410e691993392e81474c8/code/yolo_step1.py", "validation_status": "source-reviewed-not-run"},
-      {"title": "H&E 图块第二步预测", "language": "python", "url": "https://github.com/Coolgenome/Pan-Cancer_Spatial_Atlas_TLS/blob/8f376e89eb378e000fd410e691993392e81474c8/code/yolo_step2.py", "validation_status": "source-reviewed-not-run"},
+      {"title": "H&E 第一步，三张作者图与同一结构的两张裁图", "language": "python", "url": "https://github.com/Coolgenome/Pan-Cancer_Spatial_Atlas_TLS/blob/8f376e89eb378e000fd410e691993392e81474c8/code/yolo_step1.py", "validation_status": "smoke-tested-fixed-input"},
+      {"title": "H&E 第二步，同五张图逐项核对，早期只作对照", "language": "python", "url": "https://github.com/Coolgenome/Pan-Cancer_Spatial_Atlas_TLS/blob/8f376e89eb378e000fd410e691993392e81474c8/code/yolo_step2.py", "validation_status": "smoke-tested-fixed-input"},
       {"title": "按队列汇总 H&E 检测并关联结局，图 6", "language": "r", "url": "https://github.com/Coolgenome/Pan-Cancer_Spatial_Atlas_TLS/blob/8f376e89eb378e000fd410e691993392e81474c8/code/Fig6.R", "validation_status": "source-reviewed-not-run"}
     ],
     "adaptations": [
-      {"title": "SCST R 示例：按切片和组织位置汇总成熟分期", "language": "r", "reference": "examples/studies/tls_maturation_by_section.R", "validation_status": "smoke-tested-fixed-input", "validation_record": "examples/studies/tls-maturation-validation.json"}
+      {"title": "SCST R 示例：按切片和组织位置汇总成熟分期", "language": "r", "tasks": ["tls-table", "composition", "spatial"], "reference": "examples/studies/tls_maturation_by_section.R", "validation_status": "smoke-tested-fixed-input", "validation_record": "examples/studies/tls-maturation-validation.json"}
     ],
     "planning_steps": [
       "先确定起点。有逐 TLS 的成熟标签和组织位置时直接汇总；有表达计数和配准图像时先定位结构并审核标志；只有 H&E 时另走图像检测与分期分支。",
+      "H&E 全片需先在组织掩膜内用 HookNet-TLS 定位，复核重叠候选和贴边结构，映回原图后逐个裁图。SCST 检测脚本仅实测一个标注引导的 TCGA 视窗，整片盲检另行验证。已有单结构图块可直接进入分类。",
+      "保存两步原始分数。Immature 归 E，只有 Mature 才采用第二步的 Primary 或 Secondary，分别归 P 或 S。第一步出现其他最高类别或任一步最高分并列，记 review。保留独立病理复核字段，预测分数不能代替分期准确率。",
       "保留患者、样本、切片、组织区、TLS 标识和未评估区域。逐个核对 E/P/S 标签；比较切片内成熟构成时以该切片该组织区有标签的 TLS 数为分母，复查图 5C 时改为同一成熟阶段的总数。",
       "距离梯度需要组织掩膜、空间尺度和到 TLS 的距离。先在切片内比较，再按患者归纳方向。空间距离描述位置关系。",
       "生存和疗效比较另需患者级结局、治疗、随访与独立评估队列；保留经评估的 TLS 阴性患者，记录扫描面积、缺失分期和多个切片的汇总规则。"

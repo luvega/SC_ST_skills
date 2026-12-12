@@ -166,6 +166,13 @@ def validate(render_root: Path = ROOT / "book/_book") -> dict:
         if not record_path.is_file() or json.loads(record_path.read_bytes()) != expected:
             result["failures"].append({"page": str(record_path), "error": "visium-hd-record-mismatch"})
     result["chapter17_visium_hd_downloads_checked"] = len(visium_hd_downloads)
+    tls_files = ("tls_he_detect.py", "tls_he_classify.py", "tls-he-guide.md", "tls-he-validation.json",
+                 "tls_maturation_by_section.R", "tls-maturation-validation.json")
+    for name in tls_files:
+        target = render_root / "assets/code/ch24" / name
+        if not target.is_file() or target.read_bytes() != (ROOT / "examples/studies" / name).read_bytes():
+            result["failures"].append({"page": str(target), "error": "tls-he-download-mismatch"})
+    result["chapter24_tls_downloads_checked"] = len(tls_files)
     result["status"] = "passed" if not result["failures"] else "failed"
     return result
 

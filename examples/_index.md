@@ -14,3 +14,4 @@
 | [chapter17/README.md](chapter17/README.md) | example-case | 第17章同源Visium对象、图像、坐标与基础QC两语言实测。 | chapter17 | OSTA / SpatialExperiment / AnnData |
 | [spatial/README.md](spatial/README.md) | example-case | Python 检查 Xenium 细胞表、CosMx RNA 与 FOV，以及 Visium HD 分割输出。 | spatial | 10x / NanoString / GEO |
 | [scst_teaching_case_registry.md](scst_teaching_case_registry.md) | example-case | 详细样章新case ID、固定输入范围与未运行专项。 | chapter10 / chapter17 | local run |
+| [Science TLS 图像实例](studies/tls-he-guide.md) | example-case | 第 24 章核对 H&E 单视窗检测、两种裁图与两步分期。已有标签另用 [R 汇总](studies/tls_maturation_by_section.R)。 | [实测](studies/tls-he-validation.json) | Cho et al. / TCGA / HookNet-TLS |

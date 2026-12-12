@@ -19,6 +19,8 @@ description: 检索本地单细胞与空间组学 R/Python 代码及来源，按
 
 用户给出论文、DOI 或图谱名称时，先读命中的 `study_methods` 方法卡。CAF 空间邻域关注单个成纤维细胞周围的组成，scTME 以参考图谱辅助细胞标签迁移，TLS 成熟分期则以一个淋巴结构为观测单位。按自己的观测单位选择路线，再补项目的输入、样本设计与检验。方法卡分别说明作者代码、论文整体流程和 SCST 示例的来源与验证状态。[CAF 空间邻域](references/study-caf-spatial-2025.md) · [scTME 参考迁移](references/study-nature-11270-2026.md) · [TLS 成熟分期](references/study-tls-atlas-2026.md)
 
+遇到 H&E TLS 检测和成熟分期，先区分整片、单结构裁图、已有分期表。`--task tls-he` 检索第 24 章局部检测和两步分类。已裁图直接分期。只有第一步 `Mature` 才采用第二步。保留未决结构和病理复核字段。单视窗核对的范围、两套环境和重复裁图的处理见 [TLS 图像实例](references/study-tls-atlas-2026.md#he-tls)。
+
 ## 分析规划
 
 1. 从用户问题与当前项目 README、文件目录、样本表发现研究目标、输入路径/对象、平台、物种、样本/供体/条件设计与语言偏好。不要默认加载整个表达矩阵。

@@ -8,6 +8,7 @@
 | [CosMx 细胞与 FOV 质控](cosmx_qc.py) | 同一张切片的 RNA `exprMat` 和 `metadata` 平面文件，保留 FOV、细胞 ID 与全局像素质心 | 细胞和 FOV 两张 CSV。视野内 ID 成对匹配，单独统计仅出现在其中一张表的细胞。 |
 | [Visium HD 细胞分割结果核查](visium_hd_segmentation.py) | 同一次 Space Ranger 运行的 `segmented_outputs/`，包含 `cell_segmentations.geojson` 和 `filtered_feature_cell_matrix.h5` | JSON 报告含边界的过滤矩阵细胞数、只出现在边界文件里的细胞数及几何类型。 |
 | [Visium HD H&E 核分割](visium_hd_nuclei.py) | 一张无网格标记的 RGB H&E 小图块和解压后的 StarDist `2D_versatile_he` 模型 | 像素级 `.npy` 整数标签掩膜。0 为背景，正整数区分预测的核实例。 |
+| [H&E 三级淋巴结构](../studies/tls-he-guide.md) | 单视窗检测用指定 TCGA 原片。分期用单结构图块和两套权重 | 自动与参考轮廓、原图裁剪、两步分数及 E/P/S 或待复核。只核对一个标注引导视窗和固定图块。 |
 
 通过 `$scst` 查询 `Xenium QC`、`CosMx 空间质控` 或 `Visium HD segmentation`，语言选择 Python。也可用 [登记的 ID](cases.json)查单个案例。
 

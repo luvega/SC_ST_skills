@@ -48,3 +48,7 @@ personal-writing-style用于确认语体范围：现有基金候选档案不构�
 ## 第17章整张 Visium HD 供图续写，2026-12-12
 
 按技术教程写新小节。personal-writing-style 用于核对文体范围，沿用第17章现有讲解语体。shuorenhua 保留坐标、标签、计数分母与术语，回读公式、练习答案和图例。sepia 按 technical tutorial 组织新段，从重复标签与重复计数的问题展开。已配准供图范围、图外 bin、Space Ranger 对照和独立验证边界依据运行记录。
+
+## 第 24 章 H&E 与 TLS，2026-12-12
+
+以原有注释表的 5/9 为起点，解释检测与分期如何影响分母。沿用 personal-writing-style 的文体适用范围、shuorenhua 的术语与数字回读、sepia 的技术教程顺序。模型类别、裁图坐标、分数与证据范围依据[实测记录](../examples/studies/tls-he-validation.json)单独核对。pstack:poteto-mode 和 ponytail 用于代码审查与验证组织。

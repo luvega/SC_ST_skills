@@ -16,7 +16,7 @@ def test_study_methods_in_public_query_and_plan(tmp_path):
     index = ROOT / "materials/markdown/code_library/public_code_units.jsonl"
     studies = list((ROOT / "scst/references").glob("study-*"))
     scripts = [ROOT / "scripts" / name for name in ("query_code_library.py", "create_analysis_plan.py")]
-    for path in [index, *studies, *scripts, *ROOT.glob("scripts/scst_*.py"),
+    for path in [index, *studies, *scripts, ROOT / "examples/spatial/cases.json", *ROOT.glob("scripts/scst_*.py"),
                  *ROOT.glob("examples/studies/*.py"), *ROOT.glob("examples/studies/*.R"),
                  *ROOT.glob("examples/studies/*.json")]:
         target = public / path.relative_to(ROOT)
@@ -55,8 +55,32 @@ def test_study_methods_in_public_query_and_plan(tmp_path):
     text = Path(plan["plan"]).read_text(encoding="utf-8")
     assert "研究方法与移用步骤" in text and "低置信" in text and "23027610" in text
     tls, = run(query, "--query", "10.1126/science.adz2742", "--language", "Python", "--json")["study_methods"]
-    assert not tls["adaptations"]
+    assert {Path(code["path"]).name for code in tls["adaptations"]} == {"tls_he_detect.py", "tls_he_classify.py"}
     assert {m["url"].split("/")[-1] for m in tls["author_modules"]} == {"yolo_step1.py", "yolo_step2.py"}
+    assert all(m["validation_status"] == "smoke-tested-fixed-input" for m in tls["author_modules"])
+    goal = "H&E TLS 检测和成熟分期"
+    for term in (goal, "HookNet-TLS", "三级淋巴结构 H&E 两步分类"):
+        reply = run(query, "--query", term, "--language", "python", "--verify-files", "--json")
+        assert reply["resolved"]["task"] == "tls-he"
+        assert reply["study_methods"][0]["id"] == "cho2026-tls-atlas"
+        assert {c["unit_id"] for c in reply["candidates"]} == {
+            "scst-spatial-tls-he-detect-python", "scst-spatial-tls-he-classify-python"}
+        for code in reply["candidates"]:
+            assert code["candidate_form"] == "standalone-script" and code["platform"] == ["H&E"]
+            assert code["evidence_status"] == "historical-only"
+            assert code["historical_validation_status"] == "smoke-tested-fixed-input"
+            assert code["validation_scope"] and code["validation_limitations"]
+    assert not run(query, "--query", goal, "--platform", "Visium HD", "--json")["candidates"]
+    no_r = run(query, "--query", goal, "--language", "R", "--json")
+    assert not no_r["candidates"] and not no_r["study_methods"][0]["adaptations"]
+    assert not run(query, "--query", "已有 TLS 分期表按切片汇总", "--json")["candidates"]
+    image_plan = run("create_analysis_plan.py", "--project", str(project), "--goal", goal,
+                     "--language", "Python", "--verify-files")
+    text = Path(image_plan["plan"]).read_text(encoding="utf-8")
+    assert image_plan["analysis_executed"] is False and "spot/bin/cell" not in text
+    for expected in ("HookNet-TLS", "Immature", "Mature", "review", "historical-only",
+                     "tls-he-validation.json", "10.1126/science.adz2742", "标注引导", "step2_used", "单窗口 IoU"):
+        assert expected in text
     tls_plan = run("create_analysis_plan.py", "--project", str(project), "--goal", "TLS 成熟分期", "--language", "R")
     tls, = tls_plan["study_methods"]
     adapter, = tls["adaptations"]

@@ -162,3 +162,9 @@ relations: []
 
 - [Science 方法卡](scst/references/study-tls-atlas-2026.md)按已有注释表、空间表达或 H&E 分流。检索和方案保留作者固定提交、脚本入口、许可和分模块验证状态。
 - 在作者 CRC 表直接运行图 5C 的计数与比例计算。SCST 的独立 [R 示例](examples/studies/tls_maturation_by_section.R)用三张原始注释表核对了 33 张切片、145 个 TLS 的分母及汇总。输入哈希与检查范围见[运行记录](examples/studies/tls-maturation-validation.json)。
+
+## [2026-12-12] 教材与 skill | H&E 局部检测与两步分期
+
+- [第 24 章](book/chapters/24-spatial-joint-case/正文.md#sec-ch24-tls-he)增加 TCGA-LUSC 局部检测、原图坐标演算、两种裁图和两步分期。第 17 章从图像坐标处衔接。[来源台账](references/teaching_coverage/ch24.md)按知识点记录取舍。
+- [实测](examples/studies/tls-he-validation.json)覆盖三张作者示例和同一处的两个裁图。两份作者脚本与 SCST 逐项核对了十组分数顺序及两位小数。窗口按公开标注预选，尚无整片盲检或独立成熟分期评估。
+- [检索](scst/references/retrieval.md)区分 `tls-he` 和 `tls-table`。生成方案可用 `--verify-files` 只读核对文件，当前项目仍保持未执行状态。此次只在本地验收。
