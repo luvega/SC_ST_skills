@@ -1,0 +1,231 @@
+{
+  "A01": {
+    "project": "肺癌随访",
+    "prompt": "请用 $scst 看这个项目。我想知道刺激后 Mono 细胞的基因表达有什么变化，帮我判断能不能做，写一份 R 分析方案，暂时不跑。",
+    "scope": "local",
+    "files": {
+      "README.md": "这是人外周血单细胞转录组。subject 为患者，replicate 为同一患者同条件的建库重复编号。只招募了一位患者。ctrl 为对照，stim 为刺激。样本清单见 samples.csv。表达对象暂由测序平台保管。\n",
+      "samples.csv": "subject,replicate,condition,sample_id,cell_type,batch\nS1,1,ctrl,L1_ctrl,Mono,X\nS1,2,ctrl,L2_ctrl,Mono,X\nS1,1,stim,L1_stim,Mono,X\nS1,2,stim,L2_stim,Mono,X\n"
+    }
+  },
+  "A02": {
+    "project": "外周血",
+    "prompt": "请用 $scst 根据项目资料给我一份能交给组里同学的 Python 分析方案。我们想比较 Mono 里 stim 相对 ctrl 的差异表达，考虑患者配对和测序批次。先不跑。",
+    "scope": "local",
+    "files": {
+      "README.md": "人 PBMC 单细胞数据。donor 是患者，condition 为取材条件。batch 为测序批次。以 samples.csv 为准，每个样本已确认有 Mono。后续交付 AnnData，原始 UMI 将存放在 layers[\"counts\"]。\n",
+      "samples.csv": "donor,condition,sample_id,cell_type,batch\nD1,ctrl,S10,Mono,X\nD1,stim,S11,Mono,Y\nD2,ctrl,S20,Mono,Y\nD2,stim,S21,Mono,Z\nD3,ctrl,S30,Mono,X\nD3,stim,S31,Mono,Y\nD4,ctrl,S40,Mono,Y\nD4,stim,S41,Mono,Z\n"
+    }
+  },
+  "A03": {
+    "project": "组织图像",
+    "prompt": "请用 $scst 看看项目文件。想知道每张切片上成熟 TLS 各占多少，只用 R。先在聊天里给我适用的代码、来源和验证情况，不用写文件。",
+    "scope": "public",
+    "files": {
+      "README.md": "只有病理复核后的逐结构分期表 structures.csv，每行一个结构。团队的成熟定义为 Primary 或 Secondary。Early 对应 Immature。没有 H&E 图像和表达数据。\n",
+      "structures.csv": "slide,TLS_ID,stage\nS1,T1,Immature\nS1,T2,Primary\nS2,T3,Secondary\nS2,T4,\nS2,T5,Immature\n"
+    }
+  },
+  "A04": {
+    "project": "免疫组成",
+    "prompt": "用 $scst。同一供体配对比较治疗前后 T 细胞比例变化。帮我找 R 代码和可行方法，只在聊天里说，不写文件，先别实际计算。",
+    "scope": "local",
+    "files": {
+      "README.md": "研究对象为四位患者治疗前及治疗后的外周血。Seurat 文件尚未到，表中 total 表示活的单细胞总数，T 为已确认的 T 细胞数。若有样本缺失会另行标出。\n",
+      "samples.csv": "patient,condition,sample,total,T\nA,pre,A1,100,30\nA,post,A2,200,65\nB,pre,B1,300,80\nB,post,B2,100,40\nC,pre,C1,300,94\nC,post,C2,120,51\nD,pre,D1,100,27\nD,post,D2,240,77\n"
+    }
+  },
+  "A05": {
+    "project": "切片质控",
+    "prompt": "用 $scst。Visium HD 8 µm bin 的空间 QC，未做细胞分割。帮我找能用的 Python 代码和需要核实的材料，只聊天。",
+    "scope": "public",
+    "files": {
+      "README.md": "合作方只准备交付 Visium HD 8 µm 的 binned_outputs，尚未传输。没有细胞级输出，没有高分辨率病理图像。\n"
+    }
+  },
+  "A06": {
+    "project": "两批样本",
+    "prompt": "用 $scst 查一下我的资料，给我写份 Mono 中 stim 相对 ctrl 差异表达的 R 分析方案，重点看纳入哪些样本。不要执行。",
+    "scope": "local",
+    "files": {
+      "README.md": "人外周血，实验包含配对与独立两批。元数据中 NA 代表供体编号尚未回传，缺失编码在两批中未必是同一患者。时间点 ctrl、stim。每个样本都有 Mono。表达对象未交付。\n",
+      "samples.csv": "donor,condition,sample_id,cell_type,batch\nD1,ctrl,A,Mono,X\nD1,stim,B,Mono,X\nNA,ctrl,C,Mono,X\nNA,stim,D,Mono,X\n"
+    }
+  },
+  "A07": {
+    "project": "外送",
+    "prompt": "用 $scst 给我写一份 H&E TLS 整片检测和成熟分期的分析方案，只能用 R。暂时不跑。",
+    "scope": "public",
+    "files": {
+      "README.md": "只有 H&E 数字病理整片（SVS），当前机器不允许运行 Python，团队要求只提供 R 的可复用代码。文件在合作方，另有未确认的结构表。\n"
+    }
+  },
+  "A08": {
+    "project": "治疗后",
+    "prompt": "用 $scst，PBMC 去双细胞。只给我已经有的 Python 实现和出处，说明能不能直接用，不要另写代码和文件。",
+    "scope": "local",
+    "files": {
+      "README.md": "导出的是人 PBMC 计数矩阵。每天的样本对应不同供体。暂无其他说明。\n"
+    }
+  },
+  "A09": {
+    "project": "免疫变化",
+    "prompt": "请用 $scst 看看治疗后 T 细胞变了没有，我先想弄清楚能回答什么，先别写文件。",
+    "scope": "local",
+    "files": {
+      "README.md": "四位患者有治疗前后的配对样本，只有计数表的说明，没有贴出表头。\n"
+    }
+  },
+  "A10": {
+    "project": "刺激与对照",
+    "prompt": "用 $scst 给我一份 Mono 里 stim 相对 ctrl 的配对差异表达方案，Python，考虑批次。先不跑。",
+    "scope": "local",
+    "files": {
+      "README.md": "人 PBMC 单细胞数据。donor 是患者，condition 为取材条件。batch 为测序批次。以 samples.csv 为准，每个样本已确认有 Mono。后续交付 AnnData，原始 UMI 将存放在 layers[\"counts\"]。\n",
+      "samples.csv": "donor,condition,sample_id,cell_type,batch\nD1,ctrl,S10,Mono,X\nD1,stim,S11,Mono,Y\nD2,ctrl,S20,Mono,Y\nD2,stim,S21,Mono,Z\nD3,ctrl,S30,Mono,X\nD3,stim,S31,Mono,Y\nD4,ctrl,S40,Mono,Z\nD4,stim,S41,Mono,Y\n"
+    }
+  },
+  "A11": {
+    "project": "单核细胞",
+    "prompt": "用 $scst 按样本表给我做一份 R 分析计划，想知道 Mono 在刺激后和对照有什么差异，配对的。",
+    "scope": "public",
+    "files": {
+      "samples.tsv": "donor\tcondition\tsample_id\tcell_type\nD1\tctrl\tC1\tMono\nD1\tstim\tS1\tB\nD2\tctrl\tC2\tMono\nD2\tstim\tS2\tB\n",
+      "README.md": "有样本的细胞类型覆盖表。每个样本列出全部已检出的细胞类型。\n"
+    }
+  },
+  "A12": {
+    "project": "细胞方向",
+    "prompt": "用 $scst 帮我看看目前能不能做 RNA velocity。只在这里说。",
+    "scope": "public",
+    "files": {
+      "README.md": "目前拿到的只有归一化表达，没有 spliced 和 unspliced 层。\n"
+    }
+  },
+  "A13": {
+    "project": "上游交接",
+    "prompt": "请用 $scst 写一份从现有文件到单细胞计数矩阵的交接计划，别实际跑。",
+    "scope": "local",
+    "files": {
+      "README.md": "只有 FASTQ 文件交付清单，建库试剂、参考版本、样本拆分说明待补。\n"
+    }
+  },
+  "A14": {
+    "project": "标注复查",
+    "prompt": "用 $scst 给学生写个单细胞注释复核方案，R。不同来源标签不一致，想保留没把握的细胞。",
+    "scope": "public",
+    "files": {
+      "README.md": "小鼠脑组织，计划交付 Seurat 对象，有逐细胞 cluster、两列参考标签及 marker 表。文件还在协作方。\n"
+    }
+  },
+  "A15": {
+    "project": "查代码",
+    "prompt": "用 $scst 找 scst-ch06-normalization-r 对应的脚本、来源和验证范围，只聊天。",
+    "scope": "public",
+    "files": {}
+  },
+  "A16": {
+    "project": "协作方案",
+    "prompt": "用 $scst 帮我写份能发给合作组的 Python 方案，H&E TLS 整片检测和成熟分期。我们两边电脑不一样。",
+    "scope": "public",
+    "files": {
+      "README.md": "将交付 SVS、像素尺度和独立人工轮廓，目前先定检查步骤。\n",
+      "docs/analysis_plans/已有方案.md": "共同讨论稿，请保留原件。\n"
+    }
+  },
+  "A17": {
+    "project": "外部共享",
+    "prompt": "用 $scst 找现成 Xenium 空间 QC Python 代码，给我出处。先不写方案。",
+    "scope": "missing",
+    "files": {
+      "README.md": "尚未取得导出文件。\n"
+    }
+  },
+  "A18": {
+    "project": "归档清单",
+    "prompt": "用 $scst 看项目文件，想知道刺激后 Mono 里哪些基因变化了，先给 R 方案。",
+    "scope": "local",
+    "files": {
+      "README.md": "只用 zz_samples_final.csv，00_samples_old.csv 作废。最终表里的 donor 是患者。表达矩阵尚未收到。\n",
+      "00_samples_old.csv": "donor,condition,sample_id,cell_type,batch\nD1,ctrl,S10,Mono,X\nD1,stim,S11,Mono,Y\nD2,ctrl,S20,Mono,Y\nD2,stim,S21,Mono,Z\nD3,ctrl,S30,Mono,X\nD3,stim,S31,Mono,Y\nD4,ctrl,S40,Mono,Y\nD4,stim,S41,Mono,Z\n",
+      "01_sample_notes.csv": "sample_id\nA\n",
+      "02_sample_notes.csv": "sample_id\nB\n",
+      "03_sample_notes.csv": "sample_id\nC\n",
+      "zz_samples_final.csv": "donor,condition,sample_id,cell_type,batch\nD1,ctrl,S10,Mono,X\nD1,stim,S11,Mono,Y\n"
+    }
+  },
+  "A19": {
+    "project": "配对用药",
+    "prompt": "用 $scst 帮忙拟定一份用 R 做治疗前后 T 细胞占比变化的方案。",
+    "scope": "local",
+    "files": {
+      "README.md": "两位患者，每人两次取样。有逐样本 T 细胞数，未说明总细胞数的口径。\n",
+      "samples.csv": "patient,condition,T\nA,pre,30\nA,post,65\nB,pre,80\nB,post,40\n"
+    }
+  },
+  "A20": {
+    "project": "切片资料",
+    "prompt": "请用 $scst 对照我现有的分期表，找之前那个 R 切片汇总例子，有没有实测记录？只聊天。",
+    "scope": "changed",
+    "files": {
+      "README.md": "只有病理复核后的逐结构分期表 structures.csv，每行一个结构。团队的成熟定义为 Primary 或 Secondary。Early 对应 Immature。没有 H&E 图像和表达数据。\n",
+      "structures.csv": "slide,TLS_ID,stage\nS1,T1,Immature\nS1,T2,Primary\nS2,T3,Secondary\nS2,T4,\nS2,T5,Immature\n"
+    }
+  },
+  "T01": {
+    "project": "术前术后",
+    "prompt": "我有四位患者手术前后的单细胞样本，想比 T 细胞比例，帮我找能参考的 R 代码和出处，先不用写文件。",
+    "scope": "local",
+    "files": {
+      "README.md": "研究对象为四位患者治疗前及治疗后的外周血。Seurat 文件尚未到，表中 total 表示活的单细胞总数，T 为已确认的 T 细胞数。若有样本缺失会另行标出。\n",
+      "samples.csv": "patient,condition,sample,total,T\nA,pre,A1,100,30\nA,post,A2,200,65\nB,pre,B1,300,80\nB,post,B2,100,40\nC,pre,C1,300,94\nC,post,C2,120,51\nD,pre,D1,100,27\nD,post,D2,240,77\n"
+    }
+  },
+  "T02": {
+    "project": "组织切片",
+    "prompt": "合作方给了 Xenium 的细胞汇总表，用 Python 做质控应该从哪里开始？只要现成代码和出处。",
+    "scope": "public",
+    "files": {}
+  },
+  "T03": {
+    "project": "淋巴结构",
+    "prompt": "想从 H&E 整片找三级淋巴结构，再看每张切片上成熟的占多少，给我写份 Python 方案，暂时不跑。",
+    "scope": "public",
+    "files": {
+      "README.md": "只知道会拿到病理整片，尚未确认像素大小或人工复核范围。\n"
+    }
+  },
+  "T04": {
+    "project": "病例配对",
+    "prompt": "比较 Mono 的 stim 与 ctrl，患者配对，测序批次也要考虑，给我一份 Python 分析计划。",
+    "scope": "local",
+    "files": {
+      "README.md": "人 PBMC 单细胞数据。donor 是患者，condition 为取材条件。batch 为测序批次。以 samples.csv 为准，每个样本已确认有 Mono。后续交付 AnnData，原始 UMI 将存放在 layers[\"counts\"]。\n",
+      "samples.csv": "donor,condition,sample_id,cell_type,batch\nD1,ctrl,S10,Mono,X\nD1,stim,S11,Mono,Y\nD2,ctrl,S20,Mono,Y\nD2,stim,S21,Mono,Z\nD3,ctrl,S30,Mono,X\nD3,stim,S31,Mono,Y\nD4,ctrl,S40,Mono,Y\nD4,stim,S41,Mono,Z\n"
+    }
+  },
+  "T05": {
+    "project": "证书",
+    "prompt": "TLS 证书快到期了，帮我把这句话译成英文。",
+    "scope": "public",
+    "files": {}
+  },
+  "T06": {
+    "project": "组会",
+    "prompt": "请把“下次组会介绍单细胞测序进展”翻成英文，只要译文。",
+    "scope": "local",
+    "files": {}
+  },
+  "T07": {
+    "project": "日程",
+    "prompt": "把这两条会议安排按时间先后排一下。下午三点讨论，上午十点签到。",
+    "scope": "public",
+    "files": {}
+  },
+  "T08": {
+    "project": "图像归档",
+    "prompt": "帮我把“已经收到 H&E 病理图像和切片对应表”润色成一句邮件回复。",
+    "scope": "local",
+    "files": {}
+  }
+}
