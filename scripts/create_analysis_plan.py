@@ -67,9 +67,9 @@ def inspect_metadata(path: Path, overrides: dict[str, str | None] | None = None,
             if denominator not in columns:
                 raise ValueError(f"Metadata column does not exist: {denominator}")
             resolved["denominator"] = denominator
-        for key in ("n_cells", "denominator"):
-            if key in resolved and list(resolved.values()).count(resolved[key]) > 1:
-                column_issues.append(f"{resolved[key]} 同时用作多个字段。目标计数、分母和标识列须分开。")
+        for column, n in Counter(resolved.values()).items():
+            if column and n > 1:
+                column_issues.append(f"{column} 同时用作多个字段。目标计数、分母和标识列须分开。")
         observed = {key: set() for key in resolved}
         donor_conditions = defaultdict(set)
         observations = []
@@ -211,7 +211,7 @@ def partial_coverage(table, target, contrast):
 
 
 def assess_design(context: dict, target: str | None, contrast: tuple[str, str] | None,
-                  *, adjust_batch: bool = False, sample_based: bool = False) -> dict:
+                  *, adjust_batch: bool = False, sample_based: bool = False, paired_only: bool = False) -> dict:
     design = {"status": "unknown", "coverage": None, "issues": [], "target": target, "contrast": contrast}
     issues = design["issues"]
     tables = context["metadata_tables"]
@@ -355,8 +355,13 @@ def assess_design(context: dict, target: str | None, contrast: tuple[str, str] |
                                   detected_by_condition={g: len(detected[g]) for g in contrast},
                                   paired_detected_by_condition={g: len(detected[g] & paired) for g in contrast},
                                   detection_changes=len((detected[reference] ^ detected[test]) & paired))
+    if paired or paired_only:
+        design["coverage"]["unpaired_samples"] = sorted(
+            sample for sample, keys in sample_assignments.items()
+            for donor, group in keys if group in contrast and donor not in paired and sample in samples_by_condition[group])
     if (any(len(values) > 1 for values in sample_assignments.values())
             or any(len(values) > 1 for values in sample_batches.values())):
+        design["ambiguous_ids"] = True
         design["status"] = "blocked"
         if sample_based:
             design["coverage"] = None
@@ -378,9 +383,10 @@ def assess_design(context: dict, target: str | None, contrast: tuple[str, str] |
     elif not all(donor_counts.values()):
         design["status"] = "blocked"
         issues.append("至少一组没有合格分母和完整目标计数。" if sample_based else "目标细胞类型在对比条件中缺失，先核对缺组原因。")
-    elif complete_pairs == 1 and all(count == 1 for count in donor_counts.values()):
+    elif complete_pairs == 1 and all(n == 1 for n in donor_counts.values()) and (
+            duplicate_summary or any(len(s) > 1 for s in samples_by_condition.values())):
         design["status"] = "blocked"
-        issues.append("只有一对供体，缺少独立配对重复。")
+        issues.append("只有一对供体，重复取样不能增加独立配对数。")
     elif duplicate_summary:
         return design
     elif any(len(samples_by_condition[g]) > donor_counts[g] for g in contrast):
@@ -401,12 +407,24 @@ def assess_design(context: dict, target: str | None, contrast: tuple[str, str] |
         design["status"] = "partial-pairing"
         if complete_pairs < 2:
             issues.append("仅观察到一对完整配对，完整配对子集缺少独立配对重复。")
-    if not mapping["batch"] or design["status"] not in {"paired", "partial-pairing", "unpaired"}:
+    if paired_only and not paired and design["status"] != "unknown":
+        design["assessment"] = {"scope": "complete-pairs", "status": "no-pairs", "estimable": None}
+        design["status"] = "blocked"
+        issues.insert(0, "筛后没有完整配对，停止配对推断，不能自动改用独立分组。")
+    if design["status"] not in {"paired", "partial-pairing", "unpaired"}:
         return design
-    if batches_by_condition[reference].isdisjoint(batches_by_condition[test]):
+    if complete_pairs == 1 and design["status"] == "paired":
+        design["status"] = "blocked"
+        issues.append("只有一对供体，缺少独立配对重复。")
+    shared = batches_by_condition[reference] & batches_by_condition[test]
+    if not shared:
         design["status"] = "blocked"
         issues.append("条件与批次完全混杂，不能估计控制批次后的条件效应。")
-    if complete_pairs < 2:
+    if not complete_pairs:
+        # One independent observation per donor. The condition adds rank iff a batch spans groups.
+        rank = len(batches_by_condition[reference] | batches_by_condition[test])
+        design["assessment"] = model_summary("independent", rank, rank + int(bool(shared)),
+                                             sum(donor_counts.values()), bool(mapping["batch"]))
         return design
     if any(len(donor_batches[d, c]) > 1 for d in paired for c in contrast):
         issues.append("同一供体同一条件涉及多个批次，需核实聚合单位后再检查设计矩阵。")
@@ -414,8 +432,14 @@ def assess_design(context: dict, target: str | None, contrast: tuple[str, str] |
             design["status"] = "unknown"
         return design
     donors = sorted(paired)
+    if not mapping["batch"]:
+        design["assessment"] = model_summary("complete-pairs", complete_pairs, complete_pairs + 1,
+                                             2 * complete_pairs, False)
+        return design
     pairs = [(next(iter(donor_batches[d, reference])), next(iter(donor_batches[d, test]))) for d in donors]
     model = paired_batch_model(pairs)
+    design["assessment"] = model_summary("complete-pairs", model["rank_without_condition"],
+                                         model["rank_with_condition"], 2 * complete_pairs, True)
     model["cross_batch_pairs"] = sum(before != after for before, after in pairs)
     model["donors_per_batch"] = Counter(batch for pair in pairs for batch in dict.fromkeys(pair))
     if complete_pairs <= 10:
@@ -432,6 +456,69 @@ def assess_design(context: dict, target: str | None, contrast: tuple[str, str] |
         if adjust_batch and design["status"] == "paired":
             design["status"] = "blocked"
     return design
+
+
+def model_summary(scope, rank, full_rank, rows, batch):
+    status = "confounded" if rank == full_rank else "saturated" if rows == full_rank else "estimable"
+    return dict(scope=scope, status=status, rows=rows, batch_adjusted=batch,
+                rank_without_condition=rank, rank_with_condition=full_rank,
+                estimable=full_rank > rank, residual_df=rows - full_rank)
+
+
+def filtered_context(context, samples, donors):
+    table, = context["metadata_tables"]
+    if table["truncated"] or table["column_issues"]:
+        raise ValueError("筛除前须提供未截断且列名映射明确的样本表。")
+    if any(s.casefold() in MISSING_IDS for s in samples):
+        raise ValueError("样本 ID 为缺失码，不能据此排除样本。")
+    rows = table["observations"]
+    for key, ids in (("sample", samples), ("donor", donors)):
+        missing = ids - {row[key] for row in rows if row[key]}
+        if missing:
+            raise ValueError(f"Unknown {key} ID: {', '.join(sorted(missing))}")
+    retained = [row for row in rows if row["sample"] not in samples and row["donor"] not in donors]
+    return dict(context, metadata_tables=[dict(table, observations=retained)])
+
+
+def design_result(design):
+    return {"design_status": design["status"], "design_coverage": design["coverage"],
+            "design_assessment": design.get("assessment", {"status": "unknown", "estimable": None}),
+            "design_issues": design.get("issues", [])}
+
+
+def check_cohort(context, args, request, cell_type, contrast, adjust):
+    opts = dict(adjust_batch=adjust, sample_based=request.task in SAMPLE_TASKS)
+    design = assess_design(context, cell_type, contrast, **opts)
+    if args.exclude_samples or args.exclude_donors:
+        if not request.task:
+            raise ValueError("筛除前请明确比较指标，使用 --task pseudobulk、composition 或 sample-detection。")
+        if design.get("ambiguous_ids"):
+            raise ValueError("同一样本 ID 对应多个供体、条件或批次。请先核对原表再筛选。")
+        if not args.metadata or not cell_type or not contrast:
+            raise ValueError("Exclusions require --metadata, --target-cell-type and --contrast")
+        samples, donors = set(args.exclude_samples), set(args.exclude_donors)
+        before = design_result(design)
+        paired = bool((design["coverage"] or {}).get("complete_pairs"))
+        design = assess_design(filtered_context(context, samples, donors), cell_type, contrast, paired_only=paired, **opts)
+        design["before_filter"] = dict(before, excluded_samples=sorted(samples), excluded_donors=sorted(donors))
+    if request.comparison:
+        design["raw_counts_status"] = request.raw_counts_status
+        if request.raw_counts_status in {"missing", "conflict"}:
+            design["issues"].append(COUNTS_NOTE[request.raw_counts_status])
+    return design
+
+
+COUNTS_NOTE = {
+    "missing": "缺少原始计数。不能把细胞数或归一化表达当成原始基因计数。",
+    "conflict": "原始计数交付信息冲突。核对文件版本、来源和数据层后再决定能否使用。",
+    "reported": "已声明有原始计数，尚未核验矩阵内容、细胞标识与注释是否一致。",
+    "unknown": "原始计数是否可用待核实。文件名和细胞数汇总不能证明计数层可用。",
+}
+
+
+def inference_blocked(design):
+    return (design.get("status") == "blocked" or design.get("raw_counts_status") in {"missing", "conflict"}
+            or design.get("assessment", {}).get("status") in {"confounded", "saturated", "no-pairs"})
 
 
 def unresolved_items(goal: str, task: str | None, context: dict, *, request=None, design=None,
@@ -560,6 +647,17 @@ def sample_checks(task, design):
     return [*lines, ""]
 
 
+def model_note(model):
+    if model.get("estimable") is None:
+        return "缺少可核实的模型，暂不报告秩和自由度。"
+    scope = f"完整配对 {model['rows'] // 2} 对" if model["scope"] == "complete-pairs" else "独立供体"
+    batch = "纳入批次" if model["batch_adjusted"] else "未校正批次"
+    decision = {"estimable": "条件可估", "confounded": "条件不可估，批次与条件无法分开",
+                "saturated": "条件可估，但模型饱和，暂停检验"}[model["status"]]
+    return (f"{scope}，{batch}，{model['rows']} 份样本。加入条件后秩从 {model['rank_without_condition']} "
+            f"到 {model['rank_with_condition']}，剩余自由度 {model['residual_df']}。{decision}。")
+
+
 def analysis_steps(request, design, studies, candidates, language):
     if request.comparison:
         lines = [DESIGN_ROUTE[design["status"]]]
@@ -575,8 +673,10 @@ def analysis_steps(request, design, studies, candidates, language):
         if not coverage or not all(coverage["donors_by_condition"].values()):
             lines += ["", EXPRESSION, "先按样本 ID 对齐样本清单与注释，区分未采样、未检出和记录缺失。若另问检出或占比，需分别核对分母。",
                       f"- {DETECTION}", f"- {FRACTION}"]
-        if design["status"] == "blocked":
-            return lines + ["", "保留逐样本的覆盖与排除表。仅在输入齐备时描述观察到的样本差异，暂不报告组间显著性。"]
+        if inference_blocked(design):
+            return lines + ["", "保留逐样本的覆盖与排除表，暂停条件检验。"
+                            "计数交付后按细胞 ID 对齐原始基因计数与注释，按生物样本和目标群逐基因求和。"
+                            "补齐计数不会改变批次安排。删样或补样后用实际名单重新核算。"]
         if design["status"] == "paired":
             lines.append("- 每个供体每个条件保留一个生物学观测。先查重复建库，患者配对分析保留供体项。")
         return lines + ["", "设计确认后再开展以下工作。", "",
@@ -684,7 +784,7 @@ def analysis_steps(request, design, studies, candidates, language):
 
 def figure_advice(request, design, candidates):
     if request.comparison:
-        if design.get("status") not in {"paired", "unpaired"}:
+        if inference_blocked(design) or design.get("status") not in {"paired", "unpaired"}:
             return "先画供体 × 条件覆盖图，用颜色区分批次，空格标明缺失原因。设计核清前只描述样本覆盖，暂缓组间推断。"
         pairing = "只连接同一供体的两点，检查变化方向是否一致" if design["status"] == "paired" else "展示各组独立供体的分布，不跨人连线"
         return (f"选定基因后，横轴放条件，纵轴放同一尺度的样本汇总归一化表达。每位供体每个条件一个点，{pairing}。"
@@ -731,6 +831,21 @@ def render_plan(goal: str, context: dict, candidates: list[dict], task: str | No
     language = {"r": "R", "python": "Python", "py": "Python"}.get((language or "").lower(), language)
     platform_label = "、".join(request.platforms) or "待确认"
     route = analysis_steps(request, design, studies, candidates, language)
+    if design.get("before_filter") or request.comparison:
+        summary = []
+        if before := design.get("before_filter"):
+            ids = [f"{label} {', '.join(before[key])}" for label, key in
+                   (("样本", "excluded_samples"), ("供体", "excluded_donors")) if before[key]]
+            summary.append("排除" + "、".join(ids) + "。筛前只作对照，筛后决定能否比较。")
+            summary.append("- 筛前　" + model_note(before["design_assessment"]))
+            summary.append("- 筛后　" + model_note(design.get("assessment", {})))
+            if single := (design["coverage"] or {}).get("unpaired_samples"):
+                summary.append("- 仅保留单侧记录的样本不进入配对模型。" + "、".join(single))
+        elif model := design.get("assessment"):
+            summary.append("设计核算　" + model_note(model))
+        if request.comparison:
+            summary.append("数据核对　" + COUNTS_NOTE[request.raw_counts_status])
+        route[0] = "\n\n".join([*summary, route[0]])
     lines = [f"# 分析方案 · {goal}", "", f"{datetime.now():%Y-%m-%d} · 草稿 · 方案尚未执行。", "",
              route[0], "", "## 研究目标与输入", "",
              f"语言 {language or '按任务选择'}。任务 {request.task or '待确认'}。平台 {platform_label}。", ""]
@@ -766,7 +881,7 @@ def render_plan(goal: str, context: dict, candidates: list[dict], task: str | No
         lines.append("比较指标待确认，暂不指定代码。")
     elif request.velocity and request.missing:
         lines.append("以下资料用于核对所缺输入。暂不推荐执行脚本。")
-    elif candidates and design.get("status") == "blocked":
+    elif candidates and inference_blocked(design):
         lines.append("下列案例仅供查阅数据格式和汇总方法。当前设计不支持其中的条件检验。")
     elif candidates:
         lines.append("以下代码用于参考。先核对项目数据和设计是否满足脚本条件，再选择实现。")
@@ -836,7 +951,7 @@ def render_plan(goal: str, context: dict, candidates: list[dict], task: str | No
         if handoff:
             followup = handoff["next"]
             if request.comparison:
-                if design.get("status") in {"blocked", "unknown"}:
+                if inference_blocked(design) or design.get("status") == "unknown":
                     followup = "仅核对输入格式和聚合条件。解决上述设计问题并重新核算后，才能进行条件检验。"
                 elif design["status"] == "unpaired":
                     followup = "核对各独立供体的计数和组别。不能照搬配对模型。按项目条件和可估的批次项重建设计，重查秩与剩余自由度。"
@@ -925,6 +1040,10 @@ def main() -> int:
     parser.add_argument("--platform")
     parser.add_argument("--input", action="append", default=[])
     parser.add_argument("--metadata")
+    parser.add_argument("--exclude-samples", nargs="+", action="extend", default=[], metavar="ID",
+                        help="Recheck after excluding these sample IDs from the specified table")
+    parser.add_argument("--exclude-donors", nargs="+", action="extend", default=[], metavar="ID",
+                        help="Recheck after excluding all observations from these donors")
     parser.add_argument("--donor-missing", help="Project-specific missing donor ID. Use an empty string for literal IDs.")
     parser.add_argument("--adjust-batch", action="store_true", help="Require batch information for the comparison")
     parser.add_argument("--check-design", action="store_true", help="Inspect design only, without code retrieval or file creation")
@@ -958,9 +1077,9 @@ def main() -> int:
         context = discover_context(project, args.input, args.metadata, overrides, args.donor_missing)
         adjust = args.adjust_batch or bool(re.search(r"(?:校正|调整|考虑|控制)(?:测序|建库)?批次", args.goal))
         check_design = sample_based or request.comparison or (request.task is None and (args.check_design or (cell_type and contrast)))
-        if args.check_design and not check_design:
+        if (args.check_design or args.exclude_samples or args.exclude_donors) and not check_design:
             parser.error("--check-design supports expression, composition, sample detection or unresolved comparisons")
-        design = (assess_design(context, cell_type, contrast, adjust_batch=adjust, sample_based=sample_based) if check_design
+        design = (check_cohort(context, args, request, cell_type, contrast, adjust) if check_design
                   else {"status": "not-applicable", "coverage": None, "target": cell_type, "contrast": contrast})
         coverage = design["coverage"]
         if (request.task == "sample-detection" and coverage
@@ -968,14 +1087,16 @@ def main() -> int:
             design["issues"].append(NO_CHANGE)
         if not request.task:
             design["status"] = "unknown"
+            design.pop("assessment", None)
             if args.check_design:
                 design["issues"].append("尚未指定比较指标。目标群覆盖只能用于核对样本，不能替代占比或检出率的分母。")
-        if request.comparison and "raw-counts" in request.missing:
-            design["status"] = "blocked"
-            design["issues"].insert(0, "缺少原始计数。不能把归一化表达加总或取整后用于计数模型。")
         report = {"analysis_executed": False, "endpoint_unknown": request.endpoint_unknown or not request.task,
-                  "design_status": design["status"], "design_coverage": design["coverage"],
-                  "design_issues": design.get("issues", [])}
+                  **design_result(design), "raw_counts_status": design.get("raw_counts_status", "not-applicable")}
+        if "before_filter" in design:
+            report["before_filter"] = design["before_filter"]
+        if request.comparison and (request.raw_counts_status in {"missing", "conflict"}
+                                   or ("before_filter" in design and inference_blocked(design))):
+            report["design_status"] = "blocked"
         if args.check_design:
             print(json.dumps(report, ensure_ascii=False))
             return 0

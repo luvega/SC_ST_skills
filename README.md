@@ -1,5 +1,7 @@
 # SCST Single-Cell/Spatial Code Material Base
 
+**[第一次用 `$scst`？从一条提问开始，跟着 8 行样本表核对配对和批次](docs/scst.md)**
+
 SCST 面向有生物医学背景、掌握少量 R/Python 的研究分析用户，整理单细胞、单核 RNA、空间转录组及成像空间组学的方法与代码。可以按研究任务查代码、阅读25章方法教材，或在研究项目中用 `$scst` 生成分析方案。
 
 仓库保留本地素材和派生 Markdown 的来源，整理可复用的 R/Python 模式、案例与闪卡，并将精选内容组织为 Quarto 在线教材。
@@ -34,6 +36,8 @@ quarto render book --to html --no-execute
 渲染前运行 `python scripts/book/stage_core_downloads.py`，准备精选脚本下载。渲染后运行 `python scripts/book/build_legacy_navigation.py`，为旧章网址添加迁移导航。课程全文、译文、镜像图片、原始数据和运行日志保留在本地来源层。
 
 ## 在研究项目中使用 `$scst`
+
+[研究者使用指南](docs/scst.md)提供可复制的提问、跨项目命令、筛样前后的核算示例和排错方法。
 
 运行 `./scripts/install_scst_skill.ps1` 建立本机 Codex skill 的目录联接。全局入口指向仓库维护的同一份 skill；它读取中心代码库，将方案写入当前研究项目。
 
