@@ -72,6 +72,32 @@ def test_pairing_does_not_define_the_endpoint():
     assert resolve_request("已有 QC 后的单细胞数据，想按供体配对比较处理前后 T 细胞比例").task == "composition"
 
 
+def test_condition_labels_do_not_define_the_endpoint():
+    from scripts.query_code_library import search_library
+
+    goal = "比较 Mono 的 stim 与 ctrl"
+    result = search_library(goal)
+    assert result["gap_reason"] == "endpoint-unknown" and not result["candidates"]
+    assert resolve_request(goal + "有何差异").endpoint_unknown
+    assert resolve_request("Mono 在刺激后和对照有什么差异").endpoint_unknown
+    assert not resolve_request("单细胞怎么处理比较好").endpoint_unknown
+    assert resolve_request("按患者配对比较 Mono，考虑批次效应").endpoint_unknown
+    assert resolve_request("单细胞整合并处理批次效应").task == "integration"
+    assert resolve_request("比较两个条件，已提供细胞内表达").task == "differential"
+    assert resolve_request(goal + "细胞内表达").task == "differential"
+    assert resolve_request(goal + "细胞占比").task == "composition"
+    assert not resolve_request(goal, task="pseudobulk").endpoint_unknown
+
+
+def test_sample_detection_does_not_offer_expression_or_abundance_scripts():
+    from scripts.query_code_library import search_library
+
+    for goal in ("比较 Mono 样本检出率", "配对比较 Mono 样本阳性率差异"):
+        result = search_library(goal)
+        assert result["resolved"]["task"] == "sample-detection" and not result["candidates"]
+    assert resolve_request("不看样本阳性率，只做差异表达").task == "differential"
+
+
 def test_question_with_known_inputs_uses_the_intended_operation():
     from scripts.query_code_library import search_library
 
@@ -98,6 +124,14 @@ def test_language_and_operation_constraints():
     assert resolve_request("分别用 R 和 Python 做 PBMC 质控").language is None
 
 
+def test_explicit_doublet_selects_detection_within_qc():
+    for goal in ("PBMC 去双细胞", "PBMC"):
+        request = resolve_request(goal, task="doublet")
+        assert request.task == "qc" and request.doublet
+    excluded = resolve_request("PBMC 质控，不做双细胞检测", task="doublet")
+    assert excluded.exclude_doublet and not excluded.doublet
+
+
 def test_expression_query_tie_prefers_sample_level_comparison(tmp_path):
     from scripts.query_code_library import search_library
 
@@ -112,6 +146,8 @@ def test_expression_query_tie_prefers_sample_level_comparison(tmp_path):
 
 
 def test_input_stage_and_omitted_layers():
+    edge = resolve_request("Visium HD 只有 8 µm bin，没有细胞分割。切片边缘低计数怎么展示？")
+    assert edge.task == "spatial-qc" and edge.observation_unit == "bin"
     bins = resolve_request("Visium HD 8 µm bin 空间质控，细胞分割还没做")
     assert bins.task == "spatial-qc" and bins.observation_unit == "bin"
     assert resolve_request("只有 FASTQ，想得到单细胞计数矩阵，再做 QC").task == "fastq-to-count"

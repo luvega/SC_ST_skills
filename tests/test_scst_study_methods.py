@@ -182,6 +182,9 @@ def test_table_adapter_requires_matching_history_in_public_checkout(public):
     changed = lookup()
     assert changed["evidence_status"] == "changed" and script.name in changed["evidence_reason"]
     assert changed["validation_status"] == "validation-evidence-stale"
+    assert changed["recorded_sha256"] == json.loads(record.read_bytes())["adapter_sha256_utf8_lf"]
+    assert changed["current_sha256"] != changed["recorded_sha256"]
+    assert "当前副本" in changed["evidence_reason"] and "字段" in changed["evidence_reason"]
     script.write_text(original, encoding="utf-8")
     bad = json.loads(record.read_bytes())
     bad["cases"][0]["section_sum"] = 0

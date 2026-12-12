@@ -38,7 +38,8 @@ def resolve_index(root: Path) -> tuple[Path, str]:
         index = Path(root).resolve() / relative
         if index.is_file():
             return index, scope
-    raise FileNotFoundError(f"SCST code index unavailable: {Path(root).resolve() / PRIVATE_INDEX} (or {PUBLIC_INDEX})")
+    raise FileNotFoundError(f"SCST code index unavailable: {Path(root).resolve() / PRIVATE_INDEX} (or {PUBLIC_INDEX})。"
+                            "请恢复中心库的公开索引或本地完整索引。")
 
 
 def study_methods(root: Path, query: str, task: str | None, language: str | None) -> list[dict]:
@@ -112,8 +113,7 @@ def search_library(query: str, task: str | None = None, language: str | None = N
     language = language.strip().casefold() if language else route.language
     language = {"py": "python", "bash": "shell"}.get(language, language)
     operation = "doublet" if route.doublet else route.task
-    ambiguous = not route.task and not exact_id and ("paired-comparison" in route.terms or bool(
-        re.search(r"细胞.{0,5}(?:变了|变化|差别|改变)", query)))
+    ambiguous = route.endpoint_unknown and not exact_id
     tokens = [t for t in re.findall(r"h&e|[A-Za-z0-9_.-]+|[\u4e00-\u9fff]+", query.lower())
               if len(t) > 1 and t not in {"scst", "python", "py"}]
     inferred = sorted(set(route.terms) | ({route.task} if route.task else set()))
@@ -245,6 +245,9 @@ def search_library(query: str, task: str | None = None, language: str | None = N
             fit = "仅供参考。先找回前置对象和上下文。"
         else:
             fit = "需适配。核对实际操作、入口和项目字段。"
+        if record := candidate.get("historical_validation_record"):
+            path = (root / record).resolve()
+            candidate["validation_record_path"] = path.as_posix() if path.is_relative_to(root) and path.is_file() else None
         candidates.append(candidate | fields | {"applicability": fit})
         if len(candidates) == limit:
             break
@@ -306,7 +309,7 @@ def search_library(query: str, task: str | None = None, language: str | None = N
         if result["study_methods"]:
             result["gap"] = "No matching indexed script. See study-specific methods and code below."
         if ambiguous:
-            result.update(gap_reason="endpoint-unknown", gap="配对描述的是实验设计。请确认比较细胞比例还是细胞内基因表达。")
+            result.update(gap_reason="endpoint-unknown", gap="请确认比较样本检出率、细胞比例还是细胞内基因表达。")
         if candidates:
             result.update(gap_reason="partial-match", gap="所列代码仅供参考，尚未确认能在项目输入上完成整个任务。")
         if route.velocity and route.missing:

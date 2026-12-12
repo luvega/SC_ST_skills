@@ -95,6 +95,44 @@ def test_ambiguous_endpoint_can_report_missing_target_without_assuming_expressio
     assert outcome["design_status"] == "unknown" and outcome["resolved"]["task"] is None
     assert outcome["design_coverage"]["donors_by_condition"] == {"ctrl": 2, "stim": 0}
     assert "stim 0 位" in draft and "比例" in draft and "pseudobulk" not in draft
+    assert "检出目标细胞的样本数" in draft and "具备检出条件的样本数" in draft
+    assert "目标细胞数" in draft and "同一样本" in draft and "有效细胞总数" in draft
+    assert "原始基因计数" in draft and "不能补零" in draft
+
+
+def test_annotation_counts_do_not_establish_expression_in_either_group(tmp_path):
+    (tmp_path / "samples.csv").write_text(
+        "patient_id,condition,sample_id,cell_type,n_cells\n"
+        "P1,before,A,cDC1,84\nP1,after,B,cDC2,180\n"
+        "P2,before,C,cDC1,93\nP2,after,D,cDC2,148\n", encoding="utf-8")
+    result, draft = plan(tmp_path, "--target-cell-type", "cDC1", "--contrast", "before", "after",
+                         goal="比较治疗前后 cDC1 基因表达变化")
+    assert result["design_status"] == "blocked"
+    assert "完整配对供体数：0" in draft and "不能补零" in draft
+    assert "原始基因计数" in draft and "检出目标细胞的样本数" in draft and "有效细胞总数" in draft
+    assert "保存基因、变化方向" not in draft
+
+
+@pytest.mark.parametrize(("value", "status"), [("0", "blocked"), ("", "unknown"), ("NA", "unknown")])
+def test_zero_or_unknown_target_count_cannot_establish_pairs(tmp_path, value, status):
+    (tmp_path / "samples.csv").write_text(
+        "donor,condition,sample_id,cell_type,n_cells\n"
+        f"D1,ctrl,A,Mono,3\nD1,stim,B,Mono,{value}\n"
+        f"D2,ctrl,C,Mono,1\nD2,stim,D,Mono,{value}\n", encoding="utf-8")
+    result, draft = plan(tmp_path, *MONO)
+    assert result["design_status"] == status and result["design_coverage"]["complete_pairs"] == 0
+    if status == "unknown":
+        assert "n_cells" in " ".join(result["design_issues"]) and "目标细胞类型在对比条件中缺失" not in draft
+
+
+def test_sample_detection_and_cell_fraction_have_distinct_denominators(tmp_path):
+    result, detection = plan(tmp_path, *MONO, task=None, goal="比较 Mono 样本检出率")
+    assert result["resolved"]["task"] == "sample-detection" and not result["candidates"]
+    assert "检出目标细胞的样本数" in detection and "具备检出条件的样本数" in detection
+    assert "未采样" in detection and "pseudobulk" not in detection
+    _, fraction = plan(tmp_path, *MONO, task=None, goal="配对比较 Mono 的细胞占比")
+    assert "目标细胞数" in fraction and "同一样本" in fraction and "有效细胞总数" in fraction
+    assert "stim 减 ctrl" in fraction and "样本检出率" not in fraction
 
 
 def test_sample_pairs_do_not_establish_cell_type_pairs(tmp_path):
@@ -185,7 +223,7 @@ def test_batch_adjustment_uses_complete_pairs_only(tmp_path, last, extra, status
     )
     (tmp_path / "samples.csv").write_text(
         "donor,condition,sample_id,cell_type,batch\n" + rows + extra, encoding="utf-8")
-    result, _ = plan(tmp_path, *MONO, "--adjust-batch")
+    result, draft = plan(tmp_path, *MONO, "--adjust-batch")
     assert result["design_status"] == status
     coverage = result["design_coverage"]
     assert coverage["complete_pairs"] == 4
@@ -193,6 +231,47 @@ def test_batch_adjustment_uses_complete_pairs_only(tmp_path, last, extra, status
     assert (model["rank_without_condition"], model["rank_with_condition"]) == (6, rank)
     assert model["estimable"] == (rank > 6)
     assert model["residual_df"] == 8 - rank
+    assert "4 位供体跨批次" in draft and "X 2 位、Y 4 位、Z 2 位" in draft
+    assert f"D4 {last[0]}→{last[1]}" in draft and "D5" not in draft
+    assert "供体固定效应可吸收" not in draft
+    if last == "ZY":
+        assert "去掉 D1 后" in draft and "去掉 D4 后" in draft
+        for donor in ("D1", "D2", "D3", "D4"):
+            row = next(line for line in draft.splitlines() if f"去掉 {donor} 后" in line)
+            if donor in ("D1", "D3"):
+                assert "5 到 6" in row and "条件可估" in row and "自由度为 0" in row
+            else:
+                assert "5 到 5" in row and "条件不可估" in row and "自由度为 1" in row
+
+
+def test_batch_shared_by_donors_is_absorbed_by_donor_effects(tmp_path):
+    (tmp_path / "samples.csv").write_text(
+        "donor,condition,sample_id,cell_type,batch\n"
+        "D1,ctrl,C1,Mono,X\nD1,ctrl,C1,Mono,X\nD1,stim,S1,Mono,X\n"
+        "D2,ctrl,C2,Mono,X\nD2,stim,S2,Mono,X\n"
+        "D3,ctrl,C3,Mono,Y\nD3,stim,S3,Mono,Y\n", encoding="utf-8")
+    result, draft = plan(tmp_path, *MONO, "--adjust-batch")
+    assert result["design_status"] == "paired"
+    assert "每位供体只对应一个批次" in draft and "X 2 位、Y 1 位" in draft
+    assert "供体固定效应可吸收批次" in draft and "删去样本" in draft
+    assert "条件可估性" in draft and "剩余自由度" in draft
+
+
+@pytest.mark.parametrize(("last", "rank"), [("YZ", 6), ("ZY", 7)])
+def test_read_only_batch_check_before_endpoint_is_known(tmp_path, last, rank):
+    rows = "".join(f"D{i},ctrl,C{i},Mono,{a}\nD{i},stim,S{i},Mono,{b}\n"
+                   for i, (a, b) in enumerate(("XY", "YZ", "XY", last), 1))
+    (tmp_path / "samples.csv").write_text("donor,condition,sample_id,cell_type,batch\n" + rows)
+    proc = subprocess.run(
+        [sys.executable, "-I", "-S", "-X", "utf8", str(PLANNER), "--check-design", "--goal",
+         "比较 Mono 的 stim 与 ctrl，患者配对，测序批次也要考虑", *MONO, "--adjust-batch"],
+        cwd=tmp_path, check=True, capture_output=True, encoding="utf-8")
+    report = json.loads(proc.stdout)
+    assert not (tmp_path / "docs").exists() and not report["analysis_executed"]
+    assert report["endpoint_unknown"] and report["design_status"] == "unknown"
+    model = report["design_coverage"]["batch_model"]
+    assert (model["rank_without_condition"], model["rank_with_condition"]) == (6, rank)
+    assert model["estimable"] == (rank == 7) and model["residual_df"] == 8 - rank
 
 
 def test_explicit_task_and_input_kind_drive_prerequisites(tmp_path):

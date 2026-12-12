@@ -2,6 +2,15 @@
 
 中心库脚本：`scripts/query_code_library.py`。它读取 JSONL 索引，返回代码候选与匹配依据。无需安装 Scanpy、Seurat 或数据库服务。
 
+在当前研究项目中，可直接通过已联接的技能目录调用原脚本。入口自动定位中心库，保留工作目录和原脚本参数。省略 `--project` 时，方案写入当前项目的 `docs/analysis_plans/`。
+
+```powershell
+python -X utf8 '<技能目录>/scripts/scst.py' query --query '供体配对 pseudobulk' --language R --json
+python -X utf8 '<技能目录>/scripts/scst.py' plan --goal '供体配对 pseudobulk' --language R
+```
+
+若找不到脚本，请将技能目录重新联接到完整仓库的 `scst/`。若两份索引都缺失，请恢复公开索引或本地完整索引，不要创建空库。
+
 完整本地索引优先。公开克隆使用 `public_code_units.jsonl`，代码候选来自随仓库提供的精选脚本。没有匹配脚本时，`source_hints` 提供可查阅的来源，`gap_reason` 说明缺口。输出的 `index_scope` 区分 `complete-local` 与 `public-metadata`。第 6、10、17 章的教学路线来自[教学案例清单](../../examples/scst_teaching_cases.json)，在两种索引模式均可按 ID 查找。
 
 [Python 空间平台示例](../../examples/spatial/README.md)在两种索引模式都可检索。Xenium 和 CosMx 从各自的细胞导出开始。Visium HD 要先确认任务是生成核分割掩膜，还是核查已有 Space Ranger 细胞分割结果。输入、来源和实测范围由各自的案例记录给出。

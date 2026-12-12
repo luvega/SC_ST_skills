@@ -20,7 +20,7 @@ Use this file when SCST needs to bridge to external or locally installed skills 
 | Pseudobulk/bulk DE | Downstream statistics | `pydeseq2`, `statsmodels`, local `statistical-analysis` | Record statistical unit, design formula, contrast, and multiple-testing correction. |
 | Marker/DE gene-set interpretation | Downstream statistics | `pathway-enrichment` | Separate ORA, GSEA, ssGSEA/GSVA, background universe, and gene ID mapping. |
 | Ligand-receptor, niche, co-localization graph | Downstream statistics | local `networkx` | Network plots require edge definitions and statistical provenance. |
-| Real-data figures | Visualization route | `bioinformatics-figureya-plotting`, local `scientific-visualization`; K-Dense `matplotlib`/`seaborn` as reference | Real plots must point to data, command, and validation status. |
+| Real-data figures | [Figure planning](figure-planning.md) | `scipilot-figure-skill` for chart selection and review, `figure-library` on request for references or templates | SCST owns the study design. Record data, commands and validation separately from template status. |
 | Structural workflow diagram | Book visual route | local `markdown-mermaid-writing` | Mermaid is the version-controlled source format. |
 | Polished concept or mechanism figure | Book visual route | local `scientific-schematics` | Use after a source-backed Mermaid/text brief; record prompt and review status. |
 | Chapter summary or teaching infographic | Book visual route | K-Dense `infographics` reference | Use for visual communication only; do not encode unverified result claims. |

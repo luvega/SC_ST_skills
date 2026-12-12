@@ -40,6 +40,8 @@ def test_public_spatial_queries_use_documented_platform_cases(tmp_path):
         candidate = by_id[case]
         assert candidate["candidate_form"] == "standalone-script"
         assert candidate["evidence_status"] == "historical-only"
+        assert Path(candidate["validation_record_path"]) == tmp_path / candidate["historical_validation_record"]
+        assert Path(candidate["validation_record_path"]).is_file()
         assert candidate["historical_validation_status"] == "smoke-tested-fixed-input"
         assert candidate["input_object"] and candidate["adaptation_points"]
         assert len([o for o in candidate["source_origins"] if o.get("source_url", "").startswith("https://")]) >= 2

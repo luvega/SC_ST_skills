@@ -33,11 +33,12 @@ NEGATED = re.compile(
     rf"\s*(?:使用|做过?|用|进行|看|完成|考虑|提供)?\s*("
     rf"{PLATFORM_PATTERN.pattern}|{LANGUAGE.pattern}|{LAYERS}|{SEGMENTATION}|"
     rf"binned|bins?|分箱|h&e|整片|图像|分期表|(?:去除?|检测|识别)?(?:{'|'.join(DOUBLET)})|"
-    rf"(?:细胞)?(?:比例|占比|丰度)|差异表达|表达差异|pseudobulk|配对)"
+    rf"(?:细胞)?(?:比例|占比|丰度)|样本(?:检出率|阳性率)|差异表达|表达差异|pseudobulk|配对)"
 )
 ABSENT = re.compile(rf"({LAYERS}|{SEGMENTATION})\s*(?:层)?(?:均|都|还|尚)?(?:{MISSING}|没做|未做|未完成)")
 
 TASK_TERMS = {
+    "sample-detection": ("样本检出率", "样本阳性率"),
     "pseudobulk": ("pseudobulk", "pseudo-bulk", "伪批量"),
     "velocity": ("velocity", "scvelo"),
     "spatial-qc": ("spatial qc", "spatial quality", "空间质控"),
@@ -132,6 +133,10 @@ class RequestRoute:
         return self.task in COMPARISON_TASKS
 
     @property
+    def endpoint_unknown(self) -> bool:
+        return not self.task and bool({"paired-comparison", "compare-unclear"}.intersection(self.terms))
+
+    @property
     def velocity(self) -> bool:
         return self.task == "velocity" or (self.task == "trajectory" and "velocity" in self.terms)
 
@@ -185,16 +190,27 @@ def resolve_request(query: str, task: str | None = None, platform: str | None = 
         resolved_task = "bin-to-cell"
     if not platforms and (explicit_task or resolved_task) in TLS_IMAGE_TASKS:
         platforms = ("H&E",)
+    if not resolved_task and platforms and "低计数" in text:
+        resolved_task = "spatial-qc"
+    batch_only = resolved_task == "integration" and "整合" not in text and "integration" not in text
+    if (batch_only or resolved_task in (None, "paired-comparison", "differential-expression")) and re.search(
+        r"比较(?!好|合适|稳妥)|对比|有(?:什么|何|没有)差异|细胞.{0,5}(?:变了|变化|差别|改变)", text
+    ):
+        if re.search(r"(?:细胞(?:内|的)?|基因)表达", text):
+            resolved_task = "differential"
+        else:
+            terms += ("compare-unclear",)
+            resolved_task = None
     if "paired-comparison" in terms:
-        if resolved_task == "differential" or (
-            resolved_task == "paired-comparison" and re.search(r"(?:比较|对比)[^，。；,]*细胞(?:内|的)?表达", text)
-        ):
+        if resolved_task == "differential":
             resolved_task = "pseudobulk"
         elif resolved_task in ("paired-comparison", "differential-expression"):
             resolved_task = None
     if resolved_task == "qc" and ("spatial" in terms or any(name in PLATFORMS for name in platforms)):
         resolved_task = "spatial-qc"
-    task = explicit_task or resolved_task
+    explicit_doublet = explicit_task == "doublet"
+    task = "qc" if explicit_doublet else explicit_task or resolved_task
+    exclude_doublet = any(term_present(term, excluded) for term in DOUBLET)
     return RequestRoute(
         task, platforms, terms, single_cell and not platforms,
         observation_unit=hd_unit(text) if platforms == ("Visium HD",) else None,
@@ -203,8 +219,10 @@ def resolve_request(query: str, task: str | None = None, platform: str | None = 
         excluded_languages=tuple(LANGUAGE.findall(excluded)),
         excluded_platforms=mentioned_platforms(excluded),
         missing=tuple(name for name in ("spliced", "unspliced") if term_present(name, excluded)),
-        doublet=task == "qc" and any(term_present(term, text) for term in DOUBLET),
-        exclude_doublet=any(term_present(term, excluded) for term in DOUBLET),
+        doublet=task == "qc" and not exclude_doublet and (
+            explicit_doublet or any(term_present(term, text) for term in DOUBLET)
+        ),
+        exclude_doublet=exclude_doublet,
         by_patient=bool(re.search(r"(?:按|每位|每个|逐|以)(?:患者|病人|供体)|per[- ]patient|by patient", text)),
     )
 

@@ -108,16 +108,21 @@ def adapter_evidence(root, code):
                            and case["tls_rows"] > 0 for case in cases)):
             raise ValueError
         data = evidence_path(root, script).read_text(encoding="utf-8").encode("utf-8")
-        if hashlib.sha256(data).hexdigest() == record["adapter_sha256_utf8_lf"]:
+        current = hashlib.sha256(data).hexdigest()
+        recorded = record["adapter_sha256_utf8_lf"]
+        if current == recorded:
             return {"validation_record_path": record_path.as_posix(), "historical_validation_status": status,
                     "validation_scope": record["scope"], "evidence_status": "historical-only",
                     "evidence_reason": "已核对适配脚本和历史记录中的分组总数，未核验当前项目数据或复跑。"}
-        state, reason = "changed", f"{Path(script).name} 已变更，历史实测仅适用于原脚本。"
+        state = "changed"
+        reason = (f"{Path(script).name} 已变更。当前副本 SHA-256 为 {current[:12]}…，历史记录为 {recorded[:12]}…"
+                  "（UTF-8、LF）。当前字段只能归于当前副本，原版字段需查相应版本的脚本或方法卡。")
     except FileNotFoundError as error:
         state, reason = "missing", f"缺少 {Path(error.filename or str(error)).name}，无法核对历史实测。"
     except (KeyError, TypeError, ValueError, OSError):
         state, reason = "invalid", f"{Path(path).name} 无法读取，或脚本标识、分组总数与记录不符。"
     return {"validation_record_path": record_path.as_posix() if record_path else None,
+            **({"current_sha256": current, "recorded_sha256": recorded} if state == "changed" else {}),
             "validation_status": "validation-evidence-stale", "historical_validation_status": "historical-evidence-unverified",
             "evidence_status": state, "evidence_reason": reason}
 
