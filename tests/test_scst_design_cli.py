@@ -12,6 +12,21 @@ import pytest
 PLANNER = Path(__file__).resolve().parents[1] / "scripts/create_analysis_plan.py"
 
 
+def test_aggregate_count_column_and_expression_layer(tmp_path):
+    samples = tmp_path / "samples.csv"
+    samples.write_text("sample,donor,condition,cell_type,target,total\n"
+                       "a,A,pre,B,2,10\nb,A,post,B,3,9\nc,C,pre,B,5,8\nd,C,post,B,0,6\n")
+    args = ["--metadata", str(samples), "--target-cell-type", "B", "--contrast", "pre", "post"]
+    report, _ = plan(tmp_path, *args)
+    assert report["design_status"] == "unknown" and "--count-col" in str(report["design_issues"])
+    report, _ = plan(tmp_path, *args, "--count-col", "target")
+    assert report["design_coverage"]["complete_pairs"] == 1
+    samples.write_text(samples.read_text().replace("B,0,6", "B,3,6"))
+    report, draft = plan(tmp_path, *args, "--count-col", "target", goal="只有 log1p 表达，做 pseudobulk")
+    assert report["design_status"] == "blocked" and report["candidates"] == 0
+    assert "原始计数" in draft and "设计确认后再开展" not in draft
+
+
 def plan(project, *args, task="pseudobulk", goal="compare conditions"):
     result = subprocess.run(
         [sys.executable, "-I", "-S", "-X", "utf8", str(PLANNER),

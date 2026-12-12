@@ -9,6 +9,19 @@ from scripts.scst_routing import resolve_request
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def test_qc_and_missing_inputs_follow_the_requested_unit():
+    assert resolve_request("Visium HD 已有分割细胞，空间 QC").task == "segmentation-qc"
+    assert resolve_request("Visium HD 想做核分割和质控").task == "nuclei-segmentation"
+    assert resolve_request("Visium HD 8 µm bin 组织边缘低 UMI 怎么展示").task == "spatial-qc"
+    assert "raw-counts" in resolve_request("pseudobulk 没有原始 UMI").missing
+    assert set(resolve_request("空间 QC，图像和坐标都没有").missing) == {"image", "coordinates"}
+    assert not resolve_request("空间 QC，坐标没有缺失").missing
+    assert not resolve_request("原始计数无缺失，做 pseudobulk").missing
+    assert "raw-counts" in resolve_request("不做 velocity，只有 log1p，做配对 pseudobulk").missing
+    assert not resolve_request("有原始 UMI 和 log1p，做 pseudobulk").missing
+    assert not resolve_request("不要用归一化表达，改用原始计数做差异表达").missing
+
+
 def test_platform_and_task_affect_eligible_cli_results(tmp_path):
     index = tmp_path / "materials/markdown/code_library/code_units.jsonl"
     index.parent.mkdir(parents=True)

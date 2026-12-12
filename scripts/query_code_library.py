@@ -127,7 +127,8 @@ def search_library(query: str, task: str | None = None, language: str | None = N
     for row in rows:
         cid = row.get("canonical_unit_id") or row["unit_id"]
         origins.setdefault(cid, []).extend(row.get("source_origins",[]))
-    for row in (() if ambiguous else rows):
+    no_counts = route.comparison and "raw-counts" in route.missing
+    for row in (() if ambiguous or (no_counts and not exact_id) else rows):
         row = dict(row)
         if exact_id and row["unit_id"].casefold() != exact_id:
             continue
@@ -148,6 +149,11 @@ def search_library(query: str, task: str | None = None, language: str | None = N
         if route.single_cell and route.task in {"qc", "annotation"} and row.get("platform"):
             continue
         if route.task == "qc" and "pseudobulk" in tasks and row.get("case_id"):
+            continue
+        if route.single_cell and route.task == "qc" and not exact_id and not re.search(
+            r"atac|adt|cite[- ]?seq|mudata|multiome|lineage|谱系|多模态|表面蛋白", query, re.I
+        ) and re.search(r"chromatin[_ -]accessibility|surface[_ -]protein|lineage[_ -]tracing|\b(?:atac|mdata\w*)\b",
+                        f"{row.get('source_path')} {row.get('code_preview')}", re.I):
             continue
         if route.observation_unit:
             unit = hd_unit(row.get("source_title", "").casefold())
@@ -215,28 +221,44 @@ def search_library(query: str, task: str | None = None, language: str | None = N
     def rank(entry):
         score, uid, row = entry
         sample_level = route.comparison and "pseudobulk" in row.get("tasks", [])
-        return not row["match_reason"]["sample_counts"], -score, not sample_level, uid
+        reference = route.comparison and bool(row.get("case_id")) and sample_level
+        return not reference, not row["match_reason"]["sample_counts"], -score, not sample_level, uid
 
+    fraction = operation == "composition" and not exact_id and re.search(r"比例|占比|proportion|cell fraction", query, re.I)
+    originals = {c["relative_source_path"] for _, _, c in scores}
     for _, _, candidate in sorted(scores, key=rank):
-        form, check, reason = inspect_candidate(candidate, read_h5ad=read_h5ad, operation=operation,
+        source = candidate["relative_source_path"] or ""
+        if not exact_id and "/.ipynb_checkpoints/" in source and source.replace(
+            "/.ipynb_checkpoints/", "/").replace("-checkpoint.ipynb", ".ipynb") in originals:
+            continue
+        if fraction and not route.spatial and candidate.get("platform"):
+            continue
+        form, check, reason = inspect_candidate(candidate, read_h5ad=read_h5ad,
+                                                operation="fraction" if fraction else operation,
                                                 exclude_doublet=route.exclude_doublet)
         fields = {"candidate_form": form, "code_check": check, "code_check_reason": reason}
         if check in {"unreadable", "non-code", "extraction-damaged", "syntax-error", "input-mismatch"}:
             if len(excluded) < limit:
                 excluded.append({key: candidate[key] for key in ("unit_id", "source_path", "local_code_path")} | fields)
             continue
+        if fraction:
+            candidate["match_reason"]["sample_counts"] = True
         if route.doublet:
             fit = "仅供参考。定位到双细胞检测调用，另查输入、建库批次、过滤规则和保留记录。"
             if candidate.get("source_role", "").endswith("unreviewed"):
                 fit += "来源未审校。核对矩阵方向、质控标记和占位符，不能直接运行。"
         elif operation == "fastq-to-count":
             fit = "仅供参考。按建库方案选择工具，补齐参考索引、变量及前序文件。"
+        elif route.task == "qc" and candidate.get("source_role", "").endswith("unreviewed"):
+            fit = "仅供参考。先核对细胞与基因的矩阵方向、线粒体等基因标志列、前置变量与依赖。"
         elif candidate["unit_id"] == "scst-core-pbmc-python":
             fit = "需适配。固定 PBMC 案例可按 ID 合并外部 doublet_flags.csv，仅此步骤不能检测双细胞。"
         elif candidate["match_reason"]["sample_counts"]:
             fit = "仅供参考。这里按样本制表。将原对象的分群、样本字段换成项目列，另算有效分母和患者配对差值。"
         elif route.task == "composition":
             fit = "仅供参考。核实分组与分母，按项目的样本和细胞标签重建频数表，另查供体配对。"
+        elif operation == "pseudobulk" and not candidate.get("case_id"):
+            fit = "仅供参考。定位到可能的汇总操作。核对原始计数、目标群和样本键，逐项检查供体配对与批次设计。"
         elif route.comparison and "pseudobulk" not in candidate.get("tasks", []):
             fit = "仅供参考。尚未核实独立样本层级的比较。细胞群 marker 或逐细胞检验不能替代供体层级推断。"
         elif candidate.get("case_id"):
@@ -312,6 +334,8 @@ def search_library(query: str, task: str | None = None, language: str | None = N
             result.update(gap_reason="endpoint-unknown", gap="请确认比较样本检出率、细胞比例还是细胞内基因表达。")
         if candidates:
             result.update(gap_reason="partial-match", gap="所列代码仅供参考，尚未确认能在项目输入上完成整个任务。")
+        if no_counts:
+            result.update(gap_reason="missing-input", gap="缺少原始计数，暂不推荐用于计数模型的差异分析脚本。")
         if route.velocity and route.missing:
             result.update(gap_reason="missing-input", gap=f"缺少 {'、'.join(route.missing)}，暂不能估计 RNA velocity。")
         for _, origin in sorted(sources, key=lambda entry: entry[0], reverse=True):

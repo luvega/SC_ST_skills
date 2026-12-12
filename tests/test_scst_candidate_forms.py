@@ -103,3 +103,54 @@ def test_query_checks_h5ad_calls_and_r_inputs(tmp_path):
     assert query("code-4")["candidates"][0]["candidate_form"] == "context-dependent-fragment"
     assert query("code-5")["candidates"][0]["candidate_form"] == "standalone-script"
     assert query("code-7")["candidates"][0]["candidate_form"] == "notebook-cell"
+
+def test_paired_retrieval_rejects_wrong_kernel_and_non_count_aggregation(tmp_path):
+    index = tmp_path / "materials/markdown/code_library/code_units.jsonl"
+    index.parent.mkdir(parents=True)
+    files = [
+        ("r", "aggregateAcrossCells(sce, ids=DataFrame(sample, celltype))"),
+        ("r", "aggregateAcrossCells(sce, statistics='mean', ids=DataFrame(sample, celltype))"),
+        ("r", "rowSums(seu[['RNA']]@counts > 0) # sample celltype"),
+        ("python", "library(Seurat)\nx <- AggregateExpression(sce, group.by=c('sample', 'celltype'))"),
+        ("python", "dc.pp.pseudobulk(adata, sample_col='sample', groups_col='cell_type')"),
+    ]
+    rows = []
+    for n, (lang, code) in enumerate(files):
+        path = tmp_path / f"unit-{n}"
+        path.write_text(code, encoding="utf-8")
+        rows.append(dict(unit_id=path.name, language=lang, tasks=["pseudobulk"],
+                         local_code_path=path.name, source_path=f"{n}.ipynb"))
+    (tmp_path / "bad.py").write_text("df.groupby('condition').sum()", encoding="utf-8")
+    rows.insert(0, dict(rows[-1], unit_id="conditions", source_path="bad.py", local_code_path="bad.py"))
+    rows.append(dict(rows[-1], unit_id="code-12345678901234", source_path="src/.ipynb_checkpoints/4-checkpoint.ipynb"))
+    rows[-2]["source_path"] = "src/4.ipynb"
+    index.write_text("\n".join(map(json.dumps, rows)), encoding="utf-8")
+    cmd = [sys.executable, "-X", "utf8", str(QUERY), "--root", str(tmp_path), "--json", "--query"]
+    result = json.loads(subprocess.check_output([*cmd, "配对 pseudobulk"]))
+    assert {r["unit_id"] for r in result["candidates"]} == {"unit-0", "unit-4"}
+    assert json.loads(subprocess.check_output([*cmd, rows[-1]["unit_id"]]))["count"] == 1
+    blocked = json.loads(subprocess.check_output([*cmd, "配对 pseudobulk，缺少原始计数"]))
+    assert blocked["count"] == 0 and blocked["gap_reason"] == "missing-input"
+
+
+def test_sample_fraction_and_rna_qc_reject_incompatible_inputs(tmp_path):
+    index = tmp_path / "materials/markdown/code_library/code_units.jsonl"
+    index.parent.mkdir(parents=True)
+    rows = []
+    for uid, task, code, platform in [
+        ("rna", "qc", "sc.pp.calculate_qc_metrics(adata)", []),
+        ("atac", "qc", "sc.pp.calculate_qc_metrics(atac)", []),
+        ("protein", "qc", "sc.pp.calculate_qc_metrics(mdata['prot'])", []),
+        ("cells", "composition", "table(sce$sample, sce$cell_type)", []),
+        ("pooled", "composition", "table(sce$condition, sce$cell_type)", []),
+        ("spots", "composition", "table(sce$sample, sce$domain)", ["Visium"]),
+    ]:
+        path = tmp_path / uid
+        path.write_text(code, encoding="utf-8")
+        rows.append(dict(unit_id=uid, language="python" if task == "qc" else "r", tasks=[task],
+                         local_code_path=uid, source_path=uid, code_preview=code, platform=platform))
+    index.write_text("\n".join(map(json.dumps, rows)), encoding="utf-8")
+    for goal, expected in [("PBMC QC", "rna"), ("同一供体处理前后 T 细胞占比", "cells")]:
+        result = subprocess.check_output([sys.executable, "-X", "utf8", str(QUERY), "--root",
+                                          str(tmp_path), "--json", "--query", goal])
+        assert [r["unit_id"] for r in json.loads(result)["candidates"]] == [expected]

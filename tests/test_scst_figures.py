@@ -10,6 +10,16 @@ import pytest
 ENTRY = Path(__file__).resolve().parents[1] / "scst/scripts/scst.py"
 
 
+def test_unavailable_spatial_layers_change_the_brief(tmp_path):
+    draft = plan(tmp_path, "Visium HD 8 µm bin 空间 QC，没有坐标和图像", "--figures", "templates")
+    advice = draft.split("## 图表建议")[1]
+    assert "不能测距" in advice and "空间散点" not in advice
+    project = tmp_path / "other"
+    project.mkdir()
+    draft = plan(project, "Visium HD 8 µm bin QC，有坐标，缺少底图", "--figures")
+    assert "不叠加" in draft and "等比例" in draft
+
+
 def plan(project, goal, *args):
     result = subprocess.run(
         [sys.executable, "-I", "-S", "-B", "-X", "utf8", str(ENTRY), "plan", "--goal", goal, *args],

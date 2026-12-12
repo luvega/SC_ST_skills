@@ -54,8 +54,13 @@ def inspect_metadata(path: Path, overrides: dict[str, str | None] | None = None,
             resolved[key] = explicit or (matches[0] if len(matches) == 1 else None)
             if key == "donor" and not explicit and "replicate" in lookup and len(matches) == 1:
                 column_issues.append("replicate 可能是技术重复。确认独立生物样本标识后用 --donor-col 指定。")
-        if "n_cells" in lookup:
-            resolved["n_cells"] = lookup["n_cells"]
+        count = (overrides or {}).get("count") or lookup.get("n_cells")
+        if count:
+            if count not in columns:
+                raise ValueError(f"Metadata column does not exist: {count}")
+            resolved["n_cells"] = count
+        elif {"target_count", "n_target", "cell_count"}.intersection(lookup) or {"target", "total"} <= lookup.keys():
+            column_issues.append("疑似汇总表。请用 --count-col 指定目标群细胞数列，不能按记录行数判断检出。")
         observed = {key: set() for key in resolved}
         donor_conditions = defaultdict(set)
         observations = []
@@ -484,8 +489,8 @@ def analysis_steps(request, design, studies, candidates, language):
         return [
             f"先核实每份样本的{target}数和分母。仅有目标计数时无法比较占比。", "",
             f"1. {FRACTION}同一样本的技术重复先核对计数是否重叠，再分别合计分子和分母。分母为零或目标数超过总数时先查原表。",
-            f"2. 每份样本用目标数除以总数。配对时逐人用 {test} 减 {ref}，乘 100 后以百分点报告。确认对比方向后再汇总。",
-            "3. 保留原始计数、占比、缺失原因和可配对供体数。用连线图检查个体方向。独立分组按样本展示分布，不跨患者合并细胞。"]
+            f"2. 每份样本用目标数除以约定分母。已完整采样且分母为正时，未检出记为零。未采样或分母为零记为缺失。配对时逐人用 {test} 减 {ref}，乘 100 后以百分点报告。确认对比方向后再汇总。",
+            "3. 保留原始计数、占比、缺失原因和可配对供体数。用连线图检查个体方向。独立分组按样本展示分布，不跨患者合并细胞。占比变化不能证明组织内绝对数量改变。"]
     if request.task == "fastq-to-count":
         return [
             "当前从 FASTQ 读段开始。建库和参考版本确认后才能确定计数参数。", "",
@@ -538,6 +543,12 @@ def analysis_steps(request, design, studies, candidates, language):
                 "保留每个细胞的去留原因、各样本过滤前后的数量和原始计数。若过滤集中在某一组，回查判据后再开展组间比较。"]
     if request.spatial:
         unit = "Visium spot（捕获点）" if request.platform == "Visium" else request.observation_unit or "平台实际观测单位"
+        if "coordinates" in request.missing:
+            return [f"缺少坐标，目前只能逐片核对 {unit} 的 ID、原始总计数与零计数比例。",
+                    "先取得同一版本的位置表，验证键唯一、覆盖率、单位和方向。坐标恢复前暂停空间定位与距离分析。"]
+        if request.task == "segmentation-qc":
+            return ["核查已有分割结果。按细胞 ID 连接轮廓与计数矩阵，分别列出重复和未匹配记录。",
+                    "记录过滤前后的分母。只有分割细胞表时先核查计数，不能据此判断核边界是否准确。"]
         steps = [f"按 {unit} 对齐计数和坐标，逐片检查重复 ID、缺失位置、轴方向及比例尺。",
                  "在同一坐标系绘制组织覆盖和计数分布。边缘或接缝异常时先核查尺度与配准，保留逐片记录。"]
         if request.task == "spatial-domain":
@@ -580,10 +591,14 @@ def figure_advice(request, design, candidates):
                 "轮廓重合度只能核对定位，分期还需独立标签。")
     if request.task == "tls-table":
         return "逐片画各期占比并标出分母与未决数。若比较患者，先按患者重算分子和分母，再画患者点图。"
-    if request.task == "spatial-qc":
+    if request.task in {"spatial-qc", "segmentation-qc"}:
+        if "coordinates" in request.missing:
+            return "缺少坐标，不能测距或定位低计数区域。先逐片画总计数分布，标明零计数和有效分母。"
         unit = request.observation_unit or ("spot" if request.platform == "Visium" else "待核实的观测单位")
-        return (f"逐片按空间 x、y 坐标定位 {unit}，用颜色表示总计数，核实等比例坐标和比例尺。"
-                "有配准图或独立组织掩膜时才叠加组织边界，另按距边缘的距离比较低计数比例，列出每组分母。切片内的点不能充当独立患者。")
+        overlay = "缺图时不叠加底图。" if "image" in request.missing else "叠图前核实配准。"
+        return (f"逐片按空间 x、y 坐标定位 {unit}，用颜色表示总计数，核实等比例坐标和比例尺。{overlay}"
+                "有配准图或独立组织掩膜时才确定边缘，缺少边界依据时暂停分带。单列疑似裁切边。"
+                "各距离带标出低计数个数与合格总数，保留有效零值。切片内的点不能充当独立患者。")
     if request.task == "qc":
         measure = "双细胞分数" if request.doublet else "总计数与检出基因数"
         return f"按建库单元画{measure}的分布，标注拟用阈值。再按样本画过滤前后保留率，检查损失是否集中在某一组。"
@@ -627,7 +642,8 @@ def render_plan(goal: str, context: dict, candidates: list[dict], task: str | No
             needs = {"composition": "样本占比点图、百分比轴、配对可连线、缺访保留单点",
                      "sample-detection": "样本状态矩阵、分组检出率和有效分母",
                      "spatial-qc": "空间散点、等比例坐标、跨切片共用色标"}
-            brief = needs.get(request.task, "按上述图型核对观测单位、分组与必要字段")
+            brief = ("逐片计数分布与零值比例" if request.spatial and "coordinates" in request.missing
+                     else needs.get(request.task, "按上述图型核对观测单位、分组与必要字段"))
             lines.append(f"待查 figure-library（未检索）。{brief}。语言为 {language or '待确认'}。只发送通用描述。")
     lines.append("")
     if retrieval.get("gap_reason") == "endpoint-unknown":
@@ -779,7 +795,7 @@ def main() -> int:
     parser.add_argument("--donor-missing", help="Project-specific missing donor ID. Use an empty string for literal IDs.")
     parser.add_argument("--adjust-batch", action="store_true", help="Require batch information for the comparison")
     parser.add_argument("--check-design", action="store_true", help="Inspect design only, without code retrieval or file creation")
-    for key in ALIASES:
+    for key in (*ALIASES, "count"):
         parser.add_argument(f"--{key.replace('_', '-')}-col")
     parser.add_argument("--target-cell-type", help="Target cell-type label from the selected metadata table")
     parser.add_argument("--contrast", nargs=2, metavar=("REF", "TEST"), help="Reference and test condition labels")
@@ -790,7 +806,7 @@ def main() -> int:
     project = args.project.resolve()
     if not project.is_dir() or not args.goal.strip():
         parser.error("An existing project and a non-empty goal are required")
-    overrides = {key: getattr(args, f"{key}_col") for key in ALIASES}
+    overrides = {key: getattr(args, f"{key}_col") for key in (*ALIASES, "count")}
     cell_type = (args.target_cell_type or "").strip() or None
     contrast = tuple(label.strip() for label in args.contrast) if args.contrast else None
     if contrast is not None and (not all(contrast) or contrast[0] == contrast[1]):
@@ -812,6 +828,9 @@ def main() -> int:
                   else {"status": "not-applicable", "coverage": None, "target": cell_type, "contrast": contrast})
         if not request.task:
             design["status"] = "unknown"
+        if request.comparison and "raw-counts" in request.missing:
+            design["status"] = "blocked"
+            design["issues"].insert(0, "缺少原始计数。不能把归一化表达加总或取整后用于计数模型。")
         report = {"analysis_executed": False, "endpoint_unknown": request.endpoint_unknown,
                   "design_status": design["status"], "design_coverage": design["coverage"],
                   "design_issues": design.get("issues", [])}

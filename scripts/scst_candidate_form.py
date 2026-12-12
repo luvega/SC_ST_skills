@@ -79,6 +79,27 @@ def inspect_candidate(candidate, *, read_h5ad=False, operation=None, exclude_dou
         return form, "extraction-damaged", "发现文档标记或残缺语法，回到原始来源核对。"
     if syntax_error is not None:
         return form, "syntax-error", f"Python 语法检查失败，第 {syntax_error.lineno} 行。"
+    if language == "python" and notebook and "<-" in unquoted and re.search(
+        r"(?m)^\s*(?:library\s*\(|\w+::\w+|%%R\b)", unquoted
+    ) and not re.search(r"(?m)^(?:from|import)\s", unquoted):
+        return form, "input-mismatch", "该 Notebook 的调用和赋值符合 R 语法，不能当作 Python 使用。"
+    if operation == "fraction" and not re.search(
+        r"(?m)^[^#\n]*\b(?:group_by|groupby|table|crosstab)\s*\([^#\n]*(?:sample|donor|patient|orig\.ident|replicate)",
+        code, re.I
+    ):
+        return form, "input-mismatch", "未定位到样本层级的分组或制表调用。"
+    if operation == "pseudobulk" and not candidate.get("case_id"):
+        aggregation = re.search(
+            r"\b(?:get_pseudobulk|pseudobulk|aggregateAcrossCells|aggregateData|AggregateExpression|"
+            r"aggregate_counts|sumCountsAcrossCells|make_pseudobulk)\s*\(|"
+            r"groupby\([^\n]+\).*?\.sum\(|(?:rowSums|colSums)\s*\(\w+\[\s*,\s*\w+", unquoted, re.I)
+        fields = re.sub(r"(?m)#.*", "", code).lower()
+        averages = re.search(r"""(?:statistics|mode|use\.assay\.type)\s*=\s*["'](?:mean|median|logcounts)["']""", fields)
+        if not aggregation or averages or not (
+            re.search(r"sample|donor|patient|replicate|orig\.ident|subject", fields)
+            and re.search(r"groups_col|cell[._ ]?type|collabels|cluster|annotation|label|group\.by|cell[._ ]?class", fields)
+        ):
+            return form, "input-mismatch", "没有同时定位到所需的计数汇总与样本层级证据。单独的差异分析调用不足以完成 pseudobulk。"
     if read_h5ad and not (python_reads_h5ad(tree) if tree is not None else H5AD_CALL.search(unquoted)):
         return form, "input-mismatch", "该文件没有可定位的 H5AD 读取调用。"
     if operation == "doublet" or exclude_doublet:
