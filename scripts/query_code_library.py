@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from scripts.scst_routing import hd_unit, resolve_request, row_platforms, term_present
+from scripts.scst_routing import TLS_TASKS, hd_unit, resolve_request, row_platforms, term_present
 from scripts.scst_run_evidence import case_evidence
 from scripts.scst_candidate_form import inspect_candidate
 
@@ -59,7 +59,7 @@ def study_methods(root: Path, query: str, task: str | None, language: str | None
         for study in json.loads(registry.read_text(encoding="utf-8"))
         if (root / study["reference"]).is_file()
         and (not task or task in study["tasks"])
-        and (task in {"tls-he", "tls-table"} or any(term_present(term.casefold(), text) for term in study["aliases"]))
+        and (task in TLS_TASKS or any(term_present(term.casefold(), text) for term in study["aliases"]))
     ]
 
 
@@ -189,7 +189,7 @@ def search_library(query: str, task: str | None = None, language: str | None = N
         if candidate["source_series"] in {"osta","osca"} and len(versions)>1:
             candidate["competing_source_versions"] = versions
             candidate["requires_source_version_review"] = True
-    study_task = route.task if route.task in {"tls-he", "tls-table"} else task
+    study_task = route.task if route.task in TLS_TASKS else task
     studies = study_methods(root, query, study_task, language)
     for study in studies:
         for case in candidates:

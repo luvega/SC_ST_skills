@@ -15,7 +15,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from scripts.query_code_library import search_library
-from scripts.scst_routing import resolve_request
+from scripts.scst_routing import TLS_IMAGE_TASKS, resolve_request
 
 ALIASES = {
     "donor": ("donor", "donor_id", "patient", "patient_id", "replicate", "subject", "individual"),
@@ -211,18 +211,21 @@ def unresolved_items(goal: str, task: str | None, context: dict, *, request=None
                      studies=()) -> list[str]:
     request = request or resolve_request(goal, task)
     items = [study["input_check"] for study in studies if study.get("input_check")]
-    if not items:
+    if not items and request.task not in TLS_IMAGE_TASKS:
         items.append("确认物种、组织、参考基因组与研究终点；确认原始 counts 所在 assay/layer，保留原始计数。")
     for item in context["inputs"]:
         if not item["exists"]:
             items.append(f"输入路径尚不存在：{item['path']}")
-    if not context["inputs"] and not studies:
+    if not context["inputs"] and not studies and request.task not in TLS_IMAGE_TASKS:
         items.append("尚未指定表达对象/矩阵；补充实际输入路径和对象类型。")
     if request.comparison:
         design = design or assess_design(context, None, None)
         items.extend(design["issues"])
         items.append("核实供体、样本层级、配对与批次的实验含义，并检查设计矩阵的秩及 contrast 可识别性。")
-    if request.task == "tls-he":
+    if request.task == "tls-he-whole":
+        items.append("核对 H&E 全切片、切片 ID、每像素微米数、模型权重与组织掩膜覆盖。"
+                     "确认参考轮廓和独立病理分期标签的可用范围。")
+    elif request.task == "tls-he":
         items.append("核对切片与 TLS 标识、每像素微米数、候选边界和独立病理复核。两种裁图共用一个结构 ID。")
     elif request.spatial:
         items.append("确认 spot/bin/cell 的观测单位、坐标方向/单位、图像比例、分割状态与切片/供体标识。")
@@ -292,8 +295,16 @@ def render_plan(goal: str, context: dict, candidates: list[dict], task: str | No
             "3. 对齐聚合后计数与设计表。核验设计矩阵的秩和 contrast 可识别性，再定模型公式。",
             "4. 记录纳入样本、效应方向、标准误和多重检验范围。保留缺组和拟合失败记录。",
         ]
-    elif request.task == "tls-he":
-        lines.append("H&E 全片先定位、复核候选并映回原图。已有单结构图块可直接分期。只在第一步为 Mature 时采用第二步。")
+    elif request.task in TLS_IMAGE_TASKS:
+        if request.task == "tls-he-whole":
+            lines += [
+                "1. 用 `tls_he_scan.py` 从图像生成组织掩膜。核对像素尺度和 HookNet-TLS 重叠滑窗的覆盖范围。",
+                "2. 用 `tls_he_whole.py merge` 对重叠像素的类别概率取均值。在全局网格提取轮廓，完成跨块去重后映回原图裁剪。",
+                "3. 用 `tls_he_classify.py` 对每个候选分期。只有第一步为 Mature 时才采用第二步，保留 review。",
+                "4. 固定预测后才用 `tls_he_whole.py report` 读取参考 XML。分别复核未匹配的预测和参考结构。",
+            ]
+        else:
+            lines.append("H&E 单窗口先定位、复核候选并映回原图。已有单结构图块可直接分期。只在第一步为 Mature 时采用第二步。")
         if language and language.casefold() == "r":
             lines.append("目前有 Python 图像实例。R 实例仅汇总已有分期表，图像推断的 R 实现仍缺。")
     elif studies:
@@ -350,13 +361,22 @@ def render_plan(goal: str, context: dict, candidates: list[dict], task: str | No
         lines.append("| " + " | ".join(cell(value) for value in (item.get("unit_id"), f"{item.get('language', '')}/{item.get('framework', '')}", item.get("candidate_form", "待核对"), f"{item.get('source_path', '')} {item.get('source_version', '')}", item.get("chapter_ids", []), item.get("validation_status", item.get("status", "source-extracted-not-validated")))) + " |")
     for item in candidates:
         code_path = absolute_code_path(item)
-        lines += ["", f"### `{item.get('unit_id', 'unknown')}`", "", f"[查看候选代码](<{code_path}>)", "", f"任务：{cell(item.get('tasks', []))}；输入：{cell(item.get('input_object', item.get('input_objects', '需核对')))}；依赖：{cell(item.get('dependencies', []))}。", "", f"适配点：{cell(item.get('adaptation_points', '检查路径、对象字段、样本设计、参数与软件版本；不要直接套用 QC 阈值或比较模型。'))}"]
+        lines += ["", f"### `{item.get('unit_id', 'unknown')}`", "", f"[查看候选代码](<{code_path}>)", ""]
+        if request.task == "tls-he-whole":
+            guide = Path(code_path).with_name("tls-he-whole.md")
+            if guide.is_file():
+                lines += [f"[整片复跑说明](<{guide.as_posix()}>)", ""]
+            lines += [*item["input_object"], "", "请分开配置两个环境。", ""]
+            lines.extend(f"- {dep}。" for dep in item["dependencies"])
+            lines += ["", *item["adaptation_points"], ""]
+        else:
+            lines += [f"任务：{cell(item.get('tasks', []))}；输入：{cell(item.get('input_object', item.get('input_objects', '需核对')))}；依赖：{cell(item.get('dependencies', []))}。", "", f"适配点：{cell(item.get('adaptation_points', '检查路径、对象字段、样本设计、参数与软件版本；不要直接套用 QC 阈值或比较模型。'))}"]
         if item.get("code_check_reason"):
             lines.append(item["code_check_reason"])
         if item.get("evidence_status"):
             lines += ["", f"历史实测状态为 `{item['historical_validation_status']}`。当前证据为 `{item['evidence_status']}`。{item['evidence_reason']}"]
         if item.get("validation_scope"):
-            lines.append(f"验证范围为 {item['validation_scope']}。")
+            lines.append(f"固定输入验证覆盖{item['validation_scope'].rstrip('。')}。")
         for constraint in item.get("constraints", []):
             lines.append(f"- 固定案例条件。{constraint}")
         for limitation in item.get("validation_limitations", []):
@@ -382,7 +402,13 @@ def render_plan(goal: str, context: dict, candidates: list[dict], task: str | No
                 lines.append(f"- {label}。版本：{cell(origin.get('source_version', origin.get('version', '待核对')))}。来源身份：{cell(origin.get('source_identity', origin.get('source_role', origin.get('role', '见来源登记'))))}。")
     expected = "保存对象审计、参数与环境记录、关键表格和图。统计任务另记录样本层级、设计矩阵、contrast 和多重检验；空间任务记录坐标、图像比例及观测单位。预期输出不代表已经得到结果。"
     boundary = "源代码和检索命中不构成本地验证。注释、整合、评分、轨迹、解卷积与通讯结果需要各自的输入和检查；观察性结构与模型输出只能支持其对应层级的解释。"
-    if request.task == "tls-he":
+    if request.task == "tls-he-whole":
+        expected = ("保存模型与输入校验值、组织掩膜、滑窗覆盖、跨块去重记录及全局轮廓。"
+                    "按 TLS_ID 关联逐结构表 structures.csv 与分类记录中的分数和 step2_used。"
+                    "用 slide.csv 核对组织面积、候选密度与成熟比例的分母，用 audit.json 核对未匹配结构。")
+        boundary = ("整片和单窗口示例共用已查看过的 TCGA-56-8628 切片。整片实测只覆盖该固定输入。"
+                    "未匹配结构需逐项复核。参考轮廓不提供成熟分期真值，评估分期准确率还需独立病理标签和新病例。")
+    elif request.task == "tls-he":
         expected = ("保存扫描范围、模型与输入校验值、原图坐标、轮廓叠图和逐结构分期表。"
                     "比较两次裁图时保留同一 TLS_ID。核对 step2_used、待复核比例及阴性切片清单。")
         boundary = ("单窗口 IoU 只描述该处的轮廓重合。盲检需要未按标注筛选的区域。"

@@ -52,3 +52,7 @@ personal-writing-style用于确认语体范围：现有基金候选档案不构�
 ## 第 24 章 H&E 与 TLS，2026-12-12
 
 以原有注释表的 5/9 为起点，解释检测与分期如何影响分母。沿用 personal-writing-style 的文体适用范围、shuorenhua 的术语与数字回读、sepia 的技术教程顺序。模型类别、裁图坐标、分数与证据范围依据[实测记录](../examples/studies/tls-he-validation.json)单独核对。pstack:poteto-mode 和 ponytail 用于代码审查与验证组织。
+
+## 第 24 章同片全图检测与计数，2026-12-12
+
+教程围绕同一处结构为何被重复计数展开，沿用单窗章节对术语、坐标和分母的讲法。pstack:poteto-mode 和 ponytail 用于安排复算与代码复用。真实图表由 [SCST 绘图脚本](../scripts/book/build_tls_he_whole_figures.py)从固定切片、模型输出与人工轮廓生成，[图表来源](../book/assets/figures/ch24/tls-he-whole.provenance.json)和[实测记录](../examples/studies/tls-he-whole-validation.json)单独保存。

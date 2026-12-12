@@ -167,6 +167,8 @@ def validate(render_root: Path = ROOT / "book/_book") -> dict:
             result["failures"].append({"page": str(record_path), "error": "visium-hd-record-mismatch"})
     result["chapter17_visium_hd_downloads_checked"] = len(visium_hd_downloads)
     tls_files = ("tls_he_detect.py", "tls_he_classify.py", "tls-he-guide.md", "tls-he-validation.json",
+                 "tls_he_scan.py", "tls_he_whole.py", "tls-he-whole.md", "tls-he-whole-validation.json",
+                 "tls-he-whole-structures.csv", "tls-he-whole-slide.csv",
                  "tls_maturation_by_section.R", "tls-maturation-validation.json")
     for name in tls_files:
         target = render_root / "assets/code/ch24" / name

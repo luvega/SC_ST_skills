@@ -12,9 +12,12 @@ source_files:
   - https://doi.org/10.5281/zenodo.10614928
   - https://portal.gdc.cancer.gov/files/f8127af7-a598-48bf-94f7-f7d395ba0b52
   - ../../examples/studies/tls-he-validation.json
+  - ../../examples/studies/tls-he-whole-validation.json
+  - https://github.com/Coolgenome/Pan-Cancer_Spatial_Atlas_TLS/blob/8f376e89eb378e000fd410e691993392e81474c8/data/TLS_classification_TCGA.rds
+  - https://github.com/DIAGNijmegen/pathology-hooknet-tls/blob/573680a5b962b1acae88cdeb6f8b1c9597570539/paper/datasources.zip
 related: [workflow-routing.md]
 wiki_role: method
-source_count: 7
+source_count: 10
 last_reviewed: 2026-12-12
 claims: []
 relations:
@@ -52,11 +55,11 @@ Rscript /path/to/SC_ST_skills/examples/studies/tls_maturation_by_section.R ST_CR
 
 <a id="he-tls"></a>
 
-## H&E 上的 TLS 在哪里，分期用哪一步？
+## H&E 单窗检测和单结构分期怎样衔接？
 
 [第 24 章手算和读图](../../book/chapters/24-spatial-joint-case/index.qmd#sec-ch24-tls-he) · [下载与复跑](../../examples/studies/tls-he-guide.md) · [本地固定输入记录](../../examples/studies/tls-he-validation.json)
 
-1. **整片先找候选。** 需要 WSI、组织掩膜、每像素微米数和切片 ID。按患者分开评估，记录扫描面积，复核组织边缘、重复候选及未检出切片。单个已裁图块可跳到第 3 步。
+1. **确认输入。** `tls-he` 的检测窗口由参考标注引导。已经裁好单个结构的图块可跳到第 3 步。从整张切片开始时，改用[整片扫描](#he-tls-whole)。
 2. **从轮廓取回原图。** [检测脚本](../../examples/studies/tls_he_detect.py)只支持一个固定的 [TCGA 肺鳞癌视窗](https://portal.gdc.cancer.gov/files/f8127af7-a598-48bf-94f7-f7d395ba0b52)。按[公开配置](https://github.com/DIAGNijmegen/pathology-hooknet-tls/blob/573680a5b962b1acae88cdeb6f8b1c9597570539/hooknettls/configs/config.yml)输入两个同中心的 1244 × 1244 视野。在中心 1024 × 1024、每像素 0.504 µm 的网格上取外轮廓。乘 2 再加第 0 层窗口原点，把边界映回彩色原图。论文的 512 × 512 整片扫描和步长 256 另需验证。Mart van Rijthoven 的[权重](https://doi.org/10.5281/zenodo.10614942)和[标注](https://doi.org/10.5281/zenodo.10614928)采用 CC BY-NC 4.0。
 3. **每张图只含一个候选。** [分期脚本](../../examples/studies/tls_he_classify.py)先核对两套权重。第一步有四个输出。`Immature` 归 E，`Mature` 才采用第二步，`Primary` 归 P，`Secondary` 归 S。第一步若由额外两类获胜，或需要采用的最高分并列，保留 `review`。这是 SCST 遇到未说明情形时的处理约定。记录原图 ID、裁剪版本、两步分数、`step2_used`、预测和独立病理复核。
 4. **核对同一结构的不同裁图。** 自动和参考轮廓 IoU 为 0.6438，两个裁图都判 P。两次预测共用一个 TLS 标识，只能计一次。没有病理分期真值。正式评估还需盲选区域，分别统计检测漏报、误报、分期错误与未决比例，再按切片、患者汇总。
@@ -69,10 +72,32 @@ Rscript /path/to/SC_ST_skills/examples/studies/tls_maturation_by_section.R ST_CR
 | TLS2 | Mature | Primary 0.8192 | P |
 | TLS3 | Immature | Primary 0.9999，仅 `--audit-all` 对照 | E |
 
+<a id="he-tls-whole"></a>
+
+## 同一张 H&E 整片能找到哪些 TLS 候选？
+
+`--task tls-he-whole` 返回 [SCST 整片案例](../../examples/studies/tls-he-whole.md)。它和单窗口示例共用肺鳞癌切片 `TCGA-56-8628-01Z-00-DX1`。窗口位置只由图像决定。下列步骤将扫描、分期与参考轮廓比对分开。
+
+1. [`tls_he_scan.py`](../../examples/studies/tls_he_scan.py) 从缩略图饱和度生成组织掩膜。在每像素 0.504 µm 的网格上，210 个窗口中有 115 个与掩膜相交。HookNet-TLS 为每个入选窗口保存 1024 × 1024 个像素的分类概率，常规步长为 768 像素，末窗贴齐边界。
+2. [`tls_he_whole.py merge`](../../examples/studies/tls_he_whole.py) 先检查掩膜内每个像素是否有预测。重叠处对每一类概率取均值，再从整片网格提取外轮廓。跨块去重后，按全局候选编号映回第 0 层裁图。核查 `detections.json` 中各窗口的局部轮廓与全局候选共享的像素。
+3. [`tls_he_classify.py`](../../examples/studies/tls_he_classify.py) 对每张候选裁图执行上面的两步分类。按 `TLS_ID` 汇总，一处候选只计一次。候选密度以掩膜面积为分母，成熟比例以分期已决的候选数为分母，单列 `review`。
+4. 固定预测后，`tls_he_whole.py report` 才读取参考 XML。按 IoU 从高到低做一对一匹配，阈值为 0.50。未匹配的预测和参考轮廓都需回看原图。参考轮廓只能核对位置和边界。
+
+**哪些区域接受了扫描？** 组织掩膜内 38,897,680 个网格像素都有预测，其中 21,672,704 个被多个窗口覆盖。这项检查只覆盖掩膜内区域。掩膜是否漏掉浅染组织，还需对照原图。
+
+**三个窗口合计几个候选？** 第 86、101、102 窗分别有一个达标的局部轮廓，三者都与全局候选 `TLS_001` 重叠。组织掩膜面积为 9.880633 mm²，候选密度为 1 ÷ 9.880633，即每 mm² 约 0.1012 个。模型先判为 `Mature`（0.982305），再判为 `Primary`（0.959529），预测为 `P-TLS`。全片 E、P、S、`review` 的计数分别为 0、1、0、0。成熟比例的分母只有一个已判定候选。[整片实测记录](../../examples/studies/tls-he-whole-validation.json)
+
+**怎样核对位置与分期？** 分别查[逐结构表](../../examples/studies/tls-he-whole-structures.csv)和[切片汇总表](../../examples/studies/tls-he-whole-slide.csv)。
+
+- 检测。全局候选覆盖了 XML 中唯一的 TLS 参考轮廓，预测范围更大。交集为 176,871 像素，并集为 289,529 像素，IoU 为 0.610892。相对这份标注，匹配 1 个，未匹配预测（FP）和未匹配参考（FN）均为 0。[HookNet-TLS 测试表](https://github.com/DIAGNijmegen/pathology-hooknet-tls/blob/573680a5b962b1acae88cdeb6f8b1c9597570539/paper/datasources.zip)中 IT1 在同一张切片的 TP、FP、FN 也是 1、0、0。
+- 分期。[Cho 等的切片汇总表](https://github.com/Coolgenome/Pan-Cancer_Spatial_Atlas_TLS/blob/8f376e89eb378e000fd410e691993392e81474c8/data/TLS_classification_TCGA.rds)中相同 `Slide_ID` 的 `Immature`、`Primary`、`Secondary` 计数分别为 0、1、0，与本次切片汇总一致。该片是否参与过分类模型训练尚不清楚。缺少独立病理分期真值，`review_status` 保留 `unreviewed`。外部评估需另选病例。
+
 ## 代码与验证范围
 
 作者仓库固定在提交 `8f376e89eb378e000fd410e691993392e81474c8`，仓库标明 AGPL-3.0。图 1 依赖外部 iSTAR 脚本并保留实验室路径，图 4 的部分大型对象分卷保存。按目标模块核对所需文件。[固定提交](https://github.com/Coolgenome/Pan-Cancer_Spatial_Atlas_TLS/tree/8f376e89eb378e000fd410e691993392e81474c8) · [仓库许可](https://github.com/Coolgenome/Pan-Cancer_Spatial_Atlas_TLS/blob/8f376e89eb378e000fd410e691993392e81474c8/LICENSE.txt)
 
 本地执行了作者 `Fig5.R` 第 189–193 行的 CRC 计数与行归一化，独立计数核对了全部 12 个分期与位置组合。三个分期分别有 17、22、5 个 TLS。SCST 的 R 示例另在三张表的 33 张切片、145 个已标注 TLS 上运行。[作者计算段](https://github.com/Coolgenome/Pan-Cancer_Spatial_Atlas_TLS/blob/8f376e89eb378e000fd410e691993392e81474c8/code/Fig5.R#L189-L193) · [R 实测记录](../../examples/studies/tls-maturation-validation.json)
 
-两份作者 Python 脚本均已在三张作者图及同一处的两种裁图上运行。十组输出与 SCST 的类别顺序和两位小数逐项一致。`Fig6.sh` 只审阅入口，整篇研究仍记为 `source-reviewed-not-run`。整片盲检、空间梯度、外部准确率和预后分析没有在这里运行。
+两份作者 Python 分类脚本各处理了六份图像。前三份是作者示例，另三份来自同一处结构，分别按单窗口自动轮廓、参考轮廓和整片预测轮廓裁剪。三份裁图只计一个结构。前五份图像的十组输出与 SCST 的类别顺序和两位小数逐项一致。作者脚本对整片候选输出 `Mature` 0.98、`Primary` 0.96，与 SCST 输出保留两位小数后相同。
+
+整片扫描使用 SCST 脚本，实测范围限于上述固定切片。`Fig6.sh` 仅审阅入口，整篇研究仍记为 `source-reviewed-not-run`。空间梯度、外部准确率和预后分析没有在这里运行。

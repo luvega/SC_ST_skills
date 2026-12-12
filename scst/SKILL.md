@@ -1,6 +1,6 @@
 ---
 name: scst
-description: 检索本地单细胞与空间组学 R/Python 代码及来源，按研究目标、对象、平台和样本设计生成可编辑分析方案。适用于 scRNA/snRNA、空间 QC、注释、整合、pseudobulk、GRN、轨迹、niche 和联合分析；保留代码验证状态，方案生成不执行分析。
+description: 检索本地单细胞与空间组学 R/Python 代码及来源，按研究目标、对象、平台和样本设计生成可编辑分析方案。适用于 scRNA/snRNA、空间 QC、注释、整合、pseudobulk、GRN、轨迹、niche、H&E 整片 TLS 检测与分期和联合分析。保留代码验证状态，方案生成不执行分析。
 ---
 
 # SCST：检索代码与设计分析方案
@@ -19,7 +19,11 @@ description: 检索本地单细胞与空间组学 R/Python 代码及来源，按
 
 用户给出论文、DOI 或图谱名称时，先读命中的 `study_methods` 方法卡。CAF 空间邻域关注单个成纤维细胞周围的组成，scTME 以参考图谱辅助细胞标签迁移，TLS 成熟分期则以一个淋巴结构为观测单位。按自己的观测单位选择路线，再补项目的输入、样本设计与检验。方法卡分别说明作者代码、论文整体流程和 SCST 示例的来源与验证状态。[CAF 空间邻域](references/study-caf-spatial-2025.md) · [scTME 参考迁移](references/study-nature-11270-2026.md) · [TLS 成熟分期](references/study-tls-atlas-2026.md)
 
-遇到 H&E TLS 检测和成熟分期，先区分整片、单结构裁图、已有分期表。`--task tls-he` 检索第 24 章局部检测和两步分类。已裁图直接分期。只有第一步 `Mature` 才采用第二步。保留未决结构和病理复核字段。单视窗核对的范围、两套环境和重复裁图的处理见 [TLS 图像实例](references/study-tls-atlas-2026.md#he-tls)。
+按 TLS 输入选择检索任务。
+
+- H&E 整片（WSI）用 `--task tls-he-whole`。先检查组织掩膜和滑窗覆盖，跨块去重后逐个分期。固定预测后再比对参考轮廓。[整片实例](references/study-tls-atlas-2026.md#he-tls-whole)
+- 预选视窗或单结构裁图用 `--task tls-he`。已裁图直接分期。只有第一步为 `Mature` 才采用第二步。保留未决结构和独立病理复核字段。[局部检测与两步分类](references/study-tls-atlas-2026.md#he-tls)
+- 已有逐结构分期表用 `--task tls-table`，先确定按切片还是按组织区计算分母。
 
 ## 分析规划
 

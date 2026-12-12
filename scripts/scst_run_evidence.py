@@ -99,6 +99,9 @@ def historical_case(root, row):
         checksums = dict(command, **case) if isinstance(command, dict) else case
         if sha256(evidence_path(root, row["local_code_path"])) != checksums.get("script_sha256"):
             return {}
+        for name, expected in record.get("scripts", {}).items():
+            if sha256(evidence_path(root, Path(row["local_code_path"]).with_name(name))) != expected:
+                return {}
         helper_hash = checksums.get("helper_sha256") or row.get("tested_helper_sha256")
         if helper_hash:
             helper = row.get("tested_helper_path") or Path(row["local_code_path"]).with_name(

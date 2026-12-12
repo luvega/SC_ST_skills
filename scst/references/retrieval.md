@@ -12,6 +12,8 @@ Visium HD 要从核掩膜汇总 2 µm 计数时，按 `--task bin-to-cell --plat
 
 ```text
 python <真实中心库>/scripts/query_code_library.py --query "TLS 成熟分期" --language R --json
+python <真实中心库>/scripts/query_code_library.py --query "H&E TLS 整片检测和成熟分期" --verify-files --json
+python <真实中心库>/scripts/create_analysis_plan.py --project . --goal "TLS WSI" --task tls-he-whole --language Python
 python <真实中心库>/scripts/query_code_library.py --query "H&E TLS 检测和成熟分期" --language Python --verify-files --json
 python <真实中心库>/scripts/create_analysis_plan.py --project . --goal "H&E TLS 检测和成熟分期" --language Python --verify-files
 python <真实中心库>/scripts/query_code_library.py --query "供体配对 pseudobulk" --language R --task pseudobulk --limit 5 --json
@@ -21,7 +23,13 @@ python <真实中心库>/scripts/query_code_library.py --query scst-core-pseudob
 
 Science TLS 卡的 `author_modules` 指向作者固定提交中的具体图或脚本。语言过滤同时作用于这些模块和 `adaptations`。图 5C 的 `fixed-input-counts-checked` 仅涵盖指定行对 CRC 表的计数与比例。SCST R 示例的固定输入记录单独返回。
 
-`tls-he` 返回两个独立 Python 脚本，分别处理一个预选窗口和单结构图块。`tls-table` 查询已有注释表时，使用方法卡中 R 示例的分母定义。公开副本保留固定输入记录，`historical-only` 说明当前副本没有本地运行清单。作者两份分类脚本的状态只覆盖三张 JPEG 和同一结构的两张裁图。
+| 起点 | 任务 | 返回内容 |
+|---|---|---|
+| H&E 整片，如 `TLS WSI` 或 `TCGA 肺鳞癌 TLS 组织掩膜 重叠滑窗 跨块去重` | `tls-he-whole` | [整片案例](../../examples/studies/tls-he-whole.md)以 `tls_he_whole.py` 登记。复跑先用 `tls_he_scan.py` 扫描。 |
+| 预选窗口或单结构裁图，如 `H&E TLS 检测和成熟分期` | `tls-he` | [单窗口检测与单结构分期](../../examples/studies/tls-he-guide.md)各有一份 Python 脚本。 |
+| 已有 TLS 分期表 | `tls-table` | 方法卡的 `adaptations` 提供按切片汇总的 R 示例。 |
+
+整片和单窗案例都来自同一张 TCGA 肺鳞癌切片。公开副本保留各自的固定输入记录，`historical-only` 表示当前副本没有本地运行清单。作者两份分类脚本共核对六份图像，其中三份是作者示例，另三份是同一处结构的不同裁图。
 
 可用过滤为 `--task`、`--language R|python|shell`、`--platform`。显式参数优先。自然语言中的已识别任务和平台也用于筛选，`resolved` 显示实际采用的筛选范围。Visium 和 Visium HD 各有自己的范围。请求涉及多个平台时，逐个核对输入和脚本适用条件。精确案例 ID 仍受显式筛选约束。
 

@@ -15,3 +15,4 @@
 | [spatial/README.md](spatial/README.md) | example-case | Python 检查 Xenium 细胞表、CosMx RNA 与 FOV，以及 Visium HD 分割输出。 | spatial | 10x / NanoString / GEO |
 | [scst_teaching_case_registry.md](scst_teaching_case_registry.md) | example-case | 详细样章新case ID、固定输入范围与未运行专项。 | chapter10 / chapter17 | local run |
 | [Science TLS 图像实例](studies/tls-he-guide.md) | example-case | 第 24 章核对 H&E 单视窗检测、两种裁图与两步分期。已有标签另用 [R 汇总](studies/tls_maturation_by_section.R)。 | [实测](studies/tls-he-validation.json) | Cho et al. / TCGA / HookNet-TLS |
+| [肺鳞癌整片 TLS](studies/tls-he-whole.md) | example-case | 第 24 章从图像选窗，合并概率并核对人工轮廓，再按结构和切片读取分期结果。 | [整片实测](studies/tls-he-whole-validation.json) | TCGA / van Rijthoven et al. / Cho et al. |

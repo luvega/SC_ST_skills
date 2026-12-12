@@ -168,3 +168,9 @@ relations: []
 - [第 24 章](book/chapters/24-spatial-joint-case/正文.md#sec-ch24-tls-he)增加 TCGA-LUSC 局部检测、原图坐标演算、两种裁图和两步分期。第 17 章从图像坐标处衔接。[来源台账](references/teaching_coverage/ch24.md)按知识点记录取舍。
 - [实测](examples/studies/tls-he-validation.json)覆盖三张作者示例和同一处的两个裁图。两份作者脚本与 SCST 逐项核对了十组分数顺序及两位小数。窗口按公开标注预选，尚无整片盲检或独立成熟分期评估。
 - [检索](scst/references/retrieval.md)区分 `tls-he` 和 `tls-table`。生成方案可用 `--verify-files` 只读核对文件，当前项目仍保持未执行状态。此次只在本地验收。
+
+## [2026-12-12] 第 24 章与 scst | 肺鳞癌 H&E 整片 TLS
+
+- [整片实例](book/chapters/24-spatial-joint-case/正文.md#sec-ch24-tls-whole)延续 TCGA-56-8628。先按图像选窗，整片合并概率后再按结构裁图分期，人工轮廓只用于事后对照。[两张表和运行说明](examples/studies/tls-he-whole.md)配有[逐项记录](examples/studies/tls-he-whole-validation.json)。
+- 115 个窗口覆盖掩膜内 38,897,680 个像素。3 次局部检出归入一个全局候选。人工标注匹配 1 个，交并比 0.610892，未匹配预测和未匹配标注均为 0。模型预测 P-TLS。作者同片 E/P/S 也是 0/1/0，缺少独立成熟分期真值。
+- 随书版从原片重跑，115 份窗口概率与两张表均逐字节相同。`tls-he-whole` 独立于单窗 `tls-he` 和已有分期表 `tls-table`。本轮仅本地验收。
