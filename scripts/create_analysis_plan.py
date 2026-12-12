@@ -222,7 +222,9 @@ def unresolved_items(goal: str, task: str | None, context: dict, *, request=None
         design = design or assess_design(context, None, None)
         items.extend(design["issues"])
         items.append("核实供体、样本层级、配对与批次的实验含义，并检查设计矩阵的秩及 contrast 可识别性。")
-    if request.spatial:
+    if request.task == "tls-he":
+        items.append("核对切片与 TLS 标识、每像素微米数、候选边界和独立病理复核。两种裁图共用一个结构 ID。")
+    elif request.spatial:
         items.append("确认 spot/bin/cell 的观测单位、坐标方向/单位、图像比例、分割状态与切片/供体标识。")
     if request.velocity:
         items.append("核对 spliced 和 unspliced 计数层是否存在，并确认基因与细胞 ID 对齐，再规划 RNA velocity。")
@@ -290,6 +292,10 @@ def render_plan(goal: str, context: dict, candidates: list[dict], task: str | No
             "3. 对齐聚合后计数与设计表。核验设计矩阵的秩和 contrast 可识别性，再定模型公式。",
             "4. 记录纳入样本、效应方向、标准误和多重检验范围。保留缺组和拟合失败记录。",
         ]
+    elif request.task == "tls-he":
+        lines.append("H&E 全片先定位、复核候选并映回原图。已有单结构图块可直接分期。只在第一步为 Mature 时采用第二步。")
+        if language and language.casefold() == "r":
+            lines.append("目前有 Python 图像实例。R 实例仅汇总已有分期表，图像推断的 R 实现仍缺。")
     elif studies:
         lines.append("先按下方论文方法卡核对项目输入，再选择与研究问题对应的步骤。")
     else:
@@ -374,9 +380,16 @@ def render_plan(goal: str, context: dict, candidates: list[dict], task: str | No
                 if url.startswith("https://") and not any(char.isspace() or char in "<>" for char in url):
                     label = f"[{title.replace('[', '&#91;').replace(']', '&#93;')}](<{url}>)"
                 lines.append(f"- {label}。版本：{cell(origin.get('source_version', origin.get('version', '待核对')))}。来源身份：{cell(origin.get('source_identity', origin.get('source_role', origin.get('role', '见来源登记'))))}。")
-    lines += ["", "## 预计输出与检查", "", "保存对象审计、参数与环境记录、关键表格和图。统计任务另记录样本层级、设计矩阵、contrast 和多重检验；空间任务记录坐标、图像比例及观测单位。预期输出不代表已经得到结果。", "", "## 未决项", ""]
+    expected = "保存对象审计、参数与环境记录、关键表格和图。统计任务另记录样本层级、设计矩阵、contrast 和多重检验；空间任务记录坐标、图像比例及观测单位。预期输出不代表已经得到结果。"
+    boundary = "源代码和检索命中不构成本地验证。注释、整合、评分、轨迹、解卷积与通讯结果需要各自的输入和检查；观察性结构与模型输出只能支持其对应层级的解释。"
+    if request.task == "tls-he":
+        expected = ("保存扫描范围、模型与输入校验值、原图坐标、轮廓叠图和逐结构分期表。"
+                    "比较两次裁图时保留同一 TLS_ID。核对 step2_used、待复核比例及阴性切片清单。")
+        boundary = ("单窗口 IoU 只描述该处的轮廓重合。盲检需要未按标注筛选的区域。"
+                    "模型分期准确率需要独立病理标签，患者结局需要另有随访和评估队列。")
+    lines += ["", "## 预计输出与检查", "", expected, "", "## 未决项", ""]
     lines.extend(f"- {item}" for item in missing)
-    lines += ["", "## 解释边界", "", "源代码和检索命中不构成本地验证。注释、整合、评分、轨迹、解卷积与通讯结果需要各自的输入和检查；观察性结构与模型输出只能支持其对应层级的解释。", ""]
+    lines += ["", "## 解释边界", "", boundary, ""]
     return "\n".join(lines)
 
 def write_plan(project: Path, goal: str, content: str, output: str | None = None) -> Path:
@@ -410,6 +423,7 @@ def main() -> int:
     parser.add_argument("--target-cell-type", help="Target cell-type label from the selected metadata table")
     parser.add_argument("--contrast", nargs=2, metavar=("REF", "TEST"), help="Reference and test condition labels")
     parser.add_argument("--limit", type=int, default=5)
+    parser.add_argument("--verify-files", action="store_true", help="Check recorded input/output hashes without running analysis")
     parser.add_argument("--output")
     args = parser.parse_args()
     project = args.project.resolve()
@@ -431,7 +445,8 @@ def main() -> int:
         context = discover_context(project, args.input, args.metadata, overrides)
         design = (assess_design(context, cell_type, contrast) if request.comparison
                   else {"status": "not-applicable", "coverage": None})
-        retrieval = search_library(args.goal, task, args.language, args.platform, args.limit)
+        retrieval = search_library(args.goal, task, args.language, args.platform, args.limit,
+                                   verify_files=args.verify_files)
         candidates = retrieval["candidates"]
         content = render_plan(args.goal, context, candidates, task, args.language, args.platform,
                               request=request, design=design, retrieval=retrieval)

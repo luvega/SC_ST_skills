@@ -1,6 +1,6 @@
 ---
 title: "空间与单细胞联合研究案例"
-date: "2026-10-03"
+date: "2026-12-12"
 chapters_role: "core-chapter"
 chapter_id: "24"
 status: "draft"
@@ -16,6 +16,12 @@ core_case_ids:
   - "scst-core-visium-r"
   - "scst-core-visium-python"
 source_files:
+  - "https://doi.org/10.1126/science.adz2742"
+  - "https://doi.org/10.1038/s43856-023-00421-7"
+  - "../../../examples/studies/tls_he_detect.py"
+  - "../../../examples/studies/tls_he_classify.py"
+  - "../../../examples/studies/tls-he-validation.json"
+  - "../../../examples/studies/tls-maturation-validation.json"
   - "../../../book/chapters/11-case-library/正文.md"
   - "../../../materials/markdown/workbuddy_sc00_2026/documents/OSTA_Book/01_Background/07_Example_Datasets.md"
   - "../../../materials/markdown/workbuddy_sc00_2026/documents/OSTA_Book/06_Cross_Platform_Analyses/03_Workflow_Xenium_Visium.md"
@@ -80,7 +86,7 @@ execute:
 
 # 空间与单细胞联合研究案例 {.unnumbered .scst-body-title}
 
-空间联合案例先完成同源 Visium 基础对象与几何检查，再审核单细胞 reference，决定是否进入标签转移或解卷积。基础案例与完整联合研究的完成状态分别记录。
+空间联合案例先完成同源 Visium 基础对象与几何检查，再审核单细胞 reference，决定是否进入标签转移或解卷积。在第二个案例里，我们从 H&E 找出三级淋巴结构，比较两种边界怎样影响同一处的成熟分期，再回到切片上的统计问题。
 
 ## 本章分节大纲
 
@@ -88,6 +94,7 @@ execute:
 2. 空间基础阶段。
 3. 联合建模阶段与单独验收。
 4. 案例交付与状态升级。
+5. [从 H&E 定位三级淋巴结构、判断成熟阶段和核对分母](#sec-ch24-tls-he)。
 
 ## 课程来源
 
@@ -102,12 +109,14 @@ SC00 与 SP00 课程提供任务情境和代码操作经验；WorkBuddy 2026 新
 - [07_Example_Datasets](https://bioconductor.org/books/release/OSTA/pages/bkg-example-datasets.html)。英文来源用于方法与输入约束，不代表本地运行。
 - [03_Workflow_Xenium_Visium](https://bioconductor.org/books/release/OSTA/pages/crs-workflow-xenvis.html)。英文来源用于方法与输入约束，不代表本地运行。
 - [05_Spatial_deconvolution](https://www.sc-best-practices.org/spatial/deconvolution)。英文来源用于方法与输入约束，不代表本地运行。
+- [Cho 等，Science 2026](https://doi.org/10.1126/science.adz2742)的图 5、6 与[作者固定版本代码](https://github.com/Coolgenome/Pan-Cancer_Spatial_Atlas_TLS/tree/8f376e89eb378e000fd410e691993392e81474c8)提供分期、图像及汇总实例。
 
 ## 学习目标
 
 - 完成同源 Visium 基础与几何验收。
 - 核对 spatial/reference 的真实关系。
 - 把联合建模与基础测试的状态分开。
+- 把 TLS 轮廓映回 H&E 原图，按两步模型分期，分清像素、结构、切片与患者四种计数单位。
 
 ## 同源空间输入与参考设计
 
@@ -267,6 +276,150 @@ Visium 同源两语言为4992 spots×18085 genes，总115297808 UMIs；spot IDs�
 - 本章片段预期：空间基础脚本入口与 joint 未完成项。
 - 输出中保留 sample/barcode/gene ID 与参数来源，按输入单位检查 shape、覆盖和数据语义。
 - 方法专项记录假设、必要数据层、参数、失败和解释限制；基础案例的通过状态不继承到专项。
+
+## 从 H&E 找到三级淋巴结构，再给每个结构分期 {#sec-ch24-tls-he}
+
+作者的结直肠癌注释表中，所有切片标为 Carcinoma 的 9 个三级淋巴结构里，有 5 个属于次级滤泡样。换一个实验室，只交给你一张切片图像，你怎么得到这两个数？先要知道哪些地方值得圈起来。每圈出一处，还得判断它有多成熟。同一处被重复圈两次，或者某一类更容易漏掉，最后的比例都会变。
+
+三级淋巴结构（tertiary lymphoid structure，TLS）是出现在淋巴器官以外、具有一定组织结构的免疫细胞聚集区。苏木精和伊红染色（H&E）下，细胞核多呈蓝紫色，周围组织常呈粉红色。密集的小深色细胞核能提示一处淋巴细胞聚集。要判断它是否形成了有组织的滤泡，还得看内部结构、周围组织和能否找到支持它的标志。这里一次计数的单位是**一个结构**。它可以包含许多细胞，覆盖多个空间测点。
+
+[Cho 等的图 6 和 Methods](https://pmc.ncbi.nlm.nih.gov/articles/PMC13656019/)把问题拆成两段。HookNet-TLS 在组织里找候选区域，两个图像分类器接着给每个候选分期。先看三种分期在研究中指什么。
+
+| 分期 | 研究中关心的组织特征 | 有配准的空间表达时可以检查什么 |
+|:---|:---|:---|
+| E-TLS，早期 | 淋巴细胞已经聚集，滤泡组织化证据较弱 | 结合组织形态，检查滤泡树突状细胞相关的 CR2、FCER2 信号及分布 |
+| P-TLS，初级滤泡样 | 已有滤泡样组织，生发中心相关证据较弱 | 检查滤泡相关信号，并核实 BCL6、MKI67 等信号是否足以支持生发中心 |
+| S-TLS，次级滤泡样 | 滤泡内可见更明确的生发中心特征 | 结合 B 细胞位置、增殖及生发中心相关标志共同判断 |
+
+生发中心是滤泡中与 B 细胞增殖、选择有关的区域。一个增殖活跃的肿瘤也可有很强的 MKI67 信号，所以先看信号在什么细胞、什么位置。只有 H&E 时，模型依据形态给出预测。表中右栏需要另有表达数据。若两张图来自相邻切片，先核对取材和配准，再判断同一处结构能否对应。[研究中的表达分期依据](https://github.com/Coolgenome/Pan-Cancer_Spatial_Atlas_TLS/blob/8f376e89eb378e000fd410e691993392e81474c8/code/Fig2.R)
+
+### 手里的图像能验证哪一步？ {#sec-ch24-tls-inputs}
+
+[作者提供的三张 JPEG 和两套权重](https://github.com/Coolgenome/Pan-Cancer_Spatial_Atlas_TLS/tree/8f376e89eb378e000fd410e691993392e81474c8/data)适合检查**同一张图进入两次分类后，哪一个结果应该保留**。这些图已经裁好了。仅凭它们，找不回原来扫描了多少组织、哪几处被漏掉。为了也能检查检测过程，我们另取 [TCGA Research Network 的一张肺鳞癌切片](https://portal.gdc.cancer.gov/files/f8127af7-a598-48bf-94f7-f7d395ba0b52)，在有[公开参考轮廓](https://doi.org/10.5281/zenodo.10614928)的一处区域跑检测。把自动轮廓和参考轮廓各裁一次，就能观察同一处结构换了边界，分期是否随之改变。
+
+| 你拿到的输入 | 从哪里做起 | 需要留下的证据 |
+|:---|:---|:---|
+| 带像素尺度的数字化全切片（WSI） | 划出有效组织，在组织内寻找候选，再映回原图 | 扫描范围与面积、切片编号、候选编号、轮廓、贴边与去重记录 |
+| 每张只含一个候选的 JPEG 或 PNG | [直接做两步分类](#sec-ch24-tls-gate) | 图块和原结构的对应表、裁剪规则、模型版本、每步分数及复核状态 |
+| 已有逐结构分期表 | [检查分母并汇总](#sec-ch24-tls-count) | 分期来源、组织区、样本和患者关系、未评估与阴性切片清单 |
+
+复跑时把[检测脚本](../../assets/code/ch24/tls_he_detect.py)、[分期脚本](../../assets/code/ch24/tls_he_classify.py)、[实测记录](../../assets/code/ch24/tls-he-validation.json)和[复跑说明](../../assets/code/ch24/tls-he-guide.md)放在同一目录。说明中列出了图像与权重的固定版本、下载核对命令和两个独立的 Python 环境。检测用 TensorFlow，分期用 PyTorch，两边实测需要的 NumPy 版本不同。下面的命令沿用说明里的 `$det` 和 `$cls`，分别是两个环境的 Python 路径。若已按说明完整运行，直接核对下文的结果即可。重复运行要换用新的输出路径，以免覆盖原来的记录。
+
+### 先看两个视野怎样落在同一个地方 {#sec-ch24-tls-window}
+
+一小片蓝紫色细胞在高倍下很清楚，但放大后容易丢掉它和邻近组织的关系。[HookNet-TLS](https://doi.org/10.1038/s43856-023-00421-7)同时读入两个同中心、不同放大程度的视野。近处看细胞排列，远处看周围结构。这次用的切片 `TCGA-56-8628-01Z-00-DX1` 有 32,614 × 15,632 个原始像素。打开 SVS 文件时，把最高分辨率那层称为第 0 层。该层每像素宽 0.252 µm，图像左上角是原点，向右 x 增大，向下 y 增大。
+
+我们从参考多边形外接框确定中心，原图坐标为 (10830, 12638)。两个视野都读成 1244 × 1244 的 RGB 数组。近处每像素 0.504 µm，横向覆盖约 627 µm。远处每像素约 2.016 µm，横向覆盖约 2.51 mm。数组宽度相同，所见组织范围差约四倍。模型输入只有这两个彩色视野。参考标注参与了选区，所以在开始检测前，我们就知道这里有一处值得看的结构。
+
+**复现时有一处参数差异值得记下。** Science 方法部分报告整片扫描使用 512 × 512 图块、步长 256，配合组织掩膜。这里按 [HookNet-TLS 公开配置](https://github.com/DIAGNijmegen/pathology-hooknet-tls/blob/573680a5b962b1acae88cdeb6f8b1c9597570539/hooknettls/configs/config.yml)载入[检测权重](https://doi.org/10.5281/zenodo.10614942)，直接计算一个双视野窗口。模型输出 1030 × 1030 个位置，四边各去掉 3 个，取中心 1024 × 1024。我们直接在这个网格取轮廓，省去了整片写回及上游 4 µm 网格的轮廓后处理。因此，以下数值对应这次局部适配。
+
+在 PowerShell 中先运行检测。首次加 `--download` 获取并校验五个固定文件。下次可省略这个选项，另外指定一个空的输出路径。
+
+```powershell
+# source_path: examples/studies/tls_he_detect.py
+# data_source: TCGA-56-8628-01Z-00-DX1, Zenodo 10614942 / 10614928
+# input_object: SVS、参考多边形、HookNet 代码与权重
+# expected_output: window/summary.json、双视野、热图、二值掩膜与原图裁图
+# validation_status: smoke-tested-fixed-input
+& $det tls_he_detect.py --inputs detector --download --outdir window
+```
+
+`window/target.png` 是近处的输入视野。它比最后的掩膜每边多出 (1244 − 1024) / 2 = 110 个像素。要把分数叠在输入图上，取行列下标 110 到 1133，包含两端。如果你直接把 1024 的掩膜拉伸到 1244，中心看上去可能还对，越靠边偏得越厉害。
+
+### 一块亮色区域怎样成为一个候选？ {#sec-ch24-tls-contour}
+
+![同一组织窗口的 H&E、TLS 像素得分与轮廓。三个面板共用左上角原点。](../../assets/figures/ch24/tls-he-detection.png){#fig-ch24-tls-he-detection width="100%"}
+
+先读 A。沿横轴走到 x 约 500，纵轴到 y 约 500，能看到密集的小深色细胞核。左下角的线段代表 100 µm。再看 B，颜色越亮，该位置的 TLS 得分越高。颜色条按 0 到 255 存储，右上方有一块偏暗的区域。C 把自动边界画成青绿色，参考边界画成橙色。沿上缘和右缘看，青绿色线包入了更多周边组织。这时要回看 A 的细胞密度与结构，不能靠哪个圈更大判断优劣。
+
+图中组织来源为 TCGA Research Network。自动得分来自本地推断，参考边界由 Mart van Rijthoven 发布的[标注](https://doi.org/10.5281/zenodo.10614928)转换到局部网格后叠加，标注及[权重](https://doi.org/10.5281/zenodo.10614942)遵循 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/)。[绘图来源与校验值](../../assets/figures/ch24/tls-he.provenance.json)
+
+脚本做了三件不同的事。把它们分清，才能解释为什么亮区面积和最终轮廓面积不同。
+
+1. **选像素。** 模型为每个位置返回三个类别的分数。逐像素取分数最大的类别，得到 260,248 个归入 TLS 通道的像素。这个步骤常写成 `argmax`。
+2. **找轮廓并填充。** `findContours` 沿候选最外侧找边界，`fillPoly` 把轮廓内填满。这样会包含内部的小孔和局部低分区。
+3. **检查有多少高分像素。** 对每个轮廓，把 TLS 分数乘 255 后向下取整。原始分数 0.82 得 209，0.83 得 211。以 210 为界，只有后一个计入高分像素。一个轮廓里至少需要 $147^2=21{,}609$ 个这样的像素。本次保留的轮廓有 57,641 个高分像素，填满后总面积为 274,575 像素。这里的 147 用来算最低像素数，轮廓可以是不规则形状。
+
+**怎样量化两条边界的差别？** 把自动掩膜和参考掩膜放进同一网格。两边都选中的像素叫交集，至少有一边选中的像素叫并集。交并比（IoU）就是交集占并集的比例。
+
+| 两张掩膜在同一位置的取值 | 像素数 |
+|:---|---:|
+| 两边都选中 | 176,805 |
+| 仅自动轮廓选中 | 97,770 |
+| 仅参考轮廓选中 | 66 |
+| 两边都没有选中 | 773,935 |
+
+四行相加应为 $1024^2=1{,}048{,}576$。并集用前三行相加，IoU 为 $176{,}805/(176{,}805+97{,}770+66)=0.6438$。自动轮廓覆盖了参考区的大部分，分歧集中在向外多圈的区域。若把最后一行也放进分母，大片背景就会左右结果。这个数只描述这一处边界的重合程度。
+
+### 回到原始分辨率再裁图 {#sec-ch24-tls-crop}
+
+分类需要保留细胞排列的细节。灰度热图只记录分数，送进分类器的是原切片的彩色像素。先从 `summary.json` 找到 `core_level0_xywh`。前两个数 (9806, 11614) 是当前分析窗口在第 0 层的左上角，后两个数 (2048, 2048) 是它在原图的宽和高。
+
+这个网格的一个像素横跨原图 $0.504/0.252=2$ 个像素。自动轮廓的最小外接矩形在局部网格从 (198, 173) 开始，宽 677、高 639。横坐标先乘倍率再加原点，得到 $9806+2\times198=10202$。纵坐标同理，$11614+2\times173=11960$。宽和高只乘 2，得到 1354 和 1278。打开候选的 `level0_xywh`，应当读到 `[10202,11960,1354,1278]`。
+
+脚本用最近邻插值把二值掩膜放大两倍。一个网格点对应原图的四个像素，掩膜仍只有“保留”和“排除”两种值。外接框内落在轮廓外的像素置黑。参考轮廓完全按相同规则裁出 998 × 954 的另一张图。两份图都没有接触窗口边缘。若 `touches_edge` 为真，应先调大观察范围或检查相邻窗口，排查结构被截断或重复检出的情况。
+
+### 第一步决定是否需要第二步 {#sec-ch24-tls-gate}
+
+打开作者的[第一步](https://github.com/Coolgenome/Pan-Cancer_Spatial_Atlas_TLS/blob/8f376e89eb378e000fd410e691993392e81474c8/code/yolo_step1.py)和[第二步](https://github.com/Coolgenome/Pan-Cancer_Spatial_Atlas_TLS/blob/8f376e89eb378e000fd410e691993392e81474c8/code/yolo_step2.py)，可以看到两个脚本都接受图像路径，各自调用一套权重。论文描述了如何衔接它们。先问“早期还是成熟”，只有成熟的结构才继续问“初级滤泡样还是次级滤泡样”。这两次判断的对象始终是**同一张图块**。第一次的输出决定是否采纳第二次的结果。
+
+实际读取权重还有一个细节。第一套模型输出四列，依次为 `Immature`、`Mature`、`Primary` 和 `Secondary`，第二套只有 `Primary` 和 `Secondary` 两列。权重的列名和论文第一步所说的两种状态并不一一对应。三张示例的第一步最高分都落在前两列。若以后第一步的最高分落在后两列，单凭现有资料无法确定作者希望怎样处理。SCST 保留四个分数，把这种情况交给人工复核。
+
+| 第一步最高分 | 第二步怎样处理 | 最终输出 |
+|:---|:---|:---|
+| `Immature` | 默认跳过 | `E-TLS` |
+| `Mature` | 第二步 `Primary` 分数较高 | `P-TLS` |
+| `Mature` | 第二步 `Secondary` 分数较高 | `S-TLS` |
+| 第一步意外类别或需要采用的最高分并列 | 保留分数、原图和结构编号 | `review` |
+
+先按[复跑说明](../../assets/code/ch24/tls-he-guide.md)准备权重及 `$images`，它保存 TLS1、TLS2、TLS3 三张 JPEG 的文件名。下面用同一个脚本做三次计算。第一次按上表分期。第二次加 `--audit-all`，让每张图都经过两套权重，便于逐项比对作者输出。第三次只改变输入，比较前面那两种边界裁出来的原图。
+
+```powershell
+# source_path: examples/studies/tls_he_classify.py
+# data_source: Cho et al. 8f376e89, TCGA-56-8628-01Z-00-DX1
+# input_object: 三张作者 JPEG、同一处两张 PNG、两份已核对的权重
+# expected_output: gated.json、audit.json、paired.json
+# validation_status: smoke-tested-fixed-input
+& $cls tls_he_classify.py --weights-dir author/data --out gated.json @images
+& $cls tls_he_classify.py --weights-dir author/data --out audit.json --audit-all @images
+& $cls tls_he_classify.py --weights-dir author/data --out paired.json window/candidate_001.png window/reference_crop.png
+```
+
+模型以 `imgsz=640` 在 CPU 上推断。实测环境先把短边缩放为 640，再从中心裁出 640 × 640。TLS3 原图是 401 × 283，长边两端会被裁掉一部分。换用自己的候选时，先在中心裁剪后检查滤泡是否完整，尤其要留意狭长图块、边缘目标和一图多处聚集的情况。
+
+![两步模型的逐类分数和最终分期。前三行是作者示例，后两行来自同一结构。](../../assets/figures/ch24/tls-he-stages.png){#fig-ch24-tls-he-stages width="100%"}
+
+读图时按行从左向右看。蓝格标出第一步采用的最高分，绿色标出第二步采用的最高分。灰格是额外核对的结果。表格里只显示四位小数，脚本按原始分数决定次序。显示为 1.0000 的值仍可能略小于 1。
+
+- **TLS1** 第一步选 `Mature`，第二步 `Secondary` 约 0.9995，归 S。
+- **TLS2** 第一步也选 `Mature`。第二步 `Primary` 为 0.8192，`Secondary` 为 0.1808，归 P。这里的 0.8192 描述这张图在第二个模型中的得分。
+- **TLS3** 第一步选 `Immature`，到这里已经归 E。强行再问第二个模型，它只有 P 和 S 两个选择，会把约 0.9999 的分数给 `Primary`。如果用第二步覆盖第一步，三张图的早期数量就会从 1 变成 0。检查 `gated.json` 时，第三行 `step2` 为空。在 `audit.json` 中它有数值，但 `step2_used` 仍为 `false`。
+- **肺鳞癌的两张裁图** 都先选 `Mature`，再选 `Primary`。自动轮廓的第二步得分为 0.9901，参考轮廓为 0.9999。边界和得分发生了变化，最高类别没变。把同一处的两行当作两个 P-TLS 会重复计数。
+
+这五张输入分别送过作者两份原脚本。共十组输出，类别顺序和作者文本文件保留的两位小数逐项一致。可以在[实测记录](../../assets/code/ch24/tls-he-validation.json)中把 `author_labels` 与 `classification`、`comparison_only`、`paired_crops` 对照。这里能核查的是模型调用、类别解释和两步衔接。缺少独立病理分期，无法据此计算正确率。[图表生成记录](../../assets/figures/ch24/tls-he.provenance.json)
+
+### 从分期回到最初的 5 个和 9 个 {#sec-ch24-tls-count}
+
+自己的图像项目可以先建一张逐结构表。同一切片的同一处结构用同一个 `TLS_ID`。另建一张裁图记录表，保存这个结构的自动轮廓、参考轮廓和任何复裁版本。在逐结构表里单列 `predicted_stage`、`reviewed_stage`、`review_status` 和最终采用的版本。组织区 `Location` 需要另有区域标注或病理复核。分类器没有给出肿瘤边界。还要保留切片清单，区分“已完整评估、未检出”“没有评估”和“结构待复核”。只有候选表时，这三种情况很容易混在一起。
+
+回到[作者的 CRC 注释表](https://github.com/Coolgenome/Pan-Cancer_Spatial_Atlas_TLS/blob/8f376e89eb378e000fd410e691993392e81474c8/data/ST_CRC_maturation_location.csv)。它已有 `ST_ID`、`TLS_ID`、`Cluster` 和 `Location` 等字段。`Cluster` 中的 `Immature`、`Primary Mature`、`Secondary Mature` 分别对应 E、P、S。先在该表按位置筛出 `Carcinoma`，4 个 P 加 5 个 S，共 9 个。问题换个问法，分母就变了。
+
+| 想知道什么 | 先固定哪一组 | 计算 |
+|:---|:---|:---|
+| 癌组织内的 TLS 有多少属于 S？ | 癌组织内所有已分期的 TLS | $5/9 \approx 55.6\%$ |
+| 所有 S 中有多少位于癌组织？ | 这张表全部 S-TLS | $5/5=100\%$ |
+
+[作者图 5C 的计数段](https://github.com/Coolgenome/Pan-Cancer_Spatial_Atlas_TLS/blob/8f376e89eb378e000fd410e691993392e81474c8/code/Fig5.R#L189-L193)回答第二个问题。SCST 的 [R 表格实例](../../assets/code/ch24/tls_maturation_by_section.R)保留切片，分别给出切片内和切片内各组织区的成熟构成。用作者原表运行 `Rscript tls_maturation_by_section.R ST_CRC_maturation_location.csv crc_summary.csv`，挑选同一个汇总层级再计算。要还原全表的 5/9，选 `level=section_location` 和 `Location=Carcinoma`。分子只加 `Secondary Mature` 行的 `n_tls`，分母加全部分期行的 `n_tls`。`denominator_tls` 会在每个分期行重复，直接求和会把分母放大。直接平均切片百分比会给每张切片相同权重，回答的是另一个问题。[三张注释表的独立实测](../../assets/code/ch24/tls-maturation-validation.json)涵盖 145 个已有标签的 TLS。前面的五张图只在图像对照里使用。
+
+### 练习与核查 {#sec-ch24-tls-practice}
+
+1. **手算坐标。** 局部框从 (198, 173) 开始，若直接把它加到原图窗口原点，会把左上角放到哪里？偏向哪个方向？
+2. **读图。** 自动轮廓只漏了 66 个参考像素，为什么 IoU 仍只有约 0.64？若要知道正常组织里是否也容易多圈，该补什么数据？
+3. **改变分类规则。** 对三张作者图都取第二步的最高类别，会得到几个 P？如果新增一张图在第一步由 `Secondary` 获胜，该把它计入哪个分母？
+
+**参考答案。** 第一题得到 (10004, 11787)，相对正确位置向左偏 198、向上偏 173 个原始像素。漏乘的是像素尺度之比。第二题还要算自动多圈的 97,770 个像素，它们扩大了并集。检查误报需要没有按阳性标注选过的组织区域，包含经复核的阴性区，并记录扫描面积。第三题会得到两个 P，把 TLS3 从早期错改成了 P。新增图先计入待复核清单，保留在候选总数中，暂时不进入已确定 E、P、S 的分母。
+
+**换到新队列时怎样验收？** 先按患者划分评估集，固定有效组织范围，在盲法标注区域检查漏检、误检和重叠窗口的重复候选。再在一一匹配的结构上分别核对 E 与成熟、P 与 S，并统计前一步漏检或分错后给最终分期带来的损失。最后按切片和患者汇总，报告未分期比例及阴性切片。单处轮廓重叠、脚本得分一致和患者结局关联需要各自的证据。
 
 ## 结果解释边界
 

@@ -44,6 +44,7 @@ def study_methods(root: Path, query: str, task: str | None, language: str | None
     if not registry.is_file():
         return []
     text = query.casefold()
+    task = task.strip().casefold() if task else None
     return [
         {**study, "path": (root / study["reference"]).as_posix(),
          "author_modules": [module for module in study.get("author_modules", [])
@@ -53,11 +54,12 @@ def study_methods(root: Path, query: str, task: str | None, language: str | None
                           if code.get("validation_record") else None}
                          for code in study.get("adaptations", [])
                          if (not language or language == code["language"])
+                         and (not task or not code.get("tasks") or task in code["tasks"])
                          and (root / code["reference"]).is_file()]}
         for study in json.loads(registry.read_text(encoding="utf-8"))
         if (root / study["reference"]).is_file()
-        and (not task or task.strip().casefold() in study["tasks"])
-        and any(term_present(term.casefold(), text) for term in study["aliases"])
+        and (not task or task in study["tasks"])
+        and (task in {"tls-he", "tls-table"} or any(term_present(term.casefold(), text) for term in study["aliases"]))
     ]
 
 
@@ -80,7 +82,7 @@ def search_library(query: str, task: str | None = None, language: str | None = N
     language = {"py": "python", "bash": "shell"}.get(language, language)
     exact_id = query.strip().casefold() if re.fullmatch(r"(?:code|scst-(?:core|ch\d{2}|spatial))-[\w-]+", query.strip(), re.I) else None
     route = resolve_request("" if exact_id else query, task, platform)
-    tokens = re.findall(r"[A-Za-z0-9_.-]+|[\u4e00-\u9fff]+", query.lower())
+    tokens = re.findall(r"h&e|[A-Za-z0-9_.-]+|[\u4e00-\u9fff]+", query.lower())
     inferred = sorted(set(route.terms) | ({route.task} if route.task else set()))
     scores = []
     sources = []
@@ -187,11 +189,23 @@ def search_library(query: str, task: str | None = None, language: str | None = N
         if candidate["source_series"] in {"osta","osca"} and len(versions)>1:
             candidate["competing_source_versions"] = versions
             candidate["requires_source_version_review"] = True
+    study_task = route.task if route.task in {"tls-he", "tls-table"} else task
+    studies = study_methods(root, query, study_task, language)
+    for study in studies:
+        for case in candidates:
+            if case.get("study_id") == study["id"]:
+                record = case["historical_validation_record"]
+                study["adaptations"].append({
+                    "title": case["source_title"], "language": case["language"],
+                    "reference": case["relative_code_path"], "path": case["local_code_path"],
+                    "validation_status": case["validation_status"], "evidence_status": case["evidence_status"],
+                    "validation_record": record, "validation_record_path": (root / record).as_posix(),
+                })
     result = {"candidates": candidates, "index_scope": index_scope,
               "excluded_candidates": excluded,
               "resolved": {"task": route.task, "platforms": route.platforms,
                            "observation_unit": route.observation_unit}, "source_hints": [],
-              "study_methods": study_methods(root, query, task, language)}
+              "study_methods": studies}
     if index_scope == "public-metadata":
         result["scope_note"] = "Public checkout: source metadata, selected SCST scripts and historical run records. Complete source code and local run artifacts stay with the maintainer."
     if not candidates:

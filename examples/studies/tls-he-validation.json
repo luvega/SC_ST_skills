@@ -1,0 +1,428 @@
+{
+  "status": "passed-fixed-input",
+  "date": "2026-12-12",
+  "platform": "Windows CPU",
+  "scope": "三张作者 JPEG 的两步分类，以及 TCGA-LUSC 一个标注引导视窗的检测与同一结构两种裁图的分期",
+  "cases": [
+    {
+      "case_id": "scst-spatial-tls-he-detect-python",
+      "status": "passed",
+      "checks": {
+        "input_and_output_hashes": true,
+        "single_interior_candidate": true,
+        "native_crops_match": true,
+        "offline_replay_8_files": true,
+        "mask_overlap": true
+      },
+      "script_sha256": "c4ae1f80923da37860a98f09197be7cbe7eac53e866ee2200807fb30956bf3ae",
+      "source_manifest_sha256": "08d6ef07652a8d238eb9fe9b87e400af96eb62d50b0928044a035afc7a17b8f4",
+      "command": "python ../../../examples/studies/tls_he_detect.py --inputs detector --outdir detector/final",
+      "limitations": [
+        "以公开标注选择一个已知有 TLS 的视窗，参考轮廓只用于选区、比较及对照裁图。",
+        "未做整片组织掩膜扫描、阴性区抽样或跨窗去重。IoU 只描述该视窗。"
+      ]
+    },
+    {
+      "case_id": "scst-spatial-tls-he-classify-python",
+      "status": "passed",
+      "checks": {
+        "author_scores_order_and_2dp": true,
+        "first_stage_gates_second": true,
+        "early_ignored_audit_score": true,
+        "same_roi_two_crops_P": true
+      },
+      "script_sha256": "4282934f7a54e347bcbcd457b8f6f99f374fd92552de4ddda117034e2683d6e0",
+      "source_manifest_sha256": "d8b29f2eb0dbf006c394b37a2efb208e558ae727eca61481db1978b611e14027",
+      "command": [
+        "python ../../../examples/studies/tls_he_classify.py --weights-dir author/data --out gated.json author/data/TLS1.jpeg author/data/TLS2.jpeg author/data/TLS3.jpeg",
+        "python ../../../examples/studies/tls_he_classify.py --weights-dir author/data --audit-all --out audit.json author/data/TLS1.jpeg author/data/TLS2.jpeg author/data/TLS3.jpeg",
+        "python ../../../examples/studies/tls_he_classify.py --weights-dir author/data --out detector-gated.json detector/final/candidate_001.png detector/final/reference_crop.png"
+      ],
+      "limitations": [
+        "作者给出三张示例图。另两张裁图来自同一结构。作者脚本结果按标签文件保留的两位小数核对。",
+        "缺少独立病理成熟分期真值。类别分数未经临床校准，不能估计分期准确率。"
+      ]
+    }
+  ],
+  "study": "https://doi.org/10.1126/science.adz2742",
+  "author_repo": "https://github.com/Coolgenome/Pan-Cancer_Spatial_Atlas_TLS/tree/8f376e89eb378e000fd410e691993392e81474c8",
+  "author_files": [
+    {
+      "file": "code/Fig6.sh",
+      "git_blob": "36d10344458567555fe821647308c84996f41b5d",
+      "sha256": "a64018769cb6003cea11d5f719c8592fc2e26552c0881ce33b30ca38ffad4cd9",
+      "bytes": 557
+    },
+    {
+      "file": "code/yolo_step1.py",
+      "git_blob": "41bcb741a2072ef273641ac00cafa955a72b0bba",
+      "sha256": "c4f0cf1919602f8f4deb2174af3c2a2e7c0e198069e87a5d563e013dbec30ea6",
+      "bytes": 259
+    },
+    {
+      "file": "code/yolo_step2.py",
+      "git_blob": "2ca48e32a370906b4847da0068f68b21fe037f35",
+      "sha256": "1187e71714d34d57a936d797a46d7a725324615888897c486431125fb85f8dff",
+      "bytes": 259
+    },
+    {
+      "file": "data/TLS1.jpeg",
+      "git_blob": "6926bf7d4aeedf0733097f6ba835b6fb4636ad9a",
+      "sha256": "ef82c8d2edb2f68e1eb3b207c00c17e26a4fb0c1faafc572a6bbd371d01f4eb2",
+      "bytes": 2755145
+    },
+    {
+      "file": "data/TLS2.jpeg",
+      "git_blob": "b611d857caffbc5dc6d21166cd25e6f0ce05f641",
+      "sha256": "081050f0e04688ea9f60fc10b5669cc47ab66cd97fcc088a8908be75a8f8fe48",
+      "bytes": 1355157
+    },
+    {
+      "file": "data/TLS3.jpeg",
+      "git_blob": "fbc3add89a0f3500ec679c404613f6a89db46307",
+      "sha256": "403c121daa014b047a7840fc198f0434442c71949f652820189312c98a1aefc1",
+      "bytes": 77574
+    },
+    {
+      "file": "data/TLS_classification_HE_YOLO_step1.pt",
+      "git_blob": "7b222bd8eb3670192dd67bbf973b9e89068c6bc3",
+      "sha256": "3aa3bafbc86e9e31f748727e9fdc523e823b1e0584d94c173265e0471c80ef0d",
+      "bytes": 25939896
+    },
+    {
+      "file": "data/TLS_classification_HE_YOLO_step2.pt",
+      "git_blob": "a11340d427a35849e3339f73f09c7107f8feaaeb",
+      "sha256": "7a4bb7bb371dd2feb6ac87a97625f673f7d0dbc31c223ae66523bc99a89a6085",
+      "bytes": 25932344
+    }
+  ],
+  "hooknet_config": "https://github.com/DIAGNijmegen/pathology-hooknet-tls/blob/573680a5b962b1acae88cdeb6f8b1c9597570539/hooknettls/configs/config.yml",
+  "detector_python": "3.11.15",
+  "detection": {
+    "scope": "One annotation-guided crop, not a blind WSI evaluation. No maturity ground truth.",
+    "slide": "TCGA-56-8628-01Z-00-DX1",
+    "center_xy": [
+      10830,
+      12638
+    ],
+    "core_level0_xywh": [
+      9806,
+      11614,
+      2048,
+      2048
+    ],
+    "level0_mpp": 0.252,
+    "model_input_mpp": [
+      0.504,
+      2.0160618177358023
+    ],
+    "input_shape": [
+      1244,
+      1244,
+      3
+    ],
+    "geometry": "Input RGB, white alpha padding. Center 1024x1024 of 1030x1030. No WSI tissue mask.",
+    "rule": "External contours of TLS argmax, filled. Retain >=147^2 pixels with floor(255*p_TLS)>=210.",
+    "candidates": [
+      {
+        "crop": "candidate_001.png",
+        "touches_edge": false,
+        "level0_xywh": [
+          10202,
+          11960,
+          1354,
+          1278
+        ],
+        "high_confidence_pixels": 57641
+      }
+    ],
+    "reference_crop": {
+      "crop": "reference_crop.png",
+      "touches_edge": false,
+      "level0_xywh": [
+        10332,
+        12162,
+        998,
+        954
+      ]
+    },
+    "raw_tls_pixels": 260248,
+    "predicted_pixels": 274575,
+    "reference_pixels": 176871,
+    "intersection_pixels": 176805,
+    "union_pixels": 274641,
+    "iou": 0.6437676821741838,
+    "inputs": {
+      "TCGA-56-8628-01Z-00-DX1.svs": {
+        "url": "https://api.gdc.cancer.gov/data/f8127af7-a598-48bf-94f7-f7d395ba0b52",
+        "sha256": "2ea522c30e2eabbd868023e601a01b8025db0b7a5732ee2b2faa832c459295e7"
+      },
+      "weights.h5": {
+        "url": "https://zenodo.org/records/10614942/files/weights.h5",
+        "sha256": "1c1344bb8bd74e948bf1996f38467bed93db371f88c5190fc5466da4457fd042"
+      },
+      "data.zip": {
+        "url": "https://zenodo.org/records/10614928/files/data.zip",
+        "sha256": "73724fcdf7d4ae554213fd33b864dc37da98988ad937de1c3d0cbc45bb1c6da1"
+      },
+      "tensorflowmodel.py": {
+        "url": "https://raw.githubusercontent.com/DIAGNijmegen/pathology-hooknet/3f2a28a4e91c7d4e70502ee11a50fb10c798ef65/hooknet/models/tensorflowmodel.py",
+        "sha256": "e9977e2fc33a19a7b8a5a8fc7e115477f89317a2d676276929d11bbb9a9d38e7"
+      },
+      "utils.py": {
+        "url": "https://raw.githubusercontent.com/DIAGNijmegen/pathology-hooknet/3f2a28a4e91c7d4e70502ee11a50fb10c798ef65/hooknet/utils.py",
+        "sha256": "593c5ce1b1467ca5081cb2c8c04152371aeac3a05139479ef9961cc80eb6da37"
+      }
+    },
+    "versions": {
+      "tensorflow": "2.15.1",
+      "numpy": "1.26.4",
+      "openslide-python": "1.4.7",
+      "pillow": "13.0.0"
+    },
+    "opencv": "4.10.0",
+    "openslide": "4.0.1",
+    "script_sha256": "c4ae1f80923da37860a98f09197be7cbe7eac53e866ee2200807fb30956bf3ae",
+    "outputs": {
+      "candidate_001.png": "03b1d38e817fcb56c61b48754fae69dea1644193cdeae14479cc37f372973704",
+      "context.png": "e4e6d7ed2ccf4240e1bed3e914e3c999c55881706c3a807e34a90b9dfc04249d",
+      "predicted.png": "0522c59536a39d86bb1db136690e4cfc21db663e2066d36c1a315dc8885b4239",
+      "probability.png": "ab70910d5519974e3fe83a27ecd777e7ac1a7e975f272ae0b5fd27b3048bd708",
+      "reference.png": "ff78b68c5d8aefe260516dff46329ddceffe959eb715b9eacfffafb85ab5fec2",
+      "reference_crop.png": "96533fa791ad0f90897f3ac43a60b1c18fdcff5035d14d2bcf802e3aa33d81fb",
+      "target.png": "88e3b69951d956e501ab042eb2980edd9aebf16771a0f0f8aaf6913d605fea74"
+    }
+  },
+  "independent_check": {
+    "checked_sha256": 7,
+    "identical_to_offline_main": 8,
+    "native_roi_crop_differences": [
+      0,
+      0
+    ],
+    "expanded_mask_area_ratio": 4,
+    "core_window_pixels": {
+      "neither": 773935,
+      "reference_only": 66,
+      "predicted_only": 97770,
+      "both": 176805
+    },
+    "iou": 0.6437676821741838,
+    "checks": "passed"
+  },
+  "author_commands": "From author/: python code/yolo_step{1,2}.py data ../author-out/step{1,2} and the same scripts on each individual PNG with distinct output folders.",
+  "author_labels": [
+    {
+      "image": "TLS1.jpeg",
+      "width_height": [
+        2511,
+        2475
+      ],
+      "step1": [
+        "1.00 Mature",
+        "0.00 Immature",
+        "0.00 Primary",
+        "0.00 Secondary"
+      ],
+      "step2": [
+        "1.00 Secondary",
+        "0.00 Primary"
+      ]
+    },
+    {
+      "image": "TLS2.jpeg",
+      "width_height": [
+        2225,
+        2235
+      ],
+      "step1": [
+        "1.00 Mature",
+        "0.00 Immature",
+        "0.00 Primary",
+        "0.00 Secondary"
+      ],
+      "step2": [
+        "0.82 Primary",
+        "0.18 Secondary"
+      ]
+    },
+    {
+      "image": "TLS3.jpeg",
+      "width_height": [
+        401,
+        283
+      ],
+      "step1": [
+        "1.00 Immature",
+        "0.00 Mature",
+        "0.00 Primary",
+        "0.00 Secondary"
+      ],
+      "step2": [
+        "1.00 Primary",
+        "0.00 Secondary"
+      ]
+    },
+    {
+      "image": "candidate_001.png",
+      "width_height": [
+        1354,
+        1278
+      ],
+      "step1": [
+        "1.00 Mature",
+        "0.00 Immature",
+        "0.00 Primary",
+        "0.00 Secondary"
+      ],
+      "step2": [
+        "0.99 Primary",
+        "0.01 Secondary"
+      ]
+    },
+    {
+      "image": "reference_crop.png",
+      "width_height": [
+        998,
+        954
+      ],
+      "step1": [
+        "1.00 Mature",
+        "0.00 Immature",
+        "0.00 Primary",
+        "0.00 Secondary"
+      ],
+      "step2": [
+        "1.00 Primary",
+        "0.00 Secondary"
+      ]
+    }
+  ],
+  "classification": {
+    "weights_sha256": {
+      "TLS_classification_HE_YOLO_step1.pt": "3aa3bafbc86e9e31f748727e9fdc523e823b1e0584d94c173265e0471c80ef0d",
+      "TLS_classification_HE_YOLO_step2.pt": "7a4bb7bb371dd2feb6ac87a97625f673f7d0dbc31c223ae66523bc99a89a6085"
+    },
+    "python": "3.12.13",
+    "packages": {
+      "ultralytics": "8.3.176",
+      "torch": "2.8.0+cpu",
+      "torchvision": "0.23.0+cpu",
+      "numpy": "2.2.6",
+      "opencv-python": "4.12.0.88",
+      "Pillow": "13.0.0"
+    },
+    "imgsz": 640,
+    "device": "cpu",
+    "audit_all": false,
+    "predictions": [
+      {
+        "image": "TLS1.jpeg",
+        "sha256": "ef82c8d2edb2f68e1eb3b207c00c17e26a4fb0c1faafc572a6bbd371d01f4eb2",
+        "step1": {
+          "Immature": 1.2785430953954346e-06,
+          "Mature": 0.9999986886978149,
+          "Primary": 5.384594992108305e-09,
+          "Secondary": 3.949331972563641e-09
+        },
+        "step1_top": "Mature",
+        "step2": {
+          "Primary": 0.0005239969468675554,
+          "Secondary": 0.9994760155677795
+        },
+        "step2_top": "Secondary",
+        "step2_used": true,
+        "stage": "S-TLS"
+      },
+      {
+        "image": "TLS2.jpeg",
+        "sha256": "081050f0e04688ea9f60fc10b5669cc47ab66cd97fcc088a8908be75a8f8fe48",
+        "step1": {
+          "Immature": 6.151390952169322e-09,
+          "Mature": 1.0,
+          "Primary": 9.64990760909945e-12,
+          "Secondary": 6.754901759470355e-12
+        },
+        "step1_top": "Mature",
+        "step2": {
+          "Primary": 0.8192006945610046,
+          "Secondary": 0.18079929053783417
+        },
+        "step2_top": "Primary",
+        "step2_used": true,
+        "stage": "P-TLS"
+      },
+      {
+        "image": "TLS3.jpeg",
+        "sha256": "403c121daa014b047a7840fc198f0434442c71949f652820189312c98a1aefc1",
+        "step1": {
+          "Immature": 1.0,
+          "Mature": 3.39456925751091e-20,
+          "Primary": 2.5909994683540226e-26,
+          "Secondary": 1.8144897829779594e-26
+        },
+        "step1_top": "Immature",
+        "step2": null,
+        "step2_top": null,
+        "step2_used": false,
+        "stage": "E-TLS"
+      }
+    ]
+  },
+  "comparison_only": {
+    "image": "TLS3.jpeg",
+    "sha256": "403c121daa014b047a7840fc198f0434442c71949f652820189312c98a1aefc1",
+    "step1": {
+      "Immature": 1.0,
+      "Mature": 3.39456925751091e-20,
+      "Primary": 2.5909994683540226e-26,
+      "Secondary": 1.8144897829779594e-26
+    },
+    "step1_top": "Immature",
+    "step2": {
+      "Primary": 0.9999052286148071,
+      "Secondary": 9.47587177506648e-05
+    },
+    "step2_top": "Primary",
+    "step2_used": false,
+    "stage": "E-TLS"
+  },
+  "paired_crops": [
+    {
+      "image": "candidate_001.png",
+      "sha256": "03b1d38e817fcb56c61b48754fae69dea1644193cdeae14479cc37f372973704",
+      "step1": {
+        "Immature": 0.001311834785155952,
+        "Mature": 0.9986878037452698,
+        "Primary": 1.8666206358375348e-07,
+        "Secondary": 1.4558123950791924e-07
+      },
+      "step1_top": "Mature",
+      "step2": {
+        "Primary": 0.9900679588317871,
+        "Secondary": 0.009932057932019234
+      },
+      "step2_top": "Primary",
+      "step2_used": true,
+      "stage": "P-TLS"
+    },
+    {
+      "image": "reference_crop.png",
+      "sha256": "96533fa791ad0f90897f3ac43a60b1c18fdcff5035d14d2bcf802e3aa33d81fb",
+      "step1": {
+        "Immature": 4.868400083068991e-07,
+        "Mature": 0.9999995231628418,
+        "Primary": 7.74718122986684e-10,
+        "Secondary": 6.387942952379433e-10
+      },
+      "step1_top": "Mature",
+      "step2": {
+        "Primary": 0.9999240636825562,
+        "Secondary": 7.591409666929394e-05
+      },
+      "step2_top": "Primary",
+      "step2_used": true,
+      "stage": "P-TLS"
+    }
+  ]
+}

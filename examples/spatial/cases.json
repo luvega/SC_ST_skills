@@ -440,5 +440,163 @@
     "tested_input_manifest_sha256": "6b650e78c6e5ac0f6ee44f80573ea6effd5fea7f4566bd85d4ffc2608aeb4b48",
     "tested_helper_path": "examples/spatial/visium_hd_bin_to_cell.py",
     "tested_helper_sha256": "6fddbd908313d5fb9dd2a05ca17b8c5f9720d9a45bf24d3ed4d09df995ac3101"
+  },
+  {
+    "unit_id": "scst-spatial-tls-he-detect-python",
+    "case_id": "scst-spatial-tls-he-detect-python",
+    "study_id": "cho2026-tls-atlas",
+    "kind": "code",
+    "source_title": "H&E 三级淋巴结构检测与原图裁剪 · HookNet-TLS 单视窗",
+    "source_path": "examples/studies/tls_he_detect.py",
+    "local_code_path": "examples/studies/tls_he_detect.py",
+    "source_family": "scst-spatial",
+    "source_role": "generated-adaptation",
+    "source_version": "c4ae1f80923da37860a98f09197be7cbe7eac53e866ee2200807fb30956bf3ae",
+    "source_origins": [
+      {
+        "source_title": "Cho et al. Science, Fig. 6",
+        "source_url": "https://doi.org/10.1126/science.adz2742",
+        "source_role": "paper",
+        "source_version": "2026"
+      },
+      {
+        "source_title": "作者图块、两步分类权重与代码",
+        "source_url": "https://github.com/Coolgenome/Pan-Cancer_Spatial_Atlas_TLS/tree/8f376e89eb378e000fd410e691993392e81474c8",
+        "source_role": "author-repository",
+        "source_version": "8f376e89"
+      },
+      {
+        "source_title": "HookNet-TLS 配置",
+        "source_url": "https://github.com/DIAGNijmegen/pathology-hooknet-tls/blob/573680a5b962b1acae88cdeb6f8b1c9597570539/hooknettls/configs/config.yml",
+        "source_role": "model-config",
+        "source_version": "573680a5"
+      },
+      {
+        "source_title": "HookNet 源码",
+        "source_url": "https://github.com/DIAGNijmegen/pathology-hooknet/tree/3f2a28a4e91c7d4e70502ee11a50fb10c798ef65",
+        "source_role": "model-code",
+        "source_version": "3f2a28a4"
+      },
+      {
+        "source_title": "HookNet-TLS 权重",
+        "source_url": "https://doi.org/10.5281/zenodo.10614942",
+        "source_role": "model-weights",
+        "source_version": "10614942 · CC BY-NC 4.0"
+      },
+      {
+        "source_title": "参考轮廓",
+        "source_url": "https://doi.org/10.5281/zenodo.10614928",
+        "source_role": "reference-annotation",
+        "source_version": "10614928 · CC BY-NC 4.0"
+      },
+      {
+        "source_title": "TCGA Research Network · GDC",
+        "source_url": "https://portal.gdc.cancer.gov/files/f8127af7-a598-48bf-94f7-f7d395ba0b52",
+        "source_role": "public-data",
+        "source_version": "TCGA-56-8628-01Z-00-DX1"
+      }
+    ],
+    "platform": [
+      "H&E"
+    ],
+    "tasks": [
+      "tls-he",
+      "image",
+      "tls-detection"
+    ],
+    "language": "python",
+    "framework": "HookNet-TLS",
+    "chapter_ids": [
+      "24",
+      "17"
+    ],
+    "context": "Cho et al. 10.1126/science.adz2742 TLS H&E",
+    "input_object": [
+      "限定 TCGA-56-8628-01Z-00-DX1.svs、HookNet 模型代码、权重与配套标注"
+    ],
+    "dependencies": [
+      "Python 3.11",
+      "tensorflow 2.15.1",
+      "numpy 1.26.4",
+      "openslide-python 1.4.7",
+      "openslide-bin 4.0.1.2",
+      "opencv-python-headless 4.10.0.84",
+      "Pillow 13.0.0"
+    ],
+    "constraints": [
+      "仅复跑一个标注引导的窗口。原图坐标和尺度固定，模型及参考标注按 CC BY-NC 4.0 使用。"
+    ],
+    "adaptation_points": [
+      "换切片需重新确定组织掩膜与扫描尺度，复核重叠、边界及去重。比较自动与参考轮廓，分别裁出原图。"
+    ],
+    "validation_status": "smoke-tested-fixed-input",
+    "historical_validation_record": "examples/studies/tls-he-validation.json",
+    "validation_manifest": "outputs/maintenance/tls_he_20261212/detect-validation.json",
+    "tested_input_manifest": "outputs/maintenance/tls_he_20261212/detect-inputs.json",
+    "tested_input_manifest_sha256": "08d6ef07652a8d238eb9fe9b87e400af96eb62d50b0928044a035afc7a17b8f4"
+  },
+  {
+    "unit_id": "scst-spatial-tls-he-classify-python",
+    "case_id": "scst-spatial-tls-he-classify-python",
+    "study_id": "cho2026-tls-atlas",
+    "kind": "code",
+    "source_title": "H&E 三级淋巴结构成熟分期 · TLS 图块两步 YOLO 分类",
+    "source_path": "examples/studies/tls_he_classify.py",
+    "local_code_path": "examples/studies/tls_he_classify.py",
+    "source_family": "scst-spatial",
+    "source_role": "generated-adaptation",
+    "source_version": "4282934f7a54e347bcbcd457b8f6f99f374fd92552de4ddda117034e2683d6e0",
+    "source_origins": [
+      {
+        "source_title": "Cho et al. Science, Fig. 6",
+        "source_url": "https://doi.org/10.1126/science.adz2742",
+        "source_role": "paper",
+        "source_version": "2026"
+      },
+      {
+        "source_title": "作者图块、两步分类权重与代码",
+        "source_url": "https://github.com/Coolgenome/Pan-Cancer_Spatial_Atlas_TLS/tree/8f376e89eb378e000fd410e691993392e81474c8",
+        "source_role": "author-repository",
+        "source_version": "8f376e89"
+      }
+    ],
+    "platform": [
+      "H&E"
+    ],
+    "tasks": [
+      "tls-he",
+      "image",
+      "tls-classification"
+    ],
+    "language": "python",
+    "framework": "Ultralytics",
+    "chapter_ids": [
+      "24",
+      "17"
+    ],
+    "context": "Cho et al. 10.1126/science.adz2742 TLS H&E",
+    "input_object": [
+      "每图一个候选 TLS，文件名唯一的 JPEG/PNG 和两份固定 .pt 权重"
+    ],
+    "dependencies": [
+      "Python 3.12",
+      "ultralytics 8.3.176",
+      "torch 2.8.0+cpu",
+      "torchvision 0.23.0+cpu",
+      "numpy 2.2.6",
+      "opencv-python 4.12.0.88",
+      "Pillow 13.0.0"
+    ],
+    "constraints": [
+      "只对已裁出的单个 TLS 候选分期。第一步只有 Mature 进入第二步，其他意外类别或并列转 review。"
+    ],
+    "adaptation_points": [
+      "核对来源、结构 ID、中心裁剪和图像清晰度，分开记录预测与病理复核。两种裁图只计一个结构。"
+    ],
+    "validation_status": "smoke-tested-fixed-input",
+    "historical_validation_record": "examples/studies/tls-he-validation.json",
+    "validation_manifest": "outputs/maintenance/tls_he_20261212/classify-validation.json",
+    "tested_input_manifest": "outputs/maintenance/tls_he_20261212/classify-inputs.json",
+    "tested_input_manifest_sha256": "d8b29f2eb0dbf006c394b37a2efb208e558ae727eca61481db1978b611e14027"
   }
 ]

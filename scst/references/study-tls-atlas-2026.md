@@ -7,9 +7,14 @@ topics: [TLS, spatial-transcriptomics, histology, maturation, composition]
 source_files:
   - https://doi.org/10.1126/science.adz2742
   - https://github.com/Coolgenome/Pan-Cancer_Spatial_Atlas_TLS/tree/8f376e89eb378e000fd410e691993392e81474c8
+  - https://doi.org/10.1038/s43856-023-00421-7
+  - https://doi.org/10.5281/zenodo.10614942
+  - https://doi.org/10.5281/zenodo.10614928
+  - https://portal.gdc.cancer.gov/files/f8127af7-a598-48bf-94f7-f7d395ba0b52
+  - ../../examples/studies/tls-he-validation.json
 related: [workflow-routing.md]
 wiki_role: method
-source_count: 2
+source_count: 7
 last_reviewed: 2026-12-12
 claims: []
 relations:
@@ -45,8 +50,29 @@ Rscript /path/to/SC_ST_skills/examples/studies/tls_maturation_by_section.R ST_CR
 | 只有 H&E 全切片 | 图 6 用 HookNet-TLS 定位候选，再对图块分类。仓库提供两步 YOLO 入口、权重和示例图。 | 核对图像尺度、掩膜、两步类别衔接及病理复核。shell 文件里有示意变量和 Python 风格路径表达式，先按运行环境逐项配置。[图 6 流程](https://github.com/Coolgenome/Pan-Cancer_Spatial_Atlas_TLS/blob/8f376e89eb378e000fd410e691993392e81474c8/code/Fig6.sh) · [第一步](https://github.com/Coolgenome/Pan-Cancer_Spatial_Atlas_TLS/blob/8f376e89eb378e000fd410e691993392e81474c8/code/yolo_step1.py) · [第二步](https://github.com/Coolgenome/Pan-Cancer_Spatial_Atlas_TLS/blob/8f376e89eb378e000fd410e691993392e81474c8/code/yolo_step2.py) |
 | 患者结局与随访 | 图 5、6 将 TLS 的分布或成熟构成与队列资料连接，按样本或患者汇总后比较结局。 | 记录患者、取材面积、多张切片的汇总规则和 TLS 阴性病例。生存及应答关联须结合终点、治疗和独立队列解释。[图 5](https://github.com/Coolgenome/Pan-Cancer_Spatial_Atlas_TLS/blob/8f376e89eb378e000fd410e691993392e81474c8/code/Fig5.R) · [图 6](https://github.com/Coolgenome/Pan-Cancer_Spatial_Atlas_TLS/blob/8f376e89eb378e000fd410e691993392e81474c8/code/Fig6.R) |
 
+<a id="he-tls"></a>
+
+## H&E 上的 TLS 在哪里，分期用哪一步？
+
+[第 24 章手算和读图](../../book/chapters/24-spatial-joint-case/index.qmd#sec-ch24-tls-he) · [下载与复跑](../../examples/studies/tls-he-guide.md) · [本地固定输入记录](../../examples/studies/tls-he-validation.json)
+
+1. **整片先找候选。** 需要 WSI、组织掩膜、每像素微米数和切片 ID。按患者分开评估，记录扫描面积，复核组织边缘、重复候选及未检出切片。单个已裁图块可跳到第 3 步。
+2. **从轮廓取回原图。** [检测脚本](../../examples/studies/tls_he_detect.py)只支持一个固定的 [TCGA 肺鳞癌视窗](https://portal.gdc.cancer.gov/files/f8127af7-a598-48bf-94f7-f7d395ba0b52)。按[公开配置](https://github.com/DIAGNijmegen/pathology-hooknet-tls/blob/573680a5b962b1acae88cdeb6f8b1c9597570539/hooknettls/configs/config.yml)输入两个同中心的 1244 × 1244 视野。在中心 1024 × 1024、每像素 0.504 µm 的网格上取外轮廓。乘 2 再加第 0 层窗口原点，把边界映回彩色原图。论文的 512 × 512 整片扫描和步长 256 另需验证。Mart van Rijthoven 的[权重](https://doi.org/10.5281/zenodo.10614942)和[标注](https://doi.org/10.5281/zenodo.10614928)采用 CC BY-NC 4.0。
+3. **每张图只含一个候选。** [分期脚本](../../examples/studies/tls_he_classify.py)先核对两套权重。第一步有四个输出。`Immature` 归 E，`Mature` 才采用第二步，`Primary` 归 P，`Secondary` 归 S。第一步若由额外两类获胜，或需要采用的最高分并列，保留 `review`。这是 SCST 遇到未说明情形时的处理约定。记录原图 ID、裁剪版本、两步分数、`step2_used`、预测和独立病理复核。
+4. **核对同一结构的不同裁图。** 自动和参考轮廓 IoU 为 0.6438，两个裁图都判 P。两次预测共用一个 TLS 标识，只能计一次。没有病理分期真值。正式评估还需盲选区域，分别统计检测漏报、误报、分期错误与未决比例，再按切片、患者汇总。
+
+[轮廓叠图](../../book/assets/figures/ch24/tls-he-detection.png) · [模型逐类分数](../../book/assets/figures/ch24/tls-he-stages.png)
+
+| 作者图块 | 第一步 | 第二步最高分 | 采用分期 |
+|---|---|---|---|
+| TLS1 | Mature | Secondary 0.9995 | S |
+| TLS2 | Mature | Primary 0.8192 | P |
+| TLS3 | Immature | Primary 0.9999，仅 `--audit-all` 对照 | E |
+
 ## 代码与验证范围
 
 作者仓库固定在提交 `8f376e89eb378e000fd410e691993392e81474c8`，仓库标明 AGPL-3.0。图 1 依赖外部 iSTAR 脚本并保留实验室路径，图 4 的部分大型对象分卷保存。按目标模块核对所需文件。[固定提交](https://github.com/Coolgenome/Pan-Cancer_Spatial_Atlas_TLS/tree/8f376e89eb378e000fd410e691993392e81474c8) · [仓库许可](https://github.com/Coolgenome/Pan-Cancer_Spatial_Atlas_TLS/blob/8f376e89eb378e000fd410e691993392e81474c8/LICENSE.txt)
 
-本地执行了作者 `Fig5.R` 第 189–193 行的 CRC 计数与行归一化，独立计数核对了全部 12 个分期与位置组合。三个分期分别有 17、22、5 个 TLS。SCST 的 R 示例另在三张表的 33 张切片、145 个已标注 TLS 上运行。整篇研究保留 `source-reviewed-not-run` 状态。H&E 检测、成熟分期预测、空间梯度和预后分析尚待单独运行。[作者计算段](https://github.com/Coolgenome/Pan-Cancer_Spatial_Atlas_TLS/blob/8f376e89eb378e000fd410e691993392e81474c8/code/Fig5.R#L189-L193) · [SCST 实测记录](../../examples/studies/tls-maturation-validation.json)
+本地执行了作者 `Fig5.R` 第 189–193 行的 CRC 计数与行归一化，独立计数核对了全部 12 个分期与位置组合。三个分期分别有 17、22、5 个 TLS。SCST 的 R 示例另在三张表的 33 张切片、145 个已标注 TLS 上运行。[作者计算段](https://github.com/Coolgenome/Pan-Cancer_Spatial_Atlas_TLS/blob/8f376e89eb378e000fd410e691993392e81474c8/code/Fig5.R#L189-L193) · [R 实测记录](../../examples/studies/tls-maturation-validation.json)
+
+两份作者 Python 脚本均已在三张作者图及同一处的两种裁图上运行。十组输出与 SCST 的类别顺序和两位小数逐项一致。`Fig6.sh` 只审阅入口，整篇研究仍记为 `source-reviewed-not-run`。整片盲检、空间梯度、外部准确率和预后分析没有在这里运行。

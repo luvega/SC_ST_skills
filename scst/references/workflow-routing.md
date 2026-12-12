@@ -26,6 +26,8 @@
 
 已有逐 TLS 标签时，先按切片、组织区统计成熟构成。从头定位 TLS 时，有空间表达数据的项目走表达与形态联合路线，只有 H&E 的项目走图像检测。比较患者结局还需核对未检出 TLS 的切片、患者身份和随访。[Science TLS 方法卡](study-tls-atlas-2026.md)
 
+H&E 全片先查组织掩膜、像素尺度和重叠窗口。`tls_he_detect.py` 只演示固定窗口检测与原图裁剪。单结构图块可从 `tls_he_classify.py` 开始，只有 `Mature` 进入 P/S 判断。复裁保留同一结构 ID，预测与病理复核分列。
+
 ## 对象与平台条目
 
 - `Scanpy/AnnData`：Python 对象 IO、QC、归一化、聚类、embedding、空间绘图与 AnnData 互操作。

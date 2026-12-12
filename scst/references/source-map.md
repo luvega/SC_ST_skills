@@ -66,4 +66,4 @@ pseudobulk/differential请求同时查看[8供体配对实例](../../examples/ch
 
 - [Cancer Cell CAF 空间亚型与邻域](study-caf-spatial-2025.md)依据论文、STAR Methods 和补充材料。作者分析代码按申请提供，SCST 邻域向量脚本独立标注为改写。
 - [Nature scTME 参考图谱](study-nature-11270-2026.md)依据论文和固定版本作者代码，保留 GitHub/Zenodo 及参考数据入口，分别核对图谱迁移与重建。
-- [Science 三级淋巴结构](study-tls-atlas-2026.md)关联固定提交的作者图 1–6 代码、模型和数据，记录图 5C 的局部核对及 SCST R 示例在三个队列注释表上的实测。
+- [Science 三级淋巴结构](study-tls-atlas-2026.md)关联作者固定版本的图 1–6、图 5C 局部核对和三个队列的 R 注释表实测。第 24 章另用公开 TCGA-LUSC 视窗核对检测和裁剪，用作者原图和两套权重核对分期。[图像实测记录](../../examples/studies/tls-he-validation.json)

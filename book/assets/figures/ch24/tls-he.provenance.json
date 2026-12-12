@@ -1,0 +1,18 @@
+{
+  "record_sha256": "10614935bb5eced51b3b94067b8b54330e45e24cb6096407f8f7af5f1b477b23",
+  "script_sha256": "a9e62d817232ad04eee704f465bbfb8cd9d92f0f8d1718cf01b2e6d188a2c420",
+  "matplotlib": "3.11.2",
+  "study": "https://doi.org/10.1126/science.adz2742",
+  "code": "https://github.com/Coolgenome/Pan-Cancer_Spatial_Atlas_TLS/tree/8f376e89eb378e000fd410e691993392e81474c8",
+  "font": "Microsoft YaHei",
+  "images": {
+    "tls-he-detection": "TCGA Research Network, TCGA-56-8628-01Z-00-DX1. Center crop, heatmap and contours. Reference annotation rasterized and overlaid.",
+    "tls-he-stages": "Local classifier outputs on three author examples and two crops of one structure. No JPEGs redistributed."
+  },
+  "slide": "https://portal.gdc.cancer.gov/files/f8127af7-a598-48bf-94f7-f7d395ba0b52",
+  "hooknet": "Mart van Rijthoven, doi:10.5281/zenodo.10614942 and doi:10.5281/zenodo.10614928, https://creativecommons.org/licenses/by-nc/4.0/",
+  "sha256": {
+    "tls-he-detection.png": "8bea54d706cab5fd83802b83cb2bdf490103d1c685572c287d9688fccceccbb6",
+    "tls-he-stages.png": "6c5c9112dfa1c43461fe4539a64481b0a0ff462054bcbce7647e880860a76bc7"
+  }
+}

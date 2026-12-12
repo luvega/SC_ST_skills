@@ -1,0 +1,98 @@
+{
+  "adapter": "examples/studies/tls_maturation_by_section.R",
+  "adapter_sha256_utf8_lf": "77b1e6c10d1cb17f82c381bf7ebe7a34aafc843d0b640ea1f26b56d165fac887",
+  "validation_status": "smoke-tested-fixed-input",
+  "checked_on": "2026-12-12",
+  "runtime": "R 4.6.0 (Windows); base R with stats and utils",
+  "upstream_commit": "8f376e89eb378e000fd410e691993392e81474c8",
+  "upstream_repository": "https://github.com/Coolgenome/Pan-Cancer_Spatial_Atlas_TLS/tree/8f376e89eb378e000fd410e691993392e81474c8",
+  "cases": [
+    {
+      "input_file": "ST_CRC_maturation_location.csv",
+      "source_url": "https://github.com/Coolgenome/Pan-Cancer_Spatial_Atlas_TLS/blob/8f376e89eb378e000fd410e691993392e81474c8/data/ST_CRC_maturation_location.csv",
+      "sha256": "e451152735e9ce121519965ade6c9d8211f769cb0d41d35f6026fdfc95ae4c12",
+      "command": "Rscript --vanilla examples/studies/tls_maturation_by_section.R ST_CRC_maturation_location.csv crc_summary.csv",
+      "tls_rows": 44,
+      "ST_IDs": 12,
+      "sample_keys": 12,
+      "observed_section_location_pairs": 14,
+      "observed_output_rows": 42,
+      "section_sum": 44,
+      "section_location_sum": 44,
+      "clusters": {
+        "Primary Mature": 22,
+        "Immature": 17,
+        "Secondary Mature": 5
+      },
+      "location_status_tls": {
+        "tissue": 44
+      }
+    },
+    {
+      "input_file": "ST_LIHC_maturation_location.csv",
+      "source_url": "https://github.com/Coolgenome/Pan-Cancer_Spatial_Atlas_TLS/blob/8f376e89eb378e000fd410e691993392e81474c8/data/ST_LIHC_maturation_location.csv",
+      "sha256": "bf947ee8f7ff6a191ecf973e912e4bc857b7907a71f6cc9520d99df451065215",
+      "command": "Rscript --vanilla examples/studies/tls_maturation_by_section.R ST_LIHC_maturation_location.csv lihc_summary.csv",
+      "tls_rows": 85,
+      "ST_IDs": 13,
+      "sample_keys": 7,
+      "observed_section_location_pairs": 17,
+      "observed_output_rows": 50,
+      "section_sum": 85,
+      "section_location_sum": 85,
+      "clusters": {
+        "Primary Mature": 55,
+        "Immature": 17,
+        "Secondary Mature": 13
+      },
+      "location_status_tls": {
+        "tissue": 81,
+        "unannotated": 2,
+        "out_of_tissue": 2
+      }
+    },
+    {
+      "input_file": "ST_BLCA_maturation_location.csv",
+      "source_url": "https://github.com/Coolgenome/Pan-Cancer_Spatial_Atlas_TLS/blob/8f376e89eb378e000fd410e691993392e81474c8/data/ST_BLCA_maturation_location.csv",
+      "sha256": "4153e0abede967054529f712aebd0dc8bc47f7e514b4d31baafff6af96478e8d",
+      "command": "Rscript --vanilla examples/studies/tls_maturation_by_section.R ST_BLCA_maturation_location.csv blca_summary.csv",
+      "tls_rows": 16,
+      "ST_IDs": 8,
+      "sample_keys": 8,
+      "observed_section_location_pairs": 8,
+      "observed_output_rows": 20,
+      "section_sum": 16,
+      "section_location_sum": 16,
+      "clusters": {
+        "Primary Mature": 9,
+        "Immature": 7
+      },
+      "location_status_tls": {
+        "tissue": 16
+      }
+    }
+  ],
+  "author_panel_check": {
+    "panel": "Fig5C, count and row-proportion steps",
+    "script_url": "https://github.com/Coolgenome/Pan-Cancer_Spatial_Atlas_TLS/blob/8f376e89eb378e000fd410e691993392e81474c8/code/Fig5.R#L189-L193",
+    "script_sha256": "04e416817871ca3ce26443ef22498d55fe86c9ab7ba1a6c5682fcc5c55e3c59a",
+    "input": "ST_CRC_maturation_location.csv",
+    "run_from": "Directory containing the author's code/Fig5.R and data/ST_CRC_maturation_location.csv",
+    "r_expression": "eval(parse(text=readLines('code/Fig5.R', warn=FALSE)[189:193])); stopifnot(sum(CRC_cont_table)==44L, all(abs(rowSums(CRC_prop_table)-1)<1e-12))",
+    "columns": ["Adenoma", "Carcinoma", "Normal mucosa", "Smooth muscle"],
+    "counts_by_stage": {"Immature": [3, 0, 0, 14], "Primary Mature": [3, 4, 1, 14], "Secondary Mature": [0, 5, 0, 0]},
+    "result": "All 12 counts match an independent Python csv/Counter tally; each row of the author's proportion table sums to one. Rendering and subsequent panels were not tested."
+  },
+  "checks": {
+    "independent_method": "Python standard-library csv and Counter: exact keys, unique output rows, counts, group-specific denominators and location status agree for every row; fractions agree within 1e-12 absolute tolerance.",
+    "input_integrity": "The local files match the raw bytes downloaded from the pinned GitHub commit.",
+    "edge_cases": [
+      "duplicate TLS within section",
+      "conflicting parent sample",
+      "unrecognized maturation state",
+      "missing sample",
+      "mixed location status and repeated local TLS ID across sections"
+    ]
+  },
+  "scope": "One input row represents one annotated TLS. The two output levels each sum to the input total. Observed states and groups only; section totals keep unannotated and out-of-tissue locations for audit. These results test descriptive aggregation of three published ST tables. Detection, state prediction and outcome models were not run."
+}
