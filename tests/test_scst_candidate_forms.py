@@ -7,6 +7,28 @@ import sys
 QUERY = Path(__file__).resolve().parents[1] / "scripts/query_code_library.py"
 
 
+def test_doublet_detection_requires_an_actual_call(tmp_path):
+    index = tmp_path / "materials/markdown/code_library/code_units.jsonl"
+    index.parent.mkdir(parents=True)
+    with index.open("w", encoding="utf-8") as stream:
+        for uid, code in {"reader": "adata.obs['label'] = flags\n# sc.pp.scrublet(adata)",
+                          "detector": "sc.pp.scrublet(adata)", "other": "adata.write_h5ad('out.h5ad')"}.items():
+            file = tmp_path / (uid + ".py")
+            file.write_text(code, encoding="utf-8")
+            row = dict(unit_id=uid, local_code_path=file.name, source_path=file.name,
+                       language="python", tasks=["qc"], source_title="PBMC")
+            stream.write(json.dumps(row) + "\n")
+    cmd = [sys.executable, "-X", "utf8", str(QUERY), "--root", str(tmp_path), "--json", "--query"]
+    output = json.loads(subprocess.check_output([*cmd, "用 $scst 找 Python PBMC 去双细胞"]))
+    assert [r["unit_id"] for r in output["candidates"]] == ["detector"]
+    assert output["gap_reason"] == "partial-match"
+    ordinary = json.loads(subprocess.check_output([*cmd, "PBMC QC"]))
+    assert ordinary["count"] == 3
+    excluded = json.loads(subprocess.check_output([*cmd, "PBMC 质控，不做双细胞检测"]))
+    assert {r["unit_id"] for r in excluded["candidates"]} == {"reader", "other"}
+    assert excluded["excluded_candidates"][0]["unit_id"] == "detector"
+
+
 def test_query_labels_forms_and_refills_after_bad_extractions(tmp_path):
     index = tmp_path / "materials/markdown/code_library/code_units.jsonl"
     index.parent.mkdir(parents=True)

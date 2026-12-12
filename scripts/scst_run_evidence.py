@@ -86,36 +86,75 @@ def inspect_run(root, row, *, verify_files=False):
     return "manifests-matched", "Script and source manifest matched, including any recorded helper; input and output files present but their hashes were not checked", run
 
 
+def adapter_evidence(root, code):
+    """Method cards have a declared scope but no local run manifest."""
+    status = code["validation_status"]
+    path = code.get("validation_record")
+    if not path and status != "smoke-tested-fixed-input":
+        return {"validation_record_path": None, "historical_validation_status": status,
+                "evidence_status": "registered-only", "evidence_reason": "仅方法卡登记，未附可核对的实测记录。"}
+    script = code["reference"]
+    record_path = None
+    try:
+        if not path:
+            raise FileNotFoundError("实测记录")
+        record_path = evidence_path(root, path)
+        record = manifest(record_path)
+        cases = record["cases"]
+        if (record["adapter"] != script or record["validation_status"] != status
+                or not re.fullmatch(r"[a-f0-9]{64}", record["adapter_sha256_utf8_lf"])
+                or not isinstance(cases, list) or not cases
+                or not all(case["tls_rows"] == case["section_sum"] == case["section_location_sum"]
+                           and case["tls_rows"] > 0 for case in cases)):
+            raise ValueError
+        data = evidence_path(root, script).read_text(encoding="utf-8").encode("utf-8")
+        if hashlib.sha256(data).hexdigest() == record["adapter_sha256_utf8_lf"]:
+            return {"validation_record_path": record_path.as_posix(), "historical_validation_status": status,
+                    "validation_scope": record["scope"], "evidence_status": "historical-only",
+                    "evidence_reason": "已核对适配脚本和历史记录中的分组总数，未核验当前项目数据或复跑。"}
+        state, reason = "changed", f"{Path(script).name} 已变更，历史实测仅适用于原脚本。"
+    except FileNotFoundError as error:
+        state, reason = "missing", f"缺少 {Path(error.filename or str(error)).name}，无法核对历史实测。"
+    except (KeyError, TypeError, ValueError, OSError):
+        state, reason = "invalid", f"{Path(path).name} 无法读取，或脚本标识、分组总数与记录不符。"
+    return {"validation_record_path": record_path.as_posix() if record_path else None,
+            "validation_status": "validation-evidence-stale", "historical_validation_status": "historical-evidence-unverified",
+            "evidence_status": state, "evidence_reason": reason}
+
+
 def historical_case(root, row):
     try:
         record = manifest(evidence_path(root, row["historical_validation_record"]))
         if record.get("status") not in {"passed", "passed-fixed-input"}:
-            return {}
+            raise ValueError
         case = next(case for case in record.get("cases", [])
                     if isinstance(case, dict) and case.get("case_id") == row["case_id"])
         if case.get("status", "passed") != "passed" or not checks_passed(case):
-            return {}
+            raise ValueError
         command = case.get("command")
         checksums = dict(command, **case) if isinstance(command, dict) else case
-        if sha256(evidence_path(root, row["local_code_path"])) != checksums.get("script_sha256"):
-            return {}
-        for name, expected in record.get("scripts", {}).items():
-            if sha256(evidence_path(root, Path(row["local_code_path"]).with_name(name))) != expected:
-                return {}
+        script = Path(row["local_code_path"])
+        assets = [(script, checksums["script_sha256"])]
+        assets.extend((script.with_name(name), digest) for name, digest in record.get("scripts", {}).items())
         helper_hash = checksums.get("helper_sha256") or row.get("tested_helper_sha256")
         if helper_hash:
-            helper = row.get("tested_helper_path") or Path(row["local_code_path"]).with_name(
+            helper = row.get("tested_helper_path") or script.with_name(
                 "common.R" if row["language"].lower() == "r" else "common.py"
             )
-            if sha256(evidence_path(root, helper)) != helper_hash:
-                return {}
+            assets.append((Path(helper), helper_hash))
+        for path, expected in assets:
+            if sha256(evidence_path(root, path)) != expected:
+                return "changed", f"{path.name} 已变更，与历史实测记录不符。", {}
         method_reviews = {name: detail for name, detail in record.get("method_reviews", {}).items()
                           if name.lower().startswith(row["language"].lower() + " ")}
-        return {"validation_scope": record.get("scope", ""),
-                "validation_limitations": case.get("limitations", []),
-                "validation_method_reviews": method_reviews}
+        return "historical-only", "已核对历史记录及所列脚本，当前缺少本地运行清单。", {
+            "validation_scope": record.get("scope", ""),
+            "validation_limitations": case.get("limitations", []),
+            "validation_method_reviews": method_reviews}
+    except FileNotFoundError as error:
+        return "missing", f"缺少 {Path(error.filename or str(error)).name}，无法核对历史实测。", {}
     except (AttributeError, KeyError, TypeError, ValueError, OSError, StopIteration):
-        return {}
+        return "invalid", f"{Path(row['historical_validation_record']).name} 无法读取或未通过历史记录核对。", {}
 
 
 def case_evidence(root, row, *, verify_files=False):
@@ -124,12 +163,11 @@ def case_evidence(root, row, *, verify_files=False):
     historical = row.get("validation_status", "not-validated")
     details = {}
     if row.get("historical_validation_record"):
-        details = historical_case(root, row)
-        if not details and state not in {"manifests-matched", "files-verified"}:
+        history, note, details = historical_case(root, row)
+        if not details:
             historical = "historical-evidence-unverified"
-        elif details and state == "missing" and not run:
-            state = "historical-only"
-            reason = "Published fixed-input record and maintained script matched; local run manifest unavailable"
+        if (state == "missing" and not run) or history in {"changed", "missing"}:
+            state, reason = history, note
     if not details and run.get("case_id") == row["case_id"]:
         details = {"validation_limitations": run.get("limitations", [])}
 

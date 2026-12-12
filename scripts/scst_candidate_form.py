@@ -31,7 +31,7 @@ def python_reads_h5ad(tree):
     return False
 
 
-def inspect_candidate(candidate, *, read_h5ad=False):
+def inspect_candidate(candidate, *, read_h5ad=False, operation=None, exclude_doublet=False):
     source = Path(candidate.get("relative_source_path") or "")
     language = candidate.get("language", "")
     script_suffix = {"python": ".py", "r": ".r", "shell": ".sh"}.get(language)
@@ -81,6 +81,25 @@ def inspect_candidate(candidate, *, read_h5ad=False):
         return form, "syntax-error", f"Python 语法检查失败，第 {syntax_error.lineno} 行。"
     if read_h5ad and not (python_reads_h5ad(tree) if tree is not None else H5AD_CALL.search(unquoted)):
         return form, "input-mismatch", "该文件没有可定位的 H5AD 读取调用。"
+    if operation == "doublet" or exclude_doublet:
+        detector = {"python": r"scrublet|scrub_doublets|doublet_detection",
+                    "r": r"scDblFinder|doubletFinder(?:_v3)?|computeDoubletDensity"}.get(language)
+        detected = detector and re.search(rf"\b(?:{detector})\s*\(", unquoted, re.I)
+        if detected and exclude_doublet:
+            return form, "input-mismatch", "该脚本包含本次排除的双细胞检测调用。"
+        if not detected and operation == "doublet":
+            return form, "input-mismatch", "未定位到该语言的双细胞检测调用。读取或展示外部标记不能代替检测。"
+    if operation == "fastq-to-count":
+        command = re.search(
+            r"(?m)^\s*(?:\S*/)?(cellranger\s+(?:count|multi)|spaceranger\s+count|simpleaf\s+quant|"
+            r"salmon\s+alevin|alevin-fry\s+quant|STAR\b(?=[^#]*?--soloType))\b", unquoted)
+        if not command:
+            return form, "input-mismatch", "未定位到从测序读段开始的计数或定量命令。"
+        tool = command[1]
+        note = "需要上一步比对结果，不能直接读取 FASTQ。" if tool.startswith("alevin-fry") else "须核对读段结构及输出格式。"
+        return form, "structure-checked", f"定位到 {tool}。{note}"
+    if operation == "velocity" and not re.search(r"\b(?:velocity|velocity_graph|gene_relative_velocity_estimates)\s*\(", unquoted):
+        return form, "input-mismatch", "未定位到速度估计或速度图计算，需另查原方法。"
     if form == "notebook-cell":
         return form, "notebook-context", "在原 Notebook 中核对单元顺序、内核及 magic。"
     if tree is not None:

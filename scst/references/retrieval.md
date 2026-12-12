@@ -37,7 +37,13 @@ Science TLS 卡的 `author_modules` 指向作者固定提交中的具体图或�
 
 中文任务词、英文函数和多任务标签共同参与匹配。`candidate_scope: source-reference` 表示来源参考，需要核对上下文和依赖。`candidate_scope: fixed-input-reference` 表示固定教材输入的参考脚本，需要核对新项目是否适用。
 
-检索对排序后的候选核对实际文件，默认补足五条合格结果。`candidate_form` 说明怎样使用候选：
+`resolved` 包括实际任务、语言、平台、观测单位、操作和明确缺失的计数层。自然语言中的排除条件和单一语言选择用于过滤，显式参数可纠正推断。核对实际输入后再使用，尤其注意多个平台、否定和配对描述。`endpoint-unknown` 时先确认比较的量。`partial-match` 表示只定位到相关操作，尚未确认能完成整个请求。
+
+`--json` 默认返回最多五条候选。普通输出与草稿默认展示一到三条。显式 `--limit` 可调整数量。`applicability` 说明初步适用范围。只有读到实际代码并核对项目对象、关键字段、前置依赖、操作和输出，才能称为可直接复用。只找到标签导入、绘图或评分时，指出还缺哪一步。双细胞检测、上游定量、速度估计等只检查部分常见调用，未命中时保留资料入口和检索范围。
+
+按研究案例检索时先看对应方法卡的作者资料与改写脚本。普通同名工具或绘图代码不自动列为该研究的实现。`exclude_doublet` 为真时排除已识别的双细胞检测调用，仍须核对脚本是否导入外部评分。已有 Visium HD 细胞矩阵的质控与从 bin 生成细胞矩阵分开查。
+
+`candidate_form` 说明怎样使用候选。
 
 | 值 | 含义 |
 |:---|:---|
@@ -48,6 +54,8 @@ Science TLS 卡的 `author_modules` 指向作者固定提交中的具体图或�
 `code_check` 记录静态检查范围。Python 普通文件检查语法，R 普通检索检查已知抽取问题。本地逐条审查可用 R 的 `parse()` 补查语法。`excluded_candidates` 保留本次遇到的待回查 ID 和原因，目录树、插图调用与已识别的抽取残缺不会占用候选名额。精确查询此类 ID 可查看原因。代码形态、语法结果和历史实测分别记录。
 
 `historical_validation_status` 记录已有实测。`evidence_status: historical-only` 表示已匹配历史记录和维护脚本，当前没有独立核对的本地运行清单。`manifests-matched` 表示脚本与清单匹配且输入输出文件存在，文件内容哈希待检查。`--verify-files` 的 `files-verified` 表示已核对清单所列输入和输出哈希。缺失、变化或失败的证据带有具体原因。`validation_method_reviews` 保留单项方法限制，例如第 6 章 R 的 SCTransform 收敛未确认。
+
+方法卡适配项与索引案例都要看 `historical_validation_status`、`evidence_status` 和 `evidence_reason`。适配项的 `validation_status` 保留原记录口径，单看该字段不能认定本机文件或当前项目已验证。`registered-only` 只有登记。`changed`、`missing`、`invalid` 分别表示文件变化、缺失或证据无效。原件实测范围仍按原版本记录，另行适配后需重新核对。
 
 统计检索必须继续检查样本层级、raw counts、contrast 与配对/批次；空间检索必须检查 spot/bin/cell、坐标、图像比例、segmentation 与切片身份。源码文件不可访问时说明可追溯性限制。
 

@@ -86,6 +86,35 @@ def test_explicit_contrast_and_target_choose_comparison_when_goal_is_generic(tmp
     assert "pseudobulk" in draft
 
 
+def test_ambiguous_endpoint_can_report_missing_target_without_assuming_expression(tmp_path):
+    (tmp_path / "samples.csv").write_text(
+        "donor,condition,sample_id,cell_type\nD1,ctrl,A,Mono\nD1,stim,B,B\n"
+        "D2,ctrl,C,Mono\nD2,stim,D,B\n", encoding="utf-8")
+    outcome, draft = plan(tmp_path, "--target-cell-type", "Mono", "--contrast", "ctrl", "stim",
+                          task=None, goal="按患者配对，Mono 有什么差异")
+    assert outcome["design_status"] == "unknown" and outcome["resolved"]["task"] is None
+    assert outcome["design_coverage"]["donors_by_condition"] == {"ctrl": 2, "stim": 0}
+    assert "stim 0 位" in draft and "比例" in draft and "pseudobulk" not in draft
+
+
+def test_sample_pairs_do_not_establish_cell_type_pairs(tmp_path):
+    (tmp_path / "samples.csv").write_text(
+        "Specimen_ID,Patient-ID,TissueType\ns1,A,T\ns2,A,N\ns3,B,N\ns4,B,T\n", encoding="utf-8")
+    result, draft = plan(tmp_path, "--sample-col", "Specimen_ID", "--donor-col", "Patient-ID",
+                         "--condition-col", "TissueType", "--target-cell-type", "Fib", "--contrast", "N", "T",
+                         task=None, goal="癌和癌旁按患者配对比较成纤维细胞表达")
+    assert result["design_status"] == "unknown" and result["design_coverage"] is None
+    assert "Patient-ID 可辨认 2 对供体" in draft and "未确认目标细胞覆盖" in draft
+
+
+def test_missing_sample_id_does_not_hide_absent_group(tmp_path):
+    (tmp_path / "samples.csv").write_text(
+        "cell_id,patient_id,group,cell_type\nC1,P1,ctrl,Mono\nC2,P2,stim,T\n", encoding="utf-8")
+    result, draft = plan(tmp_path, *MONO)
+    assert result["design_status"] == "blocked" and result["design_coverage"] is None
+    assert "stim 0 行" in draft and "不能补零" in draft
+
+
 def test_override_does_not_abort_on_an_unrelated_discovered_table(tmp_path):
     (tmp_path / "design.csv").write_text("batch\none\n", encoding="utf-8")
     (tmp_path / "samples.csv").write_text(
@@ -112,6 +141,58 @@ def test_a_truncated_table_does_not_establish_missing_condition(tmp_path):
     assert outcome["design_status"] == "unknown"
     assert outcome["design_coverage"]["truncated"] is True
     assert "缺组状态待复核" in draft
+
+
+MONO = ("--target-cell-type", "Mono", "--contrast", "ctrl", "stim")
+
+
+def test_confirm_independent_units_before_pairing(tmp_path):
+    (tmp_path / "samples.csv").write_text(
+        "subject,replicate,condition,sample_id,cell_type\n"
+        "S1,1,ctrl,A,Mono\nS1,2,ctrl,B,Mono\nS1,1,stim,C,Mono\nS1,2,stim,D,Mono\n",
+        encoding="utf-8",
+    )
+    uncertain, _ = plan(tmp_path, *MONO)
+    assert uncertain["design_status"] == "unknown" and uncertain["design_coverage"] is None
+    corrected, _ = plan(tmp_path, *MONO, "--donor-col", "subject")
+    assert corrected["design_status"] == "blocked"
+    assert corrected["design_coverage"]["complete_pairs"] == 1
+
+
+def test_donor_missing_codes_are_project_specific(tmp_path):
+    (tmp_path / "samples.csv").write_text(
+        "donor,condition,sample_id,cell_type\n"
+        "D1,ctrl,A,Mono\nD1,stim,B,Mono\nNA,ctrl,C,Mono\nNA,stim,D,Mono\n", encoding="utf-8",
+    )
+    for opts in [(), ("--donor-missing", "NA")]:
+        result, _ = plan(tmp_path, *MONO, *opts)
+        assert result["design_status"] == "unknown"
+        assert result["design_coverage"]["complete_pairs"] == 1
+        assert result["design_coverage"]["unresolved_rows"] == 2
+    confirmed, _ = plan(tmp_path, *MONO, "--donor-missing", "")
+    assert confirmed["design_status"] == "paired"
+
+
+@pytest.mark.parametrize(("last", "extra", "status", "rank"), [
+    ("YZ", "", "blocked", 6),
+    ("ZY", "", "paired", 7),
+    ("YZ", "D5,ctrl,extra,Mono,Z\n", "partial-pairing", 6),
+])
+def test_batch_adjustment_uses_complete_pairs_only(tmp_path, last, extra, status, rank):
+    rows = "".join(
+        f"D{i},ctrl,C{i},Mono,{before}\nD{i},stim,S{i},Mono,{after}\n"
+        for i, (before, after) in enumerate(("XY", "YZ", "XY", last), 1)
+    )
+    (tmp_path / "samples.csv").write_text(
+        "donor,condition,sample_id,cell_type,batch\n" + rows + extra, encoding="utf-8")
+    result, _ = plan(tmp_path, *MONO, "--adjust-batch")
+    assert result["design_status"] == status
+    coverage = result["design_coverage"]
+    assert coverage["complete_pairs"] == 4
+    model = coverage["batch_model"]
+    assert (model["rank_without_condition"], model["rank_with_condition"]) == (6, rank)
+    assert model["estimable"] == (rank > 6)
+    assert model["residual_df"] == 8 - rank
 
 
 def test_explicit_task_and_input_kind_drive_prerequisites(tmp_path):

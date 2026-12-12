@@ -1,4 +1,4 @@
 interface:
-  display_name: "SCST 单细胞与空间分析规划"
-  short_description: "检索单细胞与空间组学 R/Python 代码，按样本设计生成带来源和验证状态的分析方案"
-  default_prompt: "用 $scst 根据当前项目的数据与研究问题检索 R/Python 代码，生成可编辑的分析方案并标明未决项。"
+  display_name: "SCST 单细胞与空间分析"
+  short_description: "读项目资料、判断样本设计，查找有来源的 R/Python 代码或制定分析方案"
+  default_prompt: "用 $scst 看看这个项目能回答我的研究问题吗？请先说明关键限制，推荐有来源和验证记录的代码，需要方案时再写文件。"

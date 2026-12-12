@@ -3,6 +3,8 @@ from pathlib import Path
 import subprocess
 import sys
 
+from scripts.scst_routing import resolve_request
+
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -53,3 +55,69 @@ def test_platform_and_task_affect_eligible_cli_results(tmp_path):
     assert ids("CODEX 空间质控") == {"protein-qc"}
     assert ids("供体配对差异丰度") == {"composition"}
     assert ids("PBMC 高变基因") == {"hvg"}
+    assert ids("我用的是 CosMx，不是 Xenium，找空间 QC 的代码") == {"cosmx-qc", "xenium-mention"}
+    assert ids("Visium HD bins，未做细胞分割") == {"hd-bin"}
+
+
+def test_pairing_does_not_define_the_endpoint():
+    goal = "同一患者配对比较治疗前后 T 细胞"
+    assert resolve_request(goal + "比例变化").task == "composition"
+    assert resolve_request(goal + "差异表达").task == "pseudobulk"
+    assert resolve_request(goal + "有没有差异").task is None
+    assert resolve_request("患者配对，不做差异表达，想看细胞占比").task == "composition"
+    assert resolve_request("非配对样本的差异表达").task == "differential"
+    assert resolve_request("Visium HD 质控，检查图像比例").task == "spatial-qc"
+    domain = resolve_request("没做 Xenium，只有 Visium 矩阵，怎么找空间表达域")
+    assert domain.task == "spatial-domain" and domain.platforms == ("Visium",)
+    assert resolve_request("已有 QC 后的单细胞数据，想按供体配对比较处理前后 T 细胞比例").task == "composition"
+
+
+def test_question_with_known_inputs_uses_the_intended_operation():
+    from scripts.query_code_library import search_library
+
+    hd = search_library("已有 Visium HD 的细胞计数矩阵和坐标，想做空间质控")
+    assert hd["resolved"]["task"] == "spatial-qc" and hd["resolved"]["observation_unit"] == "cell"
+    assert all("bin-to-cell" not in r["unit_id"] for r in hd["candidates"])
+    tls = search_library("TLS 整片检测", platform="h&e")
+    assert tls["candidates"][0]["unit_id"] == "scst-spatial-tls-he-whole-python"
+    ch6 = search_library("用 $scst 找 scst-ch06-normalization-r 对应的脚本、来源和验证范围，只聊天。")
+    assert [r["unit_id"] for r in ch6["candidates"]] == ["scst-ch06-normalization-r"]
+    assert not search_library("只用 Python 找 scst-ch06-normalization-r")["candidates"]
+
+
+def test_language_and_operation_constraints():
+    request = resolve_request("合作方有 Python 代码，组内只能用 R")
+    assert request.language == "r" and request.language_required
+    request = resolve_request("用 Python 找去双细胞的代码，不用 R")
+    assert request.language == "python" and not request.language_required
+    assert request.excluded_languages == ("r",) and request.doublet
+    assert resolve_request("PBMC，跑 Scrublet").doublet
+    assert resolve_request("识别并排除双细胞").doublet
+    assert not resolve_request("PBMC 质控，不做双细胞检测").doublet
+    assert resolve_request("查 scst-ch06-normalization-r 和 pbmc3k.R").language is None
+    assert resolve_request("分别用 R 和 Python 做 PBMC 质控").language is None
+
+
+def test_expression_query_tie_prefers_sample_level_comparison(tmp_path):
+    from scripts.query_code_library import search_library
+
+    index = tmp_path / "materials/markdown/code_library/code_units.jsonl"
+    index.parent.mkdir(parents=True)
+    (tmp_path / "test.R").write_text("print(x)\n", encoding="utf-8")
+    rows = [dict(unit_id=uid, tasks=tasks, local_code_path="test.R", language="r", source_title="Mono")
+            for uid, tasks in [("a", ["differential"]), ("b", ["differential", "pseudobulk"])]]
+    index.write_text("\n".join(map(json.dumps, rows)), encoding="utf-8")
+    first, second = search_library("Mono 差异表达", root=tmp_path)["candidates"]
+    assert first["unit_id"] == "b" and "供体" in second["applicability"]
+
+
+def test_input_stage_and_omitted_layers():
+    bins = resolve_request("Visium HD 8 µm bin 空间质控，细胞分割还没做")
+    assert bins.task == "spatial-qc" and bins.observation_unit == "bin"
+    assert resolve_request("只有 FASTQ，想得到单细胞计数矩阵，再做 QC").task == "fastq-to-count"
+    assert resolve_request("从单细胞计数矩阵做注释").task == "annotation"
+    assert resolve_request("已有 TLS 分期表，无整片，按切片汇总").task == "tls-table"
+    assert resolve_request("没有分期表，TLS 整片检测").task == "tls-he-whole"
+    assert resolve_request("没有 spliced 和 unspliced，想做 velocity").missing == ("spliced", "unspliced")
+    assert resolve_request("做 velocity，spliced 已有，unspliced 层缺失").missing == ("unspliced",)
+    assert resolve_request("能用现有 spliced/unspliced 做 velocity 吗").missing == ()

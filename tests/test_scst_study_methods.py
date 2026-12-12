@@ -11,7 +11,8 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def test_study_methods_in_public_query_and_plan(tmp_path):
+@pytest.fixture
+def public(tmp_path):
     public = tmp_path / "public"
     index = ROOT / "materials/markdown/code_library/public_code_units.jsonl"
     studies = list((ROOT / "scst/references").glob("study-*"))
@@ -22,6 +23,10 @@ def test_study_methods_in_public_query_and_plan(tmp_path):
         target = public / path.relative_to(ROOT)
         target.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(path, target)
+    return public
+
+
+def test_study_methods_in_public_query_and_plan(tmp_path, public):
     project = tmp_path / "project"
     project.mkdir()
 
@@ -45,6 +50,7 @@ def test_study_methods_in_public_query_and_plan(tmp_path):
         assert all(candidate["unit_id"] != paper_id for candidate in output["candidates"])
     caf, nature = run(query, "--query", "CAF 空间邻域和 scTME", "--json")["study_methods"]
     assert Path(caf["adaptations"][0]["path"]).is_file()
+    assert caf["adaptations"][0]["evidence_status"] == "registered-only"
     assert nature["code_url"].endswith("23027610")
     caf_r, = run(query, "--query", "CAF 空间邻域", "--language", "R", "--json")["study_methods"]
     assert not caf_r["adaptations"]
@@ -121,13 +127,70 @@ def test_study_methods_in_public_query_and_plan(tmp_path):
     assert all(m["language"] == "r" for m in tls["author_modules"])
     text = Path(tls_plan["plan"]).read_text(encoding="utf-8")
     assert "Fig5.R#L189-L193" in text and "fixed-input-counts-checked" in text and "AGPL-3.0" in text
-    assert adapter["validation_record_path"] in text and tls_plan["analysis_executed"] is False
+    assert adapter["validation_record"] in text and tls_plan["analysis_executed"] is False
+    assert "github.com/luvega/SC_ST_skills/blob/" in text and public.as_posix() not in text
+    assert str(project) not in text and "historical-only" in text
     assert "已有分期标签时提供逐 TLS 表" in text
     assert "尚未指定表达对象/矩阵" not in text and "原始 counts 所在 assay/layer" not in text
-    (public / "examples/studies/tls_he_classify.py").write_text("# changed\n", encoding="utf-8")
+    helper = public / "examples/studies/tls_he_classify.py"
+    helper.write_text("# changed\n", encoding="utf-8")
     changed, = run(query, "--query", whole, "--json")["candidates"]
     assert changed["historical_validation_status"] == "historical-evidence-unverified"
-    assert changed["evidence_status"] != "historical-only"
+    assert changed["evidence_status"] == "changed" and helper.name in changed["evidence_reason"]
+    helper.unlink()
+    missing, = run(query, "--query", whole, "--json")["candidates"]
+    assert missing["evidence_status"] == "missing" and helper.name in missing["evidence_reason"]
+
+
+def test_named_study_prioritizes_its_own_methods_over_generic_code():
+    from scripts.query_code_library import search_library, shortlist
+
+    result = search_library("CAF 空间邻域")
+    assert result["study_methods"][0]["adaptations"][0]["reference"].endswith("caf_neighbor_vectors.py")
+    assert all(r.get("study_id") == "liu2025-caf-spatial" for r in shortlist(result))
+    assert shortlist(result, 5) == result["candidates"]
+
+
+def test_missing_core_history_cannot_confirm_a_public_script(public):
+    from scripts.query_code_library import search_library
+
+    path = Path("examples/core/pbmc3k.py")
+    (public / path).parent.mkdir()
+    shutil.copyfile(ROOT / path, public / path)
+    row, = search_library("scst-core-pbmc-python", root=public)["candidates"]
+    assert row["evidence_status"] == "missing"
+    assert row["historical_validation_status"] == "historical-evidence-unverified"
+
+
+def test_table_adapter_requires_matching_history_in_public_checkout(public):
+    from scripts.query_code_library import search_library
+
+    script = public / "examples/studies/tls_maturation_by_section.R"
+    record = script.with_name("tls-maturation-validation.json")
+    original = script.read_text(encoding="utf-8")
+
+    def lookup():
+        reply = search_library("已有 TLS 分期表按切片汇总", language="R", root=public, verify_files=True)
+        item, = reply["study_methods"][0]["adaptations"]
+        return item
+
+    script.write_text(original, encoding="utf-8", newline="\r\n")
+    match = lookup()
+    assert match["evidence_status"] == "historical-only" and match["validation_scope"]
+    assert match["historical_validation_status"] == "smoke-tested-fixed-input"
+    script.write_text(original.replace('"Location"', '"LocationX"'), encoding="utf-8")
+    changed = lookup()
+    assert changed["evidence_status"] == "changed" and script.name in changed["evidence_reason"]
+    assert changed["validation_status"] == "validation-evidence-stale"
+    script.write_text(original, encoding="utf-8")
+    bad = json.loads(record.read_bytes())
+    bad["cases"][0]["section_sum"] = 0
+    record.write_text(json.dumps(bad), encoding="utf-8")
+    assert lookup()["evidence_status"] == "invalid"
+    record.unlink()
+    missing = lookup()
+    assert missing["evidence_status"] == "missing" and missing["validation_record_path"] is None
+    assert missing["validation_status"] == "validation-evidence-stale"
 
 
 def test_caf_vectors_cli_respects_section_self_and_denominator(tmp_path):
